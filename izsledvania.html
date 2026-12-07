@@ -559,7 +559,6 @@ document.getElementById('csv').onchange=async e=>{
 };
 
 
-
 const publicHeaders = [
   'Дата',
   'Вид',
@@ -576,6 +575,9 @@ const publicHeaders = [
 const publicBook =
   '1bHzrtSAMH7HkzC_iyKI6jIMBp1zlekeuqEHyISLPPl0';
 
+const appsScriptUrl =
+  'https://script.google.com/macros/s/AKfycbwoJt0HlACuuByAZDPJWnvK8CBRqgb3EBAFxaoBUWFE_eOIXCQqZ4bjTuUZecT7LQzk/exec';
+
 async function syncSheets() {
 
   if (refresh.disabled) return;
@@ -587,12 +589,14 @@ async function syncSheets() {
 
   try {
 
-    const url = new URL(endpoint.value);
+    const url = new URL(appsScriptUrl);
 
     url.searchParams.set('action', 'publicLabs');
 
     const response = await fetch(url.toString(), {
-      credentials: 'include',
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
       cache: 'no-store',
       signal: AbortSignal.timeout(20000)
     });
@@ -618,15 +622,18 @@ async function syncSheets() {
     const grid = snapshot.grid;
 
     if (!Array.isArray(grid) || !grid.length) {
-      throw new Error('Няма заредени данни.');
+      throw new Error('Липсват данни.');
     }
 
-    const names = grid[0].map(x =>
-      String(x).trim().toLowerCase()
+    const names = grid[0].map(value =>
+      String(value)
+        .replace(/\u00a0/g, ' ')
+        .trim()
+        .toLowerCase()
     );
 
-    const missing = publicHeaders.filter(x =>
-      !names.includes(x.toLowerCase())
+    const missing = publicHeaders.filter(header =>
+      !names.includes(header.toLowerCase())
     );
 
     if (missing.length) {
@@ -646,6 +653,8 @@ async function syncSheets() {
       ' резултата · ' +
       new Date().toLocaleString('bg-BG');
 
+    syncStatus.style.color = '#15803d';
+
   } catch (error) {
 
     console.error('Google Sheets:', error);
@@ -654,6 +663,8 @@ async function syncSheets() {
       'Синхронизацията е недостъпна: ' +
       error.message +
       '. Показани са последните заредени данни.';
+
+    syncStatus.style.color = '#b91c1c';
 
   } finally {
 
@@ -664,6 +675,13 @@ async function syncSheets() {
 
 refresh.onclick = syncSheets;
 
+const manualImport =
+  document.getElementById('manual-import');
+
+if (manualImport) {
+  manualImport.style.display = 'none';
+}
+
 renderRows();
 
 syncSheets();
@@ -673,4 +691,37 @@ setInterval(() => {
     syncSheets();
   }
 }, 60000);
-</script><script>const dossierMenu=document.querySelector('#dossier-menu>details');const narrowMenu=matchMedia('(max-width:800px)');function fitMenu(){dossierMenu.open=!narrowMenu.matches}fitMenu();narrowMenu.addEventListener('change',fitMenu);</script><footer class="dossier-footer">Поверително медицинско досие · 2026 г.<br>Предназначено за медицинско проследяване и консултации със специалисти.</footer><script>(()=>{const m=document.querySelector('#dossier-menu>details');const q=matchMedia('(max-width:800px)');const resize=()=>{m.open=!q.matches};resize();q.addEventListener('change',resize)})();</script></body></html>
+
+</script>
+
+<script>
+(() => {
+
+  const menu =
+    document.querySelector('#dossier-menu > details');
+
+  const media =
+    matchMedia('(max-width:800px)');
+
+  function resize() {
+    if (menu) {
+      menu.open = !media.matches;
+    }
+  }
+
+  resize();
+
+  media.addEventListener('change', resize);
+
+})();
+</script>
+
+<footer class="dossier-footer">
+  Медицинско досие · 2026 г.
+  <br>
+  Предназначено за медицинско проследяване
+  и консултации със специалисти.
+</footer>
+
+</body>
+</html>
