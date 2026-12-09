@@ -1,0 +1,436 @@
+ /* =========================================
+   MCase · Общ стил
+   ========================================= */
+
+:root {
+    --navy: #092d62;
+    --teal: #07598a;
+    --background: #f0fbff;
+    --text: #092d62;
+    --border: #d4e7ef;
+    --accent: #08689c;
+    --muted: #526673;
+
+    --white: #ffffff;
+    --series: #436d79;
+
+    --normal: #096345;
+    --low: #2353a0;
+    --high: #a22c45;
+    --unknown: #586775;
+
+    --radius: 5px;
+    --gap: 8px;
+    --sidebar: 250px;
+}
+
+/* Основен стил */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 16px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font: 14px/1.5 'Dossier Open Sans',
+          'Segoe UI', sans-serif;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+main {
+    max-width: 1180px;
+    width: 100%;
+    margin: auto;
+    padding: 14px;
+}
+
+a {
+    color: var(--teal);
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+    line-height: 1.3;
+}
+
+h1 { font-size: 26px; }
+h2 { font-size: 19px; }
+h3 { font-size: 15px; }
+h4 { font-size: 13px; }
+
+h1, h2, h3, h4, p {
+    margin: 0 0 8px;
+}
+
+small, .muted, .source {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Заглавна част */
+
+body > header,
+header.hero {
+    background: white;
+    color: var(--navy);
+    border-bottom: 2px solid var(--border);
+    padding: 16px 24px;
+}
+
+/* Секции */
+
+main > section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 18px #19699009;
+}
+
+/* Оригинална цветова схема на менюто */
+
+#dossier-menu,
+#case-menu {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 15px #092d620b;
+}
+
+#dossier-menu a,
+#case-menu a {
+    color: #002f73;
+    background: white;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    text-decoration: none;
+}
+
+#dossier-menu a[aria-current],
+#case-menu a[aria-current] {
+    background: #e4f5fd;
+    box-shadow: inset 3px 0 #22a8de;
+    font-weight: 750;
+}
+
+#dossier-menu a.labs,
+#case-menu a.labs {
+    background: #e6f1fb;
+}
+
+/* Компактни таблици */
+
+.scroll,
+.table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th, td {
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #e4f5fd;
+    color: var(--navy);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fcff;
+}
+
+tbody tr:hover {
+    background: #eaf6fc;
+}
+
+td:first-child,
+time,
+.date {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Оценки на резултатите */
+
+.lab-grade {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.grade-normal {
+    color: var(--normal);
+    background: #e0f2e9;
+}
+
+.grade-low {
+    color: var(--low);
+    background: #e6eefb;
+}
+
+.grade-high {
+    color: var(--high);
+    background: #fbe8ed;
+}
+
+.grade-unknown {
+    color: var(--unknown);
+    background: #eef2f4;
+}
+
+/* Карти с графики */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--gap);
+}
+
+.chart-grid > article {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--series);
+    border-radius: var(--radius);
+    padding: 8px;
+    margin: 0;
+}
+
+.chart-grid h3 {
+    margin: 2px 0;
+}
+
+.stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px;
+    margin: 4px 0;
+}
+
+.stat b {
+    color: var(--series);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.stat span,
+.stat time {
+    font-size: 11px;
+}
+
+.chart-grid svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chart-grid svg circle {
+    cursor: pointer;
+}
+
+.chart-grid svg circle.active {
+    stroke: var(--navy);
+    stroke-width: 2;
+}
+
+/* Разгъваеми записи */
+
+details {
+    min-width: 0;
+    margin: 5px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 0;
+}
+
+details[open] > summary {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 5px;
+}
+
+/* Филтри */
+
+.filter-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 6px;
+}
+
+.filter-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+select,
+input,
+button {
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--navy);
+    background: white;
+    font-size: 12px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e4f5fd;
+}
+
+.lab-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+/* Светлосин blur фон */
+
+#lab-filters {
+    background: rgba(240, 251, 255, .85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Хронология */
+
+.timeline {
+    border-left: 2px solid var(--border);
+    padding-left: 16px;
+    margin-left: 5px;
+}
+
+.event {
+    position: relative;
+    padding: 0 0 12px;
+}
+
+.event::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    background: var(--teal);
+    border: 1px solid white;
+    border-radius: 50%;
+}
+
+.date {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+}
+
+.event.critical::before {
+    background: var(--high);
+}
+
+.event.critical .date {
+    color: var(--high);
+}
+
+/* Бележки */
+
+.note {
+    background: #edf7fc;
+    border-left: 3px solid var(--teal);
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+/* Мобилна версия */
+
+@media (max-width: 760px) {
+    main {
+        padding: 8px;
+    }
+
+    main > section {
+        padding: 8px;
+    }
+
+    .filter-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Печат */
+
+@media print {
+    #dossier-menu,
+    #case-menu,
+    #lab-filters,
+    button {
+        display: none !important;
+    }
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    main {
+        max-width: none;
+        padding: 0;
+    }
+
+    article, tr, .event {
+        break-inside: avoid;
+    }
+}
