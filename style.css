@@ -411,7 +411,47 @@ button:hover {
 }
 
 /* Печат */
+.charts-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 8px;
+  align-items: start;
+}
 
+.chart-card {
+  min-width: 0;
+  height: auto;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.chart-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  .charts-grid {
+    gap: 6px;
+  }
+
+  .chart-card {
+    padding: 8px;
+  }
+
+  main {
+    width: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+  }
+}
 @media print {
     #dossier-menu,
     #case-menu,
