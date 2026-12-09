@@ -1,16 +1,16 @@
- /* =========================================
-   MCase · Общ стил
+
+/* =========================================
+   MCase — STYLE.CSS
    ========================================= */
 
 :root {
     --navy: #092d62;
     --teal: #07598a;
+    --accent: #08689c;
     --background: #f0fbff;
     --text: #092d62;
-    --border: #d4e7ef;
-    --accent: #08689c;
     --muted: #526673;
-
+    --border: #d4e7ef;
     --white: #ffffff;
     --series: #436d79;
 
@@ -20,11 +20,10 @@
     --unknown: #586775;
 
     --radius: 5px;
-    --gap: 8px;
-    --sidebar: 250px;
+    --gap: 6px;
 }
 
-/* Основен стил */
+/* ОСНОВНИ НАСТРОЙКИ */
 
 * {
     box-sizing: border-box;
@@ -32,437 +31,908 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 16px;
+    scroll-padding-top: 12px;
 }
 
 body {
     margin: 0;
     background: var(--background);
     color: var(--text);
-    font: 14px/1.5 'Dossier Open Sans',
-          'Segoe UI', sans-serif;
-}
 
-button, input, select, textarea {
-    font: inherit;
+    font-family:
+        "Dossier Open Sans",
+        "Open Sans",
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 main {
-    max-width: 1180px;
     width: 100%;
+    max-width: 1600px;
     margin: auto;
-    padding: 14px;
-}
-
-a {
-    color: var(--teal);
+    padding: 10px;
+    min-width: 0;
 }
 
 h1, h2, h3, h4 {
     color: var(--navy);
     line-height: 1.3;
+    margin: 0 0 6px;
 }
 
-h1 { font-size: 26px; }
-h2 { font-size: 19px; }
-h3 { font-size: 15px; }
-h4 { font-size: 13px; }
-
-h1, h2, h3, h4, p {
-    margin: 0 0 8px;
+h1 {
+    font-size: 24px;
 }
 
-small, .muted, .source {
+h2 {
+    font-size: 17px;
+}
+
+h3 {
+    font-size: 15px;
+}
+
+h4 {
+    font-size: 13px;
+}
+
+p {
+    margin: 4px 0;
+}
+
+small,
+.source {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* HEADER */
+
+header.hero {
+    padding: 12px 16px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+header.hero p {
     color: var(--muted);
     font-size: 12px;
 }
 
-/* Заглавна част */
-
-body > header,
-header.hero {
-    background: white;
-    color: var(--navy);
-    border-bottom: 2px solid var(--border);
-    padding: 16px 24px;
-}
-
-/* Секции */
+/* =========================================
+   СЕКЦИИ
+   ========================================= */
 
 main > section {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px;
-    margin-bottom: 8px;
-    box-shadow: 0 4px 18px #19699009;
-}
-
-/* Оригинална цветова схема на менюто */
-
-#dossier-menu,
-#case-menu {
-    background: white;
-    color: var(--navy);
-    border: 1px solid var(--border);
-    box-shadow: 0 3px 15px #092d620b;
-}
-
-#dossier-menu a,
-#case-menu a {
-    color: #002f73;
-    background: white;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    text-decoration: none;
-}
-
-#dossier-menu a[aria-current],
-#case-menu a[aria-current] {
-    background: #e4f5fd;
-    box-shadow: inset 3px 0 #22a8de;
-    font-weight: 750;
-}
-
-#dossier-menu a.labs,
-#case-menu a.labs {
-    background: #e6f1fb;
-}
-
-/* Компактни таблици */
-
-.scroll,
-.table-wrap {
-    overflow-x: auto;
-    max-width: 100%;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-}
-
-th, td {
-    padding: 5px 8px;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--border);
-}
-
-th {
-    background: #e4f5fd;
-    color: var(--navy);
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-tbody tr:nth-child(even) {
-    background: #f8fcff;
-}
-
-tbody tr:hover {
-    background: #eaf6fc;
-}
-
-td:first-child,
-time,
-.date {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
-
-/* Оценки на резултатите */
-
-.lab-grade {
-    display: inline-block;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.grade-normal {
-    color: var(--normal);
-    background: #e0f2e9;
-}
-
-.grade-low {
-    color: var(--low);
-    background: #e6eefb;
-}
-
-.grade-high {
-    color: var(--high);
-    background: #fbe8ed;
-}
-
-.grade-unknown {
-    color: var(--unknown);
-    background: #eef2f4;
-}
-
-/* Карти с графики */
-
-.chart-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--gap);
-}
-
-.chart-grid > article {
     min-width: 0;
-    background: white;
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--series);
-    border-radius: var(--radius);
+    margin: 6px 0;
     padding: 8px;
-    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
 
-.chart-grid h3 {
-    margin: 2px 0;
+#marker-results {
+    background: transparent;
+    border: 0;
+    padding: 0;
 }
 
-.stat {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 5px;
-    margin: 4px 0;
+#other-results,
+#all-results {
+    padding: 6px 8px;
 }
 
-.stat b {
-    color: var(--series);
-    font-size: 23px;
-    font-weight: 700;
+/* =========================================
+   BLUR BLUE BACKGROUND
+   ========================================= */
+
+#lab-filters,
+#period-filters,
+#marker-overview,
+#sheet-sync,
+#imaging,
+#microbiology {
+    background: rgba(240, 251, 255, .85);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px #092d6208;
+
+    padding: 8px;
+    margin: 6px 0;
 }
 
-.stat span,
-.stat time {
-    font-size: 11px;
-}
-
-.chart-grid svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.chart-grid svg circle {
-    cursor: pointer;
-}
-
-.chart-grid svg circle.active {
-    stroke: var(--navy);
-    stroke-width: 2;
-}
-
-/* Разгъваеми записи */
-
-details {
-    min-width: 0;
-    margin: 5px 0;
-}
-
-summary {
-    cursor: pointer;
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 0;
-}
-
-details[open] > summary {
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 5px;
-}
-
-/* Филтри */
+/* =========================================
+   ФИЛТРИ
+   ========================================= */
 
 .filter-grid {
     display: grid;
+
     grid-template-columns:
-        repeat(auto-fit, minmax(160px, 1fr));
+        repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+
     gap: 6px;
+    align-items: end;
+}
+
+#period-filters .filter-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+#lab-filters .filter-grid {
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
 }
 
 .filter-grid label {
     display: flex;
     flex-direction: column;
     gap: 3px;
-    font-size: 11px;
+    min-width: 0;
+
+    font-size: 12px;
     font-weight: 600;
+    color: var(--navy);
 }
 
 select,
 input,
 button {
+    font: inherit;
+    color: var(--navy);
+}
+
+select,
+input {
+    width: 100%;
     min-width: 0;
-    padding: 6px 8px;
+    height: 30px;
+
+    padding: 4px 7px;
+
     border: 1px solid var(--border);
     border-radius: 4px;
-    color: var(--navy);
-    background: white;
+    background: var(--white);
+
     font-size: 12px;
+    font-weight: 400;
+}
+
+select {
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+select:hover,
+input:hover {
+    border-color: #9dc8dc;
+}
+
+select:focus,
+input:focus,
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+    outline: 2px solid #22a8de;
+    outline-offset: 1px;
 }
 
 button {
+    padding: 4px 9px;
+    min-height: 27px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    font-size: 12px;
     cursor: pointer;
 }
 
 button:hover {
     background: #e4f5fd;
+    border-color: #9dc8dc;
 }
 
-.lab-actions {
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+#lab-filters button {
+    margin: 6px 8px 0 0;
+}
+
+#dynamic-count {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#lab-filters .source {
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ПОКАЗАТЕЛИ
+   ========================================= */
+
+#marker-overview summary {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#marker-index {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 6px;
+    gap: 4px;
+    padding-top: 6px;
 }
 
-/* Светлосин blur фон */
+#marker-index a {
+    display: inline-flex;
+    align-items: center;
 
-#lab-filters {
-    background: rgba(240, 251, 255, .85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
+    padding: 3px 7px;
 
-/* Хронология */
+    background: #e4f5fd;
+    border: 1px solid var(--border);
+    border-radius: 4px;
 
-.timeline {
-    border-left: 2px solid var(--border);
-    padding-left: 16px;
-    margin-left: 5px;
-}
-
-.event {
-    position: relative;
-    padding: 0 0 12px;
-}
-
-.event::before {
-    content: "";
-    position: absolute;
-    left: -21px;
-    top: 6px;
-    width: 8px;
-    height: 8px;
-    background: var(--teal);
-    border: 1px solid white;
-    border-radius: 50%;
-}
-
-.date {
-    font-size: 12px;
-    font-weight: 700;
     color: var(--teal);
+    font-size: 11px;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
 }
 
-.event.critical::before {
-    background: var(--high);
+#marker-index a:hover {
+    background: #d4edf9;
+    border-color: #22a8de;
 }
 
-.event.critical .date {
+/* =========================================
+   ДИНАМИЧНИ ГРАФИКИ
+   ========================================= */
+
+#cards,
+.chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+
+    align-items: start;
+    gap: 6px;
+}
+
+#cards > article {
+    min-width: 0;
+    height: auto;
+
+    padding: 8px;
+    margin: 0;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-top:
+        3px solid var(--series, #436d79);
+
+    border-radius: 5px;
+
+    box-shadow: 0 2px 8px #092d6208;
+}
+
+#cards > article:target {
+    outline: 2px solid #22a8de;
+    outline-offset: 2px;
+}
+
+#cards article > small {
+    display: block;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+#cards article h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 2px 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* АКТИВЕН РЕЗУЛТАТ */
+
+.stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+
+    column-gap: 5px;
+    row-gap: 2px;
+
+    padding: 3px 0;
+    margin: 2px 0;
+}
+
+.stat b {
+    color: var(--series);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat span {
+    font-size: 11px;
+}
+
+.stat time {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* SVG */
+
+#cards svg {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    margin: 3px 0;
+    background: #f6fbfd;
+    border-radius: 4px;
+
+    overflow: visible;
+}
+
+#cards svg text {
+    font-family: inherit;
+}
+
+#cards svg circle {
+    cursor: pointer;
+    transition: r .15s, stroke-width .15s;
+}
+
+#cards svg circle:hover,
+#cards svg circle:focus,
+#cards svg circle.active {
+    r: 6;
+    stroke: var(--navy);
+    stroke-width: 1.5;
+}
+
+/* =========================================
+   ОЦЕНКА НА РЕЗУЛТАТИТЕ
+   ========================================= */
+
+.lab-grade {
+    display: inline-block;
+
+    padding: 2px 5px;
+    border-radius: 3px;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+.grade-normal {
+    background: #e0f2e9;
+    color: var(--normal);
+}
+
+.grade-low {
+    background: #e6eefc;
+    color: var(--low);
+}
+
+.grade-high {
+    background: #fbe8ed;
     color: var(--high);
 }
 
-/* Бележки */
+.grade-unknown {
+    background: #eef2f5;
+    color: var(--unknown);
+}
 
-.note {
-    background: #edf7fc;
-    border-left: 3px solid var(--teal);
-    padding: 8px 10px;
+.lab-grade:empty {
+    display: none;
+}
+
+/* =========================================
+   СВИВАЩИ СЕ ТАБЛИЦИ
+   ========================================= */
+
+details {
+    min-width: 0;
+    margin: 0;
+}
+
+summary {
+    padding: 5px 2px;
+
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+summary::marker {
+    color: var(--teal);
+}
+
+summary:hover {
+    color: var(--accent);
+}
+
+details[open] > summary {
+    margin-bottom: 4px;
+}
+
+#cards article > details {
+    border-top: 1px solid var(--border);
+    margin-top: 3px;
+}
+
+#single-results summary,
+#all-results summary,
+#imaging summary,
+#microbiology summary {
+    font-size: 13px;
+}
+
+/* =========================================
+   ТАБЛИЦИ — 12 КОЛОНИ
+   ========================================= */
+
+.scroll {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #aacbdc transparent;
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    background: var(--white);
+    color: var(--navy);
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+th,
+td {
+    padding: 5px 7px;
+
+    text-align: left;
+    vertical-align: top;
+
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #e4f5fd;
+    color: var(--navy);
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background: #f6fbfd;
+}
+
+tbody tr:hover {
+    background: #eaf6fc;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+td:first-child {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#cards td:nth-child(4),
+#single-results td:nth-child(4),
+#live-rows td:nth-child(4) {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#cards td:nth-child(5),
+#single-results td:nth-child(5),
+#live-rows td:nth-child(5) {
+    white-space: nowrap;
+}
+
+/* РЕФЕРЕНТНИ СТОЙНОСТИ */
+
+#cards td:nth-child(7),
+#cards td:nth-child(8),
+#single-results td:nth-child(7),
+#single-results td:nth-child(8),
+#live-rows td:nth-child(7),
+#live-rows td:nth-child(8) {
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* БЕЛЕЖКИ */
+
+#cards td:nth-child(11),
+#single-results td:nth-child(11),
+#live-rows td:nth-child(11) {
+    min-width: 150px;
+    max-width: 400px;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ОБРАЗНИ ИЗСЛЕДВАНИЯ
+   ========================================= */
+
+#imaging {
+    padding: 8px;
+}
+
+#imaging table {
     font-size: 12px;
 }
 
-/* Мобилна версия */
+#imaging th:first-child,
+#imaging td:first-child {
+    width: 105px;
+    white-space: nowrap;
+}
 
-@media (max-width: 760px) {
-    main {
-        padding: 8px;
+#imaging th:nth-child(2),
+#imaging td:nth-child(2) {
+    width: 190px;
+}
+
+#imaging td:nth-child(2) {
+    font-weight: 600;
+}
+
+#imaging td:nth-child(3) {
+    min-width: 220px;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    line-height: 1.5;
+}
+
+/* =========================================
+   МИКРОБИОЛОГИЯ
+   ========================================= */
+
+#microbiology {
+    padding: 8px;
+}
+
+#microbiology table {
+    font-size: 12px;
+}
+
+#microbiology th:first-child,
+#microbiology td:first-child {
+    width: 105px;
+    white-space: nowrap;
+}
+
+#microbiology td:nth-child(2) {
+    width: 75px;
+}
+
+#microbiology td:nth-child(3) {
+    width: 190px;
+    font-weight: 600;
+}
+
+#microbiology td:nth-child(4) {
+    min-width: 220px;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    line-height: 1.5;
+}
+
+/* БРОЯЧИ */
+
+#marker-count,
+#imaging-count,
+#microbiology-count {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    margin-left: 3px;
+}
+
+/* =========================================
+   ИЗСЛЕДВАНИЯ ПО ЛОКАЦИЯ
+   ========================================= */
+
+#places details {
+    padding: 3px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#places details:last-child {
+    border-bottom: 0;
+}
+
+/* =========================================
+   СИНХРОНИЗАЦИЯ
+   ========================================= */
+
+.lab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.lab-actions h2 {
+    margin: 0;
+}
+
+.lab-actions a {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#syncStatus,
+[role="status"] {
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   КЛИНИЧНИ СЕКЦИИ
+   ========================================= */
+
+.clinical-panel {
+    padding: 8px;
+    margin: 6px 0;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.clinical-panel p {
+    margin: 4px 0;
+}
+
+.clinical-panel table {
+    font-size: 12px;
+}
+
+.clinical-panel ul {
+    padding-left: 18px;
+    margin: 5px 0;
+}
+
+.clinical-panel li {
+    margin: 2px 0;
+}
+
+/* =========================================
+   RESPONSIVE — АВТОМАТИЧНО НАПАСВАНЕ
+   ========================================= */
+
+/* ГОЛЯМ ЕКРАН */
+
+@media (min-width: 1450px) {
+
+    #cards,
+    .chart-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
     }
+}
 
-    main > section {
-        padding: 8px;
+/* DESKTOP */
+
+@media (min-width: 1000px)
+       and (max-width: 1449px) {
+
+    #cards,
+    .chart-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
     }
+}
 
-    .filter-grid {
+/* TABLET */
+
+@media (min-width: 600px)
+       and (max-width: 999px) {
+
+    #cards,
+    .chart-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
 
-    .chart-grid {
+    #lab-filters .filter-grid {
         grid-template-columns:
-            repeat(auto-fit, minmax(240px, 1fr));
+            repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 480px) {
+/* MOBILE */
+
+@media (max-width: 599px) {
+
+    main {
+        width: 100%;
+        padding: 5px;
+    }
+
+    header.hero {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    h2 {
+        font-size: 15px;
+    }
+
+    #cards,
     .chart-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
     }
-}
 
-/* Печат */
-.charts-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 8px;
-  align-items: start;
-}
+    #cards > article {
+        padding: 7px;
+    }
 
-.chart-card {
-  min-width: 0;
-  height: auto;
-  padding: 10px;
-  overflow: hidden;
-}
+    #lab-filters .filter-grid,
+    #period-filters .filter-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
 
-.chart-card svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.scroll {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-@media (max-width: 600px) {
-  .charts-grid {
-    gap: 6px;
-  }
-
-  .chart-card {
-    padding: 8px;
-  }
-
-  main {
-    width: 100%;
-    padding: 6px;
-    box-sizing: border-box;
-  }
-}
-@media print {
-    #dossier-menu,
-    #case-menu,
     #lab-filters,
-    button {
-        display: none !important;
+    #period-filters,
+    #marker-overview,
+    #imaging,
+    #microbiology {
+        padding: 6px;
+        margin: 5px 0;
     }
+
+    select,
+    input {
+        min-height: 34px;
+        font-size: 12px;
+    }
+
+    button {
+        min-height: 34px;
+    }
+
+    .stat b {
+        font-size: 22px;
+    }
+
+    th,
+    td {
+        padding: 4px 6px;
+    }
+
+    #imaging table,
+    #microbiology table {
+        font-size: 11px;
+    }
+
+    #marker-index {
+        gap: 3px;
+    }
+
+    #marker-index a {
+        font-size: 10px;
+        padding: 3px 5px;
+    }
+}
+
+/* МНОГО ТЕСЕН ЕКРАН */
+
+@media (max-width: 340px) {
+
+    #lab-filters .filter-grid,
+    #period-filters .filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat time {
+        margin-left: 0;
+    }
+}
+
+/* =========================================
+   PRINT
+   ========================================= */
+
+@media print {
 
     body {
-        padding: 0;
         background: white;
+        color: black;
+        font-size: 10px;
     }
 
     main {
@@ -470,7 +940,56 @@ button:hover {
         padding: 0;
     }
 
-    article, tr, .event {
+    #lab-filters,
+    #period-filters,
+    #sheet-sync,
+    #marker-overview,
+    button {
+        display: none !important;
+    }
+
+    #cards,
+    .chart-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    #cards article {
         break-inside: avoid;
+        box-shadow: none;
+    }
+
+    #imaging,
+    #microbiology {
+        backdrop-filter: none;
+        background: white;
+    }
+
+    .scroll {
+        overflow: visible;
+        border: 0;
+    }
+
+    table {
+        font-size: 9px;
+    }
+
+    th,
+    td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        padding: 3px;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    a {
+        color: inherit;
     }
 }
