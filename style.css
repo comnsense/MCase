@@ -618,3 +618,16 @@ body.results-page #cards article svg{height:auto;width:100%}
 @media(max-width:800px){html body.dossier-page,html body.results-page{padding-left:0!important}body>aside#dossier-menu{position:static!important;inset:auto!important;width:auto!important;margin:7px!important;max-height:60vh!important}body.dossier-page>main{padding:10px!important}}
 @media(max-width:550px){body.results-page #cards{grid-template-columns:1fr}}
 @media print{html body.dossier-page,html body.results-page{padding-left:0!important}body>aside#dossier-menu{display:none!important}}
+
+/* Compact dossier and original menu proportions */
+body.dossier-page>main{max-width:1000px!important;padding:20px!important}
+body>aside#dossier-menu{width:183px!important;padding:9px!important;border-radius:15px!important;box-shadow:0 3px 15px #092d620b!important}
+#dossier-menu>strong{display:block!important;font-size:13px!important;font-weight:700!important;margin:4px 0 6px!important;padding:0 6px!important}
+#dossier-menu details{margin:3px 0!important;padding:0!important;border:0!important;background:transparent!important}
+#dossier-menu small{font-size:10px!important;font-weight:700!important;margin:9px 0 3px!important;padding:0 6px!important;color:#43617d!important}
+#dossier-menu a,#dossier-menu details>a{font-size:11px!important;font-weight:400!important;line-height:1.4!important;padding:5px 7px!important;margin:1px 0!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:#092d62!important}
+#dossier-menu summary,#dossier-menu details details summary{font-size:11px!important;font-weight:700!important;line-height:1.4!important;padding:5px 6px!important;border:1px solid transparent!important;border-radius:8px!important;color:#173c60!important}
+#dossier-menu details details>summary{background:#e4f5fd!important;border-color:#c5deec!important}
+#dossier-menu a:hover,#dossier-menu a[aria-current=page]{background:#e4f5fd!important;border-color:#c5deec!important}
+#dossier-menu summary a{display:inline!important;padding:0!important;border:0!important;background:transparent!important;font-weight:700!important}
+@media(max-width:800px){body>aside#dossier-menu{width:auto!important}body.dossier-page>main{padding:10px!important}}
