@@ -1,16 +1,41 @@
 'use strict';
 
-const sideMenu = document.querySelector('#dossier-menu > details');
+const menuToggle = document.getElementById('toggle-dossier-menu');
+const dossierMenu = document.getElementById('dossier-menu');
+const menuIcon = menuToggle.querySelector('span');
 const phoneLayout = matchMedia('(max-width: 800px)');
-function sizeMenu() {
-  sideMenu.open = !phoneLayout.matches;
+const menuPreference = 'mcase-menu-open';
+
+function setMenuOpen(open) {
+  const label = open ? 'Прибери менюто' : 'Отвори менюто';
+  document.body.classList.toggle('dossier-menu-closed', !open);
+  dossierMenu.inert = !open;
+  menuIcon.textContent = open ? '×' : '☰';
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', label);
+  menuToggle.title = label;
 }
-sizeMenu();
-phoneLayout.addEventListener('change', sizeMenu);
+
+function syncMenuWithViewport() {
+  let saved;
+  try { saved = sessionStorage.getItem(menuPreference); } catch {}
+  setMenuOpen(phoneLayout.matches ? false : saved !== 'false');
+}
+
+menuToggle.hidden = false;
+syncMenuWithViewport();
+phoneLayout.addEventListener('change', syncMenuWithViewport);
+menuToggle.addEventListener('click', () => {
+  const open = dossierMenu.inert;
+  setMenuOpen(open);
+  if (!phoneLayout.matches) {
+    try { sessionStorage.setItem(menuPreference, String(open)); } catch {}
+  }
+});
 
 function revealDossierSection(hash) {
   const target = document.getElementById(hash.slice(1));
-  if (!target || !target.closest('.archive-home main')) return;
+  if (!target || !target.closest('main')) return;
   let changed = false;
   for (let element = target; element; element = element.parentElement) {
     if (element.matches('details') && !element.open) {
@@ -22,7 +47,7 @@ function revealDossierSection(hash) {
 }
 window.addEventListener('hashchange', () => revealDossierSection(location.hash));
 document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (link) revealDossierSection(link.hash);
+  const link = event.target.closest('a[href]');
+  if (link?.hash && link.pathname === location.pathname) revealDossierSection(link.hash);
 });
 revealDossierSection(location.hash);
