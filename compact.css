@@ -952,7 +952,8 @@ html body.dossier-menu-closed > aside#dossier-menu {
 .dossier-menu-closed #toggle-dossier-menu {
   inset-inline-start: .4rem;
 }
-.archive-home .case-timeline .timeline-symptom {
+.archive-home .case-timeline .timeline-symptom,
+.archive-home #event-2026-12-04 .timeline-symptom {
   color: #9c273d;
   font-weight: 720;
 }
@@ -1339,11 +1340,11 @@ html body.dossier-menu-closed > aside#dossier-menu {
   }
 }
 
-.directory-page #specialists .specialist-guide {
+.directory-page .specialist-guide {
   margin: .55rem 0;
   padding: .5rem .65rem;
 }
-.directory-page #specialists :is(.specialist-guide,.specialist-details) > summary {
+.directory-page :is(.specialist-guide,.specialist-details) > summary {
   color: #185b9a;
   font-weight: 680;
   cursor: pointer;
@@ -1450,4 +1451,105 @@ html body.dossier-menu-closed > aside#dossier-menu {
 }
 @media print {
   .page-translation { display: none; }
+}
+
+.treatment-team-table { overflow-x: auto; }
+.treatment-team-table table { min-width: 53rem; }
+.treatment-team-table th[scope="row"] { min-width: 10.5rem; text-align: left; }
+.treatment-team-table .doctor-name-line { display: block; white-space: nowrap; }
+.treatment-team-table td:nth-child(4) { white-space: nowrap; }
+#document-checklist .document-evidence {
+  margin: .25rem 0 0 1.65rem;
+  font-size: .9rem;
+  color: #35566d;
+}
+
+#dossier-menu-links a.dossier-menu-emphasis {
+  font-weight: 750 !important;
+}
+
+#key-events .timeline-team-link { margin: .7rem 0 0; }
+#oncology-history .oncology-history-table th[scope="row"] { text-align: left; }
+.directory-page .treatment-team-table table { min-width: 45rem; }
+.directory-page .treatment-team-table td { vertical-align: top; }
+.directory-page .treatment-team-table th a { text-underline-offset: .15em; }
+#specialists .expert-chip {
+  justify-self: start;
+  max-width: 100%;
+  padding: .25rem .65rem;
+  border: 1px solid #c2dcea;
+  border-radius: 999px;
+  background: #edf7fc;
+  color: #185b9a;
+  font: 650 .82rem/1.26 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+#specialists .expert-chip:is(:hover, :focus-visible) { background: #dceef8; }
+#specialists .expert-chip[aria-pressed="true"] { background: #185b9a; color: white; }
+#specialists #clear-expert-topic { margin: 0 0 .55rem; }
+#specialists #clear-expert-topic[hidden] { display: none; }
+#necessary-documents > summary.document-checklist-heading {
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+#necessary-documents > summary.document-checklist-heading::before {
+  content: '▸';
+  color: #185b9a;
+}
+#necessary-documents[open] > summary.document-checklist-heading::before { content: '▾'; }
+#necessary-documents > summary small { display: block; color: #536e84; }
+#necessary-documents > summary output { margin-inline-start: auto; }
+#other.microbiology-panel {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #ccdfeb;
+  border-radius: .75rem;
+  background: #f7fbfd;
+}
+#other.microbiology-panel h2 { margin: 0 0 .65rem; }
+#other.microbiology-panel .scroll {
+  overflow-x: auto;
+  border: 1px solid #d5e5ee;
+  border-radius: .5rem;
+  background: white;
+}
+#other.microbiology-panel table { min-width: 35rem; margin: 0; }
+#other.microbiology-panel th { text-align: left; }
+#other.microbiology-panel tr > :first-child { white-space: nowrap; }
+#other.microbiology-panel tbody tr:nth-child(even) { background: #f3f9fc; }
+
+#dossier-menu-links a.hemoglobin-menu-link,
+#dossier-menu-links a.hemoglobin-menu-link:is(:hover, :focus-visible) {
+  color: #96263e !important;
+  background: #fae8ed !important;
+  box-shadow: 0 0 .45rem #a0264529;
+  font-weight: 750 !important;
+}
+.archive-home a.hemoglobin-important-link {
+  color: #96263e !important;
+  font-weight: 750;
+}
+#hb-trend .hb-clinical-context {
+  margin-block: .8rem;
+  padding: .8rem 1rem;
+  border: 1px solid #ebc7d0;
+  border-inline-start: .25rem solid #a02645;
+  border-radius: .55rem;
+  background: #fff6f8;
+}
+#hb-trend .hb-clinical-context :is(h3, .hb-context-important) { color: #96263e; }
+#hb-trend .hb-clinical-context h3 { margin: 0 0 .55rem; }
+#hb-trend .hb-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .45rem;
+  margin: 0;
+}
+#hb-trend .hb-metrics > div { padding: .45rem .6rem; border-radius: .4rem; background: #fae8ed; }
+#hb-trend .hb-metrics dd { margin: 0; color: #96263e; font-weight: 800; font-size: 1.15rem; }
+#hb-trend .hb-clinical-context ul { padding-inline-start: 1.2rem; }
+@media print {
+  #hb-trend .hb-clinical-context :is(li, p, .hb-metrics) { break-inside: avoid-page; }
 }

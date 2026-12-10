@@ -1,0 +1,201 @@
+#lab-report-builder { margin-block: 0 .85rem; }
+#lab-report-builder .report-primary,
+#lab-report .report-primary,
+#lab-report-filters .report-primary {
+  border: 1px solid #9dbfd5;
+  border-radius: .6rem;
+  padding: .6rem .9rem;
+  background: #d3e6f4;
+  color: #123d63;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+#lab-report-builder .report-primary:hover,
+#lab-report .report-primary:hover,
+#lab-report-filters .report-primary:hover { background: #bbd8ee; }
+#lab-report[hidden],
+.lab-report-active > main:not(#lab-report) { display: none !important; }
+#lab-report-filters {
+  box-sizing: border-box;
+  width: min(45rem, calc(100vw - 1.5rem));
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid #bdd6e3;
+  border-radius: .9rem;
+  padding: 1rem;
+  background: #fff;
+  color: #123457;
+}
+#lab-report-filters::backdrop { background: #142b4766; }
+#lab-report-filters h2 { margin: 0 0 .75rem; }
+#lab-report-filters fieldset {
+  min-width: 0;
+  margin: 0 0 .75rem;
+  padding: .55rem;
+  border: 1px solid #d4e5ed;
+  border-radius: .45rem;
+}
+#lab-report-filters legend { font-weight: 700; }
+.lab-report-dates,
+.lab-report-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+.lab-report-dates label { display: flex; align-items: center; gap: .35rem; }
+.lab-report-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  max-height: 9.5rem;
+  overflow: auto;
+  padding: .2rem;
+}
+#lab-report-more-markers,
+.lab-report-sources { margin: .5rem 0 .75rem; }
+#lab-report-filters .report-option {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  cursor: pointer;
+}
+.report-option input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.report-option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: .25rem .65rem;
+  border: 1px solid #cce2ed;
+  border-radius: 999px;
+  background: #f0f7fc;
+  color: var(--report-option-color, #185b9a);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.report-option:hover span { background: #e4f2fb; }
+.report-option input:checked + span {
+  border-color: var(--report-option-color, #185b9a);
+  background: var(--report-option-color, #185b9a);
+  color: white;
+}
+.report-option input:focus-visible + span {
+  outline: 2px solid #185b9a;
+  outline-offset: 2px;
+}
+.report-option.grade-normal { --report-option-color: #096345; }
+.report-option.grade-high { --report-option-color: #a22c45; }
+.report-option.grade-low { --report-option-color: #2353a0; }
+.report-option.grade-unknown { --report-option-color: #586775; }
+#lab-report-filters .report-date {
+  min-height: 2rem;
+  border: 1px solid #bad2e2;
+  border-radius: .4rem;
+  padding: .25rem .4rem;
+  background: white;
+}
+.report-date:not([data-filled]):not(:focus) { color: transparent; }
+.report-date:not([data-filled]):not(:focus)::-webkit-datetime-edit { opacity: 0; }
+#lab-report-error { color: #9c273d; font-weight: 650; }
+#lab-report .lab-report-bar { margin-bottom: 1rem; }
+#lab-report .lab-report-bar h1 { flex-basis: 100%; margin: 0; }
+#lab-report .report-sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+#lab-report .report-panel {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid #cfe2eb;
+  border-radius: .55rem;
+  background: #f7fbfd;
+}
+#lab-report .report-panel :is(header, footer) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+#lab-report .report-panel h2 { margin: 0; font-size: 1.05rem; }
+#lab-report .report-panel :is(p, footer) { margin: .2rem 0 0; font-size: .85rem; }
+#lab-report .report-chart {
+  margin: .65rem 0;
+  padding: .55rem;
+  border: 1px solid #d6e5ec;
+  border-radius: .35rem;
+  background: #fff;
+}
+.report-chart figcaption { font-weight: 750; }
+.report-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.report-axis { fill: #405568; font-size: 11px; }
+.report-grid-line { fill: none; stroke: #cbdbe2; stroke-dasharray: 4 3; }
+.report-data-line { fill: none; stroke: #176f85; stroke-width: 2; }
+@media screen and (max-width: 760px) {
+  #lab-report .report-sheet { grid-template-columns: 1fr; }
+}
+
+@page lab-report-page { size: A4 landscape; margin: 9mm; }
+@media print {
+  html:has(body.lab-report-active),
+  html body.lab-report-active {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    background: white !important;
+  }
+  body.lab-report-active { page: lab-report-page; }
+  body.lab-report-active > :not(#lab-report),
+  #lab-report .lab-report-bar { display: none !important; }
+  html body.lab-report-active > #lab-report {
+    box-sizing: border-box;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    box-shadow: none !important;
+    color: #172f43 !important;
+    font: 11pt/1.26 system-ui, sans-serif;
+  }
+  #lab-report .report-sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6mm;
+    margin: 0;
+    break-inside: avoid-page;
+    break-after: page;
+  }
+  #lab-report .report-sheet:last-child { break-after: auto; }
+  #lab-report .report-panel,
+  #lab-report .report-chart {
+    break-inside: avoid-page;
+    box-shadow: none !important;
+    background: white !important;
+    print-color-adjust: exact;
+  }
+  #lab-report .report-panel { padding: 4mm; }
+  #lab-report .report-chart { margin: 3mm 0; padding: 2mm; }
+  #lab-report .report-chart svg { height: 45mm; max-height: 45mm; }
+}
+
+#lab-report-filters .report-filter-help { margin: .25rem 0 .4rem; color: #405568; font-size: .85rem; }
+#lab-report-filters select {
+  max-width: min(100%, 22rem);
+  min-height: 2rem;
+  padding: .25rem .4rem;
+  border: 1px solid #bad2e2;
+  border-radius: .4rem;
+  color: #123457;
+  background: white;
+}
+#lab-report-filters #lab-report-secondary { margin-block: .5rem .75rem; }

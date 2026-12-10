@@ -1,0 +1,216 @@
+'use strict';
+
+(() => {
+  const builder = document.getElementById('open-lab-report');
+  const results = builder.closest('main');
+  const report = document.getElementById('lab-report');
+  const sheets = document.getElementById('lab-report-sheets');
+  const dialog = document.getElementById('lab-report-filters');
+  const form = document.getElementById('lab-report-form');
+  const error = document.getElementById('lab-report-error');
+  const markerList = document.getElementById('lab-report-markers');
+  const extraMarkerList = document.getElementById('lab-report-extra-markers');
+  const sourceList = document.getElementById('lab-report-sources');
+  const panelsPerSheet = 2;
+  const chartsPerPanel = 2;
+  const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+  let appliedFilters;
+
+  function numericSamples() {
+    return db['Резултати'].slice(1).filter(row => Number.isFinite(row[3])
+      && datePattern.test(row[0]) && Number.isFinite(Date.parse(row[0]))
+      && !/датата на пробата е неуточнена|по името на файла/i.test(row[7] || ''));
+  }
+
+  function showError(text) {
+    error.textContent = text;
+    error.hidden = !text;
+  }
+
+  function populateOptions(list, name, values, selected) {
+    list.replaceChildren(...values.map(value => {
+      const label = document.createElement('label');
+      label.className = 'report-option';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.name = name;
+      checkbox.value = value;
+      checkbox.checked = selected.has(value);
+      const text = document.createElement('span');
+      text.textContent = value;
+      label.append(checkbox, text);
+      return label;
+    }));
+  }
+
+  function filtersFromResearch() {
+    return {
+      period: periodFilter.value,
+      from: '',
+      to: '',
+      kind: filter.value === 'Всички' ? '' : filter.value,
+      place: locationFilter.value,
+      markers: new Set(markerFilter.value ? [markerFilter.value] : []),
+      sources: new Set(sourceFilter.value ? [sourceFilter.value] : []),
+      grades: new Set(gradeFilters),
+    };
+  }
+
+  function copyOptions(name, source, value, allLabel) {
+    const target = form.elements.namedItem(name);
+    const options = [...source.options].filter(option => !allLabel || (option.value && option.value !== 'Всички'));
+    target.replaceChildren(...(allLabel ? [new Option(allLabel, '')] : []),
+      ...options.map(option => new Option(option.textContent, option.value)));
+    target.value = value;
+  }
+
+  function openFilters(selection) {
+    const rows = numericSamples();
+    const availableMarkers = [...new Set(rows.map(markerLabel))].sort((a, b) => a.localeCompare(b, 'bg'));
+    const availableSources = [...new Set(rows.map(sourceLabel))].sort((a, b) => a.localeCompare(b, 'bg'));
+    const quickMarkers = new Set([...priority, ...selection.markers]);
+    populateOptions(markerList, 'marker', availableMarkers.filter(value => quickMarkers.has(value)), selection.markers);
+    populateOptions(extraMarkerList, 'marker', availableMarkers.filter(value => !quickMarkers.has(value)), selection.markers);
+    populateOptions(sourceList, 'source', availableSources, selection.sources);
+    sourceList.closest('details').open = selection.sources.size > 0;
+    document.getElementById('lab-report-more-markers').open = false;
+    document.getElementById('lab-report-secondary').open = Boolean(selection.kind || selection.place);
+    copyOptions('period', periodFilter, selection.period);
+    copyOptions('kind', filter, selection.kind, 'Всички видове');
+    copyOptions('place', locationFilter, selection.place, 'Всички локации');
+    for (const input of form.querySelectorAll('.report-date')) {
+      input.value = selection[input.name];
+      input.toggleAttribute('data-filled', Boolean(input.value));
+    }
+    for (const input of form.querySelectorAll('[name="grade"]')) input.checked = selection.grades.has(input.value);
+    showError('');
+    dialog.showModal();
+  }
+
+  function selectSeries(rows, filters) {
+    const groups = new Map();
+    for (const row of rows) {
+      if ((filters.markers.size && !filters.markers.has(markerLabel(row)))
+        || !matchesLabPeriod(row[0], filters.period)
+        || (filters.kind && filters.kind !== row[1])
+        || (filters.place && filters.place !== locationLabel(row))
+        || (filters.sources.size && !filters.sources.has(sourceLabel(row)))
+        || (filters.grades.size && !filters.grades.has(labReference(row)))
+        || (filters.from && row[0] < filters.from)
+        || (filters.to && row[0] > filters.to)) continue;
+
+      const key = markerKey(row);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(row);
+    }
+    return [...groups.values()]
+      .filter(points => new Set(points.map(row => row[0])).size >= 2)
+      .sort(byMarker)
+      .map(points => points.sort((a, b) => a[0].localeCompare(b[0])));
+  }
+
+  function renderChart(rows) {
+    const [day, type, marker, , unit] = rows[0];
+    const endDay = rows.at(-1)[0];
+    const start = Date.parse(day);
+    const end = Date.parse(endDay);
+    const values = rows.map(row => row[3]);
+    const low = Math.min(...values);
+    const high = Math.max(...values);
+    const x = t => 58 + 305 * (t - start) / (end - start);
+    const y = value => low === high ? 57 : 104 - 90 * (value - low) / (high - low);
+    const caption = [marker, unit, type === 'Урина' ? 'урина' : ''].filter(Boolean).join(' · ');
+    const grid = [...new Set([low, (low + high) / 2, high])].map(value =>
+      '<path d="M58 '+y(value)+'H363" class="report-grid-line"/><text x="52" y="'+(y(value)+4)+'" text-anchor="end">'+esc(num(value))+'</text>').join('');
+    const markers = rows.map(row => {
+      const state = refPresentation[labReference(row)];
+      const label = [date(row[0]), num(row[3]) + ' ' + unit, sourceLabel(row), state.short].join(' · ');
+      return '<circle cx="'+x(Date.parse(row[0]))+'" cy="'+y(row[3])+'" r="3.3" fill="'+state.color+'"><title>'+esc(label)+'</title></circle>';
+    }).join('');
+    const endLabels = '<text x="58" y="126">'+date(day)+'</text><text x="363" y="126" text-anchor="end">'+date(endDay)+'</text>';
+    const valueRange = low === high ? num(low) : num(low)+' – '+num(high);
+    return '<figure class="report-chart"><figcaption>'+esc(caption)+'</figcaption>'
+      +'<svg viewBox="0 0 380 134" role="img" aria-label="'+esc(caption)+'"><g class="report-axis">'+grid+endLabels+'</g>'
+      +'<path class="report-data-line" d="'+dailyTrend(rows, x, y)+'"/>'+markers+'</svg>'
+      +'<p>'+rows.length+' измервания · диапазон '+esc(valueRange)+'</p></figure>';
+  }
+
+  function formatPeriod(from, to) {
+    if (from && to) return date(from)+' – '+date(to);
+    if (from) return 'От '+date(from);
+    if (to) return 'До '+date(to);
+    return 'Всички дати';
+  }
+
+  function renderSheets(series, filters) {
+    const charts = series.map(renderChart);
+    const pages = [];
+    for (let i = 0; i < charts.length; i += chartsPerPanel) {
+      const panelNumber = pages.length + 1;
+      const title = panelNumber === 1 ? 'Лабораторна динамика' : 'Лабораторна динамика · продължение';
+      const grades = [...filters.grades].map(grade => refPresentation[grade].short).join(' · ');
+      const periodTitle = filters.period === 'all' ? '' : form.elements.period.selectedOptions[0]?.textContent;
+      const customDates = filters.from || filters.to ? formatPeriod(filters.from, filters.to) : '';
+      const sources = [...filters.sources];
+      const sourceLabel = sources.length > 2 ? sources.length + ' избрани източника' : sources.join(' / ');
+      const filterLabel = [periodTitle || (!customDates ? 'Всички дати' : ''), customDates, filters.kind, filters.place, sourceLabel, grades].filter(Boolean).join(' · ');
+      pages.push('<section class="report-panel"><header><h2>'+title+'</h2><p>'+esc(filterLabel)+'</p></header>'
+        +charts.slice(i, i + chartsPerPanel).join('')
+        +'<footer>Страница '+panelNumber+' от '+Math.ceil(charts.length/chartsPerPanel)+'</footer></section>');
+    }
+    const paper = [];
+    for (let i = 0; i < pages.length; i += panelsPerSheet) {
+      paper.push('<div class="report-sheet">'+pages.slice(i, i + panelsPerSheet).join('')+'</div>');
+    }
+    sheets.innerHTML = paper.join('');
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const filters = {
+      period: values.get('period'),
+      kind: values.get('kind'),
+      place: values.get('place'),
+      from: values.get('from'),
+      to: values.get('to'),
+      markers: new Set(values.getAll('marker')),
+      sources: new Set(values.getAll('source')),
+      grades: new Set(values.getAll('grade')),
+    };
+    if (filters.from && filters.to && filters.from > filters.to) {
+      showError('Началната дата трябва да е преди или на крайната дата.');
+      return;
+    }
+    const series = selectSeries(numericSamples(), filters);
+    if (!series.length) {
+      showError('За тези филтри няма показател с числови резултати от поне две различни дати.');
+      return;
+    }
+    appliedFilters = filters;
+    renderSheets(series, filters);
+    dialog.close();
+    results.hidden = true;
+    report.hidden = false;
+    document.body.classList.add('lab-report-active');
+    const title = document.getElementById('lab-report-title');
+    title.focus();
+    title.scrollIntoView({block: 'start'});
+  });
+
+  for (const input of form.querySelectorAll('.report-date')) {
+    const updateDate = () => input.toggleAttribute('data-filled', Boolean(input.value));
+    input.addEventListener('input', updateDate);
+    updateDate();
+  }
+  builder.addEventListener('click', () => openFilters(filtersFromResearch()));
+  document.getElementById('edit-lab-report').addEventListener('click', () => openFilters(appliedFilters));
+  document.getElementById('cancel-lab-report').addEventListener('click', () => dialog.close());
+  document.getElementById('print-lab-report').addEventListener('click', () => window.print());
+  document.getElementById('close-lab-report').addEventListener('click', () => {
+    report.hidden = true;
+    results.hidden = false;
+    document.body.classList.remove('lab-report-active');
+    builder.focus();
+  });
+})();
