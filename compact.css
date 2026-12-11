@@ -1553,3 +1553,138 @@ html body.dossier-menu-closed > aside#dossier-menu {
 @media print {
   #hb-trend .hb-clinical-context :is(li, p, .hb-metrics) { break-inside: avoid-page; }
 }
+
+#treatment-profiles { margin-block: 1.15rem; }
+#treatment-profiles-title { margin: 0 0 .6rem; }
+#treatment-profiles .treatment-doctor-profile {
+  margin-block: .4rem;
+  padding: .55rem .7rem;
+  border: 1px solid #d3e6ee;
+  border-radius: .55rem;
+  background: #f7fbfd;
+  scroll-margin-top: 1rem;
+}
+#treatment-profiles .treatment-doctor-profile summary { color: #124775; cursor: pointer; }
+#treatment-profiles .treatment-doctor-profile summary small {
+  display: block;
+  margin-inline-start: 1rem;
+  color: #425e75;
+  font-size: .87rem;
+}
+#treatment-profiles .treatment-doctor-content { padding-inline-start: 1rem; }
+#treatment-profiles .treatment-doctor-content h4 { margin: .8rem 0 .2rem; }
+#treatment-profiles .treatment-doctor-content :is(p, ul) { margin: .2rem 0 .55rem; }
+#oncology-review-2026-12-10 .oncology-review-content { margin: .6rem .25rem .25rem; }
+#oncology-review-2026-12-10 .oncology-review-content h3 { margin: .85rem 0 .3rem; }
+#oncology-review-2026-12-10 .oncology-review-content ul { padding-inline-start: 1.2rem; }
+#oncology-review-2026-12-10 .oncology-review-content li + li { margin-block-start: .35rem; }
+@media print {
+  #oncology-review-2026-12-10 :is(h3, li, tr) { break-inside: avoid-page; }
+}
+
+.turkey-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: .75rem 0 1rem;
+}
+.turkey-jump-links a {
+  padding: .3rem .6rem;
+  border: 1px solid #c8dfea;
+  border-radius: .45rem;
+  background: #eaf5fb;
+  color: #124775;
+  font-weight: 650;
+}
+#turkey-dynamics .turkey-size-chart {
+  margin: .75rem 0;
+  padding: .75rem .85rem;
+  border: 1px solid #cde2ed;
+  border-radius: .65rem;
+  background: #f5fbfe;
+}
+#turkey-dynamics .turkey-size-chart figcaption { margin-bottom: .6rem; font-weight: 750; }
+#turkey-dynamics .turkey-size-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, auto) minmax(3rem, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  margin-block: .42rem;
+}
+#turkey-dynamics meter { display: block; width: 100%; height: 1.45rem; }
+#turkey-dynamics meter::-webkit-meter-bar { background: #ddecf4; border: 0; border-radius: .4rem; }
+#turkey-dynamics meter::-webkit-meter-optimum-value { background: #187a8e; }
+#turkey-dynamics meter::-moz-meter-bar { background: #187a8e; }
+#turkey-dynamics .turkey-size-delta { color: #116578; }
+.turkey-report-grid,
+.turkey-lab-grid,
+.turkey-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .65rem;
+  margin-block: .75rem;
+}
+.turkey-report-grid figure, .turkey-lab-grid figure, .turkey-team-grid article {
+  min-width: 0;
+  margin: 0;
+  padding: .7rem;
+  border: 1px solid #cde2ed;
+  border-radius: .65rem;
+  background: #fff;
+}
+.turkey-report-grid figure:target { grid-column: 1 / -1; scroll-margin-top: 1rem; }
+.turkey-report-grid figure:target p { display: none; }
+.turkey-report-grid img { display: block; width: 100%; height: auto; margin-block-start: .4rem; }
+.turkey-lab-grid figcaption { font-weight: 750; }
+.turkey-lab-grid dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin-block: .45rem 0; }
+.turkey-lab-grid dl div { padding: .3rem .45rem; background: #edf7fb; border-radius: .35rem; }
+.turkey-lab-grid dd { margin: 0; font-weight: 750; color: #124775; }
+.turkey-team-grid h3 { margin: 0 0 .35rem; }
+.turkey-team-grid p { margin: .35rem 0; }
+
+#dossier-menu-links a.lab-menu-glow {
+  color: #124775 !important;
+  background: #dfedf8 !important;
+  box-shadow: 0 0 .6rem #5f9fc83d;
+  font-weight: 750 !important;
+}
+#dossier-menu-links a.lab-menu-glow:is(:hover, :focus-visible) {
+  background: #cfe5f4 !important;
+}
+#lab-glossary .lab-glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: .65rem;
+}
+#lab-glossary .glossary-card {
+  min-width: 0;
+  margin: 0;
+  padding: .75rem;
+  border: 1px solid #cde2ed;
+  border-radius: .65rem;
+  background: #f7fbfd;
+}
+#lab-glossary .glossary-card h3 { margin: 0; }
+#lab-glossary .glossary-card small { color: #486a83; }
+#lab-glossary .glossary-card p { margin: .45rem 0; }
+#lab-glossary .glossary-card a { font-size: .85rem; }
+#transition .section-source { font-size: .85rem; color: #486a83; }
+#back-to-top {
+  position: fixed;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  z-index: 30;
+  padding: .5rem .8rem;
+  border: 1px solid #9ebed4;
+  border-radius: 999px;
+  background: #e5f2fa;
+  color: #124775;
+  box-shadow: 0 3px 12px #12477530;
+  font: 700 .9rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+#back-to-top[hidden] { display: none !important; }
+#back-to-top:is(:hover, :focus-visible) { background: #d0e5f2; }
+@media print {
+  #back-to-top { display: none !important; }
+  #lab-glossary .glossary-card { break-inside: avoid-page; }
+}

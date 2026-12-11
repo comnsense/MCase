@@ -13,14 +13,7 @@
   const sourceList = document.getElementById('lab-report-sources');
   const panelsPerSheet = 2;
   const chartsPerPanel = 2;
-  const datePattern = /^\d{4}-\d{2}-\d{2}$/;
   let appliedFilters;
-
-  function numericSamples() {
-    return db['Резултати'].slice(1).filter(row => Number.isFinite(row[3])
-      && datePattern.test(row[0]) && Number.isFinite(Date.parse(row[0]))
-      && !/датата на пробата е неуточнена|по името на файла/i.test(row[7] || ''));
-  }
 
   function showError(text) {
     error.textContent = text;
@@ -65,7 +58,7 @@
   }
 
   function openFilters(selection) {
-    const rows = numericSamples();
+    const rows = db['Резултати'].slice(1);
     const availableMarkers = [...new Set(rows.map(markerLabel))].sort((a, b) => a.localeCompare(b, 'bg'));
     const availableSources = [...new Set(rows.map(sourceLabel))].sort((a, b) => a.localeCompare(b, 'bg'));
     const quickMarkers = new Set([...priority, ...selection.markers]);
@@ -87,18 +80,22 @@
     dialog.showModal();
   }
 
-  function selectSeries(rows, filters) {
-    const groups = new Map();
-    for (const row of rows) {
-      if ((filters.markers.size && !filters.markers.has(markerLabel(row)))
-        || !matchesLabPeriod(row[0], filters.period)
-        || (filters.kind && filters.kind !== row[1])
-        || (filters.place && filters.place !== locationLabel(row))
-        || (filters.sources.size && !filters.sources.has(sourceLabel(row)))
-        || (filters.grades.size && !filters.grades.has(labReference(row)))
-        || (filters.from && row[0] < filters.from)
-        || (filters.to && row[0] > filters.to)) continue;
+  function selectRecords(rows, filters) {
+    return rows.filter(row =>
+      (!filters.markers.size || filters.markers.has(markerLabel(row)))
+      && matchesLabPeriod(row[0], filters.period)
+      && (!filters.kind || filters.kind === row[1])
+      && (!filters.place || filters.place === locationLabel(row))
+      && (!filters.sources.size || filters.sources.has(sourceLabel(row)))
+      && (!filters.grades.size || filters.grades.has(labReference(row)))
+      && (!filters.from || row[0] >= filters.from)
+      && (!filters.to || row[0] <= filters.to)
+    ).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+  }
 
+  function selectSeries(rows) {
+    const groups = new Map();
+    for (const row of labTrendSamples(rows)) {
       const key = markerKey(row);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(row);
@@ -109,7 +106,7 @@
       .map(points => points.sort((a, b) => a[0].localeCompare(b[0])));
   }
 
-  function renderChart(rows) {
+  function renderChart(rows, recordsAnchor) {
     const [day, type, marker, , unit] = rows[0];
     const endDay = rows.at(-1)[0];
     const start = Date.parse(day);
@@ -129,7 +126,7 @@
     }).join('');
     const endLabels = '<text x="58" y="126">'+date(day)+'</text><text x="363" y="126" text-anchor="end">'+date(endDay)+'</text>';
     const valueRange = low === high ? num(low) : num(low)+' – '+num(high);
-    return '<figure class="report-chart"><figcaption>'+esc(caption)+'</figcaption>'
+    return '<figure class="report-chart"><figcaption><a href="#'+recordsAnchor+'">'+esc(caption)+'</a></figcaption>'
       +'<svg viewBox="0 0 380 134" role="img" aria-label="'+esc(caption)+'"><g class="report-axis">'+grid+endLabels+'</g>'
       +'<path class="report-data-line" d="'+dailyTrend(rows, x, y)+'"/>'+markers+'</svg>'
       +'<p>'+rows.length+' измервания · диапазон '+esc(valueRange)+'</p></figure>';
@@ -142,8 +139,16 @@
     return 'Всички дати';
   }
 
-  function renderSheets(series, filters) {
-    const charts = series.map(renderChart);
+  function renderSheets(series, records, filters) {
+    const recordGroups = new Map();
+    for (const row of records) {
+      const key = markerKey(row);
+      if (!recordGroups.has(key)) recordGroups.set(key, []);
+      recordGroups.get(key).push(row);
+    }
+    const groups = [...recordGroups.values()].sort(byMarker);
+    const recordAnchors = new Map(groups.map((rows, index) => [markerKey(rows[0]), 'report-record-group-' + (index + 1)]));
+    const charts = series.map(rows => renderChart(rows, recordAnchors.get(markerKey(rows[0]))));
     const pages = [];
     for (let i = 0; i < charts.length; i += chartsPerPanel) {
       const panelNumber = pages.length + 1;
@@ -162,7 +167,16 @@
     for (let i = 0; i < pages.length; i += panelsPerSheet) {
       paper.push('<div class="report-sheet">'+pages.slice(i, i + panelsPerSheet).join('')+'</div>');
     }
-    sheets.innerHTML = paper.join('');
+    const emptyTrend = charts.length ? '' : '<p class="report-empty-trend">Няма числова динамика от поне две дати при тези филтри.</p>';
+    const recordTables = groups.map(rows => {
+      const first = rows[0];
+      const label = [markerLabel(first), first[4], first[1]].filter(Boolean).join(' · ');
+      return '<section class="report-record-group" id="'+recordAnchors.get(markerKey(first))+'"><h3>'+esc(label)+' · '+rows.length+' записа</h3>'
+        +table(db['Резултати'][0], rows)+'</section>';
+    }).join('');
+    const recordsSection = '<section id="lab-report-records" class="report-records"><h2>Записи по избраните филтри · '+records.length+'</h2>'
+      +recordTables+'</section>';
+    sheets.innerHTML = paper.join('') + emptyTrend + recordsSection;
   }
 
   form.addEventListener('submit', event => {
@@ -182,13 +196,13 @@
       showError('Началната дата трябва да е преди или на крайната дата.');
       return;
     }
-    const series = selectSeries(numericSamples(), filters);
-    if (!series.length) {
-      showError('За тези филтри няма показател с числови резултати от поне две различни дати.');
+    const records = selectRecords(db['Резултати'].slice(1), filters);
+    if (!records.length) {
+      showError('Няма записи, отговарящи на избраните филтри.');
       return;
     }
     appliedFilters = filters;
-    renderSheets(series, filters);
+    renderSheets(selectSeries(records), records, filters);
     dialog.close();
     results.hidden = true;
     report.hidden = false;

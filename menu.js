@@ -51,3 +51,31 @@ document.addEventListener('click', event => {
   if (link?.hash && link.pathname === location.pathname) revealDossierSection(link.hash);
 });
 revealDossierSection(location.hash);
+
+// Offer a return to the top when approaching the end of long pages.
+const backToTop = document.createElement('button');
+backToTop.type = 'button';
+backToTop.id = 'back-to-top';
+backToTop.className = 'back-to-top';
+backToTop.textContent = '↑ Нагоре';
+backToTop.setAttribute('aria-label', 'Към началото на страницата');
+backToTop.hidden = true;
+document.body.append(backToTop);
+
+function updateBackToTop() {
+  const root = document.scrollingElement;
+  if (!root) return;
+  const remaining = root.scrollHeight - root.scrollTop - root.clientHeight;
+  backToTop.hidden = root.scrollTop < 100 || remaining > Math.max(350, root.clientHeight * .75);
+}
+window.addEventListener('scroll', updateBackToTop, {passive: true});
+window.addEventListener('resize', updateBackToTop);
+window.addEventListener('pageshow', updateBackToTop);
+if ('ResizeObserver' in window) {
+  const pageObserver = new ResizeObserver(updateBackToTop);
+  pageObserver.observe(document.body);
+}
+backToTop.addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
+updateBackToTop();

@@ -199,3 +199,54 @@
   background: white;
 }
 #lab-report-filters #lab-report-secondary { margin-block: .5rem .75rem; }
+
+#lab-report .report-records {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: .75rem;
+  border: 1px solid #cfe2eb;
+  border-radius: .55rem;
+  background: white;
+}
+#lab-report .report-records h2 { margin: 0 0 .6rem; }
+#lab-report .report-records .scroll { overflow-x: auto; }
+#lab-report .report-records table { margin: 0; }
+#lab-report .report-records th,
+#lab-report .report-records td { vertical-align: top; overflow-wrap: anywhere; }
+#lab-report .report-records-link {
+  color: #124775;
+  background: #eaf5fb;
+  padding: .45rem .7rem;
+  border: 1px solid #cce2ed;
+  border-radius: .5rem;
+  font-weight: 700;
+}
+@media print {
+  #lab-report .report-records {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    break-inside: auto;
+  }
+  #lab-report .report-records h2 { break-after: avoid-page; }
+  #lab-report .report-records .scroll { overflow: visible !important; }
+  #lab-report .report-records table {
+    table-layout: fixed;
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 10pt;
+  }
+  #lab-report .report-records thead { display: table-header-group; }
+  #lab-report .report-records tr { break-inside: avoid-page; }
+  #lab-report .report-records :is(th, td) { padding: 1.2mm; white-space: normal !important; }
+}
+
+#lab-report .report-record-group { margin: .8rem 0; padding: 0; border: 0; scroll-margin-top: 1rem; }
+#lab-report .report-record-group h3 { margin: 0 0 .4rem; color: #124775; font-size: 1rem; }
+#lab-report .report-chart figcaption a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+@media print {
+  #lab-report .report-record-group { break-inside: auto; }
+  #lab-report .report-record-group h3 { break-after: avoid-page; }
+  #lab-report .report-chart figcaption a { text-decoration: none; }
+}
