@@ -60,3 +60,171 @@ body.care-page>header p{margin:.35rem 0 0}
 .pulm-contacts{margin:.75rem 0;padding:.7rem;border:1px solid #cfe2ed;background:#f5fafc;border-radius:.55rem}.pulm-contacts h4,.pulm-alternative{color:#17476b;margin:0 0 .55rem!important;font-size:.95rem}.pulm-schedule{width:100%;table-layout:fixed;min-width:0!important;font-size:.82rem}.pulm-schedule :is(th,td){overflow-wrap:normal;word-break:normal;padding:.48rem!important}.pulm-schedule th:first-child{width:42%}.pulm-contacts p{margin:.55rem 0 0}.pulm-stars{color:#a96c08;white-space:nowrap}.pulm-nhif{display:block;color:#23765d;font-size:.8rem;font-weight:700;margin:.35rem 0}
 
 .renal-consultation-topics{padding:.85rem 1rem;margin:.65rem 0 .9rem;border:1px solid #e9bfca;border-left:4px solid #b64d65;border-radius:.65rem;background:linear-gradient(145deg,#fff7f8,#fceef2);scroll-margin-top:1rem}.renal-consultation-topics h4{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;color:#912c44;margin:0 0 .55rem;font-size:.98rem}.renal-important{font-size:.73rem;letter-spacing:.035em;border:1px solid #e6adbe;border-radius:.4rem;background:#fbe4ec;color:#912c44;padding:.25rem .5rem}.renal-consultation-topics ul{padding-inline-start:1.25rem;margin:.5rem 0 0;line-height:1.5}.renal-consultation-topics li{margin:.25rem 0}
+
+/* Stabilization plan: same MCase surfaces, colors and compact typography. */
+.stabilization-goal{border-left:4px solid #328663!important;background:linear-gradient(145deg,#f5fcf8,#eaf7f1)!important}
+.stabilization-status,.transport-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;margin:.75rem 0}
+.stabilization-status>article,.transport-item{min-width:0;padding:.75rem;background:#fff;border:1px solid #cce2ed;border-radius:.6rem}
+.stabilization-status h3,.transport-item strong{color:#17476b;margin:0 0 .35rem;font-size:1rem}
+.stabilization-status p,.transport-item p{margin:.35rem 0}
+.stabilization-status small,.profile-verified{font-size:.8rem;color:#4e6c84;overflow-wrap:anywhere}
+.stabilization-lab-value{font-weight:750;color:#184970}
+.stabilization-flow{list-style:none;counter-reset:stage;margin:.75rem 0;padding:0;display:grid;gap:.5rem}
+.stabilization-flow>li{counter-increment:stage;position:relative;padding:.7rem .8rem .7rem 3rem;border:1px solid #cce2ed;border-radius:.6rem;background:#f4fafe;min-width:0}
+.stabilization-flow>li::before{content:counter(stage);position:absolute;left:.7rem;top:.65rem;display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:.45rem;background:#d9edf7;color:#17476b;font-weight:750}
+.stabilization-flow>li p{margin:.25rem 0 0}
+.transport-label{display:flex;gap:.55rem;align-items:flex-start;margin-bottom:.4rem}
+.transport-label input[type=checkbox]{width:1.25rem;height:1.25rem;min-width:1.25rem;accent-color:#2b8069;margin:.12rem 0;cursor:pointer}
+.transport-label input:disabled{cursor:not-allowed;opacity:.55}
+.transport-item>label:not(.transport-label){font-size:.8rem;color:#4a6a84;display:block}
+.transport-item input[data-evidence]{box-sizing:border-box;width:100%;font:inherit;padding:.45rem;margin:.3rem 0;border:1px solid #c1d9e7;border-radius:.4rem;min-height:2.3rem;background:#f9fcff;color:#183c60}
+.transport-confirmed{border-color:#8ccdb5;background:#effaf4}
+#transport-summary{padding:.55rem .7rem;border:1px solid #cde2ed;background:#edf7fc;border-radius:.5rem}
+#stabilization-lab-context{margin-top:.7rem;padding:.65rem .8rem;border:1px solid #cce2ed;border-radius:.55rem;background:#f7fbfd}
+#stabilization-lab-context summary{color:#17476b;font-weight:700;cursor:pointer}
+.profile-verified{border-top:1px solid #d7e6ef;margin:.6rem 0;padding:.55rem 0 0}
+@media screen and (max-width:520px){.stabilization-status,.transport-grid{grid-template-columns:minmax(0,1fr)}.transport-item input[data-evidence]{font-size:16px!important}}
+@media print{#transport-export{display:none!important}.transport-item{break-inside:avoid-page}}
+
+/* Stabilization dossier subpages retain the original compact MCase theme. */
+.subpage-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0 .8rem}
+.subpage-nav a[aria-current=page]{background:#d4ece6!important;border-color:#83c5b1!important;color:#155b50!important}
+.navigation-cards>article{padding:.65rem .8rem}
+.navigation-cards>article h3 a{display:block;text-decoration:none;color:#17476b}
+.navigation-cards>article h3 a:hover{text-decoration:underline}
+.navigation-cards>article p{font-size:.85rem;color:#4f6c83;margin:.25rem 0}
+.step-timeline{display:grid;gap:.55rem;margin:.7rem 0}
+.step-record{margin:.55rem 0;min-width:0;border-left:3px solid #95b8cf!important;padding:.7rem .8rem!important;background:#f9fcfe}
+.step-timeline .step-record{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,12rem);align-items:start;gap:.35rem .7rem;margin:0}
+.step-timeline .step-record>h3{margin:.2rem 0!important;font-size:1rem}
+.step-timeline .step-record>.step-detail,.step-timeline .step-record>.care-links{grid-column:1/-1}
+.step-record[data-status="Проведена"]{border-left-color:#328663!important;background:#f0faf4}
+.step-record[data-status="Насрочена"]{border-left-color:#537db0!important;background:#edf6fc}
+.step-record[data-status="Очаква становище"]{border-left-color:#b98028!important;background:#fff9ed}
+.step-record[data-local-save="error"]::after{content:"Локалното запазване не е достъпно";color:#9c273d;font-size:.8rem}
+.step-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.step-record label,.step-fields label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:#345b77;min-width:0}
+.step-fields .step-wide{grid-column:1/-1}
+.step-record :is(input,textarea,select),.medication-note{width:100%;box-sizing:border-box;min-width:0;max-width:100%;font:inherit;font-size:.85rem;color:#153e63;padding:.4rem .5rem;border:1px solid #c3dbe9;border-radius:.4rem;background:#fff}
+.step-record textarea,.medication-note{resize:vertical}
+.step-record select{min-height:2rem}
+.step-detail{margin:0!important;border:1px solid #cfe2ed!important;background:transparent!important;border-radius:.45rem;padding:.35rem .5rem!important}
+.step-detail summary{color:#185b9a;font-weight:650;cursor:pointer}
+.step-detail[open] .step-fields{padding:.4rem 0}
+.document-request{display:flex;gap:.55rem;align-items:flex-start;margin:.3rem 0;padding:.55rem .65rem;border:1px solid #cfe2ed;border-radius:.45rem;background:#f7fcfe;cursor:pointer}
+.document-request input{width:1.15rem;height:1.15rem;flex:none;accent-color:#328663}
+.lozenetz-disclosure{padding:.7rem!important;background:#f5fafe;border:1px solid #cce2ed;border-radius:.6rem}
+.lozenetz-disclosure>summary{font-weight:750;color:#17476b;cursor:pointer}
+.lozenetz-disclosure[open]>section{margin:.65rem 0}
+@media screen and (max-width:650px){.step-fields{grid-template-columns:1fr}.step-timeline .step-record{grid-template-columns:minmax(0,1fr)}.step-timeline .step-record>label{max-width:100%}.subpage-nav a{font-size:.85rem}.document-request{padding:.55rem .45rem}}
+
+.step-caption{grid-column:1/-1;margin:0;color:#496b83;font-size:.85rem}
+.tokuda-immediate{margin:.65rem 0 1rem;padding:.65rem .8rem;border:1px solid #cce2ed;border-radius:.65rem;background:#f7fbfe}
+.tokuda-immediate h3{margin:.2rem 0 .6rem;color:#17476b}
+.tokuda-immediate table td:last-child{font-weight:700;color:#245d7b}
+.priority-known-doctor td{background:#e6f5f0!important}
+.step-record[data-status="Назначено"],.step-record[data-status="Препоръчано"]{border-left-color:#3c86a0!important;background:#edf8fc}
+.step-record[data-status="Предложено"],.step-record[data-status="За записване"]{border-left-color:#b28543!important;background:#fffaf2}
+#tokuda-historical-labs{margin:.7rem 0;padding:.7rem;border:1px solid #cce2ed;border-radius:.65rem;background:#f6fbfe}
+
+.dialysis-documentation-collapse{padding:.65rem .8rem!important;background:#fff;border:1px solid #cce2ed;border-radius:.6rem;scroll-margin-top:1rem}
+.dialysis-documentation-collapse>summary{color:#17476b;font-weight:750;font-size:1.05rem;cursor:pointer;line-height:1.4}
+.dialysis-documentation-collapse[open]>summary{margin-bottom:.65rem}
+
+/* Blur Red — background only, no text blur. */
+.blur-red{
+  background:radial-gradient(ellipse at 20% 15%,rgba(185,45,65,.12),transparent 75%),linear-gradient(135deg,#fff0f2,#fff8f8)!important;
+  border:1px solid #e4b0b8!important;border-inline-start:4px solid #a92d4e!important;border-radius:12px;color:#542333;padding:16px!important;box-sizing:border-box
+}
+.blur-red h2,.blur-red h3{color:#962e46!important}
+.blur-red th{background:rgba(169,45,78,.07)!important;color:#542333!important}
+.blur-red td{border-bottom:1px solid #e9cbd1;color:#542333}
+.blur-red ol{padding-inline-start:1.5rem}
+.blur-red li{margin:.42rem 0}
+.stabilization-quick-links{gap:.4rem;flex-wrap:wrap;margin:.65rem 0}
+.blur-red table,.blur-red table tr,.blur-red table td{background:transparent!important}
+.blur-red table tbody tr:nth-child(even){background:rgba(169,45,78,.035)!important}
+
+/* Compact stabilization layout; keep the entire action table permanently visible. */
+#stabilization-plan.stabilization-compact-plan{padding:.75rem!important}
+.stabilization-compact-plan #stabilization-timeline{margin:.45rem 0 .55rem;padding:.45rem .55rem}
+.stabilization-compact-plan #stabilization-timeline .scroll{overflow-x:visible!important;max-width:100%}
+.stabilization-compact-plan #stabilization-timeline table{width:100%!important;min-width:0!important;table-layout:fixed;font-size:.88rem}
+.stabilization-compact-plan #stabilization-timeline :is(th,td){padding:.32rem .42rem!important;white-space:normal!important;overflow-wrap:anywhere;min-width:0!important;line-height:1.35}
+.stabilization-compact-plan #stabilization-timeline :is(th,td):first-child{width:22%}
+.stabilization-compact-plan #stabilization-timeline :is(th,td):last-child{width:25%}
+.stabilization-compact-plan .stabilization-quick-links{margin:.35rem 0 .5rem;gap:.25rem}
+.stabilization-compact-plan .stabilization-quick-links a{padding:.32rem .48rem!important;min-height:30px!important;font-size:.8rem}
+.stabilization-compact-plan .step-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.5rem 0}
+.stabilization-compact-plan .step-timeline .step-record{padding:.5rem .6rem!important;grid-template-columns:minmax(0,1fr) 8.5rem;gap:.3rem .45rem;align-items:center}
+.stabilization-compact-plan .step-timeline .step-record h3{margin:0!important;line-height:1.3;font-size:.9rem}
+.stabilization-compact-plan .step-record>label{font-size:.72rem;gap:.15rem}
+.stabilization-compact-plan .step-record>label select{font-size:.8rem!important;min-height:1.8rem!important;padding:.25rem .35rem!important}
+.stabilization-compact-plan .step-record>.step-detail{grid-column:1!important;margin:0!important;padding:.25rem .4rem!important;font-size:.76rem}
+.stabilization-compact-plan .step-record>.care-links{grid-column:2!important;margin:0!important;display:flex}
+.stabilization-compact-plan .step-record>.care-links a{font-size:.78rem;padding:.3rem .4rem!important;min-height:29px!important;width:100%!important}
+.stabilization-compact-plan .step-record>.step-detail[open]{grid-column:1/-1!important}
+.stabilization-compact-plan .step-timeline>details{grid-column:1/-1}
+@media screen and (max-width:1050px){.stabilization-compact-plan .step-timeline{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:520px){
+ .stabilization-compact-plan #stabilization-timeline :is(th,td){font-size:.75rem;padding:.3rem .25rem!important}
+ .stabilization-compact-plan #stabilization-timeline :is(th,td):first-child{width:20%}
+ .stabilization-compact-plan #stabilization-timeline :is(th,td):last-child{width:28%}
+ .stabilization-compact-plan .step-timeline .step-record{grid-template-columns:minmax(0,1fr) 7.3rem!important}
+ .stabilization-compact-plan .step-record>label select{min-height:2.1rem!important}
+ .stabilization-compact-plan .step-record>.step-detail{font-size:.78rem}
+}
+
+/* Selected medical-priority accents: background only. */
+.blur-yellow{background:radial-gradient(ellipse at 20% 15%,rgba(207,157,48,.15),transparent 75%),linear-gradient(135deg,#fff3d9,#fffdf4)!important;border:1px solid #e5c883!important;border-inline-start:4px solid #bf8e27!important;border-radius:.65rem;color:#654b1d}
+.blur-yellow h3{color:#946a1c!important}
+.care-priority-cell-red{background:radial-gradient(ellipse at 20% 15%,rgba(185,45,65,.12),transparent 75%),linear-gradient(135deg,#fff0f2,#fff8f8)!important;color:#87344a!important;border-inline-start:3px solid #b44c62!important}
+
+.complex-care-page .care-links a.care-red-link{background:radial-gradient(ellipse at 20% 15%,rgba(185,45,65,.12),transparent 75%),linear-gradient(135deg,#fff0f2,#fff8f8)!important;border:1px solid #e4b0b8!important;color:#962e46!important}
+.complex-care-page .care-links a.care-red-link:is(:hover,:focus-visible){background:#f7dce3!important;color:#7e2540!important}
+
+/* Soft blue accents and compact navigation tiles. */
+.care-blur-blue{background:radial-gradient(ellipse at 20% 15%,rgba(43,103,151,.12),transparent 75%),linear-gradient(135deg,#e7f3fc,#f8fcff)!important;border:1px solid #b7d5e8!important;border-inline-start:4px solid #5592bd!important;border-radius:.65rem}
+.compact-care-overview #stabilization-timeline .scroll{max-height:none!important;overflow:visible!important}
+.compact-care-overview #stabilization-timeline table{margin:0!important}
+.compact-care-overview #stabilization-plan{margin-bottom:.65rem!important}
+.compact-care-overview #care-subpages{padding:.7rem!important}
+.compact-care-overview #care-subpages .navigation-cards{gap:.45rem;margin:.45rem 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.compact-care-overview #care-subpages .navigation-cards>article{position:relative;padding:.55rem .65rem!important;min-width:0;min-height:0}
+.compact-care-overview #care-subpages .navigation-cards>article h3{font-size:.92rem!important;line-height:1.35;margin:0 0 .2rem!important}
+.compact-care-overview #care-subpages .navigation-cards>article p{font-size:.78rem!important;line-height:1.35;margin:0!important}
+.compact-care-overview #care-subpages .navigation-cards>article h3 a:after{content:"";position:absolute;inset:0;border-radius:.65rem}
+.compact-care-overview #care-subpages .navigation-cards>article:hover{box-shadow:0 2px 8px #1247751c}
+@media screen and (max-width:800px){.compact-care-overview #care-subpages .navigation-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:400px){.compact-care-overview #care-subpages .navigation-cards{grid-template-columns:minmax(0,1fr)}}
+
+/* Compact plan: independent timeline rows do not stretch when a detail opens. */
+.stabilization-compact-plan .step-timeline{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;padding-left:1rem;border-left:2px solid #b5d5e6}
+.stabilization-compact-plan .step-timeline .step-record{position:relative;align-items:start;align-self:start;grid-template-columns:minmax(0,1fr) minmax(8rem,11rem);padding:.65rem .75rem!important}
+.stabilization-compact-plan .step-timeline .step-record::before{content:"";position:absolute;left:calc(-1rem - 7px);top:1rem;border:2px solid #fff;background:#4285a5;width:10px;height:10px;border-radius:50%}
+.stabilization-compact-plan .step-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stabilization-compact-plan .step-record>.care-links{align-self:start}
+.team-priority-table{width:100%;table-layout:auto}.team-priority-table th,.team-priority-table td{vertical-align:top;white-space:normal!important;line-height:1.45}.team-priority-table tbody th{text-align:left;color:#17466b}.team-priority-table .priority-high{color:#9c3344;font-weight:700;background:#fff0f0}.team-priority-table .priority-other{font-weight:600;color:#245b79}
+@media(max-width:650px){.stabilization-compact-plan .step-fields{grid-template-columns:1fr}.team-priority-table{font-size:.8rem}}
+
+#multidisciplinary-team{padding:.65rem .75rem!important}
+#multidisciplinary-team .scroll{max-height:none!important;overflow:visible!important}
+#multidisciplinary-team table{font-size:.81rem!important;table-layout:fixed;min-width:0!important;width:100%!important}
+#multidisciplinary-team :is(th,td){padding:.28rem .4rem!important;line-height:1.3;overflow-wrap:anywhere}
+#multidisciplinary-team :is(th,td):first-child{width:19%}
+#multidisciplinary-team :is(th,td):last-child{width:20%}
+
+#medication-toxicity .toxicity-topic{margin:.75rem 0;padding:.85rem;border:1px solid #cee2ed;border-radius:.6rem}
+#medication-toxicity .toxicity-nav{gap:.4rem;margin:.7rem 0 1rem}
+#medication-toxicity .toxicity-nav a{flex:1 1 235px}
+#medication-toxicity h4{margin:.75rem 0 .35rem}
+.toxicity-table{max-height:none!important}
+.toxicity-table table{min-width:0!important;table-layout:auto!important;width:100%!important}
+.toxicity-table td,.toxicity-table th{white-space:normal!important;padding:.4rem .55rem!important;overflow-wrap:anywhere}
+.toxicity-assessment{background:#eaf6fc;border-left:3px solid #78abc6;border-radius:.3rem;padding:.65rem}
+.toxicity-alert{color:#8a3244;background:#fff1f3;border-left:3px solid #b25569;padding:.65rem;border-radius:.3rem}
+.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.phase-grid article{border:1px solid #cce1ed;border-top:3px solid #6da4c4;border-radius:.45rem;padding:.65rem;background:#f8fcfe;min-width:0}
+.phase-grid article:nth-child(2){border-top-color:#cb9a45}.phase-grid article:nth-child(3){border-top-color:#42947a}
+.phase-grid h3{font-size:1rem!important}.phase-grid ul{padding-left:1.15rem;margin:.35rem 0}.phase-grid li{margin:.25rem 0;line-height:1.35}
+@media(max-width:780px){.phase-grid{grid-template-columns:1fr}}

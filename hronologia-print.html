@@ -1,56 +1,4 @@
-<html> 
-<section id="clinical-introduction" class="clinical-intro">
-
-    <h2>Клиничен контекст и цел на консултацията</h2>
-
-    <p>
-        Пациентът е с диагностициран ангиосарком на левия
-        бял дроб. Основното онкологично лечение и проследяване
-        се провеждат в Koç University Hospital, Истанбул, Турция.
-    </p>
-
-    <p>
-        Престоят в България е с цел провеждане на курс
-        лъчетерапия на първичната туморна формация,
-        насочен към намаляване на туморния обем.
-    </p>
-
-    <p>
-        В хода на лъчелечението се налагат допълнителни
-        хоспитализации поради тежко бъбречно увреждане,
-        необходимост от хемодиализа, анемия и повтарящи се
-        епизоди на дихателна декомпенсация.
-    </p>
-
-
-
-    <p>
-        След постигане на достатъчна клинична стабилност
-        и медицинска оценка на възможността за пътуване
-        се предвижда пациентът да се върне в Турция
-        за продължаване на основното онкологично лечение.
-    </p>
-
-    <p>
-        Настоящата хронология е изготвена с цел подпомагане
-        на консултиращите специалисти при комплексната
-        оценка на пациента, проследяването на клиничната
-        динамика и координацията между отделните
-        медицински специалности.
-    </p>
-
-    <p class="clinical-source">
-        Хронологията следва да се разглежда съвместно
-        с приложените оригинални епикризи, лабораторни
-        и образни изследвания, медицински консултации
-        и преглед № 44 от 10.12.2026 г.
-        Включени са и сведения от пациента/семейството
-        за клиничното протичане между отделните прегледи
-        и хоспитализации.
-    </p>
-
-</section>
-<style>
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Клинична хронология · печат</title><style>
     .clinical-timeline {
         font-family: Arial, Helvetica, sans-serif;
         font-size: 14px;
@@ -187,7 +135,284 @@
             -webkit-print-color-adjust: exact;
         }
     }
-</style>
+
+
+    .treatment-delays {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 24px 0;
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .treatment-delays h3 {
+        font-size: 19px;
+        color: #172338;
+        margin-bottom: 16px;
+    }
+
+    .delay-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit, minmax(240px, 1fr)
+        );
+        gap: 12px;
+        align-items: start;
+    }
+
+    .delay-card {
+        border: 1px solid #dce1e7;
+        border-top: 3px solid #b91c1c;
+        border-radius: 6px;
+        padding: 16px;
+        background: #fff;
+    }
+
+    .delay-card h4 {
+        font-size: 15px;
+        margin: 0 0 8px;
+        color: #172338;
+    }
+
+    .delay-days {
+        display: block;
+        font-size: 30px;
+        font-weight: 700;
+        color: #b91c1c;
+        line-height: 1.2;
+    }
+
+    .delay-period {
+        color: #64748b;
+        font-size: 12px;
+        margin: 6px 0 14px;
+    }
+
+    .delay-important {
+        color: #b91c1c;
+        font-weight: 600;
+    }
+
+    .delay-card summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #334155;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 10px;
+    }
+
+    .delay-card p {
+        margin: 8px 0;
+    }
+
+    .delay-note {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 12px;
+    }
+
+    @media print {
+        .delay-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .delay-card {
+            break-inside: avoid;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+
+
+    .clinical-intro {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+        color: #20252b;
+        background: #fff;
+        border-bottom: 1px solid #d5d9de;
+        padding: 0 0 18px;
+        margin-bottom: 24px;
+    }
+
+    .clinical-intro h2 {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0 0 12px;
+        color: #172338;
+    }
+
+    .clinical-intro p {
+        margin: 0 0 10px;
+    }
+
+    .clinical-important {
+        color: #b91c1c;
+        font-weight: 600;
+    }
+
+    .clinical-source {
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 12px;
+    }
+
+    @media print {
+        .clinical-intro {
+            font-size: 10pt;
+            break-inside: avoid;
+        }
+
+        .clinical-important {
+            color: #b91c1c;
+            print-color-adjust: exact;
+        }
+    }
+
+*{box-sizing:border-box}body{margin:0;background:#edf8fc;color:#172338;font:14px/1.55 Arial,Helvetica,sans-serif}main{max-width:940px;margin:auto;padding:18px}main>section{padding:1rem 1.2rem;border:1px solid #cfe2ed;border-radius:8px;background:#fff}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px;background:#fff;border-bottom:1px solid #c8deeb}.controls a,.controls button{font:inherit;color:#17486d;background:#e7f3f9;border:1px solid #bdd9e8;border-radius:5px;padding:8px 12px;cursor:pointer;text-decoration:none}a{color:#315d85}.clinical-timeline h2,.clinical-intro h2{margin-top:0}.timeline-event table{table-layout:auto;max-width:100%;overflow-wrap:anywhere}th,td{overflow-wrap:anywhere}.timeline-event h3,.timeline-date{break-after:avoid}.patient-meta{font-weight:600;color:#315d85;margin:0 0 .65rem}.print-contact{font-size:12px;color:#64748b;margin:12px 0 0;padding-top:10px;border-top:1px solid #d5d9de}
+@media screen and (max-width:600px){main{padding:8px}main>section{padding:.75rem}.timeline{padding-left:16px}.timeline-event::before{left:-23px}.clinical-timeline table{font-size:11px}.clinical-timeline th,.clinical-timeline td{padding:5px}.delay-grid{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{background:white;color:#111;font-size:10pt}main{padding:0;max-width:none}.controls{display:none!important}main>section{border:0;border-radius:0;padding:0;margin:0 0 10pt}.clinical-intro,.clinical-timeline{font-size:10pt;line-height:1.4}.clinical-timeline h2{font-size:15pt;margin:0 0 7pt}.clinical-intro h2{font-size:14pt}.timeline-event{break-inside:auto;margin-bottom:10pt;padding-bottom:6pt}.timeline-event h3{font-size:11pt;margin-bottom:4pt}.timeline-date{font-size:9pt}.clinical-source,.print-contact{font-size:8.5pt}.clinical-timeline table{font-size:9pt;margin:6pt 0}.clinical-timeline th,.clinical-timeline td{padding:3pt 4pt}.clinical-intro{break-inside:auto}.timeline-event p,.timeline-event li{orphans:2;widows:2}.clinical-timeline thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4,summary{break-after:avoid}.delay-grid{display:block}.delay-card{margin-bottom:6pt;padding:7pt;break-inside:avoid}.treatment-delays{margin:8pt 0}.delay-days{font-size:18pt}.delay-card h4{font-size:10pt}a{color:inherit;text-decoration:none}}
+
+@media screen{
+  body{background:#edf8fc;color:#173b59;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:980px;padding:18px}
+  .controls{position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #173b5910}
+  main>section{padding:16px 18px;border:1px solid #c7e0ec;border-radius:9px;background:#fff;margin:0 0 12px}
+  .clinical-intro,.clinical-timeline{font:inherit;color:inherit}
+  .clinical-intro h2,.clinical-timeline h2{color:#173f65;font-size:1.25rem;margin:0 0 .7rem}
+  .clinical-intro p{margin:.5rem 0}
+  .timeline{border-left:2px solid #c4dce9;padding-left:20px;margin-left:6px}
+  .timeline-event{margin:0 0 .65rem;padding:.75rem .85rem;background:#f8fcfe;border:1px solid #d3e5ef;border-radius:.5rem}
+  .timeline-event::before{left:-27px;top:13px;background:#6f9fb8;box-shadow:0 0 0 1px #6f9fb8}
+  .timeline-event h3{font-size:1.02rem;color:#194b70;margin:.25rem 0 .5rem}
+  .timeline-date{font-size:.78rem;letter-spacing:0;color:#325f7f}
+  .timeline-event.critical{border-left:3px solid #b45264}
+  .clinical-source{font-size:.78rem;color:#52718b;margin-top:.65rem;padding-top:.5rem;border-color:#d5e5ee}
+  .clinical-timeline th,.clinical-timeline td{padding:.42rem .55rem;border:1px solid #d7e7ef}
+  .clinical-timeline th{background:#e6f2f8;color:#17466a}
+  .clinical-timeline table{font-size:.86rem}
+  .delay-card{padding:.75rem;border-color:#d6e6ef;border-top-color:#b45264}
+  .delay-card summary{color:#235d85;font-size:.85rem}
+}
+@media screen and (max-width:600px){main{padding:8px}main>section{padding:10px}.timeline{padding-left:13px}.timeline-event{padding:.65rem}.timeline-event::before{left:-20px}.clinical-timeline table{font-size:.76rem}.clinical-timeline th,.clinical-timeline td{padding:.3rem}.controls{position:static}}
+@media print{
+  main{column-count:1;column-gap:normal;column-rule:none}
+  .patient-meta{column-span:all;margin:0 0 5pt}
+  .clinical-intro,.clinical-timeline,.timeline{display:block;break-inside:auto}
+  .clinical-intro,.clinical-timeline{font-size:9pt;line-height:1.32}
+  .clinical-timeline{margin:0;padding:0}
+  .clinical-timeline h2,.clinical-intro h2{font-size:12pt}
+  .timeline{padding-left:12px;margin-left:4px}
+  .timeline-event::before{left:-19px}
+  .timeline-event h3{font-size:10pt}
+  .clinical-timeline table{font-size:8pt;max-width:100%;word-break:normal}
+  .clinical-timeline th,.clinical-timeline td{padding:2.5pt 3pt}
+  .clinical-timeline details> :not(summary){display:none!important}
+  .clinical-timeline details>summary{display:list-item!important}
+  .clinical-source{font-size:8pt}
+}
+
+/* Document typography and single-column landscape print. */
+@media screen{
+ body{font:12.5px/1.45 Arial,Helvetica,sans-serif}
+ main{max-width:960px;padding:12px}
+ main>section{padding:12px 15px}
+ .clinical-timeline,.clinical-intro{font:inherit}
+ .clinical-timeline h2,.clinical-intro h2{font-size:17px}
+ .timeline-event{padding:.5rem .65rem;margin-bottom:.5rem}
+ .timeline-event h3{font-size:14px;margin:.2rem 0 .35rem}
+ .timeline-event h4{font-size:12.5px;margin:.55rem 0 .25rem}
+ .timeline-event p{margin:.32rem 0}
+ .timeline-event ul{margin:.3rem 0}
+ .clinical-timeline table{font-size:11.5px;margin:.45rem 0}
+ .clinical-timeline th,.clinical-timeline td{padding:4px 6px}
+ .clinical-source{font-size:10.5px}
+ .delay-days{font-size:23px}
+}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+ html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important}
+ body{font:8.5pt/1.25 Arial,Helvetica,sans-serif;color:#111;background:#fff}
+ main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;columns:auto!important;column-count:1!important;column-rule:none!important}
+ .patient-meta{margin:0 0 4pt;font-size:9pt}
+ .clinical-intro,.clinical-timeline{font:inherit;margin:0 0 5pt;padding:0;border:0}
+ .clinical-timeline h2{font-size:12pt;margin:0 0 4pt}
+ .timeline{padding-left:12px;margin-left:4px}
+ .timeline-event{break-inside:avoid;page-break-inside:avoid;margin:0 0 6pt;padding:0 0 4pt}
+ .timeline-event.print-long-event{break-inside:auto;page-break-inside:auto}
+ .print-subsection{break-inside:avoid;page-break-inside:avoid}
+ .timeline-event h3{font-size:10pt;line-height:1.2;margin:2pt 0 3pt;break-after:avoid;page-break-after:avoid}
+ .timeline-event h4{font-size:9.2pt;margin:4pt 0 2pt;break-after:avoid;page-break-after:avoid}
+ .timeline-event p,.clinical-intro p{margin:2pt 0}
+ .timeline-event ul,.timeline-event ol{margin:2pt 0;padding-left:13pt}
+ .timeline-event li{margin:0;orphans:2;widows:2}
+ .timeline-date{font-size:8pt;margin:0}
+ .clinical-source{font-size:7.5pt;margin:3pt 0 0;padding-top:2pt;line-height:1.22}
+ .clinical-note{padding:3pt 5pt;margin:3pt 0;break-inside:avoid;page-break-inside:avoid}
+ .clinical-timeline table{width:100%;font-size:8pt;margin:3pt 0;break-inside:avoid;page-break-inside:avoid}
+ .clinical-timeline th,.clinical-timeline td{padding:2pt 3pt}
+ .clinical-timeline tr{break-inside:avoid;page-break-inside:avoid}
+ .treatment-delays{margin:4pt 0;break-inside:avoid;page-break-inside:avoid}
+ .treatment-delays h3{font-size:10pt;margin:0 0 3pt}
+ .delay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5pt}
+ .delay-card{margin:0;padding:4pt;border-top-width:2pt;break-inside:avoid;page-break-inside:avoid}
+ .delay-card h4,.delay-period{margin:0 0 2pt}.delay-days{font-size:16pt}
+ .clinical-intro{break-inside:avoid;page-break-inside:avoid}
+}
+</style></head><body><nav class="controls"><a href="index.html">Към досие</a><button type="button" id="print">Печат / PDF</button></nav><main><p class="patient-meta">Свилен Йосифов Събев · Медицинско досие</p><section id="clinical-introduction" class="clinical-intro">
+
+
+
+    <p>
+        Пациентът е с диагностициран ангиосарком на левия
+        бял дроб. Основното онкологично лечение и проследяване
+        се провеждат в Koç University Hospital, Истанбул, Турция.
+    </p>
+
+    <p>
+        Престоят в България е с цел провеждане на курс
+        лъчетерапия на първичната туморна формация,
+        насочен към намаляване на туморния обем.
+    </p>
+
+    <p>
+        В хода на лъчелечението се налагат допълнителни
+        хоспитализации поради тежко бъбречно увреждане,
+        необходимост от хемодиализа, анемия и повтарящи се
+        епизоди на дихателна декомпенсация.
+    </p>
+
+
+
+    <p>
+        След постигане на достатъчна клинична стабилност
+        и медицинска оценка на възможността за пътуване
+        се предвижда пациентът да се върне в Турция
+        за продължаване на основното онкологично лечение.
+    </p>
+
+    <p>
+        Настоящата хронология е изготвена с цел подпомагане
+        на консултиращите специалисти при комплексната
+        оценка на пациента, проследяването на клиничната
+        динамика и координацията между отделните
+        медицински специалности.
+    </p>
+
+    <p class="clinical-source">
+        Хронологията следва да се разглежда съвместно
+        с приложените оригинални епикризи, лабораторни
+        и образни изследвания, медицински консултации
+        и преглед № 44 от 10.12.2026 г.
+        Включени са и сведения от пациента/семейството
+        за клиничното протичане между отделните прегледи
+        и хоспитализации.
+    </p>
+
+</section>
+
+
 
 <section class="clinical-timeline" id="clinical-timeline">
 
@@ -211,49 +436,7 @@
                 Истанбул, по повод ангиосарком на левия бял дроб.
             </p>
 
-            <p>
-                Според анамнезата в прегледите по лъчелечение
-                от 21.10 и 02.11 са проведени:
-            </p>
-
-            <ul>
-                <li>Ендоксан, винкристин и етопозид.</li>
-                <li>Ларотректиниб при установена NTRK фузия.</li>
-                <li>
-                    След прогресия – пет курса Халоксан,
-                    етопозид и Уромитексан.
-                </li>
-            </ul>
-
-            <p>
-                Описано е стабилизиране на заболяването
-                с известно намаляване на първичната формация.
-                В цитираната ПЕТ/КТ находка размерите са
-                95 × 120 × 140 mm, с широка централна некроза
-                и нееднородна периферна метаболитна активност.
-            </p>
-
-            <p>
-                След оперативно лечение на мозъчна метастаза
-                е проведена лъчетерапия с обща доза 30 Gy
-                в пет фракции.
-            </p>
-
-            <p>
-                Пациентът пристига в България за провеждане
-                на палиативна лъчетерапия на първичната
-                туморна формация, с намерение впоследствие
-                да продължи основното си лечение в Турция.
-            </p>
-
-            <div class="clinical-source">
-                Източници: документация от Koç University Hospital;
-                прегледи по лъчелечение; преглед № 44 от 10.12.
-                Първоначалната химиотерапевтична схема
-                подлежи на сверяване с оригиналните документи.
-            </div>
-
-        </article>
+            </article>
 
 
         <!-- НАЧАЛО НА ЛЪЧЕТЕРАПИЯТА -->
@@ -321,8 +504,7 @@
 
         <!-- НЕФРОЛОГИЯ -->
 
-        <article class="timeline-event critical"
-                 id="acute-kidney-injury">
+        <article class="timeline-event critical" id="acute-kidney-injury">
 
             <div class="timeline-date">22–28.10.2026</div>
 
@@ -428,8 +610,7 @@
 
         <!-- КАТЕТЪР И ТЕМПЕРАТУРА -->
 
-        <article class="timeline-event critical"
-                 id="catheter-fever">
+        <article class="timeline-event critical" id="catheter-fever">
 
             <div class="timeline-date">11–13.11.2026</div>
 
@@ -542,8 +723,7 @@
 
         <!-- ПЪРВА ДИХАТЕЛНА КРИЗА -->
 
-        <article class="timeline-event critical"
-                 id="respiratory-crisis-1">
+        <article class="timeline-event critical" id="respiratory-crisis-1">
 
             <div class="timeline-date">21–22.11.2026</div>
 
@@ -661,7 +841,7 @@
                 механизъм на кризата.
             </p>
 
-           
+
             </div>
 
         </article>
@@ -669,8 +849,7 @@
 
         <!-- ВТОРА ДИХАТЕЛНА КРИЗА -->
 
-        <article class="timeline-event critical"
-                 id="respiratory-crisis-2">
+        <article class="timeline-event critical" id="respiratory-crisis-2">
 
             <div class="timeline-date">23.11.2026</div>
 
@@ -763,8 +942,7 @@
 
         <!-- ПЛЕВРАЛНО ДРЕНИРАНЕ -->
 
-        <article class="timeline-event critical"
-                 id="pleural-drainage">
+        <article class="timeline-event critical" id="pleural-drainage">
 
             <div class="timeline-date">24.11.2026</div>
 
@@ -797,8 +975,7 @@
 
         <!-- ПОВТОРЕН ПРИЕМ -->
 
-        <article class="timeline-event critical"
-                 id="icu-readmission">
+        <article class="timeline-event critical" id="icu-readmission">
 
             <div class="timeline-date">25.11.2026</div>
 
@@ -913,33 +1090,7 @@
             <strong class="delay-days">6 дни</strong>
             <div class="delay-period">20.11 – 26.11.2026</div>
 
-            <details open>
-                <summary>Подробности</summary>
 
-                <p>
-                    На 23.11 хемодиализата е прекъсната
-                    поради дихателна декомпенсация.
-                    На 24 и 25.11 по анамнеза не е
-                    проведена диализа.
-                </p>
-
-                <p>
-                    На 26.11 е започната продължителна
-                    бъбречнозаместителна терапия (CRRT).
-                </p>
-
-                <p class="delay-important">
-                    През периода са наблюдавани плеврални
-                    изливи, белодробни застойни промени,
-                    задух и кислородна зависимост.
-                </p>
-
-                <p>
-                    След започване на CRRT настъпва
-                    постепенно подобрение на дихателното
-                    състояние.
-                </p>
-            </details>
         </article>
 
         <article class="delay-card">
@@ -949,39 +1100,7 @@
                 19.11 – нощта на 23 срещу 24.11
             </div>
 
-            <details open>
-                <summary>Подробности</summary>
 
-                <p>
-                    На 18.11 е установен хемоглобин
-                    <strong class="delay-important">
-                        69 g/L.
-                    </strong>
-                    По анамнеза е обсъдено кръвопреливане.
-                </p>
-
-                <p>
-                    На 23.11 хемоглобинът е 70 g/L.
-                    Кръвопреливането е съобщено като
-                    проведено през нощта на 23 срещу 24.11.
-                </p>
-
-                <p class="delay-important">
-                    Персистираща тежка анемия на фона
-                    на белодробна туморна формация,
-                    плеврален излив, бъбречна и
-                    сърдечна недостатъчност.
-                </p>
-
-                <p>
-                    На 23.11 са отчетени положителни
-                    алоеритроантитела и положителен
-                    директен тест на Coombs.
-                    Необходимо е да се уточни дали
-                    трансфузионната съвместимост
-                    е повлияла срока на кръвопреливането.
-                </p>
-            </details>
         </article>
 
         <article class="delay-card">
@@ -991,137 +1110,16 @@
                 20.11 – 24.11, 18:00 ч.
             </div>
 
-            <details open>
-                <summary>Подробности</summary>
 
-                <p>
-                    По анамнеза плевралният излив е бил
-                    видим при образното позициониране
-                    за лъчетерапия.
-                </p>
-
-                <p>
-                    На 21–22.11 настъпва първата
-                    дихателна криза, последвана от
-                    повторна декомпенсация на 23.11.
-                </p>
-
-                <p>
-                    На 24.11 около 18:00 ч. е извършено
-                    плеврално дрениране с евакуация
-                    на приблизително
-                    <strong class="delay-important">
-                        1200 ml течност.
-                    </strong>
-                </p>
-
-                <p class="delay-important">
-                    След дренирането кислородната
-                    зависимост персистира. При опит
-                    за спиране на кислорода е съобщен
-                    спад на сатурацията.
-                </p>
-
-                <p>
-                    На 25.11 пациентът е изписан,
-                    но вечерта е приет повторно
-                    в реанимация поради прогресиращ задух.
-                </p>
-            </details>
         </article>
 
     </div>
 
-    
+
 
 </section>
 
-<style>
-    .treatment-delays {
-        font-family: Arial, Helvetica, sans-serif;
-        margin: 24px 0;
-        font-size: 13px;
-        line-height: 1.55;
-    }
 
-    .treatment-delays h3 {
-        font-size: 19px;
-        color: #172338;
-        margin-bottom: 16px;
-    }
-
-    .delay-grid {
-        display: grid;
-        grid-template-columns: repeat(
-            auto-fit, minmax(240px, 1fr)
-        );
-        gap: 12px;
-        align-items: start;
-    }
-
-    .delay-card {
-        border: 1px solid #dce1e7;
-        border-top: 3px solid #b91c1c;
-        border-radius: 6px;
-        padding: 16px;
-        background: #fff;
-    }
-
-    .delay-card h4 {
-        font-size: 15px;
-        margin: 0 0 8px;
-        color: #172338;
-    }
-
-    .delay-days {
-        display: block;
-        font-size: 30px;
-        font-weight: 700;
-        color: #b91c1c;
-        line-height: 1.2;
-    }
-
-    .delay-period {
-        color: #64748b;
-        font-size: 12px;
-        margin: 6px 0 14px;
-    }
-
-    .delay-important {
-        color: #b91c1c;
-        font-weight: 600;
-    }
-
-    .delay-card summary {
-        cursor: pointer;
-        font-weight: 600;
-        color: #334155;
-        border-top: 1px solid #e2e8f0;
-        padding-top: 10px;
-    }
-
-    .delay-card p {
-        margin: 8px 0;
-    }
-
-    .delay-note {
-        font-size: 11px;
-        color: #64748b;
-        margin-top: 12px;
-    }
-
-    @media print {
-        .delay-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .delay-card {
-            break-inside: avoid;
-            print-color-adjust: exact;
-            -webkit-print-color-adjust: exact;
-        }
-    }
-</style>
         </article>
 
 
@@ -1197,9 +1195,9 @@
 
 <!-- СЪДОВА ХИРУРГИЯ -->
 
-<article class="timeline-event critical" id="vascular-surgery">
+<article class="timeline-event critical print-long-event" id="vascular-surgery">
 
-    <div class="timeline-date">02–05.12.2026</div>
+    <div class="print-subsection"><div class="timeline-date">02–05.12.2026</div>
 
     <h3>Хоспитализация в съдова хирургия – Токуда</h3>
 
@@ -1232,73 +1230,7 @@
         формация с ателектаза.
     </p>
 
-    <h4 id="vascular-edema">
-        Клинично значение на едностранния оток
-    </h4>
-
-    <p>
-        Отокът само на дясната ръка, съчетан
-        със забавен кръвоток в дясната подключична
-        вена, насочва преди всичко към нарушение
-        на венозното оттичане от десния горен крайник.
-    </p>
-
-    <p>
-        Предвид предходните хоспитализации,
-        диализното лечение и основното онкологично
-        заболяване следва да бъдат разгледани
-        следните възможни причини:
-    </p>
-
-    <ul>
-        <li>
-            <strong>Катетър-свързана венозна тромбоза</strong>
-            – възможно образуване на тромб във връзка
-            с предходните централни венозни достъпи.
-        </li>
-
-        <li>
-            <strong>Стеноза на централен венозен съд</strong>
-            – стесняване на вената вследствие на
-            увреждане на съдовата стена при предходни
-            катетеризации.
-        </li>
-
-        <li>
-            <strong>Външна компресия</strong>
-            – притискане на венозните структури,
-            включително възможна връзка с туморната
-            формация и медиастиналните структури.
-        </li>
-
-        <li>
-            Комбинация от венозна стеноза и тромбоза.
-        </li>
-
-        <li>
-            Допълнително влияние на обемното
-            претоварване и хипоалбуминемията.
-        </li>
-    </ul>
-
-    <p>
-        Активното онкологично заболяване,
-        продължителното възпаление, наличието
-        на централен венозен катетър и предходните
-        манипулации върху диализния достъп
-        представляват рискови фактори
-        за венозни усложнения.
-    </p>
-
-    <p>
-        Бъбречната и сърдечната недостатъчност,
-        както и ниският серумен албумин
-        (26 g/L на 01.12), могат да допринасят
-        за отока, но сами по себе си не обясняват
-        убедително неговия едностранен характер.
-    </p>
-
-    <h4>Връзка с предходните клинични събития</h4>
+    </div><div class="print-subsection"><h4>Връзка с предходните клинични събития</h4>
 
     <table>
         <thead>
@@ -1381,7 +1313,7 @@
         не е потвърдена.
     </p>
 
-    <h4 id="hypertension-0312">
+    </div><div class="print-subsection"><h4 id="hypertension-0312">
         03.12 – Повишено артериално налягане
     </h4>
 
@@ -1392,7 +1324,7 @@
         преди оперативната интервенция.
     </p>
 
-    <h4 id="vascular-operation">
+    </div><div class="print-subsection"><h4 id="vascular-operation">
         04.12 · 09:10 ч. – Оперативна интервенция
     </h4>
 
@@ -1420,7 +1352,7 @@
         е възстановено.
     </p>
 
-    <h4>Последваща дихателна декомпенсация</h4>
+    </div><div class="print-subsection"><h4>Последваща дихателна декомпенсация</h4>
 
     <p>
         След оперативната интервенция настъпва
@@ -1456,7 +1388,7 @@
         </a>
     </p>
 
-    <div class="clinical-note" id="vascular-questions">
+    </div><div class="print-subsection"><div class="clinical-note" id="vascular-questions">
 
         <strong>Въпроси за съдова и кардиопулмонална оценка</strong>
 
@@ -1522,8 +1454,8 @@
         пациентска анамнеза.
     </div>
 
-</article>
-</article>
+</div></article>
+
 
 
 
@@ -1532,13 +1464,12 @@
                 ИЗ № 45712.
             </div>
 
-        </article>
+
 
 
         <!-- ТРЕТА ДИХАТЕЛНА КРИЗА -->
 
-        <article class="timeline-event critical"
-                 id="respiratory-crisis-3">
+        <article class="timeline-event critical" id="respiratory-crisis-3">
 
             <div class="timeline-date">04.12.2026</div>
 
@@ -1742,74 +1673,16 @@
                 <li>Анемия и персистиращо възпаление.</li>
             </ul>
 
-            <p>
-                Крайната цел е клинично стабилизиране
-                и оценка на възможността за безопасно
-                завръщане в Турция за продължаване
-                на основното онкологично лечение.
-            </p>
+
 
         </article>
 
     </div>
 
-    <footer class="clinical-source">
-        Клинична хронология към 12.12.2026 г.
-        Приложение към медицинското досие.
-        Да се разглежда съвместно с оригиналните епикризи,
-        лабораторни и образни изследвания и преглед № 44.
-        Не замества медицинската документация
-        или оценката на лекуващите специалисти.
-    </footer>
+
 
 </section>
 
-<style>
-    .clinical-intro {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 14px;
-        line-height: 1.65;
-        color: #20252b;
-        background: #fff;
-        border-bottom: 1px solid #d5d9de;
-        padding: 0 0 18px;
-        margin-bottom: 24px;
-    }
 
-    .clinical-intro h2 {
-        font-size: 19px;
-        font-weight: 700;
-        margin: 0 0 12px;
-        color: #172338;
-    }
 
-    .clinical-intro p {
-        margin: 0 0 10px;
-    }
-
-    .clinical-important {
-        color: #b91c1c;
-        font-weight: 600;
-    }
-
-    .clinical-source {
-        font-size: 12px;
-        color: #64748b;
-        border-top: 1px solid #e2e8f0;
-        padding-top: 12px;
-    }
-
-    @media print {
-        .clinical-intro {
-            font-size: 10pt;
-            break-inside: avoid;
-        }
-
-        .clinical-important {
-            color: #b91c1c;
-            print-color-adjust: exact;
-        }
-    }
-</style>
-
-</html>
+</main><script>document.getElementById("print").addEventListener("click",()=>window.print());</script></body></html>

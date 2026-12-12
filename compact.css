@@ -840,7 +840,7 @@ html body > aside#dossier-menu {
   font: 520 .95rem/1.3 system-ui, sans-serif !important;
   text-overflow: ellipsis;
 }
-#result-filters .lab-source-field select {
+#result-filters .lab-combination-field select {
   border-color: #9dc5df !important;
   box-shadow: 0 0 0 2px #dceef8;
 }
@@ -1729,3 +1729,117 @@ main .care-red-emphasis{color:#9c273d!important;font-weight:700}
 }
 
 #dossier-menu-links > a.care-recommendation-link{display:block!important;margin:.5rem 0!important;padding:.65rem .7rem!important;line-height:1.35;text-decoration:none!important;overflow-wrap:normal;box-sizing:border-box}
+
+/* Soft red glass appearance for medical-document clarification, not text blur. */
+.care-blur-red{background:linear-gradient(145deg,#fff5f6eb,#f9dfe6b8)!important;border:1px solid #e8beca!important;border-inline-start:4px solid #b44c62!important;border-radius:.65rem;padding:.75rem .9rem!important;box-sizing:border-box;box-shadow:0 4px 14px #9a345010}
+.care-blur-red :is(h2,h3){color:#92364c!important}
+.care-blur-red table :is(td,th){border-color:#e5c6ce}
+.care-blur-red table th{background:#f4dce4!important;color:#7e3048!important}
+@supports (backdrop-filter:blur(1px)){.care-blur-red{backdrop-filter:blur(8px) saturate(110%)}}
+
+/* Selected oncology consultation: soft green glass, readable text. */
+.care-blur-green{background:linear-gradient(145deg,#f0fcf6e8,#d9f2e5c7)!important;border:1px solid #aedbc5!important;border-inline-start:4px solid #328663!important;border-radius:.65rem;box-shadow:0 4px 14px #27684910}
+.care-blur-green>summary{color:#21684f!important;background:transparent!important}
+@supports(backdrop-filter:blur(1px)){.care-blur-green{backdrop-filter:blur(8px) saturate(110%)}}
+
+/* Full, permanently displayed compact laboratory filters. */
+#result-filters{padding:.6rem .75rem!important;margin-bottom:.8rem}
+#result-filters .lab-fields{gap:.4rem .6rem!important}
+#result-filters .lab-field{gap:.18rem;font-size:.85rem;line-height:1.3}
+#result-filters .lab-field select{min-height:2.05rem!important;padding:.3rem 1.55rem .3rem .5rem!important;font-size:.85rem!important}
+#result-filters .marker-choices{gap:.25rem;margin-top:.3rem}
+#result-filters .marker-chip{min-height:1.8rem!important;padding:.24rem .45rem!important;font-size:.78rem!important;line-height:1.25}
+#result-filters .lab-grade-filters{margin:.35rem 0 0}
+#result-filters .lab-more-filters{margin:.4rem 0 0;padding:.35rem 0 0}
+#result-filters .lab-secondary-fields{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+#result-filters .source{font-size:.75rem;line-height:1.35;margin:.35rem 0 0}
+
+#dossier-menu-links>.dossier-care-submenu{margin:.5rem 0!important;border:1px solid #a5d1c3!important;border-radius:.5rem;background:#f3fbf7;padding:.2rem!important}
+#dossier-menu-links>.dossier-care-submenu>summary.care-recommendation-link{background:#d8ece5!important;color:#165c55!important;font-weight:750;line-height:1.35;cursor:pointer;padding:.55rem .5rem!important;border-radius:.4rem;overflow-wrap:anywhere}
+#dossier-menu-links>.dossier-care-submenu[open]>summary{background:#b4dfd0!important;color:#123f39!important}
+#dossier-menu-links>.dossier-care-submenu>a{padding:.38rem .45rem .38rem .65rem!important;font-size:.85rem;line-height:1.3;border-left:2px solid #c2ded2;border-radius:.25rem;margin:.22rem .15rem}
+
+#dossier-menu-links>.dossier-chronology-submenu{margin:.4rem 0!important;border:1px solid #c5ddeb;border-radius:.5rem;background:#f7fbfe;padding:.2rem!important}
+#dossier-menu-links>.dossier-chronology-submenu>summary{color:#17476b!important;font-weight:750;line-height:1.35;padding:.42rem .52rem!important;border-radius:.4rem;cursor:pointer}
+#dossier-menu-links>.dossier-chronology-submenu[open]>summary{background:#e1eff9!important}
+#dossier-menu-links>.dossier-chronology-submenu>a{padding:.35rem .4rem .35rem .65rem!important;font-size:.83rem;line-height:1.3;border-left:2px solid #c8ddea;border-radius:.25rem;margin:.2rem .15rem;overflow-wrap:anywhere}
+
+#dossier-menu-links a.dossier-open-sheet{color:#1762ae!important;font-weight:750!important;text-decoration:underline!important}
+
+/* Oncology visit: original green treatment, structured content and red comparison. */
+#oncology-review-2026-12-10 .oncology-review-content{display:grid;gap:.65rem;margin:.65rem .15rem .2rem;min-width:0}
+#oncology-review-2026-12-10 .oncology-review-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+#oncology-review-2026-12-10 .oncology-review-meta>p{margin:0;padding:.65rem .75rem;border:1px solid #b9dbca;border-radius:.55rem;background:#f7fcf9;line-height:1.5}
+#oncology-review-2026-12-10 .oncology-review-panel{margin:0!important;padding:.75rem .85rem!important;background:#fbfefd;border:1px solid #cbe5d7;border-radius:.65rem;min-width:0}
+#oncology-review-2026-12-10 .oncology-review-panel h3{margin:0 0 .45rem;color:#17476b}
+#oncology-review-2026-12-10 .oncology-review-panel ul{margin:.3rem 0;padding-inline-start:1.2rem;line-height:1.5}
+#oncology-review-2026-12-10 .oncology-review-panel li{padding:.2rem 0}
+#oncology-review-2026-12-10 .oncology-review-history>p{margin:.55rem 0 0;padding:.5rem .65rem;background:#edf6fa;border-radius:.45rem}
+#oncology-review-2026-12-10 .oncology-review-plan{border-inline-start:3px solid #328663}
+#oncology-review-2026-12-10 .care-blur-red{background:linear-gradient(135deg,#fff0f2,#fff8f8)!important;border-color:#e4b0b8!important;border-inline-start:4px solid #a92d4e!important}
+#oncology-review-2026-12-10 .care-blur-red h3{color:#962e46!important}
+#oncology-review-2026-12-10 .care-blur-red table th{background:#f3dce3!important;color:#87344a!important}
+.chronology-print-controls{display:flex;justify-content:flex-end;margin:.2rem 0 .6rem}
+.chronology-print-controls button{cursor:pointer;padding:.45rem .75rem;min-height:2rem}
+@media screen and (max-width:640px){#oncology-review-2026-12-10 .oncology-review-meta{grid-template-columns:1fr}#oncology-review-2026-12-10 .oncology-review-panel{padding:.6rem!important}}
+@media print{
+  .chronology-print-controls{display:none!important}
+  body.archive-home.printing-chronology> :not(main){display:none!important}
+  body.archive-home.printing-chronology>main{display:block!important;column-count:1!important;column-rule:0!important}
+  body.archive-home.printing-chronology>main>:not(#key-events){display:none!important}
+  body.archive-home.printing-chronology #key-events{display:block!important;width:100%!important}
+  body.archive-home.printing-chronology #key-events button{display:none!important}
+}
+
+#dossier-menu-links>.dossier-chronology-shortcuts{border-block:1px solid #c7dce9;margin:.25rem 0 .5rem;padding:.28rem 0}
+#dossier-menu-links>.dossier-chronology-shortcuts>a{display:block;color:#17476b!important;font-size:.83rem!important;line-height:1.35;padding:.34rem .45rem!important;margin:.12rem 0;overflow-wrap:anywhere}
+
+#dossier-menu-links .menu-red{color:#99283e!important;background:#fff0f2!important;border-left:3px solid #ca6676}
+
+#dossier-menu-links .dossier-chapter-group{padding:.24rem 0 .3rem;border-bottom:1px solid #c7dce9;margin-bottom:.35rem}
+#dossier-menu-links .dossier-chapter-group>a{display:block;line-height:1.35}
+#dossier-menu-links .dossier-chapter-group>a:not(.menu-primary){padding-left:.8rem!important;font-size:.84rem}
+#dossier-menu-links .menu-consultations{background:#e3f4ec!important;color:#176346!important;border-left:3px solid #56a78c;font-weight:700}
+#tokuda-unresolved-questions.blur-red{background:#fff0f3;border:1px solid #e8b8c2;border-left:3px solid #a8455e;padding:1rem;border-radius:.55rem}
+
+#dossier-menu-links .dossier-phase-links{margin:.15rem .18rem .25rem .4rem;border-left:2px solid #b7d4e5;padding-left:.2rem}
+#dossier-menu-links .dossier-phase-links a{display:block;font-size:.78rem!important;line-height:1.3;padding:.3rem .25rem!important}
+
+/* The medical dossier's compact sidebar proportions, shared without altering page content. */
+@media screen and (min-width:801px){
+  html body:has(> #dossier-menu):not(.dossier-menu-closed){padding-left:198px!important;box-sizing:border-box}
+  html body > aside#dossier-menu{position:fixed!important;inset-inline:7px auto!important;width:183px!important;max-width:183px!important;box-sizing:border-box}
+}
+
+#dossier-menu-links .dossier-chapter-group>a.menu-consultations{
+  background:linear-gradient(120deg,#dff2e9,#f3faf7)!important;
+  border:1px solid #b7daca!important;color:#176346!important;font-weight:700!important;
+}
+
+.archive-home #case-timeline .timeline-renal-compact{font-size:.83rem!important;line-height:1.45!important;padding:.65rem .75rem!important}
+.archive-home #case-timeline .timeline-renal-compact p{font-size:inherit!important;line-height:inherit!important}
+.archive-home #case-timeline .timeline-renal-compact h2{font-size:.98rem!important;line-height:1.35!important;margin:0 0 .35rem!important}
+
+.archive-home #oncology-review-2026-12-10 .oncology-comparison{padding:.55rem .65rem!important}
+.archive-home .oncology-comparison h3{margin:0 0 .4rem!important;font-size:.95rem!important}
+.archive-home .oncology-comparison .scroll{overflow:visible!important;max-height:none!important}
+.archive-home .oncology-comparison table{table-layout:fixed;width:100%!important;min-width:0!important;font-size:.82rem!important;margin:0!important}
+.archive-home .oncology-comparison :is(th,td){white-space:normal!important;overflow-wrap:anywhere;padding:.35rem .45rem!important;line-height:1.35}
+.archive-home .oncology-comparison th:first-child{width:28%}
+.archive-home .oncology-comparison th small{font-weight:500;color:#88465b}
+.archive-home .oncology-comparison td strong{color:#963951}
+@media(max-width:600px){.archive-home .oncology-comparison :is(th,td){padding:.25rem!important;font-size:.75rem!important}}
+
+#dossier-menu-links>.dossier-plan-group{margin:.25rem 0;border:1px solid #cce2ed;border-radius:.5rem;background:#f8fcfe;padding:.25rem}
+#dossier-menu-links>.dossier-plan-group>a:not(.menu-primary){padding-left:.7rem!important}
+@media screen and (min-width:801px){
+  html body:has(> #dossier-menu):not(.dossier-menu-closed){padding-left:255px!important}
+  html body > aside#dossier-menu{width:240px!important;max-width:240px!important}
+}
+
+#dossier-menu-links>a.menu-print-yellow{background:radial-gradient(ellipse at 25% 25%,#ffe4a2 0%,#fff5d9 80%)!important;border:1px solid #dfc47a!important;color:#805a14!important;font-weight:700!important}
+#dossier-menu-links>a.menu-print-yellow:is(:hover,:focus-visible){background:#ffe8a9!important;color:#68480b!important}
+
+#dossier-menu-links .dossier-open-sheet{background:radial-gradient(ellipse at 22% 20%,#d6eefa,#f2f9fd 85%)!important;border:1px solid #a8ccdf!important;color:#19577e!important;border-radius:.45rem!important;font-weight:700!important;text-decoration:none!important;box-shadow:0 1px 5px #9ecddd30!important}
+#dossier-menu-links .dossier-open-sheet:is(:hover,:focus-visible){background:#dceef9!important}
+#dossier-menu-links>a.menu-print-yellow{box-shadow:0 1px 7px #e8c56545!important}

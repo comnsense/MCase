@@ -250,3 +250,9 @@
   #lab-report .report-record-group h3 { break-after: avoid-page; }
   #lab-report .report-chart figcaption a { text-decoration: none; }
 }
+
+/* Same visual treatment and dimensions as the refresh-data control. */
+#lab-report-builder #open-lab-report{
+  border:1px solid #cce2ed!important;border-radius:.6rem!important;background:#eaf5fb!important;color:#124775!important;box-shadow:none!important;font:650 .85rem/1.26 system-ui,sans-serif!important;padding:.55rem .85rem!important;cursor:pointer
+}
+#lab-report-builder #open-lab-report:is(:hover,:focus-visible){background:#dcedf9!important;color:#103f6b!important}
