@@ -41,7 +41,8 @@
       period: periodFilter.value,
       from: '',
       to: '',
-      kind: filter.value === 'Всички' ? '' : filter.value,
+      mode:'full',group:'marker',
+      metadata:Object.fromEntries(Object.entries(metadataFilters).map(([key,select])=>[key,new Set(select.value?[select.value]:[])])),
       place: locationFilter.value,
       markers: new Set(markerFilter.value ? [markerFilter.value] : []),
       sources: new Set(sourceFilter.value ? [sourceFilter.value] : []),
@@ -67,9 +68,16 @@
     populateOptions(sourceList, 'source', availableSources, selection.sources);
     sourceList.closest('details').open = selection.sources.size > 0;
     document.getElementById('lab-report-more-markers').open = false;
-    document.getElementById('lab-report-secondary').open = Boolean(selection.kind || selection.place);
+    document.getElementById('lab-report-secondary').open = Boolean(selection.place);
     copyOptions('period', periodFilter, selection.period);
-    copyOptions('kind', filter, selection.kind, 'Всички видове');
+    form.elements.mode.value=selection.mode||'full';
+    form.elements.group.value=selection.group||'marker';
+    for(const key of Object.keys(metadataIndex)){
+      const target=document.getElementById('lab-report-'+key);
+      const selected=selection.metadata[key]||new Set();
+      populateOptions(target,key,metadataValues(rows,key),selected);
+      target.closest('details').open=selected.size>0;
+    }
     copyOptions('place', locationFilter, selection.place, 'Всички локации');
     for (const input of form.querySelectorAll('.report-date')) {
       input.value = selection[input.name];
@@ -84,7 +92,7 @@
     return rows.filter(row =>
       (!filters.markers.size || filters.markers.has(markerLabel(row)))
       && matchesLabPeriod(row[0], filters.period)
-      && (!filters.kind || filters.kind === row[1])
+      && Object.keys(metadataIndex).every(key=>metadataMatches(row,key,filters.metadata[key]))
       && (!filters.place || filters.place === locationLabel(row))
       && (!filters.sources.size || filters.sources.has(sourceLabel(row)))
       && (!filters.grades.size || filters.grades.has(labReference(row)))
@@ -141,14 +149,15 @@
 
   function renderSheets(series, records, filters) {
     const recordGroups = new Map();
-    for (const row of records) {
-      const key = markerKey(row);
-      if (!recordGroups.has(key)) recordGroups.set(key, []);
+    const groupKey=row=>filters.group==='marker'?markerKey(row):filters.group==='date'?row[0]||'Без дата':String(row[metadataIndex[filters.group]]||'Без посочена стойност');
+    for(const row of records){
+      const key=groupKey(row);
+      if(!recordGroups.has(key))recordGroups.set(key,[]);
       recordGroups.get(key).push(row);
     }
-    const groups = [...recordGroups.values()].sort(byMarker);
-    const recordAnchors = new Map(groups.map((rows, index) => [markerKey(rows[0]), 'report-record-group-' + (index + 1)]));
-    const charts = series.map(rows => renderChart(rows, recordAnchors.get(markerKey(rows[0]))));
+    const groups=[...recordGroups.entries()].sort((a,b)=>filters.group==='marker'?byMarker(a[1],b[1]):a[0].localeCompare(b[0],'bg'));
+    const recordAnchors=new Map(groups.map(([key],i)=>[key,'report-record-group-'+(i+1)]));
+    const charts=filters.mode==='full'?series.map(rows=>renderChart(rows,filters.group==='marker'?recordAnchors.get(markerKey(rows[0])):'lab-report-records')):[];
     const pages = [];
     for (let i = 0; i < charts.length; i += chartsPerPanel) {
       const panelNumber = pages.length + 1;
@@ -158,7 +167,7 @@
       const customDates = filters.from || filters.to ? formatPeriod(filters.from, filters.to) : '';
       const sources = [...filters.sources];
       const sourceLabel = sources.length > 2 ? sources.length + ' избрани източника' : sources.join(' / ');
-      const filterLabel = [periodTitle || (!customDates ? 'Всички дати' : ''), customDates, filters.kind, filters.place, sourceLabel, grades].filter(Boolean).join(' · ');
+      const filterLabel = [periodTitle || (!customDates ? 'Всички дати' : ''), customDates, ...Object.values(filters.metadata).map(values=>[...values].join(' / ')), filters.place, sourceLabel, grades].filter(Boolean).join(' · ');
       pages.push('<section class="report-panel"><header><h2>'+title+'</h2><p>'+esc(filterLabel)+'</p></header>'
         +charts.slice(i, i + chartsPerPanel).join('')
         +'<footer>Страница '+panelNumber+' от '+Math.ceil(charts.length/chartsPerPanel)+'</footer></section>');
@@ -167,16 +176,26 @@
     for (let i = 0; i < pages.length; i += panelsPerSheet) {
       paper.push('<div class="report-sheet">'+pages.slice(i, i + panelsPerSheet).join('')+'</div>');
     }
-    const emptyTrend = charts.length ? '' : '<p class="report-empty-trend">Няма числова динамика от поне две дати при тези филтри.</p>';
-    const recordTables = groups.map(rows => {
-      const first = rows[0];
-      const label = [markerLabel(first), first[4], first[1]].filter(Boolean).join(' · ');
-      return '<section class="report-record-group" id="'+recordAnchors.get(markerKey(first))+'"><h3>'+esc(label)+' · '+rows.length+' записа</h3>'
-        +table(db['Резултати'][0], rows)+'</section>';
+    const emptyTrend = filters.mode==='full'&&!charts.length?'<p class="report-empty-trend">Няма числова динамика от поне две дати при тези филтри.</p>':'';
+    const filterSummary=[formatPeriod(filters.from,filters.to),filters.period==='all'?'':form.elements.period.selectedOptions[0]?.textContent,...Object.entries(filters.metadata).map(([key,v])=>v.size?metadataLabels[key]+': '+[...v].join(' / '):''),filters.place,[...filters.sources].join(' / '),[...filters.markers].join(' / '),[...filters.grades].map(g=>refPresentation[g].short).join(' / ')].filter(Boolean).join(' · ');
+    const recordTables=groups.map(([key,rows])=>{
+      const first=rows[0];
+      const label=filters.group==='marker'?[markerLabel(first),first[4],first[1]==='Урина'?'урина':''].filter(Boolean).join(' · '):filters.group==='date'?date(key):key;
+      return '<section class="report-record-group" id="'+recordAnchors.get(key)+'"><h3>'+esc(label)+' · '+rows.length+' записа</h3>'+table(db['Резултати'][0],rows)+'</section>';
     }).join('');
-    const recordsSection = '<section id="lab-report-records" class="report-records"><h2>Записи по избраните филтри · '+records.length+'</h2>'
-      +recordTables+'</section>';
-    sheets.innerHTML = paper.join('') + emptyTrend + recordsSection;
+    let summary='';
+    if(filters.mode==='summary'){
+      const seriesByMarker=new Map();
+      for(const row of records){const key=markerKey(row);if(!seriesByMarker.has(key))seriesByMarker.set(key,[]);seriesByMarker.get(key).push(row);}
+      const rows=[...seriesByMarker.values()].sort(byMarker).map(points=>{
+        const first=points[0],last=points.at(-1),nums=points.filter(p=>Number.isFinite(p[3])).map(p=>p[3]);
+        const counts=['normal','high','low','unknown'].map(g=>points.filter(p=>labReference(p)===g).length);
+        return [markerLabel(first)+(first[1]==='Урина'?' · урина':''),first[4],points.length,date(first[0]),date(last[0]),nums.length?num(Math.min(...nums)):'—',nums.length?num(Math.max(...nums)):'—',num(last[3]),...counts];
+      });
+      summary='<section class="report-record-group"><h2>Обобщение по показатели</h2>'+table(['Показател','Единица','Записи','Първа дата','Последна дата','MIN измерен','MAX измерен','Последен резултат','В норма','Над нормата','Под нормата','Без граница'],rows)+'</section>';
+    }
+    const recordsSection='<section id="lab-report-records" class="report-records"><h2>Записи по избраните филтри · '+records.length+'</h2><p>'+esc(filterSummary)+'</p>'+summary+recordTables+'</section>';
+    sheets.innerHTML=paper.join('')+emptyTrend+recordsSection;
   }
 
   form.addEventListener('submit', event => {
@@ -184,7 +203,9 @@
     const values = new FormData(form);
     const filters = {
       period: values.get('period'),
-      kind: values.get('kind'),
+      mode:values.get('mode'),
+      group:values.get('group'),
+      metadata:Object.fromEntries(Object.keys(metadataIndex).map(key=>[key,new Set(values.getAll(key))])),
       place: values.get('place'),
       from: values.get('from'),
       to: values.get('to'),

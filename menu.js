@@ -5,11 +5,30 @@ const dossierMenu = document.getElementById('dossier-menu');
 const menuIcon = menuToggle.querySelector('span');
 const phoneLayout = matchMedia('(max-width: 800px)');
 const menuPreference = 'mcase-menu-open';
+const mobileBar = document.createElement('div');
+mobileBar.id = 'mobile-menu-bar';
+mobileBar.textContent = 'MCase Compact · Медицинско досие';
+const menuScrim = document.createElement('div');
+menuScrim.id = 'mobile-menu-scrim';
+menuScrim.hidden = true;
+menuScrim.setAttribute('aria-hidden', 'true');
+document.body.prepend(mobileBar, menuScrim);
+menuScrim.addEventListener('click', () => { setMenuOpen(false); menuToggle.focus(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && phoneLayout.matches && !dossierMenu.inert) {
+    setMenuOpen(false); menuToggle.focus();
+  }
+});
+dossierMenu.addEventListener('click', event => {
+  if (phoneLayout.matches && event.target.closest('a[href]')) setMenuOpen(false);
+});
+
 
 function setMenuOpen(open) {
   const label = open ? 'Прибери менюто' : 'Отвори менюто';
   document.body.classList.toggle('dossier-menu-closed', !open);
   dossierMenu.inert = !open;
+  menuScrim.hidden = !open || !phoneLayout.matches;
   menuIcon.textContent = open ? '×' : '☰';
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', label);
@@ -66,7 +85,7 @@ function updateBackToTop() {
   const root = document.scrollingElement;
   if (!root) return;
   const remaining = root.scrollHeight - root.scrollTop - root.clientHeight;
-  backToTop.hidden = root.scrollTop < 100 || remaining > Math.max(350, root.clientHeight * .75);
+  backToTop.hidden = phoneLayout.matches ? root.scrollTop < 550 : root.scrollTop < 100 || remaining > Math.max(350, root.clientHeight * .75);
 }
 window.addEventListener('scroll', updateBackToTop, {passive: true});
 window.addEventListener('resize', updateBackToTop);
@@ -79,3 +98,33 @@ backToTop.addEventListener('click', () => {
   window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 });
 updateBackToTop();
+
+function markMobileScrollAreas() {
+  const scrollers = document.querySelectorAll('main :is(.scroll,.table-wrap,.ks-scroll,.timeline-table)');
+  for (const area of scrollers) {
+    const wide = phoneLayout.matches && area.clientWidth > 0 && area.scrollWidth > area.clientWidth + 8;
+    area.toggleAttribute('data-mobile-scroll', wide);
+    if (wide && !area.hasAttribute('tabindex')) {
+      area.tabIndex = 0;
+      area.dataset.mobileTabindex = 'true';
+      area.setAttribute('aria-label', 'Таблица с хоризонтално превъртане');
+    } else if (!wide && area.dataset.mobileTabindex) {
+      area.removeAttribute('tabindex');
+      area.removeAttribute('aria-label');
+      delete area.dataset.mobileTabindex;
+    }
+  }
+}
+window.addEventListener('resize', markMobileScrollAreas, {passive:true});
+window.addEventListener('pageshow', markMobileScrollAreas);
+document.addEventListener('toggle', () => requestAnimationFrame(markMobileScrollAreas), true);
+requestAnimationFrame(markMobileScrollAreas);
+if ('MutationObserver' in window) {
+  let scrollAuditPending = false;
+  const scrollAudit = new MutationObserver(() => {
+    if (scrollAuditPending || !phoneLayout.matches) return;
+    scrollAuditPending = true;
+    requestAnimationFrame(() => { scrollAuditPending = false; markMobileScrollAreas(); });
+  });
+  for (const main of document.querySelectorAll('main')) scrollAudit.observe(main, {childList: true, subtree: true});
+}

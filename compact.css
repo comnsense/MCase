@@ -1688,3 +1688,44 @@ html body.dossier-menu-closed > aside#dossier-menu {
   #back-to-top { display: none !important; }
   #lab-glossary .glossary-card { break-inside: avoid-page; }
 }
+
+#dossier-menu-links a.care-recommendation-link{background:#d8ece5;color:#165c55;font-weight:750;border:1px solid #a5d1c3;border-radius:7px;padding:.5rem .65rem;box-shadow:0 2px 9px #36786b22;white-space:normal}
+#dossier-menu-links a.care-recommendation-link:is(:hover,:focus-visible,[aria-current=page]){background:#b4dfd0;color:#123f39}
+
+/* Marked clinical coordination text uses the existing dossier red accent. */
+main .care-red-emphasis{color:#9c273d!important;font-weight:700}
+#dossier-menu-links a.care-recommendation-link{background:#d8ece5!important;color:#165c55!important;border:1px solid #a5d1c3!important;border-radius:7px!important}
+#dossier-menu-links a.care-recommendation-link:is(:hover,:focus-visible,[aria-current=page]){background:#b4dfd0!important;color:#123f39!important}
+
+/* Compact laboratory references and collapsible imaging findings. */
+#lab-glossary{margin-block:.65rem .9rem;padding:.65rem .9rem;background:#fff;border:1px solid #cde2ee;border-radius:.6rem}
+#lab-glossary>summary{cursor:pointer;font-weight:750;color:#185b9a;padding:.2rem .1rem}
+#lab-glossary[open]>summary{margin-bottom:.6rem}
+#imaging .imaging-finding{margin:0;padding:0;min-width:0}
+#imaging .imaging-finding>summary{cursor:pointer;font-weight:700;color:#185b9a;background:#eaf5fb;border:1px solid #cce2ed;border-radius:.45rem;padding:.35rem .5rem;white-space:normal}
+#imaging .imaging-finding>p{margin:.45rem 0 0;line-height:1.5}
+#imaging .imaging-supplement>summary{font-weight:700;color:#185b9a;cursor:pointer;margin:.65rem 0}
+#other.microbiology-panel tbody td:first-child{background:radial-gradient(ellipse at 10% 50%,#d6eaf7,transparent 75%),#eff8fd;color:#17476f;font-weight:700;backdrop-filter:blur(8px)}
+@media print{#imaging .imaging-finding>summary{background:none;border:0;padding:0}}
+
+/* Soft colour accents for the two selected chronology events. */
+.archive-home .case-timeline .timeline-blur-green > .timeline-card {
+  background: linear-gradient(145deg,#f0fcf6e8,#d9f2e5c7) !important;
+  border-color: #aedbc5 !important;
+  border-inline-start-color: #328663 !important;
+  box-shadow: 0 4px 12px #27684910;
+}
+.archive-home .case-timeline .timeline-blur-red > .timeline-jump {
+  background: linear-gradient(145deg,#fff4f5e8,#f8dfe4c7) !important;
+  border-color: #e9bdc6 !important;
+  border-inline-start-color: #b04354 !important;
+  box-shadow: 0 4px 12px #9b3a4d10;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .archive-home .case-timeline .timeline-blur-green > .timeline-card,
+  .archive-home .case-timeline .timeline-blur-red > .timeline-jump {
+    backdrop-filter: blur(8px) saturate(115%);
+  }
+}
+
+#dossier-menu-links > a.care-recommendation-link{display:block!important;margin:.5rem 0!important;padding:.65rem .7rem!important;line-height:1.35;text-decoration:none!important;overflow-wrap:normal;box-sizing:border-box}

@@ -26,8 +26,8 @@
   if([date,marker,value,unit].includes(-1))return false;
   const rows=all.filter(r=>{const d=iso(r[date]);return d>='2026-03-01'&&d<='2026-09-30'&&(isTurkey(r[source])||isTurkey(r[location]));}).sort((a,b)=>iso(a[date]).localeCompare(iso(b[date])));
   if(!rows.length)return false;
-  const t=el('table'),thead=el('thead'),tr=el('tr'),tbody=el('tbody');header.forEach(x=>tr.append(el('th',x)));thead.append(tr);t.append(thead,tbody);
-  rows.forEach(r=>{const tr=el('tr');header.forEach((_,i)=>tr.append(el('td',i===date?display(iso(r[i])):r[i]??'')));tbody.append(tr);});q('turkey-lab-data').replaceChildren(t);
+  const t=el('table'),thead=el('thead'),tr=el('tr'),tbody=el('tbody');const visible=header.map((h,i)=>({h,i})).filter(({h})=>norm(h)&&norm(h)!=='вид');visible.forEach(({h})=>tr.append(el('th',h)));thead.append(tr);t.append(thead,tbody);
+  rows.forEach(r=>{const tr=el('tr');visible.forEach(({i})=>tr.append(el('td',i===date?display(iso(r[i])):r[i]??'')));tbody.append(tr);});q('turkey-lab-data').replaceChildren(t);
   const target=q('turkey-trends');target.replaceChildren();
   const ns='http://www.w3.org/2000/svg';const svgEl=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
   for(const name of ['Хемоглобин','Тромбоцити','CRP','Креатинин','Урея','eGFR','Калий','Левкоцити']){

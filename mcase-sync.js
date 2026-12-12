@@ -48,7 +48,8 @@ function showSheetSnapshot(section, sheet, title) {
   if (target && sheet?.status === 'OK' && Array.isArray(sheet.grid?.[0])) {
     const [headers, ...records] = sheet.grid;
     if (records.length && records.every(Array.isArray)) {
-      target.innerHTML = table(headers, records);
+      if(section==='imaging' && typeof renderImagingTable==='function') renderImagingTable(headers,records);
+      else target.innerHTML = table(headers, records);
       return { updated: true, message: title + ' · ' + records.length };
     }
   }
