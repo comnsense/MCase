@@ -1843,3 +1843,9 @@ main .care-red-emphasis{color:#9c273d!important;font-weight:700}
 #dossier-menu-links .dossier-open-sheet{background:radial-gradient(ellipse at 22% 20%,#d6eefa,#f2f9fd 85%)!important;border:1px solid #a8ccdf!important;color:#19577e!important;border-radius:.45rem!important;font-weight:700!important;text-decoration:none!important;box-shadow:0 1px 5px #9ecddd30!important}
 #dossier-menu-links .dossier-open-sheet:is(:hover,:focus-visible){background:#dceef9!important}
 #dossier-menu-links>a.menu-print-yellow{box-shadow:0 1px 7px #e8c56545!important}
+
+/* Dedicated laboratory navigation; secondary links are closed on every page load. */
+#dossier-menu-links>.dossier-lab-group{border:1px solid #c7deeb;border-radius:.55rem;background:#f4fafe;padding:.22rem;display:grid;gap:.22rem}
+#dossier-menu-links>.dossier-lab-group>a.lab-menu-glow{border-radius:.4rem!important;margin:0!important}
+#dossier-menu-links>.dossier-lab-group>.dossier-study-details{border:0!important;background:transparent!important;padding:0 .12rem .1rem!important}
+#dossier-menu-links>.dossier-lab-group>.dossier-study-details>summary{padding:.35rem .4rem!important;font-size:.8rem!important;cursor:pointer}
