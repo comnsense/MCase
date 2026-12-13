@@ -1902,3 +1902,89 @@ main .care-red-emphasis{color:#9c273d!important;font-weight:700}
 
 /* Above-reference filter: neutral selection, no red glow. */
 #result-filters .grade-chip.grade-high[aria-pressed="true"]{background:#e5f1f7!important;border-color:#8ebad0!important;color:#173c60!important;box-shadow:none!important}
+
+/* Warning signs, moved to the laboratory investigations page. */
+#warning-signs{margin:1rem 0;padding:1rem;border:1px solid #c9e0ec;border-radius:.65rem;background:#fff}
+#warning-signs>summary{cursor:pointer;font-weight:700;color:#173c60}
+#warning-signs .lab-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem;margin:.8rem 0}
+#warning-signs .lab-strip figure{min-width:0;margin:0;padding:.85rem;background:#f4f9fa;border:1px solid #d5e4e6;border-radius:.65rem}
+#warning-signs .lab-strip figcaption{font-weight:700;margin-bottom:.5rem}
+#warning-signs .lab-strip svg{display:block;width:100%;height:auto}
+#warning-signs .lab-strip svg text{font:14px system-ui,sans-serif;fill:#173b4a}
+#warning-signs .ks-scroll{overflow:auto}
+#warning-signs .ks-scroll table{width:100%}
+#imaging td{white-space:normal;overflow-wrap:anywhere}
+#imaging td:first-child{white-space:nowrap}
+#imaging .imaging-supplement h3{margin:.8rem 0 .4rem}
+
+#dossier-menu-links .dossier-chapter-group>a.menu-consultations{
+ background:radial-gradient(ellipse at 20% 20%,#f5d1d8,#fff1f4 86%)!important;border:1px solid #e4adb9!important;color:#96334c!important;box-shadow:0 1px 7px #efb4c340!important;
+}
+#dossier-menu-links .study-menu-glow{
+ display:block;font-weight:750!important;color:#185782!important;border:1px solid #b9d9ed!important;border-radius:.45rem!important;background:radial-gradient(ellipse at 18% 20%,#d0e8f8,#f0f8fd 90%)!important;box-shadow:0 1px 6px #95c7e64d!important;
+}
+.ngs-tip{position:relative;display:inline-block;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.ngs-tip-text{display:none;position:absolute;z-index:50;left:0;bottom:100%;min-width:220px;max-width:min(330px,70vw);width:max-content;padding:.65rem;background:#fff;border:1px solid #bcd9e9;border-radius:.45rem;box-shadow:0 4px 16px #183b5926;color:#173c60;font-size:.82rem;line-height:1.4;white-space:normal;text-decoration:none}
+.ngs-tip:is(:hover,:focus,:focus-within) .ngs-tip-text{display:block}
+.consult-static p{margin:.3rem 0;line-height:1.45}
+#top a.study-menu-glow{display:inline-block;border:1px solid #bddcec;background:#eaf5fc;color:#164f74!important;font-weight:700;border-radius:.45rem;padding:.45rem .65rem;text-decoration:none}
+/* White/blue clinical document appearance; retain explicit soft warning accents. */
+html body.archive-home{background:#f4f8fb!important}
+.archive-home main #key-events{background:#fff!important;border-color:#d4e4ee!important;box-shadow:none!important}
+.archive-home .case-timeline .timeline-card,.archive-home .case-timeline .timeline-jump{box-shadow:none}
+.archive-home .case-timeline .timeline-priority .timeline-date{background:#ebf4fa;color:#285273;border-color:#d4e5ee}
+.archive-home .case-timeline .timeline-blur-green>.timeline-card{background:radial-gradient(ellipse at 18% 12%,#e1eff9,#fff 90%)!important;border-color:#c1dcea!important;border-inline-start-color:#548eae!important}
+.archive-home #biopsy-immunohistochemistry{background:radial-gradient(ellipse at 15% 10%,#dceefa,#fff 88%)!important;border:1px solid #bdd8e8!important;border-radius:.5rem;padding:.55rem .75rem!important;box-shadow:0 2px 9px #77abc51c}
+.archive-home #biopsy-immunohistochemistry>summary{font-weight:700;color:#174b70;cursor:pointer}
+#dossier-menu-links a[href="index.html#echo-finding-2026-11-28"]{font-weight:650!important;color:#17476b!important;background:#edf5fa!important;border-radius:.35rem}
+.archive-home .hospital-chapter{background:#fff}
+.archive-home .hospital-source{margin:.3rem 0 .5rem;color:#476d85;font-size:.83rem;font-weight:650}
+.archive-home .hospital-timeline{list-style:none!important;padding:0!important;margin:.45rem 0!important;display:grid;gap:.35rem}
+.archive-home .hospital-timeline>li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:.6rem;padding:0!important;margin:0!important;align-items:start}
+.archive-home .hospital-timeline>li>time{padding:.4rem .35rem;background:#ebf3fa;color:#245b80;border-radius:.4rem;font-weight:700;font-size:.8rem;text-align:right}
+.archive-home .hospital-timeline>li>div{border-left:2px solid #b4d5e8;background:#fff;border-radius:.35rem;padding:.36rem .65rem}
+.archive-home .hospital-timeline h3{font-size:.93rem;margin:0 0 .18rem;color:#1c4b70}
+.archive-home .hospital-timeline p{margin:0!important;line-height:1.45}
+.archive-home .hospital-timeline .hospital-anamnesis{background:linear-gradient(135deg,#edf6fb,#fff);border-left:2px solid #89b6ce;margin:.35rem 0 0!important;padding:.4rem;font-size:.83rem}
+.archive-home .hospital-links{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.archive-home .hospital-links a{background:#eaf4fa;border:1px solid #c5dfed;border-radius:.35rem;padding:.3rem .5rem;text-decoration:none;font-size:.8rem;font-weight:650}
+.archive-home .hospital-labs{width:100%;font-size:.85rem}
+.archive-home .hospital-labs :is(th,td){padding:.3rem .45rem}
+@media(max-width:600px){.archive-home .hospital-timeline>li{grid-template-columns:60px minmax(0,1fr);gap:.3rem}.archive-home .hospital-timeline>li>div{padding:.25rem .4rem}}
+@media print{.archive-home .hospital-timeline>li{break-inside:avoid;page-break-inside:avoid}}
+
+/* Compact SVG timeline for the three intervals instead of individual waiting cards. */
+.archive-home #delay-review .delay-chart-figure{margin:.35rem 0 .55rem;padding:0;min-width:0}
+.archive-home #delay-review .delay-chart-scroll{overflow-x:auto;max-width:100%;border:1px solid #cbdfe9;background:#fff;border-radius:.5rem;padding:.4rem;overscroll-behavior-inline:contain}
+.archive-home #delay-review .delay-chart-svg{display:block;width:100%;height:auto;min-width:540px;font-family:Arial,"Liberation Sans",sans-serif}
+.archive-home #delay-review .delay-gridline{stroke:#b4cad7;stroke-width:1;stroke-dasharray:3 3}
+.archive-home #delay-review .delay-axis{font-size:11px;fill:#3d5f76}
+.archive-home #delay-review .delay-name{font-size:14px;fill:#173d5f;font-weight:700}
+.archive-home #delay-review .delay-sub{font-size:11px;fill:#536c7c}
+.archive-home #delay-review .delay-bar-label{font-size:12px;font-weight:700;fill:white}
+.archive-home #delay-review figcaption{margin:.3rem 0 0;color:#516b7d;font-size:.77rem}
+.archive-home #delay-review .delay-chart-notes{border:1px solid #d2e3ed;border-radius:.45rem;background:#fff;padding:.4rem .55rem}
+.archive-home #delay-review .delay-chart-notes summary{font-weight:650;color:#194c71;cursor:pointer}
+.archive-home #delay-review .delay-chart-notes dl{margin:.4rem 0}
+.archive-home #delay-review .delay-chart-notes dt{font-weight:650;color:#194c71;font-size:.86rem}
+.archive-home #delay-review .delay-chart-notes dd{margin:.2rem 0 .45rem;font-size:.83rem}
+@media print{.archive-home #delay-review .delay-chart-scroll{overflow:visible;padding:0;border:none}.archive-home #delay-review .delay-chart-svg{min-width:0;max-width:100%;print-color-adjust:exact}.archive-home #delay-review figure{break-inside:avoid}}
+
+/* Print the selected laboratory indicator, not the entire investigations page. */
+#marker-print-sheet{display:none}
+#marker-preview .preview-toolbar{gap:.45rem}
+@page marker-preview-page{size:A4 portrait;margin:10mm}
+@media print{
+ body.marker-preview-print{padding:0!important;margin:0!important;background:white!important;color:#152d40!important}
+ body.marker-preview-print>*:not(#marker-print-sheet){display:none!important}
+ body.marker-preview-print #marker-print-sheet{page:marker-preview-page;display:block!important;width:100%!important;margin:0!important;padding:0!important}
+ body.marker-preview-print #marker-print-sheet article{width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:white!important;break-inside:auto!important}
+ body.marker-preview-print #marker-print-sheet :is(svg,figure){max-width:100%!important;max-height:88mm;break-inside:avoid}
+ body.marker-preview-print #marker-print-sheet .scroll{overflow:visible!important;max-height:none!important}
+ body.marker-preview-print #marker-print-sheet table{width:100%!important;min-width:0!important;font-size:9pt!important}
+ body.marker-preview-print #marker-print-sheet :is(th,td){white-space:normal!important;overflow-wrap:anywhere;padding:2pt 4pt!important}
+ body.marker-preview-print #marker-print-sheet thead{display:table-header-group!important}
+ body.marker-preview-print #marker-print-sheet tr{break-inside:avoid}
+ body.marker-preview-print #marker-print-sheet details[open]> :not(summary){display:block!important}
+ body.marker-preview-print #marker-print-sheet summary{display:none!important}
+}

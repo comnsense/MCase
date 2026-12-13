@@ -45,11 +45,14 @@ function recordSync(status, summary, labsUpdated = false) {
 
 function showSheetSnapshot(section, sheet, title) {
   const target = document.querySelector('#' + section + ' div');
-  if (target && sheet?.status === 'OK' && Array.isArray(sheet.grid?.[0])) {
+  if ((target || section==='imaging' || section==='other') && sheet?.status === 'OK' && Array.isArray(sheet.grid?.[0])) {
     const [headers, ...records] = sheet.grid;
     if (records.length && records.every(Array.isArray)) {
-      if(section==='imaging' && typeof renderImagingTable==='function') renderImagingTable(headers,records);
-      else target.innerHTML = table(headers, records);
+      if(section==='imaging') {
+        try {localStorage.setItem('mcase-imaging-cache-v1',JSON.stringify({grid:sheet.grid,time:Date.now()}));} catch {}
+        if(target && typeof renderImagingTable==='function') renderImagingTable(headers,records);
+      } else if(target) target.innerHTML = table(headers, records);
+      else if(section==='other') {try{localStorage.setItem('mcase-microbiology-cache-v1',JSON.stringify({grid:sheet.grid,time:Date.now()}))}catch{}}
       return { updated: true, message: title + ' · ' + records.length };
     }
   }

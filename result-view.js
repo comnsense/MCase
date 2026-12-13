@@ -34,6 +34,28 @@ document.getElementById('cards').addEventListener('click', event => {
 });
 
 document.getElementById('close-preview').onclick = window.closeMarkerPreview;
+// Print only the currently opened indicator, including its graph and result records.
+function clearMarkerPrint() {
+  document.getElementById('marker-print-sheet')?.remove();
+  document.body.classList.remove('marker-preview-print');
+}
+document.getElementById('print-marker-preview').addEventListener('click', () => {
+  const current = previewContent.querySelector('article');
+  if (!current) return;
+  clearMarkerPrint();
+  const sheet = document.createElement('section');
+  sheet.id = 'marker-print-sheet';
+  const copy = current.cloneNode(true);
+  copy.querySelectorAll('details').forEach(detail => detail.open = true);
+  copy.querySelectorAll('button').forEach(button => button.remove());
+  // Preserve SVG reference IDs within the cloned graph if present; the original is hidden in print.
+  sheet.append(copy);
+  document.body.append(sheet);
+  document.body.classList.add('marker-preview-print');
+  window.print();
+});
+window.addEventListener('afterprint', clearMarkerPrint);
+
 markerPreview.addEventListener('close', () => {
   if (!markerPreview.open) restoreMarker();
 });

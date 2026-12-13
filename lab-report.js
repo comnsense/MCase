@@ -20,7 +20,7 @@
     error.hidden = !text;
   }
 
-  function populateOptions(list, name, values, selected) {
+  function populateOptions(list, name, values, selected, counts = null) {
     list.replaceChildren(...values.map(value => {
       const label = document.createElement('label');
       label.className = 'report-option';
@@ -30,7 +30,7 @@
       checkbox.value = value;
       checkbox.checked = selected.has(value);
       const text = document.createElement('span');
-      text.textContent = value;
+      text.textContent = counts ? value + " (" + (counts.get(value) || 0) + ")" : value;
       label.append(checkbox, text);
       return label;
     }));
@@ -46,7 +46,7 @@
       place: locationFilter.value,
       markers: new Set(markerFilter.value ? [markerFilter.value] : []),
       sources: new Set(sourceFilter.value ? [sourceFilter.value] : []),
-      grades: new Set(gradeFilters),withNote:labNoteFilter.checked,
+      grades: new Set(gradeFilters),latestGrade:document.getElementById('grade-latest-only').checked,withNote:labNoteFilter.checked,
     };
   }
 
@@ -60,7 +60,8 @@
 
   function openFilters(selection) {
     const rows = db['Резултати'].slice(1);
-    const availableMarkers = [...new Set(rows.map(markerLabel))].sort((a, b) => a.localeCompare(b, 'bg'));
+    const markerCounts=new Map();for(const row of rows){const k=markerLabel(row);markerCounts.set(k,(markerCounts.get(k)||0)+1)}
+    const availableMarkers=[...markerCounts.keys()].sort((a,b)=>markerCounts.get(b)-markerCounts.get(a)||a.localeCompare(b,'bg'));
     const availableSources = [...new Set(rows.map(sourceLabel))].sort((a, b) => a.localeCompare(b, 'bg'));
     const quickMarkers = new Set([...priority, ...selection.markers]);
     populateOptions(markerList, 'marker', availableMarkers.filter(value => quickMarkers.has(value)), selection.markers);
@@ -68,6 +69,7 @@
     populateOptions(sourceList, 'source', availableSources, selection.sources);
     sourceList.closest('details').open = selection.sources.size > 0;
     form.elements.withNote.checked=Boolean(selection.withNote);
+    form.elements.latestGrade.checked=selection.latestGrade!==false;
     document.getElementById('lab-report-secondary').open = Boolean(selection.place);
     copyOptions('period', periodFilter, selection.period);
     form.elements.mode.value=selection.mode||'full';
@@ -75,7 +77,9 @@
     for(const key of Object.keys(metadataIndex)){
       const target=document.getElementById('lab-report-'+key);
       const selected=selection.metadata[key]||new Set();
-      populateOptions(target,key,metadataValues(rows,key),selected);
+      const counts=new Map();
+      for(const row of rows)for(const value of new Set(metadataTokens(row,key)))counts.set(value,(counts.get(value)||0)+1);
+      populateOptions(target,key,metadataValues(rows,key),selected,counts);
     }
     copyOptions('place', locationFilter, selection.place, 'Всички локации');
     for (const input of form.querySelectorAll('.report-date')) {
@@ -88,16 +92,17 @@
   }
 
   function selectRecords(rows, filters) {
-    return rows.filter(row =>
+    const filtered = rows.filter(row =>
       (!filters.markers.size || filters.markers.has(markerLabel(row)))
       && matchesLabPeriod(row[0], filters.period)
       && Object.keys(metadataIndex).every(key=>metadataMatches(row,key,filters.metadata[key]))
       && (!filters.place || filters.place === locationLabel(row))
       && (!filters.sources.size || filters.sources.has(sourceLabel(row)))
-      && matchesGrade(row,filters.grades) && (!filters.withNote || hasLabNote(row))
+      && (!filters.withNote || hasLabNote(row))
       && (!filters.from || row[0] >= filters.from)
       && (!filters.to || row[0] <= filters.to)
-    ).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+    );
+    return (filters.latestGrade?gradeByLatest(filtered,filters.grades):filtered.filter(r=>matchesGrade(r,filters.grades))).sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
   }
 
   function selectSeries(rows) {
@@ -223,7 +228,7 @@
       to: values.get('to'),
       markers: new Set(values.getAll('marker')),
       sources: new Set(values.getAll('source')),
-      grades: new Set(values.getAll('grade')),withNote:values.has('withNote'),
+      grades: new Set(values.getAll('grade')),latestGrade:values.has('latestGrade'),withNote:values.has('withNote'),
     };
     if (filters.from && filters.to && filters.from > filters.to) {
       showError('Началната дата трябва да е преди или на крайната дата.');

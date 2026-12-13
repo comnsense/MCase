@@ -1,0 +1,469 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Консултация нефролог · MCase Compact</title><style>
+    .clinical-timeline {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #242424;
+        background: #fff;
+        max-width: 1100px;
+        margin: 24px auto;
+    }
+
+    .clinical-timeline h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #172338;
+    }
+
+    .timeline {
+        position: relative;
+        border-left: 2px solid #cbd5e1;
+        margin-left: 8px;
+        padding-left: 25px;
+    }
+
+    .timeline-event {
+        position: relative;
+        margin-bottom: 26px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        scroll-margin-top: 25px;
+    }
+
+    .timeline-event::before {
+        content: "";
+        position: absolute;
+        left: -32px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        background: #64748b;
+        border: 2px solid white;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px #64748b;
+    }
+
+    .timeline-event.critical::before {
+        background: #b91c1c;
+        box-shadow: 0 0 0 1px #b91c1c;
+    }
+
+    .timeline-date {
+        font-size: 12px;
+        font-weight: 700;
+        color: #64748b;
+        letter-spacing: .3px;
+    }
+
+    .timeline-event h3 {
+        font-size: 17px;
+        color: #172338;
+        margin: 4px 0 10px;
+    }
+
+    .timeline-event p {
+        margin: 6px 0;
+    }
+
+    .timeline-event ul {
+        margin: 8px 0;
+        padding-left: 20px;
+    }
+
+    .important,
+    .symptom {
+        color: #b91c1c;
+        font-weight: 600;
+    }
+
+    .clinical-note {
+        border-left: 3px solid #b91c1c;
+        padding: 8px 12px;
+        margin: 12px 0;
+        background: #fafafa;
+    }
+
+    .clinical-source {
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .clinical-timeline table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 13px;
+    }
+
+    .clinical-timeline th,
+    .clinical-timeline td {
+        padding: 7px 10px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .clinical-timeline th {
+        background: #f1f5f9;
+        font-weight: 600;
+    }
+
+    .clinical-timeline a {
+        color: #315d85;
+        text-decoration: none;
+    }
+
+    .clinical-timeline a:hover {
+        text-decoration: underline;
+    }
+
+    @media print {
+        .clinical-timeline {
+            font-size: 10pt;
+            max-width: none;
+        }
+
+        .timeline-event {
+            break-inside: avoid;
+        }
+
+        .important,
+        .symptom,
+        .timeline-event::before {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+
+
+    .treatment-delays {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 24px 0;
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .treatment-delays h3 {
+        font-size: 19px;
+        color: #172338;
+        margin-bottom: 16px;
+    }
+
+    .delay-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit, minmax(240px, 1fr)
+        );
+        gap: 12px;
+        align-items: start;
+    }
+
+    .delay-card {
+        border: 1px solid #dce1e7;
+        border-top: 3px solid #b91c1c;
+        border-radius: 6px;
+        padding: 16px;
+        background: #fff;
+    }
+
+    .delay-card h4 {
+        font-size: 15px;
+        margin: 0 0 8px;
+        color: #172338;
+    }
+
+    .delay-days {
+        display: block;
+        font-size: 30px;
+        font-weight: 700;
+        color: #b91c1c;
+        line-height: 1.2;
+    }
+
+    .delay-period {
+        color: #64748b;
+        font-size: 12px;
+        margin: 6px 0 14px;
+    }
+
+    .delay-important {
+        color: #b91c1c;
+        font-weight: 600;
+    }
+
+    .delay-card summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #334155;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 10px;
+    }
+
+    .delay-card p {
+        margin: 8px 0;
+    }
+
+    .delay-note {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 12px;
+    }
+
+    @media print {
+        .delay-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .delay-card {
+            break-inside: avoid;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+
+
+    .clinical-intro {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+        color: #20252b;
+        background: #fff;
+        border-bottom: 1px solid #d5d9de;
+        padding: 0 0 18px;
+        margin-bottom: 24px;
+    }
+
+    .clinical-intro h2 {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0 0 12px;
+        color: #172338;
+    }
+
+    .clinical-intro p {
+        margin: 0 0 10px;
+    }
+
+    .clinical-important {
+        color: #b91c1c;
+        font-weight: 600;
+    }
+
+    .clinical-source {
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 12px;
+    }
+
+    @media print {
+        .clinical-intro {
+            font-size: 10pt;
+            break-inside: avoid;
+        }
+
+        .clinical-important {
+            color: #b91c1c;
+            print-color-adjust: exact;
+        }
+    }
+
+*{box-sizing:border-box}body{margin:0;background:#edf8fc;color:#172338;font:14px/1.55 Arial,Helvetica,sans-serif}main{max-width:940px;margin:auto;padding:18px}main>section{padding:1rem 1.2rem;border:1px solid #cfe2ed;border-radius:8px;background:#fff}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px;background:#fff;border-bottom:1px solid #c8deeb}.controls a,.controls button{font:inherit;color:#17486d;background:#e7f3f9;border:1px solid #bdd9e8;border-radius:5px;padding:8px 12px;cursor:pointer;text-decoration:none}a{color:#315d85}.clinical-timeline h2,.clinical-intro h2{margin-top:0}.timeline-event table{table-layout:auto;max-width:100%;overflow-wrap:anywhere}th,td{overflow-wrap:anywhere}.timeline-event h3,.timeline-date{break-after:avoid}.patient-meta{font-weight:600;color:#315d85;margin:0 0 .65rem}.print-contact{font-size:12px;color:#64748b;margin:12px 0 0;padding-top:10px;border-top:1px solid #d5d9de}
+@media screen and (max-width:600px){main{padding:8px}main>section{padding:.75rem}.timeline{padding-left:16px}.timeline-event::before{left:-23px}.clinical-timeline table{font-size:11px}.clinical-timeline th,.clinical-timeline td{padding:5px}.delay-grid{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:12mm}
+@media print{body{background:white;color:#111;font-size:10pt}main{padding:0;max-width:none}.controls{display:none!important}main>section{border:0;border-radius:0;padding:0;margin:0 0 10pt}.clinical-intro,.clinical-timeline{font-size:10pt;line-height:1.4}.clinical-timeline h2{font-size:15pt;margin:0 0 7pt}.clinical-intro h2{font-size:14pt}.timeline-event{break-inside:auto;margin-bottom:10pt;padding-bottom:6pt}.timeline-event h3{font-size:11pt;margin-bottom:4pt}.timeline-date{font-size:9pt}.clinical-source,.print-contact{font-size:8.5pt}.clinical-timeline table{font-size:9pt;margin:6pt 0}.clinical-timeline th,.clinical-timeline td{padding:3pt 4pt}.clinical-intro{break-inside:auto}.timeline-event p,.timeline-event li{orphans:2;widows:2}.clinical-timeline thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4,summary{break-after:avoid}.delay-grid{display:block}.delay-card{margin-bottom:6pt;padding:7pt;break-inside:avoid}.treatment-delays{margin:8pt 0}.delay-days{font-size:18pt}.delay-card h4{font-size:10pt}a{color:inherit;text-decoration:none}}
+
+@media screen{
+  body{background:#edf8fc;color:#173b59;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:980px;padding:18px}
+  .controls{position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #173b5910}
+  main>section{padding:16px 18px;border:1px solid #c7e0ec;border-radius:9px;background:#fff;margin:0 0 12px}
+  .clinical-intro,.clinical-timeline{font:inherit;color:inherit}
+  .clinical-intro h2,.clinical-timeline h2{color:#173f65;font-size:1.25rem;margin:0 0 .7rem}
+  .clinical-intro p{margin:.5rem 0}
+  .timeline{border-left:2px solid #c4dce9;padding-left:20px;margin-left:6px}
+  .timeline-event{margin:0 0 .65rem;padding:.75rem .85rem;background:#f8fcfe;border:1px solid #d3e5ef;border-radius:.5rem}
+  .timeline-event::before{left:-27px;top:13px;background:#6f9fb8;box-shadow:0 0 0 1px #6f9fb8}
+  .timeline-event h3{font-size:1.02rem;color:#194b70;margin:.25rem 0 .5rem}
+  .timeline-date{font-size:.78rem;letter-spacing:0;color:#325f7f}
+  .timeline-event.critical{border-left:3px solid #b45264}
+  .clinical-source{font-size:.78rem;color:#52718b;margin-top:.65rem;padding-top:.5rem;border-color:#d5e5ee}
+  .clinical-timeline th,.clinical-timeline td{padding:.42rem .55rem;border:1px solid #d7e7ef}
+  .clinical-timeline th{background:#e6f2f8;color:#17466a}
+  .clinical-timeline table{font-size:.86rem}
+  .delay-card{padding:.75rem;border-color:#d6e6ef;border-top-color:#b45264}
+  .delay-card summary{color:#235d85;font-size:.85rem}
+}
+@media screen and (max-width:600px){main{padding:8px}main>section{padding:10px}.timeline{padding-left:13px}.timeline-event{padding:.65rem}.timeline-event::before{left:-20px}.clinical-timeline table{font-size:.76rem}.clinical-timeline th,.clinical-timeline td{padding:.3rem}.controls{position:static}}
+@media print{
+  main{column-count:1;column-gap:normal;column-rule:none}
+  .patient-meta{column-span:all;margin:0 0 5pt}
+  .clinical-intro,.clinical-timeline,.timeline{display:block;break-inside:auto}
+  .clinical-intro,.clinical-timeline{font-size:9pt;line-height:1.32}
+  .clinical-timeline{margin:0;padding:0}
+  .clinical-timeline h2,.clinical-intro h2{font-size:12pt}
+  .timeline{padding-left:12px;margin-left:4px}
+  .timeline-event::before{left:-19px}
+  .timeline-event h3{font-size:10pt}
+  .clinical-timeline table{font-size:8pt;max-width:100%;word-break:normal}
+  .clinical-timeline th,.clinical-timeline td{padding:2.5pt 3pt}
+  .clinical-timeline details> :not(summary){display:none!important}
+  .clinical-timeline details>summary{display:list-item!important}
+  .clinical-source{font-size:8pt}
+}
+
+/* Document typography and single-column landscape print. */
+@media screen{
+ body{font:12.5px/1.45 Arial,Helvetica,sans-serif}
+ main{max-width:960px;padding:12px}
+ main>section{padding:12px 15px}
+ .clinical-timeline,.clinical-intro{font:inherit}
+ .clinical-timeline h2,.clinical-intro h2{font-size:17px}
+ .timeline-event{padding:.5rem .65rem;margin-bottom:.5rem}
+ .timeline-event h3{font-size:14px;margin:.2rem 0 .35rem}
+ .timeline-event h4{font-size:12.5px;margin:.55rem 0 .25rem}
+ .timeline-event p{margin:.32rem 0}
+ .timeline-event ul{margin:.3rem 0}
+ .clinical-timeline table{font-size:11.5px;margin:.45rem 0}
+ .clinical-timeline th,.clinical-timeline td{padding:4px 6px}
+ .clinical-source{font-size:10.5px}
+ .delay-days{font-size:23px}
+}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+ html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important}
+ body{font:8.5pt/1.25 Arial,Helvetica,sans-serif;color:#111;background:#fff}
+ main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;columns:auto!important;column-count:1!important;column-rule:none!important}
+ .patient-meta{margin:0 0 4pt;font-size:9pt}
+ .clinical-intro,.clinical-timeline{font:inherit;margin:0 0 5pt;padding:0;border:0}
+ .clinical-timeline h2{font-size:12pt;margin:0 0 4pt}
+ .timeline{padding-left:12px;margin-left:4px}
+ .timeline-event{break-inside:avoid;page-break-inside:avoid;margin:0 0 6pt;padding:0 0 4pt}
+ .timeline-event.print-long-event{break-inside:auto;page-break-inside:auto}
+ .print-subsection{break-inside:avoid;page-break-inside:avoid}
+ .timeline-event h3{font-size:10pt;line-height:1.2;margin:2pt 0 3pt;break-after:avoid;page-break-after:avoid}
+ .timeline-event h4{font-size:9.2pt;margin:4pt 0 2pt;break-after:avoid;page-break-after:avoid}
+ .timeline-event p,.clinical-intro p{margin:2pt 0}
+ .timeline-event ul,.timeline-event ol{margin:2pt 0;padding-left:13pt}
+ .timeline-event li{margin:0;orphans:2;widows:2}
+ .timeline-date{font-size:8pt;margin:0}
+ .clinical-source{font-size:7.5pt;margin:3pt 0 0;padding-top:2pt;line-height:1.22}
+ .clinical-note{padding:3pt 5pt;margin:3pt 0;break-inside:avoid;page-break-inside:avoid}
+ .clinical-timeline table{width:100%;font-size:8pt;margin:3pt 0;break-inside:avoid;page-break-inside:avoid}
+ .clinical-timeline th,.clinical-timeline td{padding:2pt 3pt}
+ .clinical-timeline tr{break-inside:avoid;page-break-inside:avoid}
+ .treatment-delays{margin:4pt 0;break-inside:avoid;page-break-inside:avoid}
+ .treatment-delays h3{font-size:10pt;margin:0 0 3pt}
+ .delay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5pt}
+ .delay-card{margin:0;padding:4pt;border-top-width:2pt;break-inside:avoid;page-break-inside:avoid}
+ .delay-card h4,.delay-period{margin:0 0 2pt}.delay-days{font-size:16pt}
+ .clinical-intro{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+.neph-document h1{font-size:23px;line-height:1.15;color:#173f65;margin:0 0 .35rem}
+.neph-meta{font-weight:600;color:#315d85;margin:.3rem 0}
+.neph-document .neph-note{font-size:.84rem;color:#536d80;margin:.45rem 0}
+.neph-document .neph-summary{table-layout:fixed;border-collapse:collapse;width:100%;margin:.45rem 0}
+.neph-document .neph-summary th:first-child{width:20%}
+.neph-document .neph-summary td:first-child{font-weight:700;color:#17466a}
+.neph-document .neph-summary :is(th,td){vertical-align:top;line-height:1.4}
+.neph-document .neph-links{display:flex;gap:.45rem;flex-wrap:wrap;margin:.45rem 0}
+.neph-document .neph-links a{border:1px solid #c6e0ed;border-radius:.35rem;background:#eaf4fa;padding:.25rem .45rem;text-decoration:none;font-weight:600}
+.neph-document .neph-questions{columns:2;column-gap:1.7rem;margin:.4rem 0;padding-left:1.2rem}
+.neph-document .neph-questions li{break-inside:avoid;margin:.27rem 0}
+@media screen and (max-width:600px){.neph-document .neph-questions{columns:1}.neph-document .neph-summary th:first-child{width:24%}.neph-document h1{font-size:19px}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+ .neph-document h1{font-size:14pt;color:#173f65;margin:0 0 3pt}
+ .neph-document .neph-summary{break-inside:auto;page-break-inside:auto}
+ .neph-document .neph-summary :is(th,td){font-size:8.5pt;line-height:1.25;padding:3pt 5pt}
+ .neph-document .neph-note{font-size:8pt;margin:3pt 0}
+ .neph-document .neph-questions{columns:2;margin:3pt 0}
+ .neph-document .neph-questions li{margin:2pt 0}
+ .neph-document .neph-links{display:none}
+ .neph-document .neph-lab-block{break-inside:avoid;page-break-inside:avoid}
+ .neph-document .clinical-intro{break-inside:auto}
+}
+</style></head><body><nav class="controls"><a href="index.html">Към досие</a><a href="hronologia-print.html">Пълна хронология</a><button type="button" id="print">Печат / PDF</button></nav>
+<main class="neph-document">
+<section class="clinical-intro" aria-labelledby="neph-title"><p class="patient-meta">Свилен Йосифов Събев · Медицинско досие</p><h1 id="neph-title">Консултация нефролог</h1><p class="neph-meta">Клинична хронология за оценка на бъбречната функция и диализното лечение</p><p class="neph-note">Обобщение по предоставената хронология и наличното досие. Сведенията от пациента/семейството са обозначени отделно. Документът е предназначен за обсъждане със специалист, а не за самостоятелни медицински назначения.</p></section>
+<section id="nephrology-chronology" class="clinical-timeline"><h2>Ключови медицински събития</h2><table class="neph-summary"><thead><tr><th>Период (2026)</th><th>Ключови медицински събития</th></tr></thead><tbody><tr><td>До 05.09</td><td>Химиотерапия с Ifosfamide, Etoposide и Mesna.</td></tr><tr><td>09.2026</td><td>Намаляване на туморната формация от 18 на 13 cm.</td></tr><tr><td>21–28.10</td><td>Начало на лъчелечение. Остра бъбречна увреда (креатинин до 723,5 µmol/L), тежка анемия (Hb до 53 g/L), уринарна инфекция. Начало на хемодиализа, антибиотично лечение и кръвопреливане.</td></tr><tr><td>11–18.11</td><td>Персистиращо възпаление (CRP 183,6 mg/L), анемия (Hb 69 g/L), кървене около катетъра и температура 39°C по сведения от пациента/семейството (пациентска анамнеза).</td></tr><tr><td>21–25.11</td><td>Дихателни кризи, плеврален излив и белодробен застой. Прекъсната и непроведена диализа по сведения от пациента/семейството. Плеврално дрениране.</td></tr><tr><td>22–23.11</td><td>Положителен директен Coombs (IgG +++).</td></tr><tr><td>25.11–01.12</td><td>Повторна реанимация след изписване на 25.11. Двустранни плеврални изливи, белодробен застой. CRRT (26–29.11).</td></tr><tr><td>29.11–01.12</td><td>Повишаване на креатинина след CRRT: 107 → 342 µmol/L. Хипоалбуминемия (26 g/L).</td></tr><tr><td>02–05.12</td><td>Нарушен венозен кръвоток, оток на дясната ръка, минимална остатъчна диуреза по предоставеното обобщение.</td></tr><tr><td>04.12</td><td>Съдова интервенция и поставяне на постоянен диализен катетър. Нова хипертонична и дихателна криза, прогресия на плевралния излив и белодробния застой.</td></tr><tr><td>05.12</td><td>Хемодиализа и изписване.</td></tr></tbody></table></section>
+<section id="nephrology-lab-context" class="clinical-timeline"><h2>Ключови лабораторни данни</h2>
+<div class="neph-lab-block"><h3>22–28.10.2026 · Хоспитализация в Токуда</h3><table>
+                <thead>
+                    <tr>
+                        <th>Показател</th>
+                        <th>При прием / престой</th>
+                        <th>При изписване</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Креатинин</td>
+                        <td class="important">723,5</td>
+                        <td class="important">462,7 µmol/L</td>
+                    </tr>
+                    <tr>
+                        <td>CRP</td>
+                        <td class="important">218,85</td>
+                        <td>45,81 mg/L</td>
+                    </tr>
+                    <tr>
+                        <td>Хемоглобин</td>
+                        <td class="important">53 (минимум)</td>
+                        <td class="important">81 g/L</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="clinical-source">Източник: обобщение от епикризата от 28.10.2026 г. в клиничната хронология.</p></div>
+<div class="neph-lab-block"><h3>29.11–01.12.2026 · След прекратяване на CRRT</h3><table>
+                <thead>
+                    <tr>
+                        <th>Показател</th>
+                        <th>29.11</th>
+                        <th>30.11</th>
+                        <th>01.12</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Креатинин, µmol/L</td>
+                        <td>107</td>
+                        <td>216</td>
+                        <td class="important">342</td>
+                    </tr>
+                    <tr>
+                        <td>Урея, mmol/L</td>
+                        <td>3,6</td>
+                        <td>7,4</td>
+                        <td>13,6</td>
+                    </tr>
+                    <tr>
+                        <td>Hb, g/L</td>
+                        <td>82</td>
+                        <td>80</td>
+                        <td class="important">78</td>
+                    </tr>
+                    <tr>
+                        <td>CRP, mg/L</td>
+                        <td>59,3</td>
+                        <td>97,7</td>
+                        <td class="important">95,8</td>
+                    </tr>
+                    <tr>
+                        <td>Албумин, g/L</td>
+                        <td>31</td>
+                        <td>26</td>
+                        <td class="important">26</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="neph-note">След прекратяване на CRRT се наблюдава повторно повишаване на креатинина и уреята. Самостоятелно тези стойности не определят остатъчната бъбречна функция.</p><p class="clinical-source">Източник: лабораторни данни по клиничната хронология.</p></div>
+<p class="neph-links"><a href="izsledvania.html#clinical-tokuda">Динамика · 21–28.10</a><a href="izsledvania.html#period-icu">Динамика · 21.11–01.12</a><a href="index.html#discharge-labs">След спиране на CRRT</a><a href="hronologia-print.html#crrt">CRRT · пълна хронология</a></p></section>
+<section id="nephrology-assessment" class="clinical-timeline"><h2>14.12.2026 · Предстояща нефрологична оценка</h2><p>Предвидени лабораторни изследвания и нефрологична консултация.</p><h3>Основни въпроси за оценка от специалиста</h3><ul class="neph-questions"><li>Остатъчна бъбречна функция.</li><li>Динамика на собствената диуреза.</li><li>Причини за настъпилото бъбречно увреждане.</li><li>Възможност за бъбречно възстановяване.</li><li>Обемен статус и диализен режим.</li><li>Контрол на артериалното налягане.</li><li>Анемия и персистиращо възпаление.</li></ul><p class="neph-note">Проф. Боряна Делийска · насрочена консултация на 16.12.2026 г. по сведения от пациента/семейството.</p><p class="neph-links"><a href="care-consultations.html#deliyska-consultation">Нефрологична консултация</a><a href="care-dialysis.html">Диализа и документация</a><a href="meds.html">Медикаменти</a></p></section>
+</main><script>document.getElementById("print").addEventListener("click",()=>window.print());</script></body></html>
