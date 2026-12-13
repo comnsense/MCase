@@ -256,3 +256,32 @@
   border:1px solid #cce2ed!important;border-radius:.6rem!important;background:#eaf5fb!important;color:#124775!important;box-shadow:none!important;font:650 .85rem/1.26 system-ui,sans-serif!important;padding:.55rem .85rem!important;cursor:pointer
 }
 #lab-report-builder #open-lab-report:is(:hover,:focus-visible){background:#dcedf9!important;color:#103f6b!important}
+
+#lab-report-filters :is(#lab-report-class-details,#lab-report-category-details,#lab-report-combination-details) .lab-report-choices{max-height:none;overflow:visible}
+#lab-report .report-result-line{display:flex;flex-wrap:wrap;gap:.35rem .55rem;align-items:center;margin:.35rem 0;padding:.35rem .45rem;background:#edf5fa;border-radius:.35rem}
+#lab-report .report-result-line time{font-size:.8rem;color:#486279}
+#lab-report .report-result-line strong{color:#173f65;overflow-wrap:anywhere}
+#lab-report .report-result-card .report-result-line{margin:.45rem 0}
+@media print{#lab-report .report-result-line{margin:1.5mm 0;padding:1mm 2mm;break-inside:avoid;print-color-adjust:exact}}
+
+#lab-report-filters .report-metadata-group{margin:.5rem 0}
+#lab-report-filters .report-metadata-group h3{font-size:.9rem;color:#17466c;margin:0 0 .25rem}
+
+#lab-report-filters #lab-report-more-markers .lab-report-choices{max-height:none;overflow:visible}
+#lab-report-filters .report-option.grade-deviation{--report-option-color:#ab364e}
+#lab-report .report-record-group table{width:100%!important;min-width:0!important;table-layout:auto}
+#lab-report .report-record-group :is(th,td){padding:.35rem .5rem!important;white-space:normal!important}
+#lab-report .report-panel footer{display:none}
+#lab-report .report-records-link[hidden]{display:none!important}
+@media print{
+ #lab-report .report-panel :is(header,footer),#lab-report .report-chart>p{display:none!important}
+ #lab-report.report-has-charts .report-records{display:none!important}
+ #lab-report .report-panel{border:0!important;padding:1.5mm!important}
+ #lab-report .report-chart{margin:2mm 0;padding:1.5mm}
+ #lab-report .report-result-line time{display:none}
+ #lab-report .report-chart svg{height:45mm;max-height:45mm}
+}
+
+#lab-report .report-chart.lab-deviation-card{background:radial-gradient(ellipse at 15% 16%,#f7d8df,#fff5f7 85%)!important;border:1px solid #e3aebb;border-left:3px solid #ac3d55}
+@page lab-report-page{size:A4 landscape;margin:12mm}
+@media print{#lab-report .report-chart.lab-deviation-card{background:#fff5f7!important;print-color-adjust:exact}}

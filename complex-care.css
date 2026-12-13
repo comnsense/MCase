@@ -228,3 +228,12 @@ body.care-page>header p{margin:.35rem 0 0}
 .phase-grid article:nth-child(2){border-top-color:#cb9a45}.phase-grid article:nth-child(3){border-top-color:#42947a}
 .phase-grid h3{font-size:1rem!important}.phase-grid ul{padding-left:1.15rem;margin:.35rem 0}.phase-grid li{margin:.25rem 0;line-height:1.35}
 @media(max-width:780px){.phase-grid{grid-template-columns:1fr}}
+
+.med-toxicity-chart{border:1px solid #c6deeb;border-radius:.55rem;padding:.5rem .7rem;margin:.5rem 0 .65rem;background:#f3f9fc}
+.med-toxicity-chart>summary{cursor:pointer;font-weight:700;color:#1a5278}
+.med-toxicity-chart figure{margin:.5rem 0 0;padding:.4rem .55rem;background:white;border:1px solid #d3e5ef;border-radius:.45rem}
+.med-chart-svg{display:block;width:100%;height:auto;max-height:280px;fill:#3d6179;font-size:12px}
+.med-chart-legend{display:flex;flex-wrap:wrap;gap:.35rem .8rem;font-size:.83rem}
+.med-chart-legend span{display:flex;align-items:center;gap:.35rem}
+.med-chart-legend i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.med-toxicity-chart figcaption{font-size:.78rem;color:#55728b;margin:.3rem 0}

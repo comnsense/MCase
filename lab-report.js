@@ -46,7 +46,7 @@
       place: locationFilter.value,
       markers: new Set(markerFilter.value ? [markerFilter.value] : []),
       sources: new Set(sourceFilter.value ? [sourceFilter.value] : []),
-      grades: new Set(gradeFilters),
+      grades: new Set(gradeFilters),withNote:labNoteFilter.checked,
     };
   }
 
@@ -67,7 +67,7 @@
     populateOptions(extraMarkerList, 'marker', availableMarkers.filter(value => !quickMarkers.has(value)), selection.markers);
     populateOptions(sourceList, 'source', availableSources, selection.sources);
     sourceList.closest('details').open = selection.sources.size > 0;
-    document.getElementById('lab-report-more-markers').open = false;
+    form.elements.withNote.checked=Boolean(selection.withNote);
     document.getElementById('lab-report-secondary').open = Boolean(selection.place);
     copyOptions('period', periodFilter, selection.period);
     form.elements.mode.value=selection.mode||'full';
@@ -76,7 +76,6 @@
       const target=document.getElementById('lab-report-'+key);
       const selected=selection.metadata[key]||new Set();
       populateOptions(target,key,metadataValues(rows,key),selected);
-      target.closest('details').open=selected.size>0;
     }
     copyOptions('place', locationFilter, selection.place, 'Всички локации');
     for (const input of form.querySelectorAll('.report-date')) {
@@ -95,7 +94,7 @@
       && Object.keys(metadataIndex).every(key=>metadataMatches(row,key,filters.metadata[key]))
       && (!filters.place || filters.place === locationLabel(row))
       && (!filters.sources.size || filters.sources.has(sourceLabel(row)))
-      && (!filters.grades.size || filters.grades.has(labReference(row)))
+      && matchesGrade(row,filters.grades) && (!filters.withNote || hasLabNote(row))
       && (!filters.from || row[0] >= filters.from)
       && (!filters.to || row[0] <= filters.to)
     ).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
@@ -103,17 +102,27 @@
 
   function selectSeries(rows) {
     const groups = new Map();
-    for (const row of labTrendSamples(rows)) {
+    for (const row of rows) {
       const key = markerKey(row);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(row);
     }
     return [...groups.values()]
-      .filter(points => new Set(points.map(row => row[0])).size >= 2)
       .sort(byMarker)
       .map(points => points.sort((a, b) => a[0].localeCompare(b[0])));
   }
 
+  function reportCaption(caption, recordsAnchor) {
+    return recordsAnchor ? '<a href="#'+esc(recordsAnchor)+'">'+esc(caption)+'</a>' : esc(caption);
+  }
+  function resultLine(row) {
+    return '<div class="report-result-line '+(hasDeviationGlow(row)?'lab-deviation-line':'')+'"><time>'+esc(date(row[0]))+'</time><strong>'+esc(num(row[3]))+' '+esc(row[4])+'</strong>'+statusMark(row)+'</div>';
+  }
+  function renderResultCard(rows, recordsAnchor) {
+    const first=rows[0], caption=[markerLabel(first),first[4],first[1]==='Урина'?'урина':''].filter(Boolean).join(' · ');
+    return '<figure class="report-chart report-result-card '+(rows.some(hasDeviationGlow)?'lab-deviation-card':'')+'"><figcaption>'+reportCaption(caption,recordsAnchor)+'</figcaption>'
+      +rows.map(resultLine).join('')+'<p>'+ (rows.length===1?'Един запис':'Записи без числова динамика · '+rows.length)+'</p></figure>';
+  }
   function renderChart(rows, recordsAnchor) {
     const [day, type, marker, , unit] = rows[0];
     const endDay = rows.at(-1)[0];
@@ -134,10 +143,10 @@
     }).join('');
     const endLabels = '<text x="58" y="126">'+date(day)+'</text><text x="363" y="126" text-anchor="end">'+date(endDay)+'</text>';
     const valueRange = low === high ? num(low) : num(low)+' – '+num(high);
-    return '<figure class="report-chart"><figcaption><a href="#'+recordsAnchor+'">'+esc(caption)+'</a></figcaption>'
+    return '<figure class="report-chart '+(hasDeviationGlow(rows.at(-1))?'lab-deviation-card':'')+'"><figcaption>'+reportCaption(caption,recordsAnchor)+'</figcaption>'
       +'<svg viewBox="0 0 380 134" role="img" aria-label="'+esc(caption)+'"><g class="report-axis">'+grid+endLabels+'</g>'
       +'<path class="report-data-line" d="'+dailyTrend(rows, x, y)+'"/>'+markers+'</svg>'
-      +'<p>'+rows.length+' измервания · диапазон '+esc(valueRange)+'</p></figure>';
+      +resultLine(rows.at(-1))+'</figure>';
   }
 
   function formatPeriod(from, to) {
@@ -157,7 +166,12 @@
     }
     const groups=[...recordGroups.entries()].sort((a,b)=>filters.group==='marker'?byMarker(a[1],b[1]):a[0].localeCompare(b[0],'bg'));
     const recordAnchors=new Map(groups.map(([key],i)=>[key,'report-record-group-'+(i+1)]));
-    const charts=filters.mode==='full'?series.map(rows=>renderChart(rows,filters.group==='marker'?recordAnchors.get(markerKey(rows[0])):'lab-report-records')):[];
+    const chartsOnly=filters.mode==='charts';
+    const charts=['full','charts'].includes(filters.mode)?series.map(rows=>{
+      const anchor=chartsOnly?null:filters.group==='marker'?recordAnchors.get(markerKey(rows[0])):'lab-report-records';
+      const points=labTrendSamples(rows);
+      return new Set(points.map(row=>row[0])).size>=2?renderChart(points,anchor):renderResultCard(rows,anchor);
+    }):[];
     const pages = [];
     for (let i = 0; i < charts.length; i += chartsPerPanel) {
       const panelNumber = pages.length + 1;
@@ -168,7 +182,7 @@
       const sources = [...filters.sources];
       const sourceLabel = sources.length > 2 ? sources.length + ' избрани източника' : sources.join(' / ');
       const filterLabel = [periodTitle || (!customDates ? 'Всички дати' : ''), customDates, ...Object.values(filters.metadata).map(values=>[...values].join(' / ')), filters.place, sourceLabel, grades].filter(Boolean).join(' · ');
-      pages.push('<section class="report-panel"><header><h2>'+title+'</h2><p>'+esc(filterLabel)+'</p></header>'
+      pages.push('<section class="report-panel">'
         +charts.slice(i, i + chartsPerPanel).join('')
         +'<footer>Страница '+panelNumber+' от '+Math.ceil(charts.length/chartsPerPanel)+'</footer></section>');
     }
@@ -176,26 +190,24 @@
     for (let i = 0; i < pages.length; i += panelsPerSheet) {
       paper.push('<div class="report-sheet">'+pages.slice(i, i + panelsPerSheet).join('')+'</div>');
     }
-    const emptyTrend = filters.mode==='full'&&!charts.length?'<p class="report-empty-trend">Няма числова динамика от поне две дати при тези филтри.</p>':'';
+    const emptyTrend = ['full','charts'].includes(filters.mode)&&!charts.length?'<p class="report-empty-trend">Няма числова динамика от поне две дати при тези филтри.</p>':'';
     const filterSummary=[formatPeriod(filters.from,filters.to),filters.period==='all'?'':form.elements.period.selectedOptions[0]?.textContent,...Object.entries(filters.metadata).map(([key,v])=>v.size?metadataLabels[key]+': '+[...v].join(' / '):''),filters.place,[...filters.sources].join(' / '),[...filters.markers].join(' / '),[...filters.grades].map(g=>refPresentation[g].short).join(' / ')].filter(Boolean).join(' · ');
     const recordTables=groups.map(([key,rows])=>{
       const first=rows[0];
       const label=filters.group==='marker'?[markerLabel(first),first[4],first[1]==='Урина'?'урина':''].filter(Boolean).join(' · '):filters.group==='date'?date(key):key;
-      return '<section class="report-record-group" id="'+recordAnchors.get(key)+'"><h3>'+esc(label)+' · '+rows.length+' записа</h3>'+table(db['Резултати'][0],rows)+'</section>';
+      return '<section class="report-record-group" id="'+recordAnchors.get(key)+'"><h3>'+esc(label)+' · '+rows.length+' записа</h3>'+table(db['Резултати'][0],rows,{showNotes:filters.withNote})+'</section>';
     }).join('');
     let summary='';
     if(filters.mode==='summary'){
       const seriesByMarker=new Map();
       for(const row of records){const key=markerKey(row);if(!seriesByMarker.has(key))seriesByMarker.set(key,[]);seriesByMarker.get(key).push(row);}
-      const rows=[...seriesByMarker.values()].sort(byMarker).map(points=>{
-        const first=points[0],last=points.at(-1),nums=points.filter(p=>Number.isFinite(p[3])).map(p=>p[3]);
-        const counts=['normal','high','low','unknown'].map(g=>points.filter(p=>labReference(p)===g).length);
-        return [markerLabel(first)+(first[1]==='Урина'?' · урина':''),first[4],points.length,date(first[0]),date(last[0]),nums.length?num(Math.min(...nums)):'—',nums.length?num(Math.max(...nums)):'—',num(last[3]),...counts];
-      });
-      summary='<section class="report-record-group"><h2>Обобщение по показатели</h2>'+table(['Показател','Единица','Записи','Първа дата','Последна дата','MIN измерен','MAX измерен','Последен резултат','В норма','Над нормата','Под нормата','Без граница'],rows)+'</section>';
+      const rows=[...seriesByMarker.values()].sort(byMarker).map(points=>points.at(-1));
+      summary='<section class="report-record-group"><h2>Последен резултат по показатели</h2>'+table(db['Резултати'][0],rows,{showNotes:filters.withNote})+'</section>';
     }
     const recordsSection='<section id="lab-report-records" class="report-records"><h2>Записи по избраните филтри · '+records.length+'</h2><p>'+esc(filterSummary)+'</p>'+summary+recordTables+'</section>';
-    sheets.innerHTML=paper.join('')+emptyTrend+recordsSection;
+    sheets.innerHTML=paper.join('')+emptyTrend+(chartsOnly?'':recordsSection);
+    report.classList.toggle('report-has-charts',charts.length>0);
+    report.querySelector('.report-records-link').hidden=chartsOnly;
   }
 
   form.addEventListener('submit', event => {
@@ -211,7 +223,7 @@
       to: values.get('to'),
       markers: new Set(values.getAll('marker')),
       sources: new Set(values.getAll('source')),
-      grades: new Set(values.getAll('grade')),
+      grades: new Set(values.getAll('grade')),withNote:values.has('withNote'),
     };
     if (filters.from && filters.to && filters.from > filters.to) {
       showError('Началната дата трябва да е преди или на крайната дата.');
