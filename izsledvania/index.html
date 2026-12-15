@@ -3,440 +3,353 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCase | Изследвания</title>
+<title>MCase | Лабораторни резултати</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f9fd;color:#092e55;font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-[hidden]{display:none!important}
-a{color:#006e99;text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:50;background:#f9fcffed;backdrop-filter:blur(20px);border-bottom:1px solid #d6e7f2;box-shadow:0 4px 18px #0087ad12}
-header>div{width:min(1560px,97.8%);margin:auto;display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 0}
-.brand{display:flex;align-items:center;gap:9px;color:#0b2850;font-size:24px;font-weight:700;letter-spacing:-1px}
-.brand svg{width:32px}
-header nav{flex:1;display:flex;align-items:center;gap:14px;justify-content:center}
-header nav a{color:#374857;font-size:16px;padding:10px 14px;border-radius:9px}
-header nav a:hover{background:#ebf6fb;color:#007aa7;text-decoration:none}
-.gs{background:#425182;color:white;padding:10px 16px;border-radius:8px;font-size:14px}
-.gs:hover{background:#30416e;text-decoration:none}
-main{width:min(1560px,97.8%);margin:24px auto}
-h1{font-size:32px;letter-spacing:-.8px;margin:0 0 8px}
-h2{font-size:20px;margin:0 0 12px;color:#123e5d}
-.sub{color:#5d6e7c;font-size:14px;margin:0 0 20px}
-.bar{background:white;border:1px solid #d6e5f1;border-radius:16px;box-shadow:0 4px 16px #0e548009;padding:15px;margin:0 0 14px}
-.toolbar{display:grid;grid-template-columns:minmax(200px,2fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end}
-label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#365571;min-width:0}
-input,select,button{font:15px "Segoe UI",sans-serif;height:42px;border:1px solid #ccdfec;border-radius:9px;padding:0 10px;background:#f7fbfe;color:#112e4b;width:100%;min-width:0}
-button{cursor:pointer;background:#f3f9fc;color:#155a7a;font-weight:600}
-button:hover{background:#00799f;color:white;border-color:#00799f}
-button:disabled{opacity:.5;cursor:wait}
-input[type=search]{background:white;border-color:#85bfdf}
-#state{font-size:13px;color:#456178;margin:10px 0 0;min-height:20px}
-#state.error{color:#ac2840;font-weight:600}
-#count{font-size:14px;color:#446887;margin:0 0 10px}
-#records{background:white;border:1px solid #d5e8f5;border-radius:16px;box-shadow:0 6px 20px #267eb009;overflow:auto;max-height:70vh}
-#records table{width:100%;min-width:1200px;border-collapse:separate;border-spacing:0;margin:0}
-#records th,#records td{padding:8px 10px;text-align:left;border-bottom:1px solid #deedf7;font-size:14px;white-space:nowrap}
-#records th{position:sticky;top:0;background:#e8f4fa;color:#17496c;font-weight:600;font-size:13px;z-index:1}
-#records td{font-weight:400}
-#records td.marker{font-weight:650;color:#123e5d}
-#records tr:hover{background:#f1faff}
-.g1{color:#00634c;font-weight:600}
-.g2{color:#cf1832;font-weight:600}
-.g3{color:#1356a4;font-weight:600}
-.g0{color:#486074}
-#scanGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-#scanGrid article{display:flex;flex-direction:column;background:white;border:1px solid #bddff6;border-radius:14px;box-shadow:0 5px 16px rgba(30,105,152,.085);padding:16px;min-width:0}
-#scanGrid .date{font-size:13px;color:#466689;font-weight:600;margin:0 0 8px}
-#scanGrid h3{font-size:17px;margin:0 0 8px;color:#123e5d;font-weight:650}
-#scanGrid p{font-size:14px;color:#253f56;margin:0 0 12px;line-height:1.55}
-#scanGrid small{font-size:12px;color:#62778a;margin-top:auto;padding-top:10px;border-top:1px solid #e0edf5}
-.tabs{display:flex;gap:4px;background:white;border:1px solid #cfe0eb;border-radius:10px;padding:4px;margin:0 0 14px;width:fit-content}
-.tabs button{border:0;background:transparent;color:#365977;font-weight:600;padding:8px 16px;height:auto}
-.tabs button[aria-pressed=true]{background:#e2f2fa;color:#085a86}
-footer{text-align:center;color:#5d6e7c;font-size:13px;padding:24px 0 40px}
-@media(max-width:1040px){#scanGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){
-  .toolbar{grid-template-columns:1fr 1fr}
-  .toolbar label:first-child{grid-column:1/-1}
-  #scanGrid{grid-template-columns:1fr}
-  h1{font-size:26px}
-  header>div{flex-wrap:wrap}
-  header nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}
-  #records th,#records td{font-size:13px;padding:6px 8px}
+:root {
+  --bg:            #f2f6f8;
+  --surface:       #ffffff;
+  --surface-soft:  #f7fafb;
+  --line:          #e1eaee;
+  --line-2:        #cbd9df;
+
+  --ink:           #142b38;
+  --ink-2:         #4b6470;
+  --ink-3:         #7e96a1;
+
+  --accent:        #0093c4;
+  --accent-dark:   #007aa3;
+  --accent-soft:   #e8f5fa;
+
+  --ok:            #1f7a5a;   /* нормален */
+  --warn:          #b45309;   /* завишен */
+  --low:           #b42318;   /* понижен */
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 400 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 2rem 1rem 4rem;
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; }
+
+h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+
+/* ============================================================
+   ТАБЛИЦА
+   ============================================================ */
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 3px 10px rgba(24,54,68,.04);
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .9rem;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: .8rem 1rem;
+  text-align: left;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #315263;
+  background: #eaf4f8;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: .85rem 1rem;
+  color: var(--ink);
+  border-bottom: 1px solid #edf4f6;
+  background: #fff;
+  vertical-align: middle;
+}
+tbody tr:hover td { background: #f8fbfc; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* Числа / резултат */
+td.result { font-weight: 600; white-space: nowrap; }
+td.unit   { color: var(--ink-2); white-space: nowrap; }
+td.mat,
+td.kind  { color: var(--ink-2); white-space: nowrap; }
+
+/* ============================================================
+   ОЦЕНКА (само тук лек цвят, дискретно)
+   ============================================================ */
+.grade {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .55rem;
+  font-size: .78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.grade::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.grade.normal  { color: var(--ok);   background: #eef8f3; border-color: #cfe9dd; }
+.grade.high    { color: var(--warn); background: #fdf4e7; border-color: #f0d9b5; }
+.grade.low     { color: var(--low);  background: #fdeceb; border-color: #f3c9c5; }
+.grade.unknown { color: var(--ink-3); background: #f4f7f8; border-color: var(--line); }
+
+/* ============================================================
+   БЕЛЕЖКА — ИКОНКА С POP-UP ПРИ HOVER
+   ============================================================ */
+td.note { width: 44px; text-align: center; position: relative; }
+
+.note-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font: 700 .8rem/1 inherit;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid #cfe6ef;
+  border-radius: 50%;
+  cursor: help;
+  transition: background .15s ease, transform .1s ease;
+}
+.note-btn:hover,
+.note-btn:focus-visible {
+  background: #d8eef7;
+  outline: none;
+  transform: scale(1.06);
+}
+
+/* Pop-up */
+.note-pop {
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 100%;
+  margin-right: .5rem;
+  transform: translateY(-50%) translateX(6px);
+  min-width: 220px;
+  max-width: 320px;
+  padding: .7rem .85rem;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: #eaf6fb;
+  background: #1c3440;
+  border-radius: var(--r-sm);
+  box-shadow: 0 10px 24px rgba(15,30,40,.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+  z-index: 10;
+  text-align: left;
+  white-space: normal;
+}
+.note-pop::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: #1c3440;
+}
+
+/* Показване при hover / focus */
+.note-btn:hover + .note-pop,
+.note-btn:focus-visible + .note-pop,
+td.note:hover .note-pop {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  pointer-events: auto;
+}
+
+/* Ако няма бележка — празно място */
+td.note:empty::after { content: "—"; color: var(--ink-3); }
+
+/* ============================================================
+   МОБИЛНО
+   ============================================================ */
+@media (max-width: 780px) {
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+
+  tbody tr {
+    margin: .75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(24,54,68,.04);
+  }
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .6rem .85rem;
+    border-bottom: 1px solid #eef4f7;
+    text-align: right;
+  }
+  tbody td::before {
+    content: attr(data-label);
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--ink-3);
+    text-align: left;
+  }
+  tbody td:last-child { border-bottom: none; }
+  tbody td.note { justify-content: flex-end; }
+
+  /* Pop-up на мобилно — под иконката */
+  .note-pop {
+    right: 0;
+    top: calc(100% + 6px);
+    transform: translateY(-4px);
+    min-width: 200px;
+  }
+  .note-pop::after {
+    top: -12px;
+    left: auto;
+    right: 8px;
+    transform: none;
+    border: 6px solid transparent;
+    border-bottom-color: #1c3440;
+    border-left-color: transparent;
+  }
 }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header>
-  <div>
-    <a class="brand" href="https://comnsense.github.io/MCase/">
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="29" cy="28" r="24"></circle>
-        <path d="M2 28h14l6-9 7 19 6-15 4 5h12"></path>
-      </svg>
-      MCase
-    </a>
-    <nav>
-      <a href="#labs" id="navLabs">Лабораторни</a>
-      <a href="#imaging" id="navImaging">Образни</a>
-      <a href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid=1147732343#gid=1147732343" target="_blank" rel="noopener" class="gs">Google Sheets ↗</a>
-    </nav>
+  <h1>Лабораторни резултати</h1>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Материал</th>
+          <th>Вид</th>
+          <th>Показател</th>
+          <th>Резултат</th>
+          <th>Единица</th>
+          <th>Оценка</th>
+          <th aria-label="Бележка"></th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- Пример 1: с бележка -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">Биохимия</td>
+          <td data-label="Показател">Общ белтък</td>
+          <td data-label="Резултат" class="result">57,9</td>
+          <td data-label="Единица" class="unit">g/L</td>
+          <td data-label="Оценка"><span class="grade low">понижен</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Примерна бележка: стойността е отчетена в лаборатория в Турция. Препоръчва се сверка с оригиналния протокол.
+            </span>
+          </td>
+        </tr>
+
+        <!-- Пример 2: нормален -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">ПКК</td>
+          <td data-label="Показател">Хемоглобин</td>
+          <td data-label="Резултат" class="result">80</td>
+          <td data-label="Единица" class="unit">g/L</td>
+          <td data-label="Оценка"><span class="grade low">понижен</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Пробата е взета сутринта. Пациентът е на хемодиализа.
+            </span>
+          </td>
+        </tr>
+
+        <!-- Пример 3: без бележка -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">ПКК</td>
+          <td data-label="Показател">Хематокрит</td>
+          <td data-label="Резултат" class="result">0,24</td>
+          <td data-label="Единица" class="unit">L/L</td>
+          <td data-label="Оценка"><span class="grade low">понижен</span></td>
+          <td data-label="Бележка" class="note"></td>
+        </tr>
+
+        <!-- Пример 4: завишен -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">Диференциална</td>
+          <td data-label="Показател">Еозинофили %</td>
+          <td data-label="Резултат" class="result">7,4</td>
+          <td data-label="Единица" class="unit">%</td>
+          <td data-label="Оценка"><span class="grade high">завишен</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Може да е свързано с алергична реакция или паразитоза. Клинична преценка.
+            </span>
+          </td>
+        </tr>
+
+        <!-- Пример 5: нормален -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">ПКК</td>
+          <td data-label="Показател">MCH</td>
+          <td data-label="Резултат" class="result">28,6</td>
+          <td data-label="Единица" class="unit">pg</td>
+          <td data-label="Оценка"><span class="grade normal">нормален</span></td>
+          <td data-label="Бележка" class="note"></td>
+        </tr>
+
+        <!-- Пример 6: без оценка -->
+        <tr>
+          <td data-label="Материал" class="mat">Урина</td>
+          <td data-label="Вид" class="kind">Тест лента</td>
+          <td data-label="Показател">Протеин</td>
+          <td data-label="Резултат" class="result">Следи</td>
+          <td data-label="Единица" class="unit">—</td>
+          <td data-label="Оценка"><span class="grade unknown">без оценка</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Полуколичествен резултат. При необходимост се прави 24-часова урина.
+            </span>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
   </div>
-</header>
 
-<main>
-  <h1>Изследвания</h1>
-  <p class="sub">Лабораторни резултати и образни находки от медицинското досие.</p>
-
-  <div class="tabs" role="tablist">
-    <button id="tabLabs" role="tab" aria-pressed="true">Лабораторни</button>
-    <button id="tabImaging" role="tab" aria-pressed="false">Образни</button>
-  </div>
-
-  <section id="labsView">
-    <div class="bar">
-      <div class="toolbar">
-        <label>Търсене
-          <input id="q" type="search" placeholder="Показател, бележка, източник…">
-        </label>
-        <label>Категория
-          <select id="fCat"><option value="">Всички</option></select>
-        </label>
-        <label>Оценка
-          <select id="fGrade">
-            <option value="">Всички</option>
-            <option value="нормален">Нормален</option>
-            <option value="завишен">Завишен</option>
-            <option value="понижен">Понижен</option>
-            <option value="отклонение">Отклонение</option>
-          </select>
-        </label>
-        <label>Период
-          <select id="fPeriod">
-            <option value="">Всички</option>
-            <option value="30">Последните 30 дни</option>
-            <option value="90">Последните 90 дни</option>
-            <option value="365">Последната година</option>
-          </select>
-        </label>
-      </div>
-      <p id="state">Зареждане на данните…</p>
-    </div>
-
-    <p id="count"></p>
-
-    <div id="records">
-      <table>
-        <thead>
-          <tr>
-            <th>Материал</th>
-            <th>Вид</th>
-            <th>Категория</th>
-            <th>Справки</th>
-            <th>Дата</th>
-            <th>Показател</th>
-            <th>Резултат</th>
-            <th>Единица</th>
-            <th>Оценка</th>
-            <th>Min</th>
-            <th>Max</th>
-            <th>Източник</th>
-            <th>Бележка</th>
-            <th>Локация</th>
-            <th>№</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="imagingView" hidden>
-    <p id="scanCount"></p>
-    <div id="scanGrid"></div>
-  </section>
-
-  <footer>
-    <p>Данните се четат директно от Google Sheets (публичен CSV). Запис — през Google Sheets.</p>
-  </footer>
-</main>
-
-<script>
-// ============================================================
-// MCase — директно четене от Google Sheets CSV
-// ============================================================
-const SHEET_ID = '1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI';
-const GID_LABS = '1147732343';
-const GID_IMAGING = '1488035205';
-
-const csvUrl = (gid) =>
-  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
-
-const MCASE = {
-  labs: [],
-  imaging: [],
-  ready: false
-};
-
-// ---------- CSV parser (RFC 4180) ----------
-function parseCSV(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (inQuotes) {
-      if (c === '"') {
-        if (text[i + 1] === '"') { field += '"'; i++; }
-        else inQuotes = false;
-      } else field += c;
-    } else {
-      if (c === '"') inQuotes = true;
-      else if (c === ',') { row.push(field); field = ''; }
-      else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
-      else if (c === '\r') { /* skip */ }
-      else field += c;
-    }
-  }
-  if (field.length || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
-
-// ---------- Fetch + parse ----------
-async function loadLabs() {
-  setState('Зареждане на лабораторните данни…');
-  try {
-    const res = await fetch(csvUrl(GID_LABS), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const text = await res.text();
-    const rows = parseCSV(text);
-    if (rows.length < 2) throw new Error('Празни данни.');
-
-    // Намери реда със заглавия (съдържа Дата, Показател, Резултат)
-    let headerIdx = -1;
-    for (let i = 0; i < Math.min(15, rows.length); i++) {
-      const lower = rows[i].map(x => (x || '').trim().toLowerCase());
-      if (['дата', 'показател', 'резултат'].every(k => lower.includes(k))) {
-        headerIdx = i;
-        break;
-      }
-    }
-    if (headerIdx < 0) throw new Error('Не са открити заглавия Дата, Показател, Резултат.');
-
-    const head = rows[headerIdx].map(x => (x || '').trim().toLowerCase());
-    const data = rows.slice(headerIdx + 1).filter(r => r.some(c => c && c.trim()));
-
-    MCASE.labs = data.map(r => ({
-      material: r[0] || '',
-      kind: r[1] || '',
-      category: r[2] || '',
-      refs: r[3] || '',
-      date: r[4] || '',
-      marker: r[5] || '',
-      result: r[8] || '',
-      unit: r[9] || '',
-      grade: (r[10] || '').toLowerCase(),
-      min: r[11] || '',
-      max: r[12] || '',
-      source: r[13] || '',
-      note: r[14] || '',
-      place: r[15] || '',
-      num: r[16] || ''
-    }));
-
-    MCASE.ready = true;
-    populateFilters();
-    renderLabs();
-    setState(`Заредени ${MCASE.labs.length} лабораторни реда.`);
-  } catch (err) {
-    console.error(err);
-    setState('Грешка при зареждане: ' + err.message, true);
-  }
-}
-
-async function loadImaging() {
-  try {
-    const res = await fetch(csvUrl(GID_IMAGING), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const text = await res.text();
-    const rows = parseCSV(text).filter(r => r.some(c => c && c.trim()));
-    MCASE.imaging = rows;
-    renderImaging();
-  } catch (err) {
-    console.error(err);
-    const grid = document.getElementById('scanGrid');
-    if (grid) grid.innerHTML = `<p style="color:#ac2840;padding:24px">Грешка: ${esc(err.message)}</p>`;
-  }
-}
-
-// ---------- Помощни ----------
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[c]);
-}
-
-function parseDateBG(str) {
-  const m = String(str || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-  if (!m) return null;
-  return new Date(+m[3], +m[2] - 1, +m[1]);
-}
-
-function gradeClass(g) {
-  if (g === 'нормален') return 'g1';
-  if (g === 'завишен') return 'g2';
-  if (g === 'понижен') return 'g3';
-  if (g === 'отклонение') return 'g3';
-  return 'g0';
-}
-
-function setState(msg, isError = false) {
-  const el = document.getElementById('state');
-  if (!el) return;
-  el.textContent = msg;
-  el.className = isError ? 'error' : '';
-}
-
-// ---------- Филтри ----------
-function populateFilters() {
-  const catSel = document.getElementById('fCat');
-  if (!catSel) return;
-  const cats = new Set();
-  MCASE.labs.forEach(l => {
-    (l.category || '').split(';').map(s => s.trim()).filter(Boolean).forEach(c => cats.add(c));
-  });
-  const sorted = [...cats].sort((a, b) => a.localeCompare(b, 'bg'));
-  catSel.innerHTML = '<option value="">Всички</option>' +
-    sorted.map(c => `<option>${esc(c)}</option>`).join('');
-}
-
-function applyFilters() {
-  const q = (document.getElementById('q')?.value || '').trim().toLowerCase();
-  const cat = document.getElementById('fCat')?.value || '';
-  const grade = document.getElementById('fGrade')?.value || '';
-  const period = document.getElementById('fPeriod')?.value || '';
-
-  let cutoff = null;
-  if (period) {
-    cutoff = new Date();
-    cutoff.setDate(cutoff.getDate() - Number(period));
-  }
-
-  return MCASE.labs.filter(l => {
-    if (cat && !(l.category || '').split(';').map(s => s.trim()).includes(cat)) return false;
-    if (grade && l.grade !== grade) return false;
-    if (cutoff) {
-      const d = parseDateBG(l.date);
-      if (!d || d < cutoff) return false;
-    }
-    if (q) {
-      const hay = [l.marker, l.note, l.source, l.place, l.category, l.refs, l.result, l.unit]
-        .join(' ').toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-}
-
-// ---------- Рендиране ----------
-function renderLabs() {
-  const tbody = document.getElementById('tbody');
-  if (!tbody) return;
-  const rows = applyFilters();
-
-  rows.sort((a, b) => {
-    const da = parseDateBG(a.date);
-    const db = parseDateBG(b.date);
-    if (!da && !db) return 0;
-    if (!da) return 1;
-    if (!db) return -1;
-    return db - da;
-  });
-
-  if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="15" style="text-align:center;color:#5d6e7c;padding:24px">Няма записи по зададените филтри.</td></tr>';
-    const cnt = document.getElementById('count');
-    if (cnt) cnt.textContent = '0 записа';
-    return;
-  }
-
-  tbody.innerHTML = rows.map(l => `
-    <tr>
-      <td>${esc(l.material)}</td>
-      <td>${esc(l.kind)}</td>
-      <td>${esc(l.category)}</td>
-      <td>${esc(l.refs)}</td>
-      <td>${esc(l.date)}</td>
-      <td class="marker">${esc(l.marker)}</td>
-      <td>${esc(l.result)}</td>
-      <td>${esc(l.unit)}</td>
-      <td class="${gradeClass(l.grade)}">${esc(l.grade)}</td>
-      <td>${esc(l.min)}</td>
-      <td>${esc(l.max)}</td>
-      <td>${esc(l.source)}</td>
-      <td>${esc(l.note)}</td>
-      <td>${esc(l.place)}</td>
-      <td>${esc(l.num)}</td>
-    </tr>
-  `).join('');
-
-  const cnt = document.getElementById('count');
-  if (cnt) cnt.textContent = `${rows.length} от ${MCASE.labs.length} записа`;
-}
-
-function renderImaging() {
-  const grid = document.getElementById('scanGrid');
-  if (!grid) return;
-  const rows = MCASE.imaging.slice(1); // махни заглавния ред
-
-  if (!rows.length) {
-    grid.innerHTML = '<p style="color:#5d6e7c;padding:24px">Няма образни находки.</p>';
-    const sc = document.getElementById('scanCount');
-    if (sc) sc.textContent = '0 находки';
-    return;
-  }
-
-  grid.innerHTML = rows.map(r => `
-    <article>
-      <div class="date">${esc(r[0])}</div>
-      <h3>${esc(r[1])}</h3>
-      <p>${esc(r[2])}</p>
-      <small>${esc(r[3])}</small>
-    </article>
-  `).join('');
-
-  const sc = document.getElementById('scanCount');
-  if (sc) sc.textContent = `${rows.length} находки`;
-}
-
-// ---------- Tabs ----------
-function switchTab(name) {
-  const isLabs = name === 'labs';
-  document.getElementById('tabLabs')?.setAttribute('aria-pressed', String(isLabs));
-  document.getElementById('tabImaging')?.setAttribute('aria-pressed', String(!isLabs));
-  document.getElementById('labsView').hidden = !isLabs;
-  document.getElementById('imagingView').hidden = isLabs;
-}
-
-// ---------- Старт ----------
-document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('tabLabs')?.addEventListener('click', () => switchTab('labs'));
-  document.getElementById('tabImaging')?.addEventListener('click', () => switchTab('imaging'));
-  ['q', 'fCat', 'fGrade', 'fPeriod'].forEach(id => {
-    document.getElementById(id)?.addEventListener('input', renderLabs);
-  });
-  loadLabs();
-  loadImaging();
-});
-
-// Ръчно обновяване
-window.refreshMCase = function () {
-  loadLabs();
-  loadImaging();
-};
-</script>
+</div>
 </body>
 </html>
