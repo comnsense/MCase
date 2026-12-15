@@ -21,6 +21,7 @@ header nav a:hover{background:#ebf6fb;color:#007aa7;text-decoration:none}
 .gs:hover{background:#30416e;text-decoration:none}
 main{width:min(1560px,97.8%);margin:24px auto}
 h1{font-size:32px;letter-spacing:-.8px;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 12px;color:#123e5d}
 .sub{color:#5d6e7c;font-size:14px;margin:0 0 20px}
 .bar{background:white;border:1px solid #d6e5f1;border-radius:16px;box-shadow:0 4px 16px #0e548009;padding:15px;margin:0 0 14px}
 .toolbar{display:grid;grid-template-columns:minmax(200px,2fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end}
@@ -28,6 +29,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#365571;min-widt
 input,select,button{font:15px "Segoe UI",sans-serif;height:42px;border:1px solid #ccdfec;border-radius:9px;padding:0 10px;background:#f7fbfe;color:#112e4b;width:100%;min-width:0}
 button{cursor:pointer;background:#f3f9fc;color:#155a7a;font-weight:600}
 button:hover{background:#00799f;color:white;border-color:#00799f}
+button:disabled{opacity:.5;cursor:wait}
 input[type=search]{background:white;border-color:#85bfdf}
 #state{font-size:13px;color:#456178;margin:10px 0 0;min-height:20px}
 #state.error{color:#ac2840;font-weight:600}
@@ -36,6 +38,7 @@ input[type=search]{background:white;border-color:#85bfdf}
 #records table{width:100%;min-width:1200px;border-collapse:separate;border-spacing:0;margin:0}
 #records th,#records td{padding:8px 10px;text-align:left;border-bottom:1px solid #deedf7;font-size:14px;white-space:nowrap}
 #records th{position:sticky;top:0;background:#e8f4fa;color:#17496c;font-weight:600;font-size:13px;z-index:1}
+#records td{font-weight:400}
 #records td.marker{font-weight:650;color:#123e5d}
 #records tr:hover{background:#f1faff}
 .g1{color:#00634c;font-weight:600}
@@ -68,7 +71,7 @@ footer{text-align:center;color:#5d6e7c;font-size:13px;padding:24px 0 40px}
 
 <header>
   <div>
-    <a class="brand" href="#home">
+    <a class="brand" href="https://comnsense.github.io/MCase/">
       <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="29" cy="28" r="24"></circle>
         <path d="M2 28h14l6-9 7 19 6-15 4 5h12"></path>
@@ -78,12 +81,8 @@ footer{text-align:center;color:#5d6e7c;font-size:13px;padding:24px 0 40px}
     <nav>
       <a href="#labs" id="navLabs">Лабораторни</a>
       <a href="#imaging" id="navImaging">Образни</a>
-      <a href="https://comnsense.github.io/MCase/" target="_blank" rel="noopener">Начало ↗</a>
+      <a href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid=1147732343#gid=1147732343" target="_blank" rel="noopener" class="gs">Google Sheets ↗</a>
     </nav>
-    <a class="gs" target="_blank" rel="noopener noreferrer"
-       href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid=1147732343#gid=1147732343">
-      Google Sheets ↗
-    </a>
   </div>
 </header>
 
@@ -160,24 +159,33 @@ footer{text-align:center;color:#5d6e7c;font-size:13px;padding:24px 0 40px}
   </section>
 
   <footer>
-    <p>Данните се четат директно от Google Sheets (публичен CSV).</p>
+    <p>Данните се четат директно от Google Sheets (публичен CSV). Запис — през Google Sheets.</p>
   </footer>
 </main>
 
 <script>
 // ============================================================
-// MCase — директно четене от Google Sheets чрез публичен CSV
+// MCase — директно четене от Google Sheets CSV
 // ============================================================
-const BOOK_ID = '1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI';
-const LABS_GID = '1147732343';
-const IMAGING_GID = '1488035205';
+const SHEET_ID = '1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI';
+const GID_LABS = '1147732343';
+const GID_IMAGING = '1488035205';
 
-const MCASE = { labs: [], imaging: [] };
+const csvUrl = (gid) =>
+  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
 
-// ---------- 1. CSV парсер (поддържа кавички и нови редове) ----------
+const MCASE = {
+  labs: [],
+  imaging: [],
+  ready: false
+};
+
+// ---------- CSV parser (RFC 4180) ----------
 function parseCSV(text) {
   const rows = [];
-  let row = [], field = '', inQuotes = false;
+  let row = [];
+  let field = '';
+  let inQuotes = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (inQuotes) {
@@ -193,29 +201,90 @@ function parseCSV(text) {
       else field += c;
     }
   }
-  if (field || row.length) { row.push(field); rows.push(row); }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
   return rows;
 }
 
-// ---------- 2. Зареждане на CSV от Google Sheets ----------
-async function fetchSheet(gid) {
-  const url = `https://docs.google.com/spreadsheets/d/${BOOK_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return parseCSV(await res.text());
+// ---------- Fetch + parse ----------
+async function loadLabs() {
+  setState('Зареждане на лабораторните данни…');
+  try {
+    const res = await fetch(csvUrl(GID_LABS), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const rows = parseCSV(text);
+    if (rows.length < 2) throw new Error('Празни данни.');
+
+    // Намери реда със заглавия (съдържа Дата, Показател, Резултат)
+    let headerIdx = -1;
+    for (let i = 0; i < Math.min(15, rows.length); i++) {
+      const lower = rows[i].map(x => (x || '').trim().toLowerCase());
+      if (['дата', 'показател', 'резултат'].every(k => lower.includes(k))) {
+        headerIdx = i;
+        break;
+      }
+    }
+    if (headerIdx < 0) throw new Error('Не са открити заглавия Дата, Показател, Резултат.');
+
+    const head = rows[headerIdx].map(x => (x || '').trim().toLowerCase());
+    const data = rows.slice(headerIdx + 1).filter(r => r.some(c => c && c.trim()));
+
+    MCASE.labs = data.map(r => ({
+      material: r[0] || '',
+      kind: r[1] || '',
+      category: r[2] || '',
+      refs: r[3] || '',
+      date: r[4] || '',
+      marker: r[5] || '',
+      result: r[8] || '',
+      unit: r[9] || '',
+      grade: (r[10] || '').toLowerCase(),
+      min: r[11] || '',
+      max: r[12] || '',
+      source: r[13] || '',
+      note: r[14] || '',
+      place: r[15] || '',
+      num: r[16] || ''
+    }));
+
+    MCASE.ready = true;
+    populateFilters();
+    renderLabs();
+    setState(`Заредени ${MCASE.labs.length} лабораторни реда.`);
+  } catch (err) {
+    console.error(err);
+    setState('Грешка при зареждане: ' + err.message, true);
+  }
 }
 
-// ---------- 3. Помощни ----------
+async function loadImaging() {
+  try {
+    const res = await fetch(csvUrl(GID_IMAGING), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const rows = parseCSV(text).filter(r => r.some(c => c && c.trim()));
+    MCASE.imaging = rows;
+    renderImaging();
+  } catch (err) {
+    console.error(err);
+    const grid = document.getElementById('scanGrid');
+    if (grid) grid.innerHTML = `<p style="color:#ac2840;padding:24px">Грешка: ${esc(err.message)}</p>`;
+  }
+}
+
+// ---------- Помощни ----------
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[c]);
 }
+
 function parseDateBG(str) {
   const m = String(str || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
   if (!m) return null;
   return new Date(+m[3], +m[2] - 1, +m[1]);
 }
+
 function gradeClass(g) {
   if (g === 'нормален') return 'g1';
   if (g === 'завишен') return 'g2';
@@ -223,40 +292,18 @@ function gradeClass(g) {
   if (g === 'отклонение') return 'g3';
   return 'g0';
 }
+
 function setState(msg, isError = false) {
   const el = document.getElementById('state');
+  if (!el) return;
   el.textContent = msg;
   el.className = isError ? 'error' : '';
 }
 
-// ---------- 4. Парсване на лабораторните редове ----------
-// Колони: 0 Материал, 1 Вид, 2 Категория, 3 Справки, 4 Дата, 5 Показател,
-// 6 (празно), 7 (Категория), 8 Резултат, 9 Единица, 10 Оценка,
-// 11 Min, 12 Max, 13 Източник, 14 Бележка, 15 Локация, 16 № Резултат
-function parseLabs(rows) {
-  if (!Array.isArray(rows) || rows.length < 2) return [];
-  return rows.slice(1).map(r => ({
-    material: r[0] || '',
-    kind: r[1] || '',
-    category: r[2] || '',
-    refs: r[3] || '',
-    date: r[4] || '',
-    marker: r[5] || '',
-    result: r[8] || '',
-    unit: r[9] || '',
-    grade: (r[10] || '').toLowerCase(),
-    min: r[11] || '',
-    max: r[12] || '',
-    source: r[13] || '',
-    note: r[14] || '',
-    place: r[15] || '',
-    num: r[16] || ''
-  })).filter(r => r.marker || r.date);
-}
-
-// ---------- 5. Филтри ----------
+// ---------- Филтри ----------
 function populateFilters() {
   const catSel = document.getElementById('fCat');
+  if (!catSel) return;
   const cats = new Set();
   MCASE.labs.forEach(l => {
     (l.category || '').split(';').map(s => s.trim()).filter(Boolean).forEach(c => cats.add(c));
@@ -294,9 +341,10 @@ function applyFilters() {
   });
 }
 
-// ---------- 6. Рендиране ----------
+// ---------- Рендиране ----------
 function renderLabs() {
   const tbody = document.getElementById('tbody');
+  if (!tbody) return;
   const rows = applyFilters();
 
   rows.sort((a, b) => {
@@ -310,7 +358,8 @@ function renderLabs() {
 
   if (!rows.length) {
     tbody.innerHTML = '<tr><td colspan="15" style="text-align:center;color:#5d6e7c;padding:24px">Няма записи по зададените филтри.</td></tr>';
-    document.getElementById('count').textContent = '0 записа';
+    const cnt = document.getElementById('count');
+    if (cnt) cnt.textContent = '0 записа';
     return;
   }
 
@@ -334,17 +383,19 @@ function renderLabs() {
     </tr>
   `).join('');
 
-  document.getElementById('count').textContent =
-    `${rows.length} от ${MCASE.labs.length} записа`;
+  const cnt = document.getElementById('count');
+  if (cnt) cnt.textContent = `${rows.length} от ${MCASE.labs.length} записа`;
 }
 
 function renderImaging() {
   const grid = document.getElementById('scanGrid');
-  const rows = MCASE.imaging.slice(1);
+  if (!grid) return;
+  const rows = MCASE.imaging.slice(1); // махни заглавния ред
 
   if (!rows.length) {
     grid.innerHTML = '<p style="color:#5d6e7c;padding:24px">Няма образни находки.</p>';
-    document.getElementById('scanCount').textContent = '0 находки';
+    const sc = document.getElementById('scanCount');
+    if (sc) sc.textContent = '0 находки';
     return;
   }
 
@@ -357,44 +408,35 @@ function renderImaging() {
     </article>
   `).join('');
 
-  document.getElementById('scanCount').textContent = `${rows.length} находки`;
+  const sc = document.getElementById('scanCount');
+  if (sc) sc.textContent = `${rows.length} находки`;
 }
 
-// ---------- 7. Tabs ----------
+// ---------- Tabs ----------
 function switchTab(name) {
   const isLabs = name === 'labs';
-  document.getElementById('tabLabs').setAttribute('aria-pressed', String(isLabs));
-  document.getElementById('tabImaging').setAttribute('aria-pressed', String(!isLabs));
+  document.getElementById('tabLabs')?.setAttribute('aria-pressed', String(isLabs));
+  document.getElementById('tabImaging')?.setAttribute('aria-pressed', String(!isLabs));
   document.getElementById('labsView').hidden = !isLabs;
   document.getElementById('imagingView').hidden = isLabs;
 }
 
-// ---------- 8. Старт ----------
-document.addEventListener('DOMContentLoaded', async () => {
-  document.getElementById('tabLabs').addEventListener('click', () => switchTab('labs'));
-  document.getElementById('tabImaging').addEventListener('click', () => switchTab('imaging'));
+// ---------- Старт ----------
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('tabLabs')?.addEventListener('click', () => switchTab('labs'));
+  document.getElementById('tabImaging')?.addEventListener('click', () => switchTab('imaging'));
   ['q', 'fCat', 'fGrade', 'fPeriod'].forEach(id => {
-    document.getElementById(id).addEventListener('input', renderLabs);
+    document.getElementById(id)?.addEventListener('input', renderLabs);
   });
-
-  try {
-    setState('Зареждане на лабораторни данни…');
-    const labRows = await fetchSheet(LABS_GID);
-    MCASE.labs = parseLabs(labRows);
-
-    setState('Зареждане на образни изследвания…');
-    const imgRows = await fetchSheet(IMAGING_GID);
-    MCASE.imaging = imgRows;
-
-    populateFilters();
-    renderLabs();
-    renderImaging();
-    setState(`Заредени ${MCASE.labs.length} лабораторни реда, ${Math.max(0, MCASE.imaging.length - 1)} образни находки.`);
-  } catch (err) {
-    console.error(err);
-    setState('Грешка при зареждане: ' + err.message + '. Проверете дали листовете са публично достъпни (Share → Anyone with the link → Viewer).', true);
-  }
+  loadLabs();
+  loadImaging();
 });
+
+// Ръчно обновяване
+window.refreshMCase = function () {
+  loadLabs();
+  loadImaging();
+};
 </script>
 </body>
 </html>
