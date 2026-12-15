@@ -5,7 +5,179 @@
 <div class="frontmain" role="main" id="landing"><section id="home"><div class="hero"><svg class="wave" viewBox="0 0 400 160" fill="none" stroke="#fff" aria-hidden="true"><circle cx="225" cy="80" r="73" stroke-opacity=".16" stroke-width="2"/><circle cx="225" cy="80" r="56" stroke-opacity=".22"/><path d="M5 84H155L175 64L194 104L220 20L248 138L272 62L288 84H400" stroke-width="4" stroke-linejoin="round" stroke-opacity=".68"/></svg><h1>Медицинско досие</h1><div><a href="#new">＋ Нов запис</a><a href="#timeline">Хронология</a><a href="#charts">Динамика</a><a href="#plan10">План за декември ↓</a></div></div><div class="links110"><a href="#overview">Въведение</a><a href="#meds">Медикаменти</a><a href="#consultations">Прегледи</a><a href="#findings-list">Находки</a></div><h2>Бързи действия</h2><div id="actions4"><a href="#laboratory"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/></svg>Лабораторни записи</a><a href="#charts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Графики</a><a href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h7v15H3zM14 9h7v11h-7z"/></svg>Сравни периоди</a><a href="#imaging"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z"/></svg>Образни изследвания</a><a href="#medical-team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M2 21v-2a7 6 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6M18 14q4 1 4 6"/></svg>Лекуващ екип</a><a href="#dictionary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/></svg>Речник на показателите</a></div><h2>Готови филтри за записи</h2><div id="ready5"></div><div id="plan10">
 <div class="cap10"><h2>План за декември 2026</h2><a href="#consultations">Всички прегледи →</a></div>
 <div class="next10"><div><strong>16.12 · Консултация с проф. Делийска</strong><p>Насрочена по сведения от пациента/семейството. Часът и мястото се уточняват.</p></div><a href="#deliyska-doctor-profile">Профил и контакти →</a></div>
-<div class="panel10">
+<div class="panel10"> <style>
+#laboratory {
+  --lab-blue: #087c9e;
+  --lab-dark: #153c59;
+  --lab-bg: #f1f6fa;
+  --lab-white: #ffffff;
+  --lab-muted: #708391;
+  --lab-shadow: 0 3px 14px rgba(27,65,92,.07);
+
+  color: var(--lab-dark);
+  min-width: 0;
+}
+
+/* Контроли */
+#laboratory button,
+#laboratory select,
+#laboratory input {
+  font: inherit;
+  border: 0;
+  border-radius: 9px;
+  background: #edf3f7;
+  color: var(--lab-dark);
+  padding: 8px 12px;
+  transition: background .2s, box-shadow .2s;
+}
+
+#laboratory button {
+  cursor: pointer;
+}
+
+#laboratory button:hover {
+  background: #dfeef5;
+}
+
+#laboratory button.active,
+#laboratory button[aria-pressed="true"] {
+  background: var(--lab-blue);
+  color: white;
+  box-shadow: 0 3px 8px #087c9e26;
+}
+
+#laboratory input[type="search"] {
+  width: 100%;
+  box-sizing: border-box;
+  background: #f5f8fa;
+  padding: 12px 14px;
+}
+
+#laboratory :is(button,input,select):focus-visible {
+  outline: 2px solid #55a7c3;
+  outline-offset: 2px;
+}
+
+/* Таблици */
+#laboratory table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#laboratory th {
+  background: #eaf2f8;
+  color: #35566d;
+  font-weight: 600;
+  text-align: left;
+}
+
+#laboratory th,
+#laboratory td {
+  padding: 5px 8px;
+  border: 0;
+}
+
+#laboratory tbody tr:nth-child(even) {
+  background: #f4f8fb;
+}
+
+#laboratory tbody tr:hover {
+  background: #e8f2f8;
+}
+
+/* Графики */
+#laboratory canvas,
+#laboratory svg {
+  max-width: 100%;
+}
+
+#laboratory h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+#laboratory h3 {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+#laboratory small {
+  color: var(--lab-muted);
+  font-size: 11px;
+}
+
+/* Плъзгач за мащаб */
+#laboratory input[type="range"] {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--lab-blue);
+}
+
+#laboratory input[type="checkbox"] {
+  accent-color: var(--lab-blue);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #laboratory {
+    padding: 8px;
+  }
+
+  #laboratory h2 {
+    font-size: 20px;
+  }
+
+  #laboratory button,
+  #laboratory select {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  #laboratory table {
+    font-size: 11px;
+  }
+
+  #laboratory th,
+  #laboratory td {
+    padding: 5px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Print */
+@media print {
+  #laboratory {
+    background: white !important;
+    padding: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #laboratory button,
+  #laboratory input,
+  #laboratory select,
+  #laboratory .no-print {
+    display: none !important;
+  }
+
+  #laboratory tr,
+  #laboratory svg,
+  #laboratory canvas {
+    break-inside: avoid;
+  }
+
+  #laboratory thead {
+    display: table-header-group;
+  }
+
+  #laboratory h2,
+  #laboratory h3 {
+    break-after: avoid;
+  }
+}
+</style>
 <div class="controls10"><input type="search" aria-label="Търсене в действията" placeholder="Търси действие или дата…" id="search10"><select id="status10" aria-label="Статус на действието"><option value="">Всички статуси</option><option>Проведена</option><option>Назначено</option><option>Предстои</option><option>Предложено</option><option>За записване</option><option>Насрочена</option><option>Препоръчано</option></select><button id="reset10">Изчисти</button></div>
 <p id="count10" role="status">10 действия</p><table class="action-table">
 <thead>
