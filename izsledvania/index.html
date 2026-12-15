@@ -3,12 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCase | Демо на стиловете</title>
-
+<title>MCase | Лабораторни резултати</title>
 <style>
-/* ============================================================
-   1. ТОКЕНИ (от твоите снимки)
-   ============================================================ */
 :root {
   --bg:            #f2f6f8;
   --surface:       #ffffff;
@@ -24,846 +20,336 @@
   --accent-dark:   #007aa3;
   --accent-soft:   #e8f5fa;
 
-  /* Бутон "Отвори записите в Google" */
-  --action-bg:     #ebf6fa;
-  --action-line:   #dceef4;
-  --action-ink:    #2b4654;
-  --action-shadow: 0 6px 14px rgba(24, 54, 68, .07), 0 2px 4px rgba(24, 54, 68, .04);
-
-  /* Чипове (като на 3-та снимка) */
-  --chip-bg:       #f2f9fc;
-  --chip-line:     #d4e7ef;
-  --chip-ink:      #1f5268;
+  --ok:            #1f7a5a;   /* нормален */
+  --warn:          #b45309;   /* завишен */
+  --low:           #b42318;   /* понижен */
 
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 18px;
-  --r-pill: 999px;
-
-  --menu-h: 66px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   font: 400 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: 4rem;
+  padding: 2rem 1rem 4rem;
 }
+
+.wrap { max-width: 1100px; margin: 0 auto; }
+
+h1 { font-size: 1.4rem; margin: 0 0 1rem; }
 
 /* ============================================================
-   2. ФИКСИРАНО МЕНЮ (като на 1-ва снимка)
-   ============================================================ */
-header#top {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  min-height: var(--menu-h);
-  padding: 0 1.5rem;
-  background: rgba(247, 251, 252, .94);
-  backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 10px rgba(24, 54, 68, .03);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-  letter-spacing: -.01em;
-}
-.brand svg {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-}
-
-#nav4 {
-  display: none;
-  margin-left: auto;
-  padding: .5rem .85rem;
-  font: 600 .85rem/1 inherit;
-  color: var(--accent-dark);
-  background: var(--accent-soft);
-  border: 1px solid var(--action-line);
-  border-radius: var(--r-md);
-  cursor: pointer;
-}
-
-nav#primary4 {
-  display: flex;
-  align-items: center;
-  gap: .35rem;
-  flex: 1;
-}
-
-nav#primary4 > a,
-nav#primary4 > details > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .55rem .85rem;
-  font-size: .95rem;
-  font-weight: 500;
-  color: #263f4c;
-  text-decoration: none;
-  border-radius: var(--r-md);
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease;
-}
-nav#primary4 > a:hover,
-nav#primary4 > details > summary:hover {
-  background: var(--accent-soft);
-  color: var(--accent-dark);
-}
-
-nav#primary4 summary { list-style: none; }
-nav#primary4 summary::-webkit-details-marker { display: none; }
-nav#primary4 summary::after {
-  content: "";
-  width: 6px; height: 6px;
-  border-right: 1.6px solid var(--ink-3);
-  border-bottom: 1.6px solid var(--ink-3);
-  transform: rotate(45deg) translateY(-2px);
-  transition: transform .2s ease;
-}
-nav#primary4 details[open] > summary::after {
-  transform: rotate(-135deg) translateY(-2px);
-}
-
-nav#primary4 details { position: relative; }
-nav#primary4 details > ul {
-  position: absolute;
-  top: calc(100% + .35rem);
-  left: 0;
-  min-width: 240px;
-  margin: 0;
-  padding: .45rem;
-  list-style: none;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: 0 12px 28px rgba(24, 54, 68, .12);
-  z-index: 100;
-}
-nav#primary4 details > ul > li > a {
-  display: block;
-  padding: .55rem .75rem;
-  font-size: .9rem;
-  color: var(--ink-2);
-  text-decoration: none;
-  border-radius: var(--r-sm);
-}
-nav#primary4 details > ul > li > a:hover {
-  background: var(--accent-soft);
-  color: var(--accent-dark);
-}
-
-/* Бутон "Отвори записите в Google" (като на 2-ра снимка) */
-a.action {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  padding: .75rem 1.35rem;
-  font-size: .92rem;
-  font-weight: 600;
-  color: var(--action-ink);
-  background: var(--action-bg);
-  border: 1px solid var(--action-line);
-  border-radius: 22px;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: var(--action-shadow);
-  transition: background .15s ease, transform .08s ease, box-shadow .15s ease;
-}
-a.action:hover {
-  background: #e0f1f7;
-  box-shadow: 0 8px 18px rgba(24, 54, 68, .09), 0 2px 4px rgba(24, 54, 68, .04);
-}
-a.action:active { transform: translateY(1px); }
-
-/* ============================================================
-   3. ОСНОВНА СТРУКТУРА
-   ============================================================ */
-main {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-}
-
-.page-head {
-  margin-bottom: 1.75rem;
-}
-.page-head h1 {
-  margin: 0 0 .25rem;
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: #0f2633;
-  letter-spacing: -.02em;
-}
-.page-head p {
-  margin: 0;
-  color: var(--ink-3);
-  font-size: .92rem;
-}
-
-.section-title {
-  margin: 2.25rem 0 .85rem;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #1b3847;
-}
-
-/* ============================================================
-   4. ФИЛТРИ (като на 1-ва снимка долу)
-   ============================================================ */
-.filters {
-  display: grid;
-  grid-template-columns: 1fr 240px auto;
-  gap: 1rem;
-  align-items: end;
-  padding: 1rem 1.25rem 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: 0 2px 8px rgba(24, 54, 68, .03);
-}
-
-.filters label {
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-  font-size: .85rem;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-
-.filters input,
-.filters select {
-  width: 100%;
-  padding: .75rem .95rem;
-  font: inherit;
-  font-size: .95rem;
-  color: var(--ink);
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
-}
-.filters input::placeholder { color: #93a7b1; }
-.filters input:focus,
-.filters select:focus {
-  outline: none;
-  background: #fff;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0, 147, 196, .14);
-}
-
-.filters .btn { height: 44px; }
-
-/* ============================================================
-   5. ЧИПОВЕ / ТАГОВЕ (като на 3-та снимка)
-   ============================================================ */
-.count-line {
-  margin: 1.25rem 0 .85rem;
-  font-size: .88rem;
-  color: var(--ink-3);
-}
-
-.chip-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .55rem;
-  margin-bottom: 1rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: .45rem .9rem;
-  font-size: .86rem;
-  font-weight: 600;
-  color: var(--chip-ink);
-  background: var(--chip-bg);
-  border: 1px solid var(--chip-line);
-  border-radius: var(--r-pill);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background .15s ease, border-color .15s ease, transform .08s ease;
-}
-.chip:hover {
-  background: #e6f4fa;
-  border-color: #b9dcea;
-}
-.chip:active { transform: translateY(1px); }
-
-.chip.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.subhead {
-  margin: 1.5rem 0 .7rem;
-  font-size: .95rem;
-  font-weight: 600;
-  color: #214352;
-}
-
-/* ============================================================
-   6. КАРТИ (тънки, бели, мека сянка)
-   ============================================================ */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
-}
-
-.card {
-  padding: 1.15rem 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: 0 3px 10px rgba(24, 54, 68, .04);
-  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
-}
-.card:hover {
-  box-shadow: 0 8px 22px rgba(24, 54, 68, .08);
-  border-color: var(--line-2);
-}
-.card h3 {
-  margin: 0 0 .35rem;
-  font-size: .98rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.card p {
-  margin: 0 0 .65rem;
-  font-size: .86rem;
-  color: var(--ink-2);
-}
-.card .meta {
-  font-size: .78rem;
-  color: var(--ink-3);
-}
-
-/* ============================================================
-   7. БУТОНИ
-   ============================================================ */
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .4rem;
-  padding: .7rem 1.15rem;
-  font: 600 .9rem/1 inherit;
-  color: var(--ink-2);
-  background: #fff;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-md);
-  cursor: pointer;
-  text-decoration: none;
-  box-shadow: 0 1px 2px rgba(24, 54, 68, .04);
-  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .08s ease;
-}
-.btn:hover {
-  background: var(--surface-soft);
-  border-color: #adc3cd;
-}
-.btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0, 147, 196, .18); }
-
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-  box-shadow: 0 3px 8px rgba(0, 147, 196, .25);
-}
-.btn-primary:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-}
-
-.btn-soft {
-  background: var(--accent-soft);
-  color: var(--accent-dark);
-  border-color: var(--action-line);
-  box-shadow: none;
-}
-.btn-soft:hover { background: #dceff7; }
-
-.btn-ghost {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  color: var(--ink-2);
-}
-.btn-ghost:hover { background: var(--accent-soft); color: var(--accent-dark); }
-
-.btn:disabled {
-  background: #eef3f5;
-  color: #9cb0ba;
-  border-color: #e3ecef;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-.btn-sm { padding: .45rem .8rem; font-size: .8rem; border-radius: var(--r-sm); }
-.btn-lg { padding: .9rem 1.5rem; font-size: .98rem; }
-
-/* ============================================================
-   8. АКОРДЕОН ФОРМА
-   ============================================================ */
-details.accordion {
-  margin: 1rem 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: 0 3px 10px rgba(24, 54, 68, .04);
-  overflow: hidden;
-}
-details.accordion > summary {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .95rem 1.25rem;
-  font-size: .95rem;
-  font-weight: 600;
-  color: var(--ink);
-  background: var(--surface-soft);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-details.accordion > summary::-webkit-details-marker { display: none; }
-details.accordion > summary::before {
-  content: "+";
-  width: 1.2rem;
-  text-align: center;
-  color: var(--accent);
-  font-size: 1.1rem;
-}
-details.accordion[open] > summary::before { content: "−"; }
-details.accordion[open] > summary { border-bottom: 1px solid var(--line); }
-
-.acc-body {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  padding: 1.25rem;
-}
-.acc-body label {
-  display: flex;
-  flex-direction: column;
-  gap: .35rem;
-  font-size: .82rem;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.acc-body label.req::after {
-  content: " *";
-  color: var(--accent-dark);
-}
-.acc-body input,
-.acc-body select {
-  padding: .65rem .75rem;
-  font: inherit;
-  font-weight: 400;
-  color: var(--ink);
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-}
-.acc-body input:focus,
-.acc-body select:focus {
-  outline: none;
-  background: #fff;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0, 147, 196, .14);
-}
-.acc-body .full { grid-column: 1 / -1; }
-
-/* ============================================================
-   9. ТАБЛИЦА
+   ТАБЛИЦА
    ============================================================ */
 .table-wrap {
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
-  box-shadow: 0 3px 10px rgba(24, 54, 68, .04);
+  box-shadow: 0 3px 10px rgba(24,54,68,.04);
   overflow: auto;
 }
+
 table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   font-size: .9rem;
 }
+
 thead th {
   position: sticky;
   top: 0;
   z-index: 2;
   padding: .8rem 1rem;
   text-align: left;
-  font-size: .8rem;
+  font-size: .78rem;
   font-weight: 700;
   color: #315263;
   background: #eaf4f8;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
+
 tbody td {
   padding: .85rem 1rem;
-  color: var(--ink-2);
+  color: var(--ink);
   border-bottom: 1px solid #edf4f6;
   background: #fff;
+  vertical-align: middle;
 }
 tbody tr:hover td { background: #f8fbfc; }
 tbody tr:last-child td { border-bottom: none; }
 
+/* Числа / резултат */
+td.result { font-weight: 600; white-space: nowrap; }
+td.unit   { color: var(--ink-2); white-space: nowrap; }
+td.mat,
+td.kind  { color: var(--ink-2); white-space: nowrap; }
+
 /* ============================================================
-   10. БЕЙДЖОВЕ
+   ОЦЕНКА (само тук лек цвят, дискретно)
    ============================================================ */
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  margin-bottom: 1rem;
-}
-.badge {
+.grade {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  padding: .25rem .65rem;
-  font-size: .75rem;
+  padding: .2rem .55rem;
+  font-size: .78rem;
   font-weight: 600;
-  color: var(--ink-2);
-  background: var(--surface-soft);
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-pill);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
 }
-.badge.accent {
-  color: var(--accent-dark);
-  background: var(--accent-soft);
-  border-color: var(--action-line);
+.grade::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
-.badge.solid {
-  color: #fff;
-  background: var(--accent);
-  border-color: var(--accent);
-}
+
+.grade.normal  { color: var(--ok);   background: #eef8f3; border-color: #cfe9dd; }
+.grade.high    { color: var(--warn); background: #fdf4e7; border-color: #f0d9b5; }
+.grade.low     { color: var(--low);  background: #fdeceb; border-color: #f3c9c5; }
+.grade.unknown { color: var(--ink-3); background: #f4f7f8; border-color: var(--line); }
 
 /* ============================================================
-   11. МОБИЛНО
+   БЕЛЕЖКА — ИКОНКА С POP-UP ПРИ HOVER
    ============================================================ */
-@media (max-width: 960px) {
-  header#top { padding: 0 1rem; gap: 1rem; }
-  #nav4 { display: inline-flex; }
+td.note { width: 44px; text-align: center; position: relative; }
 
-  nav#primary4 {
-    position: absolute;
-    top: var(--menu-h);
-    left: 0;
+.note-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font: 700 .8rem/1 inherit;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid #cfe6ef;
+  border-radius: 50%;
+  cursor: help;
+  transition: background .15s ease, transform .1s ease;
+}
+.note-btn:hover,
+.note-btn:focus-visible {
+  background: #d8eef7;
+  outline: none;
+  transform: scale(1.06);
+}
+
+/* Pop-up */
+.note-pop {
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 100%;
+  margin-right: .5rem;
+  transform: translateY(-50%) translateX(6px);
+  min-width: 220px;
+  max-width: 320px;
+  padding: .7rem .85rem;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: #eaf6fb;
+  background: #1c3440;
+  border-radius: var(--r-sm);
+  box-shadow: 0 10px 24px rgba(15,30,40,.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+  z-index: 10;
+  text-align: left;
+  white-space: normal;
+}
+.note-pop::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: #1c3440;
+}
+
+/* Показване при hover / focus */
+.note-btn:hover + .note-pop,
+.note-btn:focus-visible + .note-pop,
+td.note:hover .note-pop {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  pointer-events: auto;
+}
+
+/* Ако няма бележка — празно място */
+td.note:empty::after { content: "—"; color: var(--ink-3); }
+
+/* ============================================================
+   МОБИЛНО
+   ============================================================ */
+@media (max-width: 780px) {
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+
+  tbody tr {
+    margin: .75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(24,54,68,.04);
+  }
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .6rem .85rem;
+    border-bottom: 1px solid #eef4f7;
+    text-align: right;
+  }
+  tbody td::before {
+    content: attr(data-label);
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--ink-3);
+    text-align: left;
+  }
+  tbody td:last-child { border-bottom: none; }
+  tbody td.note { justify-content: flex-end; }
+
+  /* Pop-up на мобилно — под иконката */
+  .note-pop {
     right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: .2rem;
-    padding: 1rem;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 14px 28px rgba(24, 54, 68, .12);
-    max-height: calc(100vh - var(--menu-h));
-    overflow-y: auto;
-    transform: translateY(-10px);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform .2s ease, opacity .2s ease;
+    top: calc(100% + 6px);
+    transform: translateY(-4px);
+    min-width: 200px;
   }
-  nav#primary4.is-open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
+  .note-pop::after {
+    top: -12px;
+    left: auto;
+    right: 8px;
+    transform: none;
+    border: 6px solid transparent;
+    border-bottom-color: #1c3440;
+    border-left-color: transparent;
   }
-  nav#primary4 details > ul {
-    position: static;
-    box-shadow: none;
-    margin: .25rem 0 .5rem;
-    background: var(--surface-soft);
-  }
-  a.action {
-    margin: .5rem 0 0;
-    justify-content: center;
-  }
-
-  .filters { grid-template-columns: 1fr; }
-  .acc-body { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<!-- ============================================================
-     МЕНЮ
-     ============================================================ -->
-<header id="top">
-  <a class="brand" href="#home">
-    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="28" cy="28" r="25"/>
-      <path d="M4 28h12l5-8 6 17 6-14 4 5h15"/>
-    </svg>
-    MCase
-  </a>
+  <h1>Лабораторни резултати</h1>
 
-  <button id="nav4" aria-expanded="false" aria-controls="primary4">☰ Меню</button>
-
-  <nav id="primary4" aria-label="Основно меню">
-    <a href="#home">Начало</a>
-
-    <details>
-      <summary>Изследвания</summary>
-      <ul>
-        <li><a href="#lab">Лабораторни изследвания</a></li>
-        <li><a href="#img">Образни изследвания</a></li>
-        <li><a href="#vitals">Жизнени показатели</a></li>
-        <li><a href="#findings">Находки</a></li>
-        <li><a href="#charts">Динамика</a></li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Медицинско досие</summary>
-      <ul>
-        <li><a href="#overview">Въведение</a></li>
-        <li><a href="#timeline">Хронология</a></li>
-        <li><a href="#treatment">Лечение</a></li>
-        <li><a href="#meds">Медикаменти</a></li>
-        <li><a href="#documents">Документи</a></li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Лекуващ екип</summary>
-      <ul>
-        <li><a href="#team">Лекари и специалисти</a></li>
-        <li><a href="#visits">Прегледи</a></li>
-      </ul>
-    </details>
-
-    <a href="#dictionary">Речник</a>
-
-    <a class="action" target="_blank" rel="noopener noreferrer" href="#google">
-      Отвори записите в Google ↗
-    </a>
-  </nav>
-</header>
-
-<main>
-
-  <!-- ЗАГЛАВИЕ -->
-  <div class="page-head">
-    <h1>Демо на стиловете</h1>
-    <p>Без реално медицинско съдържание — само различни видове елементи.</p>
-  </div>
-
-  <!-- ФИЛТРИ (като на 1-ва снимка) -->
-  <h2 class="section-title">Филтри</h2>
-  <div class="filters">
-    <label>
-      Показател
-      <input type="search" placeholder="Търси по име или обяснение…">
-    </label>
-    <label>
-      Материал
-      <select>
-        <option>Всички материали</option>
-        <option>Кръв</option>
-        <option>Урина</option>
-      </select>
-    </label>
-    <button class="btn btn-soft" type="button">Изчисти</button>
-  </div>
-
-  <!-- ЧИПОВЕ (като на 3-та снимка) -->
-  <p class="count-line">07 от 107 показателя</p>
-
-  <div class="chip-group">
-    <a class="chip primary" href="#">Креатинин</a>
-    <a class="chip" href="#">Хемоглобин</a>
-    <a class="chip" href="#">eGFR</a>
-    <a class="chip" href="#">Урея</a>
-    <a class="chip" href="#">CRP</a>
-    <a class="chip" href="#">Калий</a>
-  </div>
-
-  <h3 class="subhead">Още показатели</h3>
-  <div class="chip-group">
-    <a class="chip" href="#">Еритроцити</a>
-    <a class="chip" href="#">Тромбоцити</a>
-    <a class="chip" href="#">Левкоцити</a>
-    <a class="chip" href="#">Лимфоцити %</a>
-    <a class="chip" href="#">Моноцити %</a>
-    <a class="chip" href="#">Неутрофили %</a>
-    <a class="chip" href="#">MCH</a>
-    <a class="chip" href="#">RDW</a>
-    <a class="chip" href="#">Базофили %</a>
-    <a class="chip" href="#">Еозинофили</a>
-    <a class="chip" href="#">Хематокрит</a>
-    <a class="chip" href="#">MCHC</a>
-    <a class="chip" href="#">MCV</a>
-    <a class="chip" href="#">Албумин</a>
-    <a class="chip" href="#">Общ белтък</a>
-    <a class="chip" href="#">Натрий</a>
-    <a class="chip" href="#">ALAT</a>
-    <a class="chip" href="#">Глюкоза</a>
-    <a class="chip" href="#">GGT</a>
-    <a class="chip" href="#">INR</a>
-    <a class="chip" href="#">PT</a>
-    <a class="chip" href="#">Магнезий</a>
-    <a class="chip" href="#">Калций</a>
-    <a class="chip" href="#">Фосфор</a>
-  </div>
-
-  <!-- КАРТИ -->
-  <h2 class="section-title">Карти</h2>
-  <div class="card-grid">
-    <article class="card">
-      <h3>Карта 1</h3>
-      <p>Кратко описание на съдържанието.</p>
-      <span class="meta">Мета информация</span>
-    </article>
-    <article class="card">
-      <h3>Карта 2</h3>
-      <p>Кратко описание на съдържанието.</p>
-      <span class="meta">Мета информация</span>
-    </article>
-    <article class="card">
-      <h3>Карта 3</h3>
-      <p>Кратко описание на съдържанието.</p>
-      <span class="meta">Мета информация</span>
-    </article>
-  </div>
-
-  <!-- БУТОНИ -->
-  <h2 class="section-title">Бутони</h2>
-  <div class="btn-row">
-    <button class="btn btn-primary">Основен</button>
-    <button class="btn btn-soft">Soft</button>
-    <button class="btn">Обикновен</button>
-    <button class="btn btn-ghost">Ghost</button>
-    <button class="btn" disabled>Disabled</button>
-  </div>
-  <div class="btn-row">
-    <button class="btn btn-primary btn-sm">Small</button>
-    <button class="btn btn-primary">Medium</button>
-    <button class="btn btn-primary btn-lg">Large</button>
-  </div>
-
-  <!-- АКОРДЕОН -->
-  <h2 class="section-title">Акордеон форма</h2>
-
-  <details class="accordion" open>
-    <summary>Добави запис</summary>
-    <form class="acc-body">
-      <label class="req">Задължително поле
-        <input type="date" required>
-      </label>
-      <label>Незадължително поле
-        <input type="time">
-      </label>
-      <label>Падащо меню
-        <select>
-          <option>Опция 1</option>
-          <option>Опция 2</option>
-        </select>
-      </label>
-      <label class="req">Резултат
-        <input placeholder="Въведи стойност" required>
-      </label>
-      <label>Източник
-        <input value="Примерен източник">
-      </label>
-      <label>Бележка
-        <input placeholder="По избор">
-      </label>
-      <button class="btn btn-primary full" type="button">Запази</button>
-    </form>
-  </details>
-
-  <details class="accordion">
-    <summary>Затворен акордеон</summary>
-    <form class="acc-body">
-      <label>Поле<input placeholder="Текст"></label>
-      <button class="btn btn-primary full" type="button">Запази</button>
-    </form>
-  </details>
-
-  <!-- ТАБЛИЦА -->
-  <h2 class="section-title">Таблица</h2>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Колона 1</th>
-          <th>Колона 2</th>
-          <th>Колона 3</th>
-          <th>Колона 4</th>
+          <th>Материал</th>
+          <th>Вид</th>
+          <th>Показател</th>
+          <th>Резултат</th>
+          <th>Единица</th>
+          <th>Оценка</th>
+          <th aria-label="Бележка"></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>Стойност</td><td>Стойност</td><td>Стойност</td><td>Стойност</td></tr>
-        <tr><td>Стойност</td><td>Стойност</td><td>Стойност</td><td>Стойност</td></tr>
-        <tr><td>Стойност</td><td>Стойност</td><td>Стойност</td><td>Стойност</td></tr>
+
+        <!-- Пример 1: с бележка -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">Биохимия</td>
+          <td data-label="Показател">Общ белтък</td>
+          <td data-label="Резултат" class="result">57,9</td>
+          <td data-label="Единица" class="unit">g/L</td>
+          <td data-label="Оценка"><span class="grade low">понижен</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Примерна бележка: стойността е отчетена в лаборатория в Турция. Препоръчва се сверка с оригиналния протокол.
+            </span>
+          </td>
+        </tr>
+
+        <!-- Пример 2: нормален -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">ПКК</td>
+          <td data-label="Показател">Хемоглобин</td>
+          <td data-label="Резултат" class="result">80</td>
+          <td data-label="Единица" class="unit">g/L</td>
+          <td data-label="Оценка"><span class="grade low">понижен</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Пробата е взета сутринта. Пациентът е на хемодиализа.
+            </span>
+          </td>
+        </tr>
+
+        <!-- Пример 3: без бележка -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">ПКК</td>
+          <td data-label="Показател">Хематокрит</td>
+          <td data-label="Резултат" class="result">0,24</td>
+          <td data-label="Единица" class="unit">L/L</td>
+          <td data-label="Оценка"><span class="grade low">понижен</span></td>
+          <td data-label="Бележка" class="note"></td>
+        </tr>
+
+        <!-- Пример 4: завишен -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">Диференциална</td>
+          <td data-label="Показател">Еозинофили %</td>
+          <td data-label="Резултат" class="result">7,4</td>
+          <td data-label="Единица" class="unit">%</td>
+          <td data-label="Оценка"><span class="grade high">завишен</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Може да е свързано с алергична реакция или паразитоза. Клинична преценка.
+            </span>
+          </td>
+        </tr>
+
+        <!-- Пример 5: нормален -->
+        <tr>
+          <td data-label="Материал" class="mat">Кръв</td>
+          <td data-label="Вид" class="kind">ПКК</td>
+          <td data-label="Показател">MCH</td>
+          <td data-label="Резултат" class="result">28,6</td>
+          <td data-label="Единица" class="unit">pg</td>
+          <td data-label="Оценка"><span class="grade normal">нормален</span></td>
+          <td data-label="Бележка" class="note"></td>
+        </tr>
+
+        <!-- Пример 6: без оценка -->
+        <tr>
+          <td data-label="Материал" class="mat">Урина</td>
+          <td data-label="Вид" class="kind">Тест лента</td>
+          <td data-label="Показател">Протеин</td>
+          <td data-label="Резултат" class="result">Следи</td>
+          <td data-label="Единица" class="unit">—</td>
+          <td data-label="Оценка"><span class="grade unknown">без оценка</span></td>
+          <td data-label="Бележка" class="note">
+            <button type="button" class="note-btn" aria-label="Бележка към резултата">i</button>
+            <span class="note-pop" role="tooltip">
+              Полуколичествен резултат. При необходимост се прави 24-часова урина.
+            </span>
+          </td>
+        </tr>
+
       </tbody>
     </table>
   </div>
 
-  <!-- БЕЙДЖОВЕ -->
-  <h2 class="section-title">Бейджове</h2>
-  <div class="badges">
-    <span class="badge solid">Активно</span>
-    <span class="badge accent">В процес</span>
-    <span class="badge">Изчаква</span>
-    <span class="badge">Завършено</span>
-  </div>
-
-</main>
-
-<script>
-/* Мобилно меню */
-const navBtn = document.getElementById('nav4');
-const nav    = document.getElementById('primary4');
-
-navBtn.addEventListener('click', () => {
-  const open = nav.classList.toggle('is-open');
-  navBtn.setAttribute('aria-expanded', String(open));
-});
-
-nav.addEventListener('click', e => {
-  if (e.target.closest('a')) {
-    nav.classList.remove('is-open');
-    navBtn.setAttribute('aria-expanded', 'false');
-  }
-});
-</script>
+</div>
 </body>
 </html>
