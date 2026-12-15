@@ -1,184 +1,15 @@
-<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MCase | Медицинско досие</title>
-<link rel="stylesheet" href="styles.css">
-<body><div id="front"><header id="top"><a class="brand" href="#home"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="28" r="24"></circle><path d="M2 28h14l6-9 7 19 6-15 4 5h12"></path></svg>MCase</a>
-<button id="nav4" aria-expanded="false" aria-controls="primary4">☰ Меню</button><nav id="primary4" aria-label="Основно меню"><a href="#home">Начало</a><details><summary>Изследвания</summary><ul><li><a href="#laboratory">Лабораторни изследвания</a></li><li><a href="#imaging">Образни изследвания</a></li><li><a href="#vital-signs">Жизнени показатели</a></li><li><a href="#findings-list">Находки</a></li><li><a href="#immunology">Имунохематология</a></li><li><a href="#charts">Динамика</a></li><li><a href="#reports">Справки</a></li><li><a href="#compare">Сравнение на периоди</a></li></ul></details><details><summary>Медицинско досие</summary><ul><li><a href="#overview">Въведение</a></li><li><a href="#timeline">Хронология</a></li><li><a href="#stays">Хоспитализации и интервенции</a></li><li><a href="#treatment">Лечение</a></li><li><a href="#meds">Медикаменти</a></li><li><a href="#dialysis">Диализа</a></li><li><a href="#documents">Документи</a></li></ul></details><details><summary>Лекуващ екип</summary><ul><li><a href="#medical-team">Лекари и специалисти</a></li><li><a href="#consultations">Прегледи</a></li></ul></details><a href="#dictionary">Речник</a><a class="action" target="_blank" rel="noopener noreferrer" href="https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec">Отвори записите в Google ↗</a></nav></header>
-<div class="frontmain" role="main" id="landing"><section id="home"><div class="hero"><svg class="wave" viewBox="0 0 400 160" fill="none" stroke="#fff" aria-hidden="true"><circle cx="225" cy="80" r="73" stroke-opacity=".16" stroke-width="2"/><circle cx="225" cy="80" r="56" stroke-opacity=".22"/><path d="M5 84H155L175 64L194 104L220 20L248 138L272 62L288 84H400" stroke-width="4" stroke-linejoin="round" stroke-opacity=".68"/></svg><h1>Медицинско досие</h1><div><a href="#new">＋ Нов запис</a><a href="#timeline">Хронология</a><a href="#charts">Динамика</a><a href="#plan10">План за декември ↓</a></div></div><div class="links110"><a href="#overview">Въведение</a><a href="#meds">Медикаменти</a><a href="#consultations">Прегледи</a><a href="#findings-list">Находки</a></div><h2>Бързи действия</h2><div id="actions4"><a href="#laboratory"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/></svg>Лабораторни записи</a><a href="#charts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Графики</a><a href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h7v15H3zM14 9h7v11h-7z"/></svg>Сравни периоди</a><a href="#imaging"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z"/></svg>Образни изследвания</a><a href="#medical-team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M2 21v-2a7 6 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6M18 14q4 1 4 6"/></svg>Лекуващ екип</a><a href="#dictionary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/></svg>Речник на показателите</a></div><h2>Готови филтри за записи</h2><div id="ready5"></div><div id="plan10">
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>MCase | Медицинско досие</title><link href="styles.css" rel="stylesheet"/><link href="overrides.css" rel="stylesheet"/><style>#mcNew[hidden],#mcPrintArea{display:none!important}body.mc-lab #labs>:not(#mcNew):not(dialog):not(#mcPrintArea){display:none!important}#mcNew .mcPanel{background:#fff;padding:12px;border-radius:14px;box-shadow:0 4px 18px #164c6810;display:grid;gap:8px}#mcNew input[type=search]{width:100%;border:0;background:#f4f8fa;border-radius:9px;padding:12px;font-size:16px}#mcNew .mcSeg{display:flex;position:relative;background:#edf4f8;border-radius:10px;padding:3px;gap:3px}#mcNew .mcSeg button{flex:1;min-width:0;border:0;background:transparent;color:#245670;padding:9px 3px;border-radius:8px;transition:background .2s,box-shadow .2s}#mcNew .mcSeg button[aria-pressed=true]{background:#007396;color:white;box-shadow:0 2px 6px #00739630}#mcNames,#mcPresets{display:flex;flex-wrap:wrap;gap:6px}#mcNames label{background:#eff5f8;padding:5px 8px;border-radius:7px;font-size:13px}#mcOutput{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}#mcOutput article,#mcZoomBody article,#mcPrintArea article{background:white;border-radius:12px;padding:10px;min-width:0;box-shadow:0 2px 8px #164c6810;overflow-wrap:anywhere}#mcOutput .heading{display:flex;align-items:center;justify-content:space-between;gap:5px}#mcOutput h3{font-size:15px;margin:0}#mcOutput .chart svg,#mcZoomBody svg,#mcPrintArea svg{width:100%;height:auto}#mcOutput table,#mcZoomBody table,#mcPrintArea table{width:100%;min-width:0;table-layout:fixed;font-size:11px}#mcOutput td,#mcOutput th{padding:4px;white-space:normal;overflow-wrap:anywhere}#mcOutput .refs,#mcZoomBody .refs,#mcPrintArea .refs{font-size:11px;border-top:1px solid #dce7ef;padding-top:5px;margin-top:5px}#mcNew .latest{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#mcNew .grade,#mcPrintArea .grade,#mcZoomBody .grade{padding:2px 5px;border-radius:5px;background:#edf2f6;font-size:11px}#mcNew .high,#mcPrintArea .high{background:#fee2e2;color:#991b1b}#mcNew .low,#mcPrintArea .low{background:#fef3c7;color:#92400e}#mcNew .normal,#mcPrintArea .normal{background:#dcfce7;color:#166534}#mcChecks{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mcScale{width:100%}@media(max-width:600px){#mcOutput{grid-template-columns:1fr}}@media print{body.mc-print *{visibility:hidden!important}body.mc-print #mcPrintArea,body.mc-print #mcPrintArea *{visibility:visible!important}body.mc-print #mcPrintArea{display:block!important;position:absolute;inset:0;zoom:var(--mc-scale,.8);color:black;background:white}#mcPrintArea article.short,#mcPrintArea tr,#mcPrintArea svg{break-inside:avoid}#mcPrintArea button{display:none!important}#mcPrintArea .grade{print-color-adjust:exact}}</style><style>
+[hidden]{display:none!important} #labs{min-width:0} body.mc-lab #labs{display:block!important} body.mc-lab #mcNew{display:block!important} #mcNew{max-width:1360px;margin:auto;color:#153c59} #mcNew .mcPanel{border:0;gap:8px;background:#fff} #mcNew button,#mcPrintSettings button,#mcZoom button{border:0;border-radius:8px;background:#edf4f8;color:#245670;padding:7px 12px;cursor:pointer;font:inherit;box-shadow:none} #mcNew button[aria-pressed=true]{background:#087c9e;color:white} #mcNew .mcSeg{max-width:100%;width:100%;overflow:hidden} #mcNew .mcSeg button{font-size:13px;white-space:normal} #mcNew input[type=search]{box-shadow:inset 0 1px 5px #163c5910;outline-offset:2px} #mcOutput{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start} #mcOutput article,#mcZoomBody article,#mcPrintArea article{border:0;min-width:0;background:#fff;padding:10px} #mcOutput .chart h4{display:none} #mcOutput .latest strong{font-size:22px;color:#174e78} #mcOutput table,#mcZoomBody table,#mcPrintArea table{display:table!important;width:100%;table-layout:auto;font-size:11px;min-width:0!important;border-collapse:collapse} #mcOutput th,#mcOutput td,#mcZoomBody td,#mcPrintArea td{padding:4px;white-space:normal;overflow-wrap:anywhere;border:0} #mcOutput th{background:#eaf2f8} #mcOutput tbody tr:nth-child(even){background:#f4f8fb} #mcOutput .refs{background:#f5f8fa;border:0;border-radius:6px;padding:6px} #mcNew details{padding:6px;border:0} #mcNew .grade{display:inline-block} #mcZoom,#mcPrintSettings{width:min(94vw,800px);max-height:90vh;overflow:auto;border:0;border-radius:14px;padding:16px} #mcPrintSettings{max-width:500px} #mcZoom::backdrop,#mcPrintSettings::backdrop{background:#163c5966} #mcNames{max-height:220px;overflow:auto} #mcNames label{display:flex;align-items:center;gap:5px} #mcPresets button{font-size:13px} #mcNew :focus-visible{outline:2px solid #55a7c3;outline-offset:2px} @media(max-width:600px){#mcOutput{grid-template-columns:1fr} #mcOutput table{font-size:10px} #mcOutput article{padding:7px} #mcChecks{grid-template-columns:1fr}} @media print{body.mc-print #front,body.mc-print #legacy,body.mc-print main>:not(#labs),body.mc-print #labs>:not(#mcPrintArea),body.mc-print>dialog{display:none!important} body.mc-print #mcPrintArea{position:static!important;inset:auto!important;display:block!important} body.mc-print main,body.mc-print #labs{width:100%!important;margin:0!important;padding:0!important} #mcPrintArea>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start} #mcPrintArea article{box-shadow:none;border:1px solid #dce7ef} #mcPrintArea tr{break-inside:avoid} #mcPrintArea thead{display:table-header-group}}
+</style></head>
+
+<body><div id="front"><header id="top"><a class="brand" href="#home"><svg aria-hidden="true" fill="none" height="56" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 56 56" width="56"><circle cx="29" cy="28" r="24"></circle><path d="M2 28h14l6-9 7 19 6-15 4 5h12"></path></svg>MCase</a>
+<button aria-controls="primary4" aria-expanded="false" id="nav4">☰ Меню</button><nav aria-label="Основно меню" id="primary4"><a href="#home">Начало</a><details><summary>Изследвания</summary><ul><li><a href="#laboratory">Лабораторни изследвания и справки</a></li><li><a href="#imaging">Образни изследвания</a></li><li><a href="#vital-signs">Жизнени показатели</a></li><li><a href="#findings-list">Находки</a></li><li><a href="#immunology">Имунохематология</a></li><li><a href="#compare">Сравнение на периоди</a></li></ul></details><details><summary>Медицинско досие</summary><ul><li><a href="#overview">Въведение</a></li><li><a href="#timeline">Хронология</a></li><li><a href="#stays">Хоспитализации и интервенции</a></li><li><a href="#treatment">Лечение</a></li><li><a href="#meds">Медикаменти</a></li><li><a href="#dialysis">Диализа</a></li><li><a href="#documents">Документи</a></li></ul></details><details><summary>Лекуващ екип</summary><ul><li><a href="#medical-team">Лекари и специалисти</a></li><li><a href="#consultations">Прегледи</a></li></ul></details><a href="#dictionary">Речник</a><a class="action" href="https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec" rel="noopener noreferrer" target="_blank">Отвори записите в Google ↗</a></nav></header>
+<div class="frontmain" id="landing" role="main"><section id="home"><div class="hero"><svg aria-hidden="true" class="wave" fill="none" stroke="#fff" viewbox="0 0 400 160"><circle cx="225" cy="80" r="73" stroke-opacity=".16" stroke-width="2"></circle><circle cx="225" cy="80" r="56" stroke-opacity=".22"></circle><path d="M5 84H155L175 64L194 104L220 20L248 138L272 62L288 84H400" stroke-linejoin="round" stroke-opacity=".68" stroke-width="4"></path></svg><h1>Медицинско досие</h1><div><a href="#new">＋ Нов запис</a><a href="#timeline">Хронология</a><a href="#laboratory">Динамика</a><a href="#plan10">План за декември ↓</a></div></div><div class="links110"><a href="#overview">Въведение</a><a href="#meds">Медикаменти</a><a href="#consultations">Прегледи</a><a href="#findings-list">Находки</a></div><h2>Бързи действия</h2><div id="actions4"><a href="#laboratory"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"></path></svg>Лабораторни записи</a><a href="#laboratory"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"></path></svg>Графики</a><a href="#compare"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 5h7v15H3zM14 9h7v11h-7z"></path></svg>Сравни периоди</a><a href="#imaging"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z"></path></svg>Образни изследвания</a><a href="#medical-team"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M2 21v-2a7 6 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6M18 14q4 1 4 6"></path></svg>Лекуващ екип</a><a href="#dictionary"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"></path></svg>Речник на показателите</a></div><h2>Готови филтри за записи</h2><div id="ready5"></div><div id="plan10">
 <div class="cap10"><h2>План за декември 2026</h2><a href="#consultations">Всички прегледи →</a></div>
 <div class="next10"><div><strong>16.12 · Консултация с проф. Делийска</strong><p>Насрочена по сведения от пациента/семейството. Часът и мястото се уточняват.</p></div><a href="#deliyska-doctor-profile">Профил и контакти →</a></div>
-<div class="panel10"> <style>
-#laboratory {
-  --lab-blue: #087c9e;
-  --lab-dark: #153c59;
-  --lab-bg: #f1f6fa;
-  --lab-white: #ffffff;
-  --lab-muted: #708391;
-  --lab-shadow: 0 3px 14px rgba(27,65,92,.07);
-
-  color: var(--lab-dark);
-  min-width: 0;
-}
-
-/* Контроли */
-#laboratory button,
-#laboratory select,
-#laboratory input {
-  font: inherit;
-  border: 0;
-  border-radius: 9px;
-  background: #edf3f7;
-  color: var(--lab-dark);
-  padding: 8px 12px;
-  transition: background .2s, box-shadow .2s;
-}
-
-#laboratory button {
-  cursor: pointer;
-}
-
-#laboratory button:hover {
-  background: #dfeef5;
-}
-
-#laboratory button.active,
-#laboratory button[aria-pressed="true"] {
-  background: var(--lab-blue);
-  color: white;
-  box-shadow: 0 3px 8px #087c9e26;
-}
-
-#laboratory input[type="search"] {
-  width: 100%;
-  box-sizing: border-box;
-  background: #f5f8fa;
-  padding: 12px 14px;
-}
-
-#laboratory :is(button,input,select):focus-visible {
-  outline: 2px solid #55a7c3;
-  outline-offset: 2px;
-}
-
-/* Таблици */
-#laboratory table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-#laboratory th {
-  background: #eaf2f8;
-  color: #35566d;
-  font-weight: 600;
-  text-align: left;
-}
-
-#laboratory th,
-#laboratory td {
-  padding: 5px 8px;
-  border: 0;
-}
-
-#laboratory tbody tr:nth-child(even) {
-  background: #f4f8fb;
-}
-
-#laboratory tbody tr:hover {
-  background: #e8f2f8;
-}
-
-/* Графики */
-#laboratory canvas,
-#laboratory svg {
-  max-width: 100%;
-}
-
-#laboratory h2 {
-  font-size: 23px;
-  margin: 0 0 12px;
-}
-
-#laboratory h3 {
-  font-size: 15px;
-  margin: 0 0 5px;
-}
-
-#laboratory small {
-  color: var(--lab-muted);
-  font-size: 11px;
-}
-
-/* Плъзгач за мащаб */
-#laboratory input[type="range"] {
-  width: 100%;
-  padding: 0;
-  accent-color: var(--lab-blue);
-}
-
-#laboratory input[type="checkbox"] {
-  accent-color: var(--lab-blue);
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  #laboratory {
-    padding: 8px;
-  }
-
-  #laboratory h2 {
-    font-size: 20px;
-  }
-
-  #laboratory button,
-  #laboratory select {
-    font-size: 12px;
-    padding: 8px 10px;
-  }
-
-  #laboratory table {
-    font-size: 11px;
-  }
-
-  #laboratory th,
-  #laboratory td {
-    padding: 5px;
-    overflow-wrap: anywhere;
-  }
-}
-
-/* Print */
-@media print {
-  #laboratory {
-    background: white !important;
-    padding: 0 !important;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-
-  #laboratory button,
-  #laboratory input,
-  #laboratory select,
-  #laboratory .no-print {
-    display: none !important;
-  }
-
-  #laboratory tr,
-  #laboratory svg,
-  #laboratory canvas {
-    break-inside: avoid;
-  }
-
-  #laboratory thead {
-    display: table-header-group;
-  }
-
-  #laboratory h2,
-  #laboratory h3 {
-    break-after: avoid;
-  }
-}
-</style>
-<div class="controls10"><input type="search" aria-label="Търсене в действията" placeholder="Търси действие или дата…" id="search10"><select id="status10" aria-label="Статус на действието"><option value="">Всички статуси</option><option>Проведена</option><option>Назначено</option><option>Предстои</option><option>Предложено</option><option>За записване</option><option>Насрочена</option><option>Препоръчано</option></select><button id="reset10">Изчисти</button></div>
+<div class="panel10"> 
+<div class="controls10"><input aria-label="Търсене в действията" id="search10" placeholder="Търси действие или дата…" type="search"/><select aria-label="Статус на действието" id="status10"><option value="">Всички статуси</option><option>Проведена</option><option>Назначено</option><option>Предстои</option><option>Предложено</option><option>За записване</option><option>Насрочена</option><option>Препоръчано</option></select><button id="reset10">Изчисти</button></div>
 <p id="count10" role="status">10 действия</p><table class="action-table">
 <thead>
 <tr>
@@ -259,7 +90,7 @@
 <strong>Оптимизиране на хемодиализата</strong>
 </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#osichenko">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#osichenko" rel="noopener noreferrer" target="_blank">
                                 Осиченко / диализен екип
                             </a>
 </td>
@@ -289,7 +120,7 @@
 <strong>Контрол на плевралните изливи</strong>
 </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#baykusheva">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#baykusheva" rel="noopener noreferrer" target="_blank">
                                 Байкушева · пулмолог
                             </a>
 </td>
@@ -304,7 +135,7 @@
 <strong>Контрол на белодробния застой</strong>
 </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#baykusheva">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#baykusheva" rel="noopener noreferrer" target="_blank">
                                 Пулмолог / нефролог / кардиолог
                             </a>
 </td>
@@ -315,11 +146,11 @@
 </td>
 </tr>
 <tr id="priority-respiratory-function">
-<td data-label="Медицински приоритет" class="important">
+<td class="important" data-label="Медицински приоритет">
                             Стабилизиране на дихателната функция
                         </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#baykusheva">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#baykusheva" rel="noopener noreferrer" target="_blank">
                                 Байкушева / Младенов
                             </a>
 </td>
@@ -334,7 +165,7 @@
 <strong>Оценка и лечение на анемията</strong>
 </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#ivanova">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#ivanova" rel="noopener noreferrer" target="_blank">
                                 Иванова / нефролог
                             </a>
 </td>
@@ -349,7 +180,7 @@
 <strong>Контрол на възпалителните показатели</strong>
 </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#ivanova">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#ivanova" rel="noopener noreferrer" target="_blank">
                                 Терапевтичен екип / хематолог
                             </a>
 </td>
@@ -360,11 +191,11 @@
 </td>
 </tr>
 <tr id="priority-blood-pressure">
-<td data-label="Медицински приоритет" class="important">
+<td class="important" data-label="Медицински приоритет">
                             Стабилизиране на кръвното налягане
                         </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#stefanov">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#stefanov" rel="noopener noreferrer" target="_blank">
                                 Стефанов / нефролог
                             </a>
 </td>
@@ -379,7 +210,7 @@
 <strong>Оценка на сърдечната недостатъчност</strong>
 </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#nenov">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#nenov" rel="noopener noreferrer" target="_blank">
                                 Ненов / Стефанов
                             </a>
 </td>
@@ -394,7 +225,7 @@
 <strong>Проверка на диализния катетър</strong>
 </td>
 <td data-label="Специалист / екип">
-<a target="_blank" rel="noopener noreferrer" href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#osichenko">
+<a href="https://mcase-compact.azureseal16.chatgpt.site/care-tokuda.html#osichenko" rel="noopener noreferrer" target="_blank">
                                 Осиченко / диализен екип
                             </a>
 </td>
@@ -442,7 +273,7 @@
                             възможната лекарствена нефротоксичност,
                             диализния режим и обемния статус.
                         </td>
-<td data-label="Приоритет" class="important">Висок</td>
+<td class="important" data-label="Приоритет">Висок</td>
 </tr>
 <tr id="cardiology-team">
 <td data-label="Специалност"><strong>Кардиология</strong></td>
@@ -452,7 +283,7 @@
                             застой и възможната кардиотоксичност
                             от предходното онкологично лечение.
                         </td>
-<td data-label="Приоритет" class="important">Висок</td>
+<td class="important" data-label="Приоритет">Висок</td>
 </tr>
 <tr id="pulmonology-team">
 <td data-label="Специалност"><strong>Пулмология</strong></td>
@@ -462,7 +293,7 @@
                             плевралните изливи, ателектазата
                             и кислородната необходимост.
                         </td>
-<td data-label="Приоритет" class="important">Висок</td>
+<td class="important" data-label="Приоритет">Висок</td>
 </tr>
 <tr id="thoracic-surgery-team">
 <td data-label="Специалност"><strong>Гръдна хирургия</strong></td>
@@ -483,7 +314,7 @@
                             и състоянието на диализния достъп
                             след интервенцията от 04.12.
                         </td>
-<td data-label="Приоритет" class="important">Висок</td>
+<td class="important" data-label="Приоритет">Висок</td>
 </tr>
 <tr id="hematology-team">
 <td data-label="Специалност"><strong>Хематология</strong></td>
@@ -493,7 +324,7 @@
                             положителните алоеритроантитела
                             и директния тест на Coombs.
                         </td>
-<td data-label="Приоритет" class="important">Висок</td>
+<td class="important" data-label="Приоритет">Висок</td>
 </tr>
 <tr id="oncology-team">
 <td data-label="Специалност"><strong>Медицинска онкология</strong></td>
@@ -504,7 +335,7 @@
                             лекарствена токсичност и координация
                             с лекуващия екип в Турция.
                         </td>
-<td data-label="Приоритет" class="important">Координираща роля</td>
+<td class="important" data-label="Приоритет">Координираща роля</td>
 </tr>
 <tr id="radiotherapy-team">
 <td data-label="Специалност"><strong>Лъчелечение</strong></td>
@@ -525,7 +356,7 @@
                             (Levetiracetam) спрямо бъбречната
                             функция и диализния режим.
                         </td>
-<td data-label="Приоритет" class="important">Висок</td>
+<td class="important" data-label="Приоритет">Висок</td>
 </tr>
 <tr id="clinical-pharmacology-team">
 <td data-label="Специалност"><strong>Клинична фармакология</strong></td>
@@ -656,88 +487,72 @@
 <details><summary>21–22.11.2026 · Дихателна криза у дома</summary><p><b>Сведения от пациента/семейството (пациентска анамнеза)</b></p>
 <p>Продължителният задух е съпроводен с отделяне на храчки и периодично оригване. По време на дефекация настъпват прилошаване и изпотяване. <strong>Непосредствено след дефекацията задухът, отделянето на храчки и оригването спират едновременно.</strong></p>
 <p>Не се съобщава за болка в гърдите, гърба или корема. Няма видими периферни отоци. Чревната дейност е запазена.</p><p><b>Въпрос за лекаря</b> · Възможна ли е вазовагална реакция при прилошаването и изпотяването? Причината за задуха и внезапното му отшумяване остава неуточнена.</p></details>
-<details><summary>Съдови и образни находки · 23.11 – 05.12.2026</summary><ul><li>23–26.11 · Левостранен плеврален излив и двустранен застой. След дренажа на 24.11 левият излив намалява. На 26.11 е описан и десен излив.</li><li>02.12 · Оток на дясната ръка и забавен кръвоток в дясната подключична вена. Рентгенографията показва обратно развитие на белодробния оток.</li><li>04.12 · Интервенция върху дясната подключична вена и поставяне на постоянен диализен катетър. На рентгенографията са описани нарастване на левия излив и двустранни застойни промени.</li><li>05.12 · При консултацията гръдният хирург описва минимален излив по представената графия и препоръчва проследяване.</li></ul></details></div></template><section id="directory" hidden></section></div></div><header id="legacy" hidden><div><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0094bd" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8"/><path d="M2 17h6l4-9 7 15 4-10 2 4h5"/></svg>MCase</b><nav aria-label="Главно меню"><details name="topmenu"><summary>Изследвания</summary><section><button id="list">Записи</button><button id="plot">Графики</button><button id="scan">Образни изследвания</button></section></details><button id="dict">Речник</button><details name="topmenu" class="therapy"><summary>Лечение</summary><section><a href="#clinical-timeline">Хронология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-tokuda">Токуда · Нефрология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-rt">Лъчелечение</a><a href="https://comnsense.github.io/MCase/izsledvania.html#icuPanel">Интензивно лечение</a></section></details><button id="team">Лекуващ екип</button><button id="visits">Прегледи</button></nav><aside class="actions"><button id="add">＋ Нов запис</button><a class="gs" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid=1147732343#gid=1147732343">Отвори записите в Google ↗</a></aside></div></header>
-<dialog id="entry" aria-labelledby="createTitle"><form id="newForm"><div class="viewbar"><div><h2 id="createTitle">Нов лабораторен запис</h2><small id="context11"></small></div><button type="button" id="cancel" aria-label="Затвори">×</button></div>
+<details><summary>Съдови и образни находки · 23.11 – 05.12.2026</summary><ul><li>23–26.11 · Левостранен плеврален излив и двустранен застой. След дренажа на 24.11 левият излив намалява. На 26.11 е описан и десен излив.</li><li>02.12 · Оток на дясната ръка и забавен кръвоток в дясната подключична вена. Рентгенографията показва обратно развитие на белодробния оток.</li><li>04.12 · Интервенция върху дясната подключична вена и поставяне на постоянен диализен катетър. На рентгенографията са описани нарастване на левия излив и двустранни застойни промени.</li><li>05.12 · При консултацията гръдният хирург описва минимален излив по представената графия и препоръчва проследяване.</li></ul></details></div></template><section hidden="" id="directory"></section></div></div><header hidden="" id="legacy"><div><b><svg aria-hidden="true" fill="none" height="32" stroke="#0094bd" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 32 32" width="32"><rect height="29" rx="8" width="29" x="1.5" y="1.5"></rect><path d="M2 17h6l4-9 7 15 4-10 2 4h5"></path></svg>MCase</b><nav aria-label="Главно меню"><details name="topmenu"><summary>Изследвания</summary><section><button id="list">Записи</button><button id="plot">Графики</button><button id="scan">Образни изследвания</button></section></details><button id="dict">Речник</button><details class="therapy" name="topmenu"><summary>Лечение</summary><section><a href="#clinical-timeline">Хронология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-tokuda">Токуда · Нефрология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-rt">Лъчелечение</a><a href="https://comnsense.github.io/MCase/izsledvania.html#icuPanel">Интензивно лечение</a></section></details><button id="team">Лекуващ екип</button><button id="visits">Прегледи</button></nav><aside class="actions"><button id="add">＋ Нов запис</button><a class="gs" href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid=1147732343#gid=1147732343" rel="noopener noreferrer" target="_blank">Отвори записите в Google ↗</a></aside></div></header>
+<dialog aria-labelledby="createTitle" id="entry"><form id="newForm"><div class="viewbar"><div><h2 id="createTitle">Нов лабораторен запис</h2><small id="context11"></small></div><button aria-label="Затвори" id="cancel" type="button">×</button></div>
 <div id="body11"><div class="fields">
 <div class="sep11">Изследване</div>
-<label style="--span:3;--mobile:2">Дата *<input name="day" type="date" required></label>
-<label style="--span:6;--mobile:2">Показател *<input required name="marker" list="allNames" pattern=".*\S.*"></label>
+<label style="--span:3;--mobile:2">Дата *<input name="day" required="" type="date"/></label>
+<label style="--span:6;--mobile:2">Показател *<input list="allNames" name="marker" pattern=".*\S.*" required=""/></label>
 <label style="--span:3;--mobile:2">Материал<select name="mat"><option>Кръв</option><option>Урина</option><option>—</option></select></label>
-<label style="--span:3;--mobile:1">Резултат *<input required name="result" pattern=".*\S.*"></label>
-<label style="--span:2;--mobile:1">Единица<input name="unit" list="units"><datalist id="units"></datalist></label>
-<label style="--span:2;--mobile:1">Минимум<input name="lo" inputmode="decimal"></label>
-<label style="--span:2;--mobile:1">Максимум<input name="hi" inputmode="decimal"></label>
+<label style="--span:3;--mobile:1">Резултат *<input name="result" pattern=".*\S.*" required=""/></label>
+<label style="--span:2;--mobile:1">Единица<input list="units" name="unit"/><datalist id="units"></datalist></label>
+<label style="--span:2;--mobile:1">Минимум<input inputmode="decimal" name="lo"/></label>
+<label style="--span:2;--mobile:1">Максимум<input inputmode="decimal" name="hi"/></label>
 <label style="--span:3;--mobile:2">Оценка<select name="grade"><option value="0">Без оценка</option><option value="1">Нормален</option><option value="2">Завишен</option><option value="3">Понижен</option><option value="4">Отклонение</option></select></label><div class="sep11">Източник и класификация</div>
-<label style="--span:5;--mobile:2">Източник<span class="sourceRow"><select id="sources" name="source"></select><button id="plusSource" type="button" aria-label="Добави източник">＋</button></span></label>
-<label style="--span:4;--mobile:1">Локация<input name="place" list="places"></label>
-<label style="--span:3;--mobile:1">№ на резултат<input name="num"></label><div id="sourceEdit" hidden><label>Нов източник<input id="sourceName" maxlength="160" placeholder="Име на лаборатория или болница"></label><button type="button" id="useSource">Добави</button></div><label style="--span:5;--mobile:2">Вид *<input name="kind" required list="types" pattern=".*\S.*"></label><label style="--span:7;--mobile:2">Категория<input name="cat" list="cats"></label><label style="--span:12;--mobile:2">Бележка<textarea name="note" rows="2" placeholder="Допълнителни сведения към резултата"></textarea></label><details id="tags5"><summary>Справки · множествен избор</summary><div id="checksNew"></div></details></div><datalist id="allNames"></datalist><datalist id="types"></datalist><datalist id="cats"></datalist><datalist id="places"></datalist></div><div class="save5"><div><p id="err" role="alert"></p><small id="modeMC"></small></div><div class="buttons11"><button type="button" id="back11">Отказ</button><button type="submit" id="saveMC" class="save" disabled>Запази в Sheets</button></div></div></form></dialog>
+<label style="--span:5;--mobile:2">Източник<span class="sourceRow"><select id="sources" name="source"></select><button aria-label="Добави източник" id="plusSource" type="button">＋</button></span></label>
+<label style="--span:4;--mobile:1">Локация<input list="places" name="place"/></label>
+<label style="--span:3;--mobile:1">№ на резултат<input name="num"/></label><div hidden="" id="sourceEdit"><label>Нов източник<input id="sourceName" maxlength="160" placeholder="Име на лаборатория или болница"/></label><button id="useSource" type="button">Добави</button></div><label style="--span:5;--mobile:2">Вид *<input list="types" name="kind" pattern=".*\S.*" required=""/></label><label style="--span:7;--mobile:2">Категория<input list="cats" name="cat"/></label><label style="--span:12;--mobile:2">Бележка<textarea name="note" placeholder="Допълнителни сведения към резултата" rows="2"></textarea></label><details id="tags5"><summary>Справки · множествен избор</summary><div id="checksNew"></div></details></div><datalist id="allNames"></datalist><datalist id="types"></datalist><datalist id="cats"></datalist><datalist id="places"></datalist></div><div class="save5"><div><p id="err" role="alert"></p><small id="modeMC"></small></div><div class="buttons11"><button id="back11" type="button">Отказ</button><button class="save" disabled="" id="saveMC" type="submit">Запази в Sheets</button></div></div></form></dialog>
 <main>
-<section class="clinical-timeline" id="clinical-timeline" hidden>
-
-    <h2>Клинична хронология</h2>
-<div id="tlbar"><input id="tlq" type="search" aria-label="Търсене в хронологията" placeholder="Търси по дата, находка или лечение…"><select id="tlm" aria-label="Период или важност"><option value="">Всички събития</option><option value="TR">Турция · април – септември</option><option value="10">Октомври</option><option value="11">Ноември</option><option value="12">Декември</option><option value="!">Критични събития</option></select><button id="tlreset">Изчисти</button><button id="tlall">Разгъни всички</button><button id="tlfold">Свий всички</button></div><p id="tln" aria-live="polite"></p>
+<section class="clinical-timeline" hidden="" id="clinical-timeline">
+<h2>Клинична хронология</h2>
+<div id="tlbar"><input aria-label="Търсене в хронологията" id="tlq" placeholder="Търси по дата, находка или лечение…" type="search"/><select aria-label="Период или важност" id="tlm"><option value="">Всички събития</option><option value="TR">Турция · април – септември</option><option value="10">Октомври</option><option value="11">Ноември</option><option value="12">Декември</option><option value="!">Критични събития</option></select><button id="tlreset">Изчисти</button><button id="tlall">Разгъни всички</button><button id="tlfold">Свий всички</button></div><p aria-live="polite" id="tln"></p>
 <small>Сведения от пациента/семейството (пациентска анамнеза) са отбелязани в текста с „по анамнеза“ или с посочване на семейството.</small>
-
-    <div class="timeline">
-
-        <!-- ЛЕЧЕНИЕ В ТУРЦИЯ -->
-
-        <article class="timeline-event" id="treatment-turkey">
-
-            <div class="timeline-date">
+<div class="timeline">
+<!-- ЛЕЧЕНИЕ В ТУРЦИЯ -->
+<article class="timeline-event" id="treatment-turkey">
+<div class="timeline-date">
                 Април – септември 2026 г.
             </div>
-
-            <h3>Основно онкологично лечение в Турция</h3>
-
-            <p>
+<h3>Основно онкологично лечение в Турция</h3>
+<p>
                 Диагностика, системно онкологично лечение
                 и проследяване в Koç University Hospital,
                 Истанбул, по повод ангиосарком на левия бял дроб.
             </p>
-
-            <ul><li>Април · Първи курс, означен като VAC. На 08.05 в историята от Турция е отбелязан последен курс IMA.</li><li>03.06 · Ларотректиниб при фузия SQSTM1::NTRK3.</li><li>Юли · Операция на мозъчна метастаза и последващо стереотактично облъчване.</li><li>След прогресия · Ифосфамид (Халоксан), етопозид и месна (Уромитексан) според прегледите по лъчелечение. За последна химиотерапия е посочен 05.09 според анамнезата от 22.10.</li><li>21–23.09 · Описана е редукция на дългата ос от 18 cm през юли до 13 cm през септември. Сравнението е по образните описания.</li></ul>
+<ul><li>Април · Първи курс, означен като VAC. На 08.05 в историята от Турция е отбелязан последен курс IMA.</li><li>03.06 · Ларотректиниб при фузия SQSTM1::NTRK3.</li><li>Юли · Операция на мозъчна метастаза и последващо стереотактично облъчване.</li><li>След прогресия · Ифосфамид (Халоксан), етопозид и месна (Уромитексан) според прегледите по лъчелечение. За последна химиотерапия е посочен 05.09 според анамнезата от 22.10.</li><li>21–23.09 · Описана е редукция на дългата ос от 18 cm през юли до 13 cm през септември. Сравнението е по образните описания.</li></ul>
 <p class="clinical-note">За сверяване с Koç · В историята от Турция има бележка, че IE не е проведена. В прегледите по лъчелечение са описани пет курса с ифосфамид и етопозид, а в преглед № 44 са посочени шест. Различава се и съставът на първоначалната схема. <a href="#oncology-review">Съпоставка на документите</a></p>
 <details><summary>03.06.2026 · Лабораторни резултати в Koç</summary><p>Хемоглобин 110 g/L · CRP 59,8 mg/L · Калий 5,9 mmol/L · LDH 356 U/L · Креатинин 45,968 µmol/L (0,52 mg/dL в оригинала).</p><p class="clinical-source">Изследвания от 03.06.2026 и обединената лабораторна таблица на проекта.</p></details></article>
-
-
-        <!-- НАЧАЛО НА ЛЪЧЕТЕРАПИЯТА -->
-
-        <article class="timeline-event critical" id="rt-start" data-critical="1" data-group="София" data-topics="oct rt">
-
-            <div class="timeline-date">21.10.2026 · София</div>
-
-            <h3>Начало на лъчетерапията – първа фракция</h3>
-
-            <p id="luchelechenie">
+<!-- НАЧАЛО НА ЛЪЧЕТЕРАПИЯТА -->
+<article class="timeline-event critical" data-critical="1" data-group="София" data-topics="oct rt" id="rt-start">
+<div class="timeline-date">21.10.2026 · София</div>
+<h3>Начало на лъчетерапията – първа фракция</h3>
+<p id="luchelechenie">
                 Проведена първа фракция от 2,5 Gy
                 на първичната туморна формация.
             </p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Показател</th>
-                        <th>Резултат</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Креатинин</td>
-                        <td class="important">656 µmol/L</td>
-                    </tr>
-                    <tr>
-                        <td>Хемоглобин</td>
-                        <td class="important">67 g/L</td>
-                    </tr>
-                    <tr>
-                        <td>Урея</td>
-                        <td class="important">23,7 mmol/L</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="clinical-note"><strong>Сведения от пациента/семейството (пациентска анамнеза)</strong>
+<table>
+<thead>
+<tr>
+<th>Показател</th>
+<th>Резултат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Креатинин</td>
+<td class="important">656 µmol/L</td>
+</tr>
+<tr>
+<td>Хемоглобин</td>
+<td class="important">67 g/L</td>
+</tr>
+<tr>
+<td>Урея</td>
+<td class="important">23,7 mmol/L</td>
+</tr>
+</tbody>
+</table>
+<div class="clinical-note"><strong>Сведения от пациента/семейството (пациентска анамнеза)</strong>
 <p>По сведения на семейството кръвната проба е взета след първата фракция.</p></div>
 <p>Точният час на пробовземането спрямо облъчването не е документално уточнен.</p>
 <p>След първата фракция курсът е прекъснат поради тежко бъбречно увреждане и необходимост от хоспитализация. Лъчелечението е възобновено след престоя в Токуда.</p>
@@ -746,13 +561,11 @@
                 е динамиката на бъбречната функция между
                 последните изследвания в Турция и 21.10.2026 г.
             </div>
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Преглед по лъчелечение от 21.10;
                 медицинска документация от 22.10.
             </div>
-
-        <p><a class="epicrisis-link" href="https://drive.google.com/file/d/1qqUcduOwh6vX8paTnUlHA14XXsMfvQBZ/view?usp=sharing" rel="noopener noreferrer" target="_blank">Виж епикриза · Сити · 22.10.2026 ↗</a></p>
+<p><a class="epicrisis-link" href="https://drive.google.com/file/d/1qqUcduOwh6vX8paTnUlHA14XXsMfvQBZ/view?usp=sharing" rel="noopener noreferrer" target="_blank">Виж епикриза · Сити · 22.10.2026 ↗</a></p>
 <details id="anghelov">
 <summary>Прегледи по лъчелечение · д-р Цветомир Ангелов · 21.10 и 02.11.2026</summary>
 <h4>План за лечение</h4>
@@ -776,123 +589,95 @@
 <p class="clinical-source">НЗОК · лечебно заведение 2201211093 · основен код C34.2 и на двете дати. На 02.11 е вписан и N18.9 — неуточнена хронична бъбречна недостатъчност.</p>
 <a href="#rt-continuation">Контролен преглед · 02.11.2026</a></details>
 </article>
-
-
-        <!-- НЕФРОЛОГИЯ -->
-
-        <article class="timeline-event critical" id="acute-kidney-injury">
-
-            <div class="timeline-date">22–28.10.2026</div>
-
-            <h3>Остра бъбречна недостатъчност</h3>
-
-            <p>
+<!-- НЕФРОЛОГИЯ -->
+<article class="timeline-event critical" id="acute-kidney-injury">
+<div class="timeline-date">22–28.10.2026</div>
+<h3>Остра бъбречна недостатъчност</h3>
+<p>
                 Хоспитализация в Клиниката по нефрология
                 и хемодиализа на болница Токуда.
             </p>
-
-            <ul>
-                <li>
+<ul>
+<li>
                     Креатинин при прием:
                     <span class="important">723,5 µmol/L.</span>
-                </li>
-                <li>
+</li>
+<li>
                     CRP:
                     <span class="important">218,85 mg/L.</span>
-                </li>
-                <li>
+</li>
+<li>
                     Хемоглобин:
                     <span class="important">до 53 g/L.</span>
-                </li>
-                <li>
+</li>
+<li>
                     Уринна култура със Streptococcus agalactiae.
                 </li>
-            </ul>
-
-            <p>
+</ul>
+<p>
                 Поставен е временен диализен катетър.
                 Започната е хемодиализа, проведени са
                 кръвопреливане и антибиотично лечение.
             </p>
-
-            <h4>28.10 – изписване</h4>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Показател</th>
-                        <th>При прием / престой</th>
-                        <th>При изписване</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Креатинин</td>
-                        <td class="important">723,5</td>
-                        <td class="important">462,7 µmol/L</td>
-                    </tr>
-                    <tr>
-                        <td>CRP</td>
-                        <td class="important">218,85</td>
-                        <td>45,81 mg/L</td>
-                    </tr>
-                    <tr>
-                        <td>Хемоглобин</td>
-                        <td class="important">53 (минимум)</td>
-                        <td class="important">81 g/L</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
+<h4>28.10 – изписване</h4>
+<table>
+<thead>
+<tr>
+<th>Показател</th>
+<th>При прием / престой</th>
+<th>При изписване</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Креатинин</td>
+<td class="important">723,5</td>
+<td class="important">462,7 µmol/L</td>
+</tr>
+<tr>
+<td>CRP</td>
+<td class="important">218,85</td>
+<td>45,81 mg/L</td>
+</tr>
+<tr>
+<td>Хемоглобин</td>
+<td class="important">53 (минимум)</td>
+<td class="important">81 g/L</td>
+</tr>
+</tbody>
+</table>
+<p>
                 След изписването се възобновява лъчетерапията.
                 Хемодиализа – три пъти седмично в Токуда;
                 лъчелечение – пет пъти седмично в Младост.
             </p>
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Епикриза от 28.10.2026 г.
             </div>
-
-        </article>
-
-
-        <!-- ЛЪЧЕТЕРАПИЯ -->
-
-        <article class="timeline-event" id="rt-continuation">
-
-            <div class="timeline-date">02.11.2026</div>
-
-            <h3>Контролен преглед по лъчелечение</h3>
-
-            <p>
+</article>
+<!-- ЛЪЧЕТЕРАПИЯ -->
+<article class="timeline-event" id="rt-continuation">
+<div class="timeline-date">02.11.2026</div>
+<h3>Контролен преглед по лъчелечение</h3>
+<p>
                 Потвърден е планът за палиативно облъчване
                 с цел намаляване на туморния обем.
                 След курса е предвидена оценка за последващо
                 системно лечение.
             </p>
-
-            <p>
+<p>
                 Допълнително е вписан диагностичен код N18.9 –
                 неуточнена хронична бъбречна недостатъчност.
             </p>
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Преглед по лъчелечение – д-р Цветомир Ангелов.
             </div>
-
-        <p><a href="#anghelov">Общ план и анамнеза от двата прегледа</a> · <a href="#biopsy-11555-26">Биопсия и маркери</a></p></article>
-
-
-        <!-- КАТЕТЪР И ТЕМПЕРАТУРА -->
-
-        <article class="timeline-event critical" id="catheter-fever">
-
-            <div class="timeline-date">11–13.11.2026</div>
-
-            <h3>Кървене от диализния катетър и фебрилитет</h3>
-
-            <p>
+<p><a href="#anghelov">Общ план и анамнеза от двата прегледа</a> · <a href="#biopsy-11555-26">Биопсия и маркери</a></p></article>
+<!-- КАТЕТЪР И ТЕМПЕРАТУРА -->
+<article class="timeline-event critical" id="catheter-fever">
+<div class="timeline-date">11–13.11.2026</div>
+<h3>Кървене от диализния катетър и фебрилитет</h3>
+<p>
                 През нощта на 11 срещу 12.11 е съобщено
                 <span class="symptom">
                     кървене от диализния катетър.
@@ -900,13 +685,11 @@
                 Препоръчана е нефрологична консултация
                 за преценка на необходимостта от антибиотик.
             </p>
-
-            <p>
+<p>
                 На 12.11 е извършена корекция на катетъра
                 в Токуда.
             </p>
-
-            <p>
+<p>
                 На 13.11 по анамнеза пациентът е с
                 <span class="symptom">
                     температура до 39°C и втрисане
@@ -914,150 +697,127 @@
                 преди, по време на и след хемодиализата.
                 На същия ден посещава и лъчетерапия.
             </p>
-
-            <p>
+<p>
                 След прибиране вкъщи е приет парацетамол
                 с облекчаване на симптомите и е потърсена
                 спешна медицинска помощ.
             </p>
-
-            <p>
+<p>
                 От 14.11 няма съобщени нови температурни
                 епизоди. На 23.11 е съобщен отрицателен
                 микробиологичен резултат.
             </p>
-
-            <div class="clinical-note">
+<div class="clinical-note">
                 За уточняване: вид и дата на микробиологичните
                 проби, оценка за катетър-свързана инфекция
                 и проведено лечение.
             </div>
-
-        </article>
-
-
-        <!-- АНЕМИЯ -->
-
-        <article class="timeline-event" id="exam-1611"><div class="timeline-date">16.11.2026</div><h3>Онкологичен преглед</h3><p>В историята на случая са отбелязани кашлица и отслабено везикуларно дишане. Името на лекаря не е потвърдено в наличното обобщение.</p></article><article class="timeline-event critical" id="severe-anemia">
-
-            <div class="timeline-date">18.11.2026</div>
-
-            <h3>Тежка анемия и персистиращо възпаление</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Показател</th>
-                        <th>Резултат</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Хемоглобин</td>
-                        <td class="important">69 g/L</td>
-                    </tr>
-                    <tr>
-                        <td>CRP</td>
-                        <td class="important">155,9 mg/L</td>
-                    </tr>
-                    <tr>
-                        <td>Креатинин</td>
-                        <td class="important">452 µmol/L</td>
-                    </tr>
-                    <tr>
-                        <td>eGFR</td>
-                        <td>12 mL/min</td>
-                    </tr>
-                    <tr>
-                        <td>Албумин</td>
-                        <td class="important">31 g/L</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
+</article>
+<!-- АНЕМИЯ -->
+<article class="timeline-event" id="exam-1611"><div class="timeline-date">16.11.2026</div><h3>Онкологичен преглед</h3><p>В историята на случая са отбелязани кашлица и отслабено везикуларно дишане. Името на лекаря не е потвърдено в наличното обобщение.</p></article><article class="timeline-event critical" id="severe-anemia">
+<div class="timeline-date">18.11.2026</div>
+<h3>Тежка анемия и персистиращо възпаление</h3>
+<table>
+<thead>
+<tr>
+<th>Показател</th>
+<th>Резултат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Хемоглобин</td>
+<td class="important">69 g/L</td>
+</tr>
+<tr>
+<td>CRP</td>
+<td class="important">155,9 mg/L</td>
+</tr>
+<tr>
+<td>Креатинин</td>
+<td class="important">452 µmol/L</td>
+</tr>
+<tr>
+<td>eGFR</td>
+<td>12 mL/min</td>
+</tr>
+<tr>
+<td>Албумин</td>
+<td class="important">31 g/L</td>
+</tr>
+</tbody>
+</table>
+<p>
                 По анамнеза е обсъдена необходимостта
                 от кръвопреливане, като наличният задух
                 е свързван с тежката анемия.
             </p>
-
-            <p>
+<p>
                 Кръвопреливането е съобщено като проведено
                 през нощта на 23 срещу 24.11.
             </p>
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Лабораторни изследвания от 18.11.
                 eGFR е лабораторно отчетена стойност,
                 която не представлява надеждна самостоятелна
                 оценка на остатъчната бъбречна функция
                 при диализно лечение.
             </div>
-
-        </article>
-
-
-        <!-- ПЪРВА ДИХАТЕЛНА КРИЗА -->
-
-        <article class="timeline-event critical" id="respiratory-crisis-1">
-
-            <div class="timeline-date">21–22.11.2026</div>
-
-            <h3>Първа дихателна криза</h3>
-
-            <p>
+</article>
+<!-- ПЪРВА ДИХАТЕЛНА КРИЗА -->
+<article class="timeline-event critical" id="respiratory-crisis-1">
+<div class="timeline-date">21–22.11.2026</div>
+<h3>Първа дихателна криза</h3>
+<p>
                 В домашни условия се развиват продължителни
                 и повтарящи се епизоди на затруднено дишане.
                 По анамнеза пристъпите са придружени
                 от следните симптоми:
             </p>
-
-            <ul>
-                <li class="symptom">
+<ul>
+<li class="symptom">
                     Изразен задух.
                 </li>
-                <li class="symptom">
+<li class="symptom">
                     Отделяне на храчки по време на пристъпите.
                 </li>
-                <li class="symptom">
+<li class="symptom">
                     Повтарящо се оригване.
                 </li>
-                <li>
+<li>
                     Липса на видими периферни отоци.
                 </li>
-                <li>
+<li>
                     Запазена чревна дейност.
                 </li>
-                <li>
+<li>
                     Не се съобщава болка в гърдите,
                     гърба или корема.
                 </li>
-            </ul>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Измерени показатели</th>
-                        <th>Стойност</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>SpO₂</td>
-                        <td>98%</td>
-                    </tr>
-                    <tr>
-                        <td>Артериално налягане</td>
-                        <td>108/68 mmHg</td>
-                    </tr>
-                    <tr>
-                        <td>Пулс</td>
-                        <td>98/min</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Измерени показатели</th>
+<th>Стойност</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SpO₂</td>
+<td>98%</td>
+</tr>
+<tr>
+<td>Артериално налягане</td>
+<td>108/68 mmHg</td>
+</tr>
+<tr>
+<td>Пулс</td>
+<td>98/min</td>
+</tr>
+</tbody>
+</table>
+<p>
                 При изхождане пациентът получава
                 <span class="symptom">
                     прилошаване и изпотяване,
@@ -1065,172 +825,131 @@
                 последвани от рязко облекчаване
                 на дихателните оплаквания.
             </p>
-
-            <div class="clinical-note">
-                <strong class="important">
+<div class="clinical-note">
+<strong class="important">
                     Особеност на клиничното протичане:
                 </strong>
-
-                <p>
+<p>
                     Непосредствено след дефекация настъпва
                     едновременно прекратяване на задуха,
                     отделянето на храчки и оригването.
                 </p>
-            </div>
-
-            <h4>Предшестваща информация за плевралния излив</h4>
-
-            <p>
+</div>
+<h4>Предшестваща информация за плевралния излив</h4>
+<p>
                 По предадена от семейството информация
                 от лекуващия лъчетерапевт, плевралният излив
                 е бил видим при образното позициониране
                 за лъчетерапия и е оценяван като относително
                 непроменен.
             </p>
-
-            <p>
+<p>
                 Не е представено отделно диагностично
                 образно изследване за количествена оценка
                 на излива непосредствено преди кризата.
             </p>
-
-            <div class="clinical-source">
-            <h4>Клинично значение</h4>
-
-            <p>
+<div class="clinical-source">
+<h4>Клинично значение</h4>
+<p>
                 Епизодът настъпва на фона на тежка анемия,
                 бъбречна недостатъчност с диализно лечение,
                 сърдечна недостатъчност, голяма белодробна
                 туморна формация и плеврален излив.
             </p>
-
-            <p>
+<p>
                 Отчетената сатурация 98% не изключва
                 нарушен кислороден транспорт при тежка анемия
                 или други причини за задух.
             </p>
-
-            <p>
+<p>
                 Внезапното облекчение след дефекация
                 заслужава кардиологична и пулмологична оценка,
                 без предварително да се приема конкретен
                 механизъм на кризата.
             </p>
-
-
-            </div>
-
-        </article>
-
-
-        <!-- ВТОРА ДИХАТЕЛНА КРИЗА -->
-
-        <article class="timeline-event critical" id="respiratory-crisis-2">
-
-            <div class="timeline-date">23.11.2026</div>
-
-            <h3>Втора дихателна криза – прием в реанимация</h3>
-
-            <p>
+</div>
+</article>
+<!-- ВТОРА ДИХАТЕЛНА КРИЗА -->
+<article class="timeline-event critical" id="respiratory-crisis-2">
+<div class="timeline-date">23.11.2026</div>
+<h3>Втора дихателна криза – прием в реанимация</h3>
+<p>
                 Настъпва нов епизод на дихателна декомпенсация.
                 По анамнеза хемодиализата е прекъсната
                 и пациентът е транспортиран с кислород
                 до интензивно отделение в Младост.
             </p>
-
-            <p>
+<p>
                 Образните находки включват левостранен
                 плеврален излив и двустранни застойни промени.
             </p>
-
-            <p class="important">
+<p class="important">
                 Хемоглобин: 70 g/L.
             </p>
-
-            <p>
+<p>
                 Налице е съчетание на тежка анемия,
                 ограничена белодробна функция и риск
                 от циркулаторно претоварване.
             </p>
-
-        </article>
-
-
-        <!-- КРЪВОПРЕЛИВАНЕ -->
-
-        <article class="timeline-event" id="blood-transfusion">
-
-            <div class="timeline-date">
+</article>
+<!-- КРЪВОПРЕЛИВАНЕ -->
+<article class="timeline-event" id="blood-transfusion">
+<div class="timeline-date">
                 23–24.11.2026
             </div>
-
-            <h3>Кръвопреливане и имунохематологични находки</h3>
-
-            <p>
+<h3>Кръвопреливане и имунохематологични находки</h3>
+<p>
                 По анамнеза кръвопреливането е проведено
                 през нощта на 23 срещу 24.11.
             </p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Изследване от 23.11</th>
-                        <th>Резултат</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Алоеритроантитела – ензимен тест</td>
-                        <td class="important">Положителен</td>
-                    </tr>
-                    <tr>
-                        <td>Директен тест на Coombs</td>
-                        <td class="important">Положителен</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
+<table>
+<thead>
+<tr>
+<th>Изследване от 23.11</th>
+<th>Резултат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Алоеритроантитела – ензимен тест</td>
+<td class="important">Положителен</td>
+</tr>
+<tr>
+<td>Директен тест на Coombs</td>
+<td class="important">Положителен</td>
+</tr>
+</tbody>
+</table>
+<p>
                 Положителният скрининг за алоеритроантитела
                 може да затрудни осигуряването на съвместим
                 еритроцитен концентрат.
             </p>
-
-            <p>
+<p>
                 Положителният директен Coombs изисква
                 съпоставка с останалите показатели за хемолиза
                 и самостоятелно не доказва хемолитична анемия.
             </p>
-
-            <p>
+<p>
                 Бъбречната и сърдечната недостатъчност
                 са рискови фактори за трансфузионно
                 асоциирано циркулаторно претоварване (TACO).
                 Наличието му при пациента не е установено.
             </p>
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Имунохематологични изследвания от 23.11.
             </div>
-
-        </article>
-
-
-        <!-- ПЛЕВРАЛНО ДРЕНИРАНЕ -->
-
-        <article class="timeline-event critical" id="pleural-drainage">
-
-            <div class="timeline-date">24.11.2026</div>
-
-            <h3>Дрениране на левостранен плеврален излив</h3>
-
-            <p>
+</article>
+<!-- ПЛЕВРАЛНО ДРЕНИРАНЕ -->
+<article class="timeline-event critical" id="pleural-drainage">
+<div class="timeline-date">24.11.2026</div>
+<h3>Дрениране на левостранен плеврален излив</h3>
+<p>
                 По анамнеза около 18:00 ч. е извършено
                 плеврално дрениране, при което са евакуирани
                 приблизително 1200 ml течност.
             </p>
-
-            <p>
+<p>
                 При последващ опит за прекратяване
                 на кислородотерапията настъпва
                 <span class="symptom">
@@ -1238,347 +957,272 @@
                 </span>
                 и кислородоподаването е възстановено.
             </p>
-
-            <p>
+<p>
                 По анамнеза на 24 и 25.11 не е проведена
                 хемодиализа. Не е представен протокол
                 от непосредствено контролно образно
                 изследване след дренирането.
             </p>
-
-        </article>
-
-
-        <!-- ПОВТОРЕН ПРИЕМ -->
-
-        <article class="timeline-event critical" id="icu-readmission">
-
-            <div class="timeline-date">25.11.2026</div>
-
-            <h3>Изписване и повторна дихателна декомпенсация</h3>
-
-            <p>
+</article>
+<!-- ПОВТОРЕН ПРИЕМ -->
+<article class="timeline-event critical" id="icu-readmission">
+<div class="timeline-date">25.11.2026</div>
+<h3>Изписване и повторна дихателна декомпенсация</h3>
+<p>
                 Около 16:00 ч. пациентът се прибира
                 в домашни условия с необходимост
                 от допълнителен кислород.
             </p>
-
-            <p>
+<p>
                 Вечерта настъпва
                 <span class="symptom">
                     прогресиращ задух въпреки кислородотерапията.
                 </span>
                 Потърсена е спешна помощ чрез 112.
             </p>
-
-            <p>
+<p>
                 В 22:00 ч. е осъществен повторен прием
                 в интензивно отделение.
             </p>
-
-            <p>
+<p>
                 По анамнеза още през този период е наблюдавано
                 съвпадение между пристъпите на задух
                 и повишаването на артериалното налягане.
             </p>
-
-        </article>
-
-
-        <!-- CRRT -->
-
-        <article class="timeline-event" id="crrt">
-
-            <div class="timeline-date">26–29.11.2026</div>
-
-            <h3>Продължителна бъбречнозаместителна терапия</h3>
-
-            <p>
+</article>
+<!-- CRRT -->
+<article class="timeline-event" id="crrt">
+<div class="timeline-date">26–29.11.2026</div>
+<h3>Продължителна бъбречнозаместителна терапия</h3>
+<p>
                 При повторния престой в реанимация
                 е започната продължителна
                 бъбречнозаместителна терапия (CRRT).
             </p>
-
-            <p>
+<p>
                 Образните находки от периода описват
                 намаляване на левия плеврален излив,
                 наличие на десностранен излив
                 и белодробни застойни промени.
             </p>
-
-            <p>
+<p>
                 По анамнеза още на втория ден пациентът
                 успява за кратко да диша без допълнителен
                 кислород.
             </p>
-
-            <p>
+<p>
                 CRRT е прекратена на 29.11,
                 а кислородотерапията – на 30.11.
             </p>
-
-            <div class="clinical-note">
+<div class="clinical-note">
                 Клиничното подобрение съвпада по време
                 с провеждането на продължителната
                 бъбречнозаместителна терапия.
                 Това е важно за оценката на обемния статус
                 и кардиореналните взаимодействия.
             </div>
-
-        <h4>Проследяване след спирането на CRRT</h4><table><thead><tr><th>Показател</th><th>29.11</th><th>30.11</th><th>01.12</th></tr></thead><tbody><tr><td>Креатинин, µmol/L</td><td>107</td><td>216</td><td>342</td></tr><tr><td>Урея, mmol/L</td><td>3,6</td><td>7,4</td><td>13,6</td></tr><tr><td>Хемоглобин, g/L</td><td>82</td><td>80</td><td>78</td></tr><tr><td>CRP, mg/L</td><td>59,3</td><td>97,7</td><td>95,8</td></tr><tr><td>Албумин, g/L</td><td>31</td><td>26</td><td>26</td></tr></tbody></table><p class="clinical-source">Източник · „Консултация нефролог“, MCase Compact, лабораторна хронология. <a href="#records-crrt-stop">Виж записите в Sheets</a></p></article>
-
-
-        <!-- ЕХОГРАФИЯ -->
-
-        <article class="timeline-event" id="renal-ultrasound">
-
-            <div class="timeline-date">28.11.2026</div>
-
-            <h3>Ехографска находка за уточняване</h3>
-
-            <p>
+<h4>Проследяване след спирането на CRRT</h4><table><thead><tr><th>Показател</th><th>29.11</th><th>30.11</th><th>01.12</th></tr></thead><tbody><tr><td>Креатинин, µmol/L</td><td>107</td><td>216</td><td>342</td></tr><tr><td>Урея, mmol/L</td><td>3,6</td><td>7,4</td><td>13,6</td></tr><tr><td>Хемоглобин, g/L</td><td>82</td><td>80</td><td>78</td></tr><tr><td>CRP, mg/L</td><td>59,3</td><td>97,7</td><td>95,8</td></tr><tr><td>Албумин, g/L</td><td>31</td><td>26</td><td>26</td></tr></tbody></table><p class="clinical-source">Източник · „Консултация нефролог“, MCase Compact, лабораторна хронология. <a href="#records-crrt-stop">Виж записите в Sheets</a></p></article>
+<!-- ЕХОГРАФИЯ -->
+<article class="timeline-event" id="renal-ultrasound">
+<div class="timeline-date">28.11.2026</div>
+<h3>Ехографска находка за уточняване</h3>
+<p>
                 По анамнеза при ехографско изследване
                 в реанимацията е съобщено наличие
                 на приблизително 1 литър течност вдясно
                 и промяна във формата на бъбрек,
                 описана пред пациента като „деформация“.
             </p>
-
-            <p>
+<p>
                 При последващи изследвания в Токуда
                 според близките подобна бъбречна промяна
                 не е установена.
             </p>
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Оригиналният ехографски протокол не е представен.
                 Локализацията и характерът на находката
                 остават за уточняване.
             </div>
 </article>
-<section id="treatment-delays" class="treatment-delays">
-
-    <h3>Забавяне и клинични последици</h3>
-
-    <div class="delay-grid">
-
-        <article class="delay-card">
-            <h4>Хемодиализа</h4>
-            <strong class="delay-days">6 дни</strong>
-            <div class="delay-period">20.11 – 26.11.2026</div>
-
-
-        </article>
-
-        <article class="delay-card">
-            <h4>Кръвопреливане</h4>
-            <strong class="delay-days">4 дни до 23.11</strong>
-            <div class="delay-period">
+<section class="treatment-delays" id="treatment-delays">
+<h3>Забавяне и клинични последици</h3>
+<div class="delay-grid">
+<article class="delay-card">
+<h4>Хемодиализа</h4>
+<strong class="delay-days">6 дни</strong>
+<div class="delay-period">20.11 – 26.11.2026</div>
+</article>
+<article class="delay-card">
+<h4>Кръвопреливане</h4>
+<strong class="delay-days">4 дни до 23.11</strong>
+<div class="delay-period">
                 19.11 – нощта на 23 срещу 24.11
             </div>
-
-
-        </article>
-
-        <article class="delay-card">
-            <h4>Дренаж на плеврален излив</h4>
-            <strong class="delay-days">4 дни</strong>
-            <div class="delay-period">
+</article>
+<article class="delay-card">
+<h4>Дренаж на плеврален излив</h4>
+<strong class="delay-days">4 дни</strong>
+<div class="delay-period">
                 20.11 – 24.11, 18:00 ч.
             </div>
-
-
-        </article>
-
-    </div>
-
-
-
+</article>
+</div>
 </section>
-
-
-        <!-- ИЗПИСВАНЕ ОТ РЕАНИМАЦИЯ -->
-
-        <article class="timeline-event" id="icu-discharge">
-
-            <div class="timeline-date">01.12.2026 · 16:00</div>
-
-            <h3>Изписване от интензивно отделение</h3>
-
-            <p>
+<!-- ИЗПИСВАНЕ ОТ РЕАНИМАЦИЯ -->
+<article class="timeline-event" id="icu-discharge">
+<div class="timeline-date">01.12.2026 · 16:00</div>
+<h3>Изписване от интензивно отделение</h3>
+<p>
                 Приключва хоспитализацията, започнала
                 на 25.11 в 22:00 ч.
             </p>
-
-            <p>
+<p>
                 Към изписването пациентът е без необходимост
                 от допълнителен кислород според анамнезата.
             </p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Показател</th>
-                        <th>29.11</th>
-                        <th>30.11</th>
-                        <th>01.12</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Креатинин, µmol/L</td>
-                        <td>107</td>
-                        <td>216</td>
-                        <td class="important">342</td>
-                    </tr>
-                    <tr>
-                        <td>Урея, mmol/L</td>
-                        <td>3,6</td>
-                        <td>7,4</td>
-                        <td>13,6</td>
-                    </tr>
-                    <tr>
-                        <td>Hb, g/L</td>
-                        <td>82</td>
-                        <td>80</td>
-                        <td class="important">78</td>
-                    </tr>
-                    <tr>
-                        <td>CRP, mg/L</td>
-                        <td>59,3</td>
-                        <td>97,7</td>
-                        <td class="important">95,8</td>
-                    </tr>
-                    <tr>
-                        <td>Албумин, g/L</td>
-                        <td>31</td>
-                        <td>26</td>
-                        <td class="important">26</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
+<table>
+<thead>
+<tr>
+<th>Показател</th>
+<th>29.11</th>
+<th>30.11</th>
+<th>01.12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Креатинин, µmol/L</td>
+<td>107</td>
+<td>216</td>
+<td class="important">342</td>
+</tr>
+<tr>
+<td>Урея, mmol/L</td>
+<td>3,6</td>
+<td>7,4</td>
+<td>13,6</td>
+</tr>
+<tr>
+<td>Hb, g/L</td>
+<td>82</td>
+<td>80</td>
+<td class="important">78</td>
+</tr>
+<tr>
+<td>CRP, mg/L</td>
+<td>59,3</td>
+<td>97,7</td>
+<td class="important">95,8</td>
+</tr>
+<tr>
+<td>Албумин, g/L</td>
+<td>31</td>
+<td>26</td>
+<td class="important">26</td>
+</tr>
+</tbody>
+</table>
+<p>
                 След прекратяване на CRRT се наблюдава
                 повторно покачване на креатинина и уреята.
                 Самостоятелно тези стойности не позволяват
                 определяне на остатъчната бъбречна функция.
             </p>
-
-        </article>
-
+</article>
 <!-- СЪДОВА ХИРУРГИЯ -->
-
 <article class="timeline-event critical print-long-event" id="vascular-surgery">
-
-    <div class="print-subsection"><div class="timeline-date">02–05.12.2026</div>
-
-    <h3>Хоспитализация в съдова хирургия – Токуда</h3>
-
-    <h4 id="vascular-admission">
+<div class="print-subsection"><div class="timeline-date">02–05.12.2026</div>
+<h3>Хоспитализация в съдова хирургия – Токуда</h3>
+<h4 id="vascular-admission">
         02.12.2026 · 14:20 ч. – Прием
     </h4>
-
-    <p>
+<p>
         По-малко от 24 часа след изписването
         от реанимацията в Младост пациентът е приет
         в Клиниката по съдова хирургия на Токуда
         по повод:
     </p>
-
-    <p class="important">
+<p class="important">
         Оток на десния горен крайник и забавен
         кръвоток в дясната подключична вена.
     </p>
-
-    <p>
+<p>
         Обсъжда се компресия или тромбоза
         на венозния съд. При прием е отчетено
         артериално налягане 160/90 mmHg
         и запазена собствена диуреза.
     </p>
-
-    <p>
+<p>
         Рентгенографията от 02.12 описва обратно
         развитие на белодробния едем и туморна
         формация с ателектаза.
     </p>
-
-    </div><div class="print-subsection"><h4>Връзка с предходните клинични събития</h4>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Дата</th>
-                <th>Събитие</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>22.10</td>
-                <td>
+</div><div class="print-subsection"><h4>Връзка с предходните клинични събития</h4>
+<table>
+<thead>
+<tr>
+<th>Дата</th>
+<th>Събитие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22.10</td>
+<td>
                     Поставяне на временен диализен
                     катетър и начало на хемодиализа.
                 </td>
-            </tr>
-
-            <tr>
-                <td>11–12.11</td>
-                <td>
-                    <a href="#catheter-fever">
+</tr>
+<tr>
+<td>11–12.11</td>
+<td>
+<a href="#catheter-fever">
                         Кървене от катетъра и последваща
                         корекция.
                     </a>
-                </td>
-            </tr>
-
-            <tr>
-                <td>13.11</td>
-                <td class="important">
+</td>
+</tr>
+<tr>
+<td>13.11</td>
+<td class="important">
                     Температура до 39°C и втрисане
                     по пациентска анамнеза.
                 </td>
-            </tr>
-
-            <tr>
-                <td>23.11–01.12</td>
-                <td>
+</tr>
+<tr>
+<td>23.11–01.12</td>
+<td>
                     Повторни дихателни декомпенсации
                     и реанимационно лечение.
                 </td>
-            </tr>
-
-            <tr>
-                <td>26–29.11</td>
-                <td>
-                    <a href="#crrt">
+</tr>
+<tr>
+<td>26–29.11</td>
+<td>
+<a href="#crrt">
                         Продължителна бъбречнозаместителна
                         терапия (CRRT).
                     </a>
-                </td>
-            </tr>
-
-            <tr>
-                <td>01.12</td>
-                <td>
+</td>
+</tr>
+<tr>
+<td>01.12</td>
+<td>
                     Изписване от реанимацията.
                     Албумин 26 g/L,
                     креатинин 342 µmol/L.
                 </td>
-            </tr>
-
-            <tr>
-                <td>02.12</td>
-                <td class="important">
+</tr>
+<tr>
+<td>02.12</td>
+<td class="important">
                     Едностранен оток на дясната ръка
                     и нарушен венозен кръвоток.
                 </td>
-            </tr>
-        </tbody>
-    </table>
-
-    <p>
+</tr>
+</tbody>
+</table>
+<p>
         Последователността на събитията поставя
         въпроса за евентуална връзка между
         предходните проблеми с диализния достъп
@@ -1586,175 +1230,136 @@
         оттичане. Причинно-следствена връзка
         не е потвърдена.
     </p>
-
-    </div><div class="print-subsection"><h4 id="hypertension-0312">
+</div><div class="print-subsection"><h4 id="hypertension-0312">
         03.12 – Повишено артериално налягане
     </h4>
-
-    <p>
+<p>
         По пациентска анамнеза още на 03.12
         са наблюдавани епизоди на значително
         повишаване на артериалното налягане,
         преди оперативната интервенция.
     </p>
-
-    </div><div class="print-subsection"><h4 id="vascular-operation">
+</div><div class="print-subsection"><h4 id="vascular-operation">
         04.12 · 09:10 ч. – Оперативна интервенция
     </h4>
-
-    <p>
+<p>
         Проведена е оперативна интервенция
         с манипулация върху венозния достъп
         и поставяне на постоянен тунелизиран
         диализен катетър GlidePath 19 cm
         през дясната вътрешна югуларна вена.
     </p>
-
-    <p>
+<p>
         Поставянето на постоянния диализен катетър
         осигурява достъп за последваща хемодиализа,
         но само по себе си не обяснява причината
         за едностранния оток на ръката и не доказва
         отстраняване на венозната обструкция.
     </p>
-
-    <p class="important">
+<p class="important">
         Необходимо е да се уточни каква конкретна
         интервенция е извършена върху дясната
         подключична вена, каква патология
         е установена и дали венозното оттичане
         е възстановено.
     </p>
-
-    </div><div class="print-subsection"><h4>Последваща дихателна декомпенсация</h4>
-
-    <p>
+</div><div class="print-subsection"><h4>Последваща дихателна декомпенсация</h4>
+<p>
         След оперативната интервенция настъпва
         нова дихателна криза, придружена
         по пациентска анамнеза от:
     </p>
-
-    <ul>
-        <li class="important">Изразен задух.</li>
-        <li class="important">
+<ul>
+<li class="important">Изразен задух.</li>
+<li class="important">
             Систолно артериално налягане до 228 mmHg.
         </li>
-        <li>Необходимост от кислородотерапия.</li>
-        <li>Преместване в интензивно отделение.</li>
-    </ul>
-
-    <p>
+<li>Необходимост от кислородотерапия.</li>
+<li>Преместване в интензивно отделение.</li>
+</ul>
+<p>
         В кардиологичната консултация от 04.12
         е документиран задух на фона
         на хипертонична криза.
     </p>
-
-    <p>
+<p>
         Контролната рентгенография описва
         прогресия на левия плеврален излив
         и двустранни застойни промени.
     </p>
-
-    <p>
-        <a href="#respiratory-crisis-3">
+<p>
+<a href="#respiratory-crisis-3">
             Подробна хронология на дихателната
             криза от 04.12.2026 г.
         </a>
-    </p>
-
-    </div><div class="print-subsection"><div class="clinical-note" id="vascular-questions">
-
-        <strong>Въпроси за съдова и кардиопулмонална оценка</strong>
-
-        <ul>
-            <li>
+</p>
+</div><div class="print-subsection"><div class="clinical-note" id="vascular-questions">
+<strong>Въпроси за съдова и кардиопулмонална оценка</strong>
+<ul>
+<li>
                 Каква е установената причина
                 за едностранния оток?
             </li>
-
-            <li>
+<li>
                 Потвърдена ли е тромбоза,
                 стеноза или външна компресия?
             </li>
-
-            <li>
+<li>
                 Има ли връзка с предходните
                 диализни катетри?
             </li>
-
-            <li>
+<li>
                 Каква точно съдова интервенция
                 е извършена на 04.12?
             </li>
-
-            <li>
+<li>
                 Възстановен ли е нормалният
                 венозен кръвоток?
             </li>
-
-            <li>
+<li>
                 Каква е динамиката на отока
                 след интервенцията?
             </li>
-
-            <li>
+<li>
                 Извършена ли е контролна
                 доплерова ехография или венография?
             </li>
-
-            <li>
+<li>
                 Оценена ли е необходимостта
                 от антитромботично лечение
                 предвид индивидуалния риск
                 от тромбоза и кървене?
             </li>
-
-            <li>
+<li>
                 Изключени ли са белодробна
                 тромбоемболия, пневмоторакс
                 и други усложнения на венозния
                 достъп при последвалата
                 дихателна декомпенсация?
             </li>
-        </ul>
-
-    </div>
-
-    <div class="clinical-source">
+</ul>
+</div>
+<div class="clinical-source">
         Източници: окончателна епикриза от 05.12.2026 г.,
         Клиника по съдова хирургия – Токуда,
         ИЗ № 45712; лабораторни изследвания;
         кардиологична консултация;
         пациентска анамнеза.
     </div>
-
 </div></article>
-
-
-
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Окончателна епикриза от 05.12.2026 г.
                 ИЗ № 45712.
             </div>
-
-
-
-
-        <!-- ТРЕТА ДИХАТЕЛНА КРИЗА -->
-
-        <article class="timeline-event critical" id="respiratory-crisis-3">
-
-            <div class="timeline-date">04.12.2026</div>
-
-            <h3>Трета дихателна криза след интервенцията</h3>
-
-            <p>
+<!-- ТРЕТА ДИХАТЕЛНА КРИЗА -->
+<article class="timeline-event critical" id="respiratory-crisis-3">
+<div class="timeline-date">04.12.2026</div>
+<h3>Трета дихателна криза след интервенцията</h3>
+<p>
                 След поставянето на постоянния диализен
                 катетър се развива нова дихателна декомпенсация.
             </p>
-
-            <p>
+<p>
                 По анамнеза са наблюдавани
                 <span class="symptom">
                     изразен задух и повишаване на систолното
@@ -1762,123 +1367,103 @@
                 </span>
                 последвани от преместване в интензивно отделение.
             </p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Документирано събитие</th>
-                        <th>Находка</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Оперативна интервенция</td>
-                        <td>Постоянен диализен катетър</td>
-                    </tr>
-                    <tr>
-                        <td>Контролна рентгенография</td>
-                        <td class="important">
+<table>
+<thead>
+<tr>
+<th>Документирано събитие</th>
+<th>Находка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Оперативна интервенция</td>
+<td>Постоянен диализен катетър</td>
+</tr>
+<tr>
+<td>Контролна рентгенография</td>
+<td class="important">
                             Прогресия на левия плеврален излив
                             и двустранни застойни промени.
                         </td>
-                    </tr>
-                    <tr>
-                        <td>Кардиологична консултация</td>
-                        <td class="important">
+</tr>
+<tr>
+<td>Кардиологична консултация</td>
+<td class="important">
                             Задух на фона на хипертонична криза.
                         </td>
-                    </tr>
-                    <tr>
-                        <td>АН при консултацията</td>
-                        <td>160/100 mmHg</td>
-                    </tr>
-                    <tr>
-                        <td>Пулс</td>
-                        <td>88/min</td>
-                    </tr>
-                    <tr>
-                        <td>SpO₂</td>
-                        <td>100% с кислород</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
+</tr>
+<tr>
+<td>АН при консултацията</td>
+<td>160/100 mmHg</td>
+</tr>
+<tr>
+<td>Пулс</td>
+<td>88/min</td>
+</tr>
+<tr>
+<td>SpO₂</td>
+<td>100% с кислород</td>
+</tr>
+</tbody>
+</table>
+<p>
                 Назначена е антихипертензивна терапия
                 и е препоръчана отбременителна хемодиализа
                 при неповлияване.
             </p>
-
-            <div class="clinical-note">
+<div class="clinical-note">
                 Необходимо е да се уточни механизмът
                 на повторната дихателна декомпенсация,
                 включително ролята на артериалната хипертония,
                 белодробния застой, обемния статус
                 и плевралния излив.
             </div>
-
-            <div class="clinical-source">
+<div class="clinical-source">
                 Кардиологична консултация от 04.12,
                 д-р Джулия Хаджиева; окончателна епикриза.
                 Максималното АН 228 mmHg е по анамнеза.
             </div>
-
-        </article>
-
-
-        <!-- ИЗПИСВАНЕ -->
-
-        <article class="timeline-event" id="discharge-risk">
-
-            <div class="timeline-date">05.12.2026</div>
-
-            <h3>Гръднохирургична консултация и изписване</h3>
-
-            <p>
+</article>
+<!-- ИЗПИСВАНЕ -->
+<article class="timeline-event" id="discharge-risk">
+<div class="timeline-date">05.12.2026</div>
+<h3>Гръднохирургична консултация и изписване</h3>
+<p>
                 В епикризата е включена консултация
                 с проф. Цветан Минчев, отразена в 10:14 ч.
             </p>
-
-            <p>
+<p>
                 Описани са отслабено везикуларно дишане
                 вляво базално, ателектаза и минимален
                 плеврален излив според представената графия.
             </p>
-
-            <p>
+<p>
                 Не е установена необходимост от плеврална
                 пункция или дрениране към момента
                 на консултацията.
             </p>
-
-            <p>
+<p>
                 По анамнеза на 05.12 е проведена хемодиализа.
                 Изписването е в 16:30 ч.
             </p>
-
-            <p>
+<p>
                 В заключителната част на епикризата
                 е отразен гладък постоперативен период,
                 без настъпили усложнения и липса
                 на медицински риск при изписване.
             </p>
-
-            <div class="clinical-note">
+<div class="clinical-note">
                 За съпоставка с предходната дихателна криза:
                 актуално образно изследване, обемен статус,
                 кислородна необходимост и клинично състояние
                 след хемодиализата.
             </div>
-
-        <p class="clinical-note"><b>Сведения от пациента/семейството (пациентска анамнеза)</b> · Семейството съобщава за контакт с дежурния съдов хирург и не съобщава за преглед на място от гръден хирург в събота. За уточняване остават часът и формата на консултацията, както и коя графия е оценена. Източник · „Проверка на консултацията и изписването на 05.12“.</p></article>
-
-
-        <!-- ОНКОЛОГИЧНА КОНСУЛТАЦИЯ -->
-
-        <article class="timeline-event" id="oncology-review">
+<p class="clinical-note"><b>Сведения от пациента/семейството (пациентска анамнеза)</b> · Семейството съобщава за контакт с дежурния съдов хирург и не съобщава за преглед на място от гръден хирург в събота. За уточняване остават часът и формата на консултацията, както и коя графия е оценена. Източник · „Проверка на консултацията и изписването на 05.12“.</p></article>
+<!-- ОНКОЛОГИЧНА КОНСУЛТАЦИЯ -->
+<article class="timeline-event" id="oncology-review">
 <div class="timeline-date">10.12.2026 · 13:01 ч.</div>
 <h3>Онкологична консултация · преглед № 44</h3>
-<p><strong>Д-р Марчела Димчева Колева</strong> · УИН 2300006283<br>МЦ „Света София Витоша“, София · Консултация по медицинска онкология с близките на пациента.</p>
+<p><strong>Д-р Марчела Димчева Колева</strong> · УИН 2300006283<br/>МЦ „Света София Витоша“, София · Консултация по медицинска онкология с близките на пациента.</p>
 <p class="clinical-note"><b>Код в прегледа</b> · C34.2 („Среден лоб, бронх или бял дроб“). В анамнезата на същия документ формацията е описана в левия бял дроб.</p>
 <h4>Онкологична анамнеза, отразена в прегледа</h4>
 <p><b>Април 2026 г.</b> · Биопсия на формация в левия бял дроб. Хистологията и имунохистохимията (ИХХ) показват данни за високостепенен мезенхимен тумор. В прегледа е посочена NTRK3 фузия по NGS.</p>
@@ -1897,120 +1482,108 @@
 </ol>
 <h4>Съпоставка на първоначалната химиотерапия по документи</h4>
 <table>
-                <thead>
-                    <tr>
-                        <th>Преглед № 44</th>
-                        <th>Прегледи от 21.10 и 02.11</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
+<thead>
+<tr>
+<th>Преглед № 44</th>
+<th>Прегледи от 21.10 и 02.11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
                             Ендоксан, винкристин, Адриамицин
                         </td>
-                        <td>
+<td>
                             Ендоксан, винкристин, етопозид
                         </td>
-                    </tr>
-                </tbody>
-            </table>
+</tr>
+</tbody>
+</table>
 <p class="clinical-source">Разликата следва да се уточни по оригиналната документация от Турция. <a href="#treatment-turkey">Лечение в Турция</a> · <a href="#plan10">План за декември</a></p>
 </article>
-
-
-        <!-- ПРЕДСТОЯЩА КОНСУЛТАЦИЯ -->
-
-        <article class="timeline-event" id="nephrology-review">
-
-            <div class="timeline-date">
+<!-- ПРЕДСТОЯЩА КОНСУЛТАЦИЯ -->
+<article class="timeline-event" id="nephrology-review">
+<div class="timeline-date">
                 14.12.2026 · План без потвърден резултат
             </div>
-
-            <h3>Нефрологична оценка</h3>
-
-            <p>
+<h3>Нефрологична оценка</h3>
+<p>
                 Предвидени лабораторни изследвания
                 и нефрологична консултация.
             </p>
-
-            <p>Основни въпроси за оценка от специалиста:</p>
-
-            <ul>
-                <li>Остатъчна бъбречна функция.</li>
-                <li>Динамика на собствената диуреза.</li>
-                <li>Причини за настъпилото бъбречно увреждане.</li>
-                <li>Възможност за бъбречно възстановяване.</li>
-                <li>Обемен статус и диализен режим.</li>
-                <li>Контрол на артериалното налягане.</li>
-                <li>Анемия и персистиращо възпаление.</li>
-            </ul>
-
-
-
-        <p>За 14.12 са планирани ПКК, урея и креатинин преди диализа. Отделно е съобщена насрочена консултация за <a href="#visit-nephrology">16.12 с проф. Делийска</a>.</p></article>
-</div></section><section id="care" hidden><div id="medical-team"><div class="viewbar"><h1>Лекуващ екип</h1><a class="care6" href="#consultations">Прегледи ↓</a></div><div class="scanGrid">
+<p>Основни въпроси за оценка от специалиста:</p>
+<ul>
+<li>Остатъчна бъбречна функция.</li>
+<li>Динамика на собствената диуреза.</li>
+<li>Причини за настъпилото бъбречно увреждане.</li>
+<li>Възможност за бъбречно възстановяване.</li>
+<li>Обемен статус и диализен режим.</li>
+<li>Контрол на артериалното налягане.</li>
+<li>Анемия и персистиращо възпаление.</li>
+</ul>
+<p>За 14.12 са планирани ПКК, урея и креатинин преди диализа. Отделно е съобщена насрочена консултация за <a href="#visit-nephrology">16.12 с проф. Делийска</a>.</p></article>
+</div></section><section hidden="" id="care"><div id="medical-team"><div class="viewbar"><h1>Лекуващ екип</h1><a class="care6" href="#consultations">Прегледи ↓</a></div><div class="scanGrid">
 <article><small>Медицинска онкология</small><h2>Д-р Марчела Колева</h2><p>МЦ „Света София Витоша“</p><button id="openVisit">Преглед от 10.12.2026</button></article>
 <article><small>Лъчелечение</small><h2>Д-р Николай Недев</h2><p>Началник на отделението по лъчелечение · Сити Клиник Младост</p><p>По сведения от пациента/семейството д-р Недев преустановява лъчетерапията, водена от д-р Цветомир Ангелов.</p></article>
-<article><small>Кардиология</small><h2>Д-р Юлия Хаджиева</h2><p>Консултация в Токуда · 04.12.2026</p></article></div><div id="appointments"><div class="viewbar"><h1>Прегледи</h1><a class="care6" href="#medical-team">↑ Лекуващ екип</a></div><div class="visitTools"><input id="visitSearch" type="search" aria-label="Търсене в прегледите" placeholder="Лекар, дата или специалност…"><select id="visitState" aria-label="Статус на прегледа"><option value="">Всички прегледи</option><option value="planned">Планирани</option><option value="done">Проведени</option><option value="review">За уточняване</option></select><button type="button" id="visitReset">Изчисти</button></div><p role="status" id="visitCount"></p><div class="visitCards">
-<article id="visit-nephrology" data-status="planned"><span class="visitTag">Планиран</span><small>16.12.2026 · Нефрология</small><h2>Проф. д-р Боряна Делийска</h2><p>Сведения от пациента/семейството (пациентска анамнеза)</p><div class="visitLinks"><a href="#deliyska-doctor-profile">Профил на лекаря</a></div></article><article id="consultation-44" data-status="done"><span class="visitTag">Проведен</span><small>10.12.2026 · 13:01 ч. · Медицинска онкология</small><h2>Преглед № 44 · Д-р Марчела Колева</h2><p>Консултация с близките на пациента. Препоръчани са КТ на гръден кош и корем без контраст, ехокардиография и NGS.</p><small>МЦ „Света София Витоша“</small><div class="visitLinks"><a href="#doctor-koleva">Профил на лекаря</a><a href="#oncology-review">Преглед № 44</a></div></article><article id="visit-thorax" data-status="review"><span class="visitTag">За уточняване</span><small>05.12.2026 · Гръдна хирургия</small><h2>Проф. д-р Цветан Минчев</h2><p>В епикризата е вписана консултация в 10:14 ч. Формата на консултацията остава за проверка.</p><div class="visitLinks"><a href="#discharge-risk">Съпоставка на сведенията</a></div></article><article id="visit-cardio" data-status="done"><span class="visitTag">Проведен</span><small>04.12.2026 · Кардиология</small><h2>Д-р Юлия Хаджиева</h2><p>Консултация по повод задух при хипертонична криза.</p><small>Епикриза · Токуда</small><div class="visitLinks"><a href="#doctor-hadzhieva">Профил на лекаря</a><a href="#respiratory-crisis-3">Хронология</a></div></article><article id="visit-nov" data-status="done"><span class="visitTag">Проведен</span><small>16.11.2026 · Онкология</small><h2>Онкологичен преглед</h2><p>Кашлица и отслабено везикуларно дишане.</p><div class="visitLinks"><a href="#exam-1611">Хронология</a></div></article><article data-status="done" id="visit-rt-0211"><span class="visitTag">Проведен</span><small>02.11.2026 · Лъчелечение</small><h2>Д-р Цветомир Ангелов</h2><p>Контролен преглед и потвърждение на плана за облъчване.</p><div class="visitLinks"><a href="#rt-continuation">Хронология</a><a href="#anghelov">План</a><a href="#doctor-angelov">Профил на лекаря</a></div></article><article data-status="done" id="visit-rt-2110"><span class="visitTag">Проведен</span><small>21.10.2026 · Лъчелечение</small><h2>Д-р Цветомир Ангелов</h2><p>Първа фракция · 2,5 Gy. Начало на лъчетерапията.</p><div class="visitLinks"><a href="#rt-start">Хронология</a><a href="#anghelov">План</a><a href="#doctor-angelov">Профил на лекаря</a></div></article></div></div><section id="tokuda-treating-doctors"><h2>Лекуващ екип · 21.10 – 10.12.2026</h2><div class="key101"><details open><summary>21.10 – 20.11 · Лъчелечение и нефрология</summary><p><b>Д-р Цветомир Ангелов</b> · Прегледи по лъчелечение на 21.10 и 02.11 в Сити Клиник Младост.</p><p><b>Сведения от пациента/семейството (пациентска анамнеза)</b> · Д-р Цветомир Ангелов води лъчетерапията. Д-р Николай Недев я преустановява.</p><div class="tok111">
+<article><small>Кардиология</small><h2>Д-р Юлия Хаджиева</h2><p>Консултация в Токуда · 04.12.2026</p></article></div><div id="appointments"><div class="viewbar"><h1>Прегледи</h1><a class="care6" href="#medical-team">↑ Лекуващ екип</a></div><div class="visitTools"><input aria-label="Търсене в прегледите" id="visitSearch" placeholder="Лекар, дата или специалност…" type="search"/><select aria-label="Статус на прегледа" id="visitState"><option value="">Всички прегледи</option><option value="planned">Планирани</option><option value="done">Проведени</option><option value="review">За уточняване</option></select><button id="visitReset" type="button">Изчисти</button></div><p id="visitCount" role="status"></p><div class="visitCards">
+<article data-status="planned" id="visit-nephrology"><span class="visitTag">Планиран</span><small>16.12.2026 · Нефрология</small><h2>Проф. д-р Боряна Делийска</h2><p>Сведения от пациента/семейството (пациентска анамнеза)</p><div class="visitLinks"><a href="#deliyska-doctor-profile">Профил на лекаря</a></div></article><article data-status="done" id="consultation-44"><span class="visitTag">Проведен</span><small>10.12.2026 · 13:01 ч. · Медицинска онкология</small><h2>Преглед № 44 · Д-р Марчела Колева</h2><p>Консултация с близките на пациента. Препоръчани са КТ на гръден кош и корем без контраст, ехокардиография и NGS.</p><small>МЦ „Света София Витоша“</small><div class="visitLinks"><a href="#doctor-koleva">Профил на лекаря</a><a href="#oncology-review">Преглед № 44</a></div></article><article data-status="review" id="visit-thorax"><span class="visitTag">За уточняване</span><small>05.12.2026 · Гръдна хирургия</small><h2>Проф. д-р Цветан Минчев</h2><p>В епикризата е вписана консултация в 10:14 ч. Формата на консултацията остава за проверка.</p><div class="visitLinks"><a href="#discharge-risk">Съпоставка на сведенията</a></div></article><article data-status="done" id="visit-cardio"><span class="visitTag">Проведен</span><small>04.12.2026 · Кардиология</small><h2>Д-р Юлия Хаджиева</h2><p>Консултация по повод задух при хипертонична криза.</p><small>Епикриза · Токуда</small><div class="visitLinks"><a href="#doctor-hadzhieva">Профил на лекаря</a><a href="#respiratory-crisis-3">Хронология</a></div></article><article data-status="done" id="visit-nov"><span class="visitTag">Проведен</span><small>16.11.2026 · Онкология</small><h2>Онкологичен преглед</h2><p>Кашлица и отслабено везикуларно дишане.</p><div class="visitLinks"><a href="#exam-1611">Хронология</a></div></article><article data-status="done" id="visit-rt-0211"><span class="visitTag">Проведен</span><small>02.11.2026 · Лъчелечение</small><h2>Д-р Цветомир Ангелов</h2><p>Контролен преглед и потвърждение на плана за облъчване.</p><div class="visitLinks"><a href="#rt-continuation">Хронология</a><a href="#anghelov">План</a><a href="#doctor-angelov">Профил на лекаря</a></div></article><article data-status="done" id="visit-rt-2110"><span class="visitTag">Проведен</span><small>21.10.2026 · Лъчелечение</small><h2>Д-р Цветомир Ангелов</h2><p>Първа фракция · 2,5 Gy. Начало на лъчетерапията.</p><div class="visitLinks"><a href="#rt-start">Хронология</a><a href="#anghelov">План</a><a href="#doctor-angelov">Профил на лекаря</a></div></article></div></div><section id="tokuda-treating-doctors"><h2>Лекуващ екип · 21.10 – 10.12.2026</h2><div class="key101"><details open=""><summary>21.10 – 20.11 · Лъчелечение и нефрология</summary><p><b>Д-р Цветомир Ангелов</b> · Прегледи по лъчелечение на 21.10 и 02.11 в Сити Клиник Младост.</p><p><b>Сведения от пациента/семейството (пациентска анамнеза)</b> · Д-р Цветомир Ангелов води лъчетерапията. Д-р Николай Недев я преустановява.</p><div class="tok111">
 <h3>Хоспитализация Токуда · 22–28.10.2026</h3>
 <p>Нефрология и хемодиализа · Резюме на епикризата от 28.10.2026 г.</p>
-<p><strong>22.10 · Прием с остра бъбречна недостатъчност</strong><br>Креатинин 723,5 µmol/L и CRP 218,85 mg/L. Поставен е временен диализен катетър и е започната хемодиализа.</p>
-<p><strong>22–28.10 · Лечение по време на престоя</strong><br>Хемоглобинът спада до 53 g/L. Проведено е кръвопреливане. В уринната култура е изолиран <i>Streptococcus agalactiae</i>. Проведено е антибиотично лечение.</p>
-<p><strong>28.10 · Изписване и последващо лечение</strong><br>Хемодиализа три пъти седмично в Токуда. Възобновена лъчетерапия в Младост пет пъти седмично.</p>
+<p><strong>22.10 · Прием с остра бъбречна недостатъчност</strong><br/>Креатинин 723,5 µmol/L и CRP 218,85 mg/L. Поставен е временен диализен катетър и е започната хемодиализа.</p>
+<p><strong>22–28.10 · Лечение по време на престоя</strong><br/>Хемоглобинът спада до 53 g/L. Проведено е кръвопреливане. В уринната култура е изолиран <i>Streptococcus agalactiae</i>. Проведено е антибиотично лечение.</p>
+<p><strong>28.10 · Изписване и последващо лечение</strong><br/>Хемодиализа три пъти седмично в Токуда. Възобновена лъчетерапия в Младост пет пъти седмично.</p>
 <table aria-label="Резултати при прием, по време на престоя и при изписване от Токуда"><thead><tr><th scope="col">Показател</th><th scope="col">При прием / престой</th><th scope="col">28.10 · изписване</th></tr></thead><tbody>
 <tr><th scope="row">Креатинин, µmol/L</th><td>723,5</td><td>462,7</td></tr>
 <tr><th scope="row">CRP, mg/L</th><td>218,85</td><td>45,81</td></tr>
 <tr><th scope="row">Хемоглобин, g/L</th><td>53 (минимум)</td><td>81</td></tr></tbody></table>
-<p class="care-small">Имената на лекуващите нефролози не са посочени в резюмето. <a href="#acute-kidney-injury">Престоят в хронологията</a></p></div><p>16.11 · Онкологичен преглед. Името на лекаря не е посочено в наличното описание.</p></details><details open><summary>23.11 – 01.12 · Интензивно лечение, Сити Клиник Младост</summary><p>23–25.11 · Кислородотерапия и левостранен плеврален дренаж на 24.11.</p><p>25.11 – 01.12 · Повторен прием и CRRT от 26 до 29.11. За двата престоя липсват потвърдени имена на интензивистите, нефролозите и лекаря, извършил дренажа.</p></details></div><h3>02–05.12 · Токуда, съдова хирургия и консултации</h3><p class="care-small">Източник: предоставеният текст за епикризата на 05.12.2026 г. Предложените следващи задачи не означават потвърден ангажимент.</p><div class="scroll"><table><thead><tr><th>Лекар</th><th>Специалност / дата</th><th>Документирано участие</th><th>С какво може да помогне сега</th></tr></thead><tbody><tr><td>Проф. д-р Васил Йорданов Червенков</td><td>Съдова хирургия · лекуващ лекар</td><td>Хоспитализация 02–05.12; интервенция на 04.12; поставен постоянен катетър GlidePath 19 cm.</td><td>Контрол на съдовата реконструкция, венозния кръвоток, отока и съдовия достъп.</td></tr><tr><td>Д-р Борис Николаев Илчев</td><td>Съдова хирургия · лекуващ лекар</td><td>Оперативен екип на 04.12; изготвил окончателната епикриза на 05.12.</td><td>Контролен преглед, възстановяване и допълнителна медицинска документация.</td></tr><tr class="priority-known-doctor"><td>Д-р Джулия Ивайлова Хаджиева</td><td>Кардиология · 04.12, 17:51</td><td>Документиран задух при хипертонична криза; назначена антихипертензивна терапия и препоръчана отбременителна хемодиализа при неповлияване.</td><td>Приоритетна повторна консултация: ехокардиография / ФИЛК, АН, лекарствена терапия, съвместна оценка с диализния екип.</td></tr><tr class="priority-known-doctor"><td>Проф. д-р Цветан Раднев Минчев</td><td>Гръдна хирургия · 05.12, 10:14</td><td>Отслабено везикуларно дишане вляво базално, ателектаза и минимален излив по представената графия; препоръчал проследяване без дренаж или пункция към момента.</td><td>Приоритетна повторна оценка на излива и нуждата от процедура при промяна на състоянието. Не се търси резекция на тумора.</td></tr><tr><td>Д-р Соня Илчева</td><td>Анестезиология · 04.12</td><td>Анестезиолог в оперативния екип.</td><td>Периоперативен статус, наблюдение и анестезиологична документация.</td></tr><tr><td>Д-р Иван В. Плачков</td><td>Образна диагностика · 02.12</td><td>Обратно развитие на едем, туморна формация с ателектаза и позицията на катетъра.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr><tr><td>Д-р Калояна В. Калева</td><td>Образна диагностика · 04.12</td><td>Прогресия на левия излив и двустранни застойни промени.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr></tbody></table></div><p class="care-links"><a href="https://comnsense.github.io/MCase/spravochnik.html#treatment-team">Лекари по лечението · оригинална таблица</a><a href="https://comnsense.github.io/MCase/index.html#current-status">Епикриза 05.12 · хронология</a></p><p class="care-links"><a href="#oncology-review">Онкологична консултация · 10.12.2026 · преглед № 44</a></p></section>
-
-<section id="treatment-profiles" aria-labelledby="treatment-profiles-title"><h3 id="treatment-profiles-title">Профили на лекарите</h3><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Официален указател на отделенията в Токуда</a></p><details class="treatment-doctor-profile" id="doctor-koleva"><summary><strong>Д-р Марчела Димчева Колева</strong><small>Медицинска онкология · УИН 2300006283</small></summary><div class="treatment-doctor-content"><article id="oncology" class="care-topic"><h3>МБАЛ „Света София“ · онкологична координация</h3><article class="care-person care-profile" id="koleva" data-specialty="Медицинска онкология"><div class="profile-top"><a class="profile-photo" href="https://mbal-sofia.com/doctors/97" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://superdoc.bg/photos/doctors/small/w2TpYeboLdGoMu86DLtdpjljt7bI0H05tZqrNApM.jpg" alt="Профилна снимка на Д-р Марчела Колева"></a><div><small>Света София · Медицинска онкология</small><h3>Д-р Марчела Колева</h3><span class="rating-pill">★ 4,9/5 · 204 оценки</span><small class="rating-provenance">предоставена справка · 12.12.2026</small><p class="care-links"><a href="https://mbal-sofia.com/doctors/97" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Официален профил</a><a href="https://superdoc.bg/lekar/marchela-koleva" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Superdoc</a></p></div></div><details class="profile-details"><summary>Квалификация и опит</summary><dl><dt>Образование</dt><dd>МУ София, 1992; медицинска онкология и вътрешни болести, докторат за тумори на глава и шия; международни специализации.</dd><dt>Професионален опит</dt><dd>Основател и началник на медицинска онкология в МБАЛ „Света София“; редки солидни тумори.</dd><dt>Научна дейност</dt><dd>Клинични изпитвания, научни комисии, образователни материали и международни обучения.</dd><dt>График</dt><dd>Актуални часове чрез Superdoc/отделението</dd><dt>Длъжност / титла</dt><dd>Началник и основател на отделение по медицинска онкология · доктор</dd><dt>Специалности</dt><dd>Медицинска онкология и вътрешни болести</dd><dt>Стаж</dt><dd>Над 28 г. според Superdoc</dd><dt>Предходни лечебни заведения</dt><dd>МБАЛ Сердика (2012–2013); УМБАЛ ИСУЛ — Царица Йоанна (до 2018); Св. София.</dd></dl></details><div class="case-question"><strong>Предложен координатор на онкологичната стратегия</strong><p>Предложена връзка между Токуда и лекуващия екип в Koç; обмен на медицински документи и онкологичен план след стабилизация.</p></div><p class="profile-verified"><b>Записване:</b> <a href="tel:028184600">02 818 46 00</a> (регистратура/МЦ) · <b>Проверка:</b> 12.12.2026 · <a href="https://mbal-sofia.com/doctors/97" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Официален профил</a> · <a href="https://superdoc.bg/lekar/marchela-koleva" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Superdoc</a>. Графикът се потвърждава при записване.</p></article></article><p class="care-small">Допълнителен източник: <a href="https://excelsior.bg/doctor/dr-marcela-koleva/">профил в МЦ Excelsior</a> · над 30 години медицински опит според този профил; интерес към тумори с първична множественост и членство в ESMO, ASCO и БАМО.</p><h4>Участие по случая</h4><p>Консултация с близките и назначения за оценка на ефекта от системната терапия и преценка за следваща линия.</p><p><a href="https://comnsense.github.io/MCase/index.html#oncology-review-2026-12-10">МЦ „Света София Витоша“ · преглед № 44 · 10.12.2026, 13:01</a></p>
+<p class="care-small">Имената на лекуващите нефролози не са посочени в резюмето. <a href="#acute-kidney-injury">Престоят в хронологията</a></p></div><p>16.11 · Онкологичен преглед. Името на лекаря не е посочено в наличното описание.</p></details><details open=""><summary>23.11 – 01.12 · Интензивно лечение, Сити Клиник Младост</summary><p>23–25.11 · Кислородотерапия и левостранен плеврален дренаж на 24.11.</p><p>25.11 – 01.12 · Повторен прием и CRRT от 26 до 29.11. За двата престоя липсват потвърдени имена на интензивистите, нефролозите и лекаря, извършил дренажа.</p></details></div><h3>02–05.12 · Токуда, съдова хирургия и консултации</h3><p class="care-small">Източник: предоставеният текст за епикризата на 05.12.2026 г. Предложените следващи задачи не означават потвърден ангажимент.</p><div class="scroll"><table><thead><tr><th>Лекар</th><th>Специалност / дата</th><th>Документирано участие</th><th>С какво може да помогне сега</th></tr></thead><tbody><tr><td>Проф. д-р Васил Йорданов Червенков</td><td>Съдова хирургия · лекуващ лекар</td><td>Хоспитализация 02–05.12; интервенция на 04.12; поставен постоянен катетър GlidePath 19 cm.</td><td>Контрол на съдовата реконструкция, венозния кръвоток, отока и съдовия достъп.</td></tr><tr><td>Д-р Борис Николаев Илчев</td><td>Съдова хирургия · лекуващ лекар</td><td>Оперативен екип на 04.12; изготвил окончателната епикриза на 05.12.</td><td>Контролен преглед, възстановяване и допълнителна медицинска документация.</td></tr><tr class="priority-known-doctor"><td>Д-р Джулия Ивайлова Хаджиева</td><td>Кардиология · 04.12, 17:51</td><td>Документиран задух при хипертонична криза; назначена антихипертензивна терапия и препоръчана отбременителна хемодиализа при неповлияване.</td><td>Приоритетна повторна консултация: ехокардиография / ФИЛК, АН, лекарствена терапия, съвместна оценка с диализния екип.</td></tr><tr class="priority-known-doctor"><td>Проф. д-р Цветан Раднев Минчев</td><td>Гръдна хирургия · 05.12, 10:14</td><td>Отслабено везикуларно дишане вляво базално, ателектаза и минимален излив по представената графия; препоръчал проследяване без дренаж или пункция към момента.</td><td>Приоритетна повторна оценка на излива и нуждата от процедура при промяна на състоянието. Не се търси резекция на тумора.</td></tr><tr><td>Д-р Соня Илчева</td><td>Анестезиология · 04.12</td><td>Анестезиолог в оперативния екип.</td><td>Периоперативен статус, наблюдение и анестезиологична документация.</td></tr><tr><td>Д-р Иван В. Плачков</td><td>Образна диагностика · 02.12</td><td>Обратно развитие на едем, туморна формация с ателектаза и позицията на катетъра.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr><tr><td>Д-р Калояна В. Калева</td><td>Образна диагностика · 04.12</td><td>Прогресия на левия излив и двустранни застойни промени.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr></tbody></table></div><p class="care-links"><a href="https://comnsense.github.io/MCase/spravochnik.html#treatment-team">Лекари по лечението · оригинална таблица</a><a href="https://comnsense.github.io/MCase/index.html#current-status">Епикриза 05.12 · хронология</a></p><p class="care-links"><a href="#oncology-review">Онкологична консултация · 10.12.2026 · преглед № 44</a></p></section>
+<section aria-labelledby="treatment-profiles-title" id="treatment-profiles"><h3 id="treatment-profiles-title">Профили на лекарите</h3><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" rel="noopener noreferrer" target="_blank">Официален указател на отделенията в Токуда</a></p><details class="treatment-doctor-profile" id="doctor-koleva"><summary><strong>Д-р Марчела Димчева Колева</strong><small>Медицинска онкология · УИН 2300006283</small></summary><div class="treatment-doctor-content"><article class="care-topic" id="oncology"><h3>МБАЛ „Света София“ · онкологична координация</h3><article class="care-person care-profile" data-specialty="Медицинска онкология" id="koleva"><div class="profile-top"><a class="profile-photo" href="https://mbal-sofia.com/doctors/97" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank"><img alt="Профилна снимка на Д-р Марчела Колева" loading="lazy" referrerpolicy="no-referrer" src="https://superdoc.bg/photos/doctors/small/w2TpYeboLdGoMu86DLtdpjljt7bI0H05tZqrNApM.jpg"/></a><div><small>Света София · Медицинска онкология</small><h3>Д-р Марчела Колева</h3><span class="rating-pill">★ 4,9/5 · 204 оценки</span><small class="rating-provenance">предоставена справка · 12.12.2026</small><p class="care-links"><a href="https://mbal-sofia.com/doctors/97" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">Официален профил</a><a href="https://superdoc.bg/lekar/marchela-koleva" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">Superdoc</a></p></div></div><details class="profile-details"><summary>Квалификация и опит</summary><dl><dt>Образование</dt><dd>МУ София, 1992; медицинска онкология и вътрешни болести, докторат за тумори на глава и шия; международни специализации.</dd><dt>Професионален опит</dt><dd>Основател и началник на медицинска онкология в МБАЛ „Света София“; редки солидни тумори.</dd><dt>Научна дейност</dt><dd>Клинични изпитвания, научни комисии, образователни материали и международни обучения.</dd><dt>График</dt><dd>Актуални часове чрез Superdoc/отделението</dd><dt>Длъжност / титла</dt><dd>Началник и основател на отделение по медицинска онкология · доктор</dd><dt>Специалности</dt><dd>Медицинска онкология и вътрешни болести</dd><dt>Стаж</dt><dd>Над 28 г. според Superdoc</dd><dt>Предходни лечебни заведения</dt><dd>МБАЛ Сердика (2012–2013); УМБАЛ ИСУЛ — Царица Йоанна (до 2018); Св. София.</dd></dl></details><div class="case-question"><strong>Предложен координатор на онкологичната стратегия</strong><p>Предложена връзка между Токуда и лекуващия екип в Koç; обмен на медицински документи и онкологичен план след стабилизация.</p></div><p class="profile-verified"><b>Записване:</b> <a href="tel:028184600">02 818 46 00</a> (регистратура/МЦ) · <b>Проверка:</b> 12.12.2026 · <a href="https://mbal-sofia.com/doctors/97" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">Официален профил</a> · <a href="https://superdoc.bg/lekar/marchela-koleva" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">Superdoc</a>. Графикът се потвърждава при записване.</p></article></article><p class="care-small">Допълнителен източник: <a href="https://excelsior.bg/doctor/dr-marcela-koleva/">профил в МЦ Excelsior</a> · над 30 години медицински опит според този профил; интерес към тумори с първична множественост и членство в ESMO, ASCO и БАМО.</p><h4>Участие по случая</h4><p>Консултация с близките и назначения за оценка на ефекта от системната терапия и преценка за следваща линия.</p><p><a href="https://comnsense.github.io/MCase/index.html#oncology-review-2026-12-10">МЦ „Света София Витоша“ · преглед № 44 · 10.12.2026, 13:01</a></p>
 <h4>Значение за случая</h4><p>Профилът ѝ в редките солидни тумори е релевантен за онкологичното второ мнение. Прегледът дава конкретен план за оценка на терапевтичния ефект при продължаваща хемодиализа. Публичният профил не уточнява опит конкретно с белодробен ангиосарком при пациенти на хемодиализа.</p>
-</div></details><details class="treatment-doctor-profile" id="deliyska-doctor-profile"><summary><strong>Проф. д-р Боряна Делийска</strong><small>Нефрология · насрочена консултация 16.12</small></summary><article id="deliyska" class="care-person care-profile tokuda-profile" data-specialty="Нефрология и вътрешни болести"><div class="profile-top"><a class="profile-photo" href="https://isul.bg/specialistsd.html?id=40" target="_blank" rel="noopener noreferrer"><img src="https://superdoc.bg/photos/doctors/small/TsgNVKLAxjOsq0Xi79lGR6OIvOvhURBA2QhxhqWS.jpg" loading="lazy" referrerpolicy="no-referrer" alt="Професионална снимка на Проф. д-р Боряна Делийска, д.м.н."></a><div><small>Външно нефрологично мнение · Нефрология и вътрешни болести</small><h3>Проф. д-р Боряна Делийска, д.м.н.</h3><p class="care-links"><a href="https://isul.bg/specialistsd.html?id=40" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Професионален източник</a><a href="https://superdoc.bg/lekar/boryana-deliyska-dm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Superdoc</a></p></div></div><details class="profile-details"><summary>Длъжност, квалификация и опит</summary><dl><dt>Длъжност</dt><dd>Бивш ръководител на нефрологичната клиника в ИСУЛ; професор</dd><dt>Специалност</dt><dd>Нефрология и вътрешни болести</dd><dt>Образование и квалификация</dt><dd>МУ София 1982; вътрешни болести 1989, нефрология 1991; доктор 1999, д.м.н. 2009; специализации в Германия.</dd><dt>Стаж и професионално развитие</dt><dd>Над 35 г. медицински опит по Superdoc; бивш национален консултант по нефрология.</dd><dt>График</dt><dd>Насрочена консултация на 16.12 по сведения от семейството; час и място се уточняват.</dd></dl><p class="care-small">Телефон на МЦ ИСУЛ (не потвърждава мястото на запазения час).</p></details><div class="case-question"><strong>Приложимост към стабилизацията</strong><p>Независима нефрологична оценка на възстановяването, диализното лечение и необходимите следващи действия.</p></div><span id="deliyska-profile"></span><div class="case-question"><strong>Приложимост към стабилизацията</strong><p>Независима нефрологична оценка на остатъчната бъбречна функция, диализния режим и възможностите за стабилизация; обсъждане на резултатите от предходното лечение.</p></div><p class="care-links"><a href="https://comnsense.github.io/MCase/care-consultations.html#deliyska-consultation">16.12 · Насрочена консултация</a></p></article></details>
+</div></details><details class="treatment-doctor-profile" id="deliyska-doctor-profile"><summary><strong>Проф. д-р Боряна Делийска</strong><small>Нефрология · насрочена консултация 16.12</small></summary><article class="care-person care-profile tokuda-profile" data-specialty="Нефрология и вътрешни болести" id="deliyska"><div class="profile-top"><a class="profile-photo" href="https://isul.bg/specialistsd.html?id=40" rel="noopener noreferrer" target="_blank"><img alt="Професионална снимка на Проф. д-р Боряна Делийска, д.м.н." loading="lazy" referrerpolicy="no-referrer" src="https://superdoc.bg/photos/doctors/small/TsgNVKLAxjOsq0Xi79lGR6OIvOvhURBA2QhxhqWS.jpg"/></a><div><small>Външно нефрологично мнение · Нефрология и вътрешни болести</small><h3>Проф. д-р Боряна Делийска, д.м.н.</h3><p class="care-links"><a href="https://isul.bg/specialistsd.html?id=40" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">Професионален източник</a><a href="https://superdoc.bg/lekar/boryana-deliyska-dm" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">Superdoc</a></p></div></div><details class="profile-details"><summary>Длъжност, квалификация и опит</summary><dl><dt>Длъжност</dt><dd>Бивш ръководител на нефрологичната клиника в ИСУЛ; професор</dd><dt>Специалност</dt><dd>Нефрология и вътрешни болести</dd><dt>Образование и квалификация</dt><dd>МУ София 1982; вътрешни болести 1989, нефрология 1991; доктор 1999, д.м.н. 2009; специализации в Германия.</dd><dt>Стаж и професионално развитие</dt><dd>Над 35 г. медицински опит по Superdoc; бивш национален консултант по нефрология.</dd><dt>График</dt><dd>Насрочена консултация на 16.12 по сведения от семейството; час и място се уточняват.</dd></dl><p class="care-small">Телефон на МЦ ИСУЛ (не потвърждава мястото на запазения час).</p></details><div class="case-question"><strong>Приложимост към стабилизацията</strong><p>Независима нефрологична оценка на възстановяването, диализното лечение и необходимите следващи действия.</p></div><span id="deliyska-profile"></span><div class="case-question"><strong>Приложимост към стабилизацията</strong><p>Независима нефрологична оценка на остатъчната бъбречна функция, диализния режим и възможностите за стабилизация; обсъждане на резултатите от предходното лечение.</p></div><p class="care-links"><a href="https://comnsense.github.io/MCase/care-consultations.html#deliyska-consultation">16.12 · Насрочена консултация</a></p></article></details>
 <details class="treatment-doctor-profile" id="doctor-chervenkov">
-<summary><strong>Проф. д-р Васил Йорданов Червенков</strong><small>Съдова хирургия</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" target="_blank" rel="noopener noreferrer">Токуда · Съдова хирургия</a></p>
+<summary><strong>Проф. д-р Васил Йорданов Червенков</strong><small>Съдова хирургия</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" rel="noopener noreferrer" target="_blank">Токуда · Съдова хирургия</a></p>
 <div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Посочен от Токуда като ръководител в съдовата хирургия. Болницата публикува негово представяне за венозната недостатъчност.</p><p><a href="https://acibademcityclinic.bg/tokuda/blog/detaili/venoznata-nedostatuchnost-vodi-do-tezhki-i-trudni-za-lechenie-uslozhneniya-ako-ostane-neglizhirana">Токуда · представяне на проф. Червенков</a></p>
 <h4>Участие по случая</h4><p>Посочен в хирургичния екип за операция № 1353 на 04.12 и в полето за лекуващ лекар.</p><p><a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%20%D0%A1%D0%AA%D0%94%D0%9E%D0%92%D0%90%20%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0%2002%20-%2005.12.2026.pdf">Токуда · ИЗ № 45712 · стр. 3–4</a></p>
 <h4>Значение за случая</h4><p>Операцията от 04.12 и данните за действията около съдовия достъп могат да се сверят по епикризата и оперативния протокол.</p>
 </div></details>
 <details class="treatment-doctor-profile" id="doctor-ilchev">
-<summary><strong>Д-р Борис Николаев Илчев</strong><small>Съдова хирургия</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" target="_blank" rel="noopener noreferrer">Токуда · Съдова хирургия</a> <a href="https://acibademcityclinic.bg/tokuda/bg/news/f3b9d611-7f7a-4b7a-a815-391cbc3d196e" target="_blank" rel="noopener noreferrer">Токуда · публикация за екипа</a></p>
+<summary><strong>Д-р Борис Николаев Илчев</strong><small>Съдова хирургия</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" rel="noopener noreferrer" target="_blank">Токуда · Съдова хирургия</a> <a href="https://acibademcityclinic.bg/tokuda/bg/news/f3b9d611-7f7a-4b7a-a815-391cbc3d196e" rel="noopener noreferrer" target="_blank">Токуда · публикация за екипа</a></p>
 <div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Професионалният му профил посочва интерес към ендоваскуларна и хибридна съдова хирургия и към лечение на венозни заболявания.</p><p><a href="https://superdoc.bg/lekar/boris-ilchev">Профил · Superdoc</a></p>
 <h4>Участие по случая</h4><p>Посочен в хирургичния екип за операция № 1353 и като лекар, изготвил епикризата.</p><p><a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%20%D0%A1%D0%AA%D0%94%D0%9E%D0%92%D0%90%20%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0%2002%20-%2005.12.2026.pdf">Токуда · ИЗ № 45712 · стр. 3–4</a></p>
 <h4>Значение за случая</h4><p>Участието му в операцията и изготвянето на епикризата го свързват с документацията за съдовия достъп.</p>
 </div></details>
 <details class="treatment-doctor-profile" id="doctor-sonya-ilcheva">
-<summary><strong>Д-р Соня Илчева</strong><small>Анестезиология</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/483c6311-5992-46e6-992e-6c4014a08490" target="_blank" rel="noopener noreferrer">Токуда · Анестезиология и интензивно лечение</a></p>
+<summary><strong>Д-р Соня Илчева</strong><small>Анестезиология</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/483c6311-5992-46e6-992e-6c4014a08490" rel="noopener noreferrer" target="_blank">Токуда · Анестезиология и интензивно лечение</a></p>
 <div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Анестезиолог според епикризата. В достъпните източници няма надеждно потвърден публичен профил.</p>
 <h4>Участие по случая</h4><p>Посочена като анестезиолог към оперативния екип на 04.12.</p><p><a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%20%D0%A1%D0%AA%D0%94%D0%9E%D0%92%D0%90%20%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0%2002%20-%2005.12.2026.pdf">Токуда · ИЗ № 45712 · стр. 3</a></p>
 <h4>Значение за случая</h4><p>Анестезиологичният лист е източникът за уточняване на вида анестезия, мониторинга и непосредственото следоперативно състояние.</p>
 </div></details>
 <details class="treatment-doctor-profile" id="doctor-hadzhieva">
-<summary><strong>Д-р Джулия Ивайлова Хаджиева</strong><small>Кардиология · УИН 2300015518</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/09df58b2-2d70-428f-9703-9f941ca68af3" target="_blank" rel="noopener noreferrer">Токуда · Кардиология</a></p>
+<summary><strong>Д-р Джулия Ивайлова Хаджиева</strong><small>Кардиология · УИН 2300015518</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/09df58b2-2d70-428f-9703-9f941ca68af3" rel="noopener noreferrer" target="_blank">Токуда · Кардиология</a></p>
 <div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Кардиолог с опит в оценката на артериална хипертония, сърдечна недостатъчност и ритъмни нарушения според професионалния ѝ профил.</p><p><a href="https://bmed.bg/doctor/d-r-dzhulia-hadzhieva/">Профил · МЦ БМЕД</a></p>
 <h4>Участие по случая</h4><p>Консултация на 04.12 в 17:51 ч. при задух и хипертонична криза. Документирани са измервания и препоръки за лечение.</p><p><a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%20%D0%A1%D0%AA%D0%94%D0%9E%D0%92%D0%90%20%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0%2002%20-%2005.12.2026.pdf">Токуда · ИЗ № 45712 · стр. 2–3</a></p>
 <h4>Значение за случая</h4><p>Консултацията ѝ от 04.12 е източник за кръвното налягане, сатурацията и записаното поведение при епизода на задух.</p>
 </div></details>
 <details class="treatment-doctor-profile" id="doctor-minchev">
-<summary><strong>Проф. д-р Цветан Раднев Минчев</strong><small>Гръдна хирургия · УИН 2300009745</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/70f66830-2b78-410f-99b6-ddbeee339e38" target="_blank" rel="noopener noreferrer">Токуда · Гръдна хирургия</a> <a href="https://acibademcityclinic.bg/tokuda/bg/news/808a9773-6ab4-4145-8343-12f12f69b86f" target="_blank" rel="noopener noreferrer">Токуда · публикация за гръдна хирургия</a></p>
+<summary><strong>Проф. д-р Цветан Раднев Минчев</strong><small>Гръдна хирургия · УИН 2300009745</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/70f66830-2b78-410f-99b6-ddbeee339e38" rel="noopener noreferrer" target="_blank">Токуда · Гръдна хирургия</a> <a href="https://acibademcityclinic.bg/tokuda/bg/news/808a9773-6ab4-4145-8343-12f12f69b86f" rel="noopener noreferrer" target="_blank">Токуда · публикация за гръдна хирургия</a></p>
 <div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Ръководи Клиниката по гръдна хирургия в Токуда според болничния профил. Работи в областта на белодробната и минимално инвазивната гръдна хирургия.</p><p><a href="https://acibademcityclinic.bg/tokuda/en/doctors/97c96cc3-98c3-4a26-857d-19d5f456b174">Официален профил · Токуда</a></p>
 <h4>Участие по случая</h4><p>В епикризата е описана консултация на 05.12 в 10:14 ч. с препоръка за проследяване на излива. Сведения от пациента/семейството (пациентска анамнеза). Според близките е извършил биопсия в Токуда преди лечението в Турция.</p><p><a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%20%D0%A1%D0%AA%D0%94%D0%9E%D0%92%D0%90%20%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0%2002%20-%2005.12.2026.pdf">Токуда · ИЗ № 45712 · стр. 3</a></p>
 <h4>Значение за случая</h4><p>Консултацията от 05.12 документира оценка на плевралния излив. Посочената от близките биопсия подлежи на проверка с протокола.</p>
 </div></details>
 <details class="treatment-doctor-profile" id="doctor-plachkov">
-<summary><strong>Д-р Иван В. Плачков</strong><small>Образна диагностика</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/9227279d-ff09-49aa-82bb-cac013a91f2e" target="_blank" rel="noopener noreferrer">Токуда · Образна диагностика</a></p>
+<summary><strong>Д-р Иван В. Плачков</strong><small>Образна диагностика</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/9227279d-ff09-49aa-82bb-cac013a91f2e" rel="noopener noreferrer" target="_blank">Токуда · Образна диагностика</a></p>
 <div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Вписан в Българския лекарски съюз по образна диагностика като д-р Иван Валериев Плачков.</p><p><a href="https://blsbg.eu/bg/medics/unionlist/23?%3BUIN_sort=%D0%98%D0%9C%D0%95&amp;UIN_page=190&amp;UIN_sort=UIN.desc">Професионален регистър · БЛС</a></p>
 <h4>Участие по случая</h4><p>Разчел рентгенографията на гръдния кош от 02.12.</p><p><a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%20%D0%A1%D0%AA%D0%94%D0%9E%D0%92%D0%90%20%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0%2002%20-%2005.12.2026.pdf">Токуда · ИЗ № 45712 · стр. 2</a></p>
 <h4>Значение за случая</h4><p>Неговият доклад от 02.12 е отправна точка за сравнение с последващата графия от 04.12 по време на същия престой.</p>
 </div></details>
 <details class="treatment-doctor-profile" id="doctor-kaleva">
-<summary><strong>Д-р Калояна В. Калева</strong><small>Образна диагностика</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/9227279d-ff09-49aa-82bb-cac013a91f2e" target="_blank" rel="noopener noreferrer">Токуда · Образна диагностика</a></p>
+<summary><strong>Д-р Калояна В. Калева</strong><small>Образна диагностика</small></summary><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/9227279d-ff09-49aa-82bb-cac013a91f2e" rel="noopener noreferrer" target="_blank">Токуда · Образна диагностика</a></p>
 <div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Специалист по образна диагностика. Публичният профил описва професионалното ѝ развитие в Токуда.</p><p><a href="https://spravochnik.framar.bg/%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B8-%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%B8/28757/%D0%B4-%D1%80-%D0%BA%D0%B0%D0%BB%D0%BE%D1%8F%D0%BD%D0%B0-%D0%B2%D0%B5%D0%BB%D0%B8%D1%81%D0%BB%D0%B0%D0%B2%D0%BE%D0%B2%D0%B0-%D0%BA%D0%B0%D0%BB%D0%B5%D0%B2%D0%B0">Профил · Фрамар</a></p>
 <h4>Участие по случая</h4><p>Разчела рентгенографията от 04.12 и описала промяната спрямо 02.12.</p><p><a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%20%D0%A1%D0%AA%D0%94%D0%9E%D0%92%D0%90%20%D0%A2%D0%BE%D0%BA%D1%83%D0%B4%D0%B0%2002%20-%2005.12.2026.pdf">Токуда · ИЗ № 45712 · стр. 2</a></p>
@@ -2023,7 +1596,6 @@
 <h4>Участие по случая</h4><p>Документирани прегледи на 21.10 и 02.11 с план за лъчетерапия.</p><p><a href="#anghelov">Прегледи по лъчелечение · 21.10 и 02.11</a> · <a href="https://comnsense.github.io/MCase/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8/%D0%A1%D0%B8%D1%82%D0%B8%20%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%20%D0%9C%D0%BB%D0%B0%D0%B4%D0%BE%D1%81%D1%82/%D0%95%D0%9F%D0%98%D0%9A%D0%A0%D0%98%D0%97%D0%90%20-%2022.10.26%20%D0%A1%D0%98%D0%A2%D0%98.pdf">Свързан документ · Сити Клиник · 22.10</a></p>
 <h4>Значение за случая</h4><p>Записите от 21.10 и 02.11 съдържат плана за облъчването на първичната формация и онкологична анамнеза за проведените предходни терапии.</p>
 </div></details>
-
 <details class="treatment-doctor-profile" id="doctor-gunduz"><summary><strong>Проф. д-р Шейда Гюндюз</strong><small>Медицинска онкология · Şeyda Gündüz</small></summary><div class="treatment-doctor-content">
 <h4>Квалификация и професионален опит</h4><p>Медицински онколог в Koç University Hospital. <a href="https://www.kuh.ku.edu.tr/doctors/seyda-gunduz">Официален профил в Koç</a>.</p>
 <h4>Участие по случая</h4><p>Посочена като лекар, назначил изследванията от 03.06.2026. <a href="https://comnsense.github.io/MCase/turcia.html#turkey-team">Лабораторен отчет и роли</a>.</p>
@@ -2033,22 +1605,22 @@
 <h4>Участие по случая</h4><p>Посочен като специалист, потвърдил лабораторните резултати от 03.06.2026. <a href="https://comnsense.github.io/MCase/turcia.html#turkey-team">Лабораторен отчет и роли</a>.</p>
 <h4>Значение за случая</h4><p>Лабораторният отчет съдържа потвърдените резултати и сравнителни стойности от май.</p></div></details>
 </section></div>
-<footer>Подбрани записи от досието на Свилен.</footer></section><p id="notice" role="status" hidden></p><section id="imaging" hidden>
+<footer>Подбрани записи от досието на Свилен.</footer></section><p hidden="" id="notice" role="status"></p><section hidden="" id="imaging">
 <div class="viewbar"><h1>Образни изследвания</h1></div>
-<div class="bar"><div class="toolbar"><label>Търсене<input type="search" id="scanSearch" placeholder="Дата, изследване, находка или източник…"></label><label>Вид запис<select id="scanKind"><option value="">Всички записи</option><option>КТ</option><option>ЯМР</option><option>Рентгенография</option><option>Референтен размер</option><option>Консултация</option></select></label></div></div>
-<p id="scanCount" aria-live="polite"></p><div id="findings"></div></section><section id="gloss" hidden><div class="viewbar"><h1>Речник</h1><div><button id="tabular" aria-pressed="true">Таблица</button> <button id="tiles" aria-pressed="false">Карти</button></div></div><div class="bar"><div class="toolbar"><label>Показател<input id="searchDict" type="search" placeholder="Търси по име или обяснение…"></label><label>Материал<select id="dm"><option value="">Всички материали</option></select></label><label>Вид<select id="dk"><option value="">Всички видове</option></select></label></div></div><p id="dc" aria-live="polite"></p><div id="defs"></div></section><div id="labs"><div id="mcNew" hidden><h1>Лабораторни изследвания</h1><div class="mcPanel"><div id="mcPresets"></div><input id="mcSearch" type="search" placeholder="Търси показател…"><div class="mcSeg" id="mcGroup"><button data-v="marker" aria-pressed="true">По показател</button><button data-v="day">По дата</button></div><div class="mcSeg" id="mcMode"><button data-v="both" aria-pressed="true">Със записи</button><button data-v="charts">Без записи</button></div><div class="mcSeg" id="mcType"><button data-v="all" aria-pressed="true">Всички</button><button data-v="multiple">С динамика</button><button data-v="single">Единични</button></div><details><summary>Показатели · множествен избор</summary><button id="mcAll">Всички</button><button id="mcClear">Изчисти</button><div id="mcNames"></div></details><button id="mcPrint">Печат</button><button id="mcRefresh">Обнови</button></div><p id="mcCount"></p><div id="mcOutput"></div></div><dialog id="mcZoom"><h2 id="mcZoomTitle"></h2><button id="mcZoomPrint">Печат</button><button onclick="this.closest('dialog').close()">Затвори</button><div id="mcZoomBody"></div></dialog><dialog id="mcPrintSettings"><h2>Настройки за печат</h2><label>Мащаб <output id="mcScaleValue">80%</output><input id="mcScale" type="range" min="40" max="150" step="5" value="80"></label><div id="mcChecks"></div><button id="mcDoPrint">Печат / PDF</button><button onclick="this.closest('dialog').close()">Отказ</button></dialog><div id="mcPrintArea"></div><div id="labQuick"><strong id="labCategory"></strong><a id="openGoogle108" hidden target="_blank" rel="noopener noreferrer" style="color:#00678b;font:600 15px Segoe UI,sans-serif;text-decoration:underline">Отвори записите в Google ↗</a><span id="stateMC" role="status"></span><button id="clearCategory" hidden>Всички изследвания</button><button id="refreshMC">↻ Обнови</button><button id="newMC">＋ Нов запис</button></div>
-<section id="toolsMC"><div id="query4"><input id="marker" aria-label="Показател" type="search" list="names" placeholder="Търси показател…"><datalist id="names"></datalist><button id="expand" aria-expanded="false" aria-controls="filters">Филтри</button><button id="listMC">Записи</button><button id="plotMC">Графики</button><button id="reset">Изчисти</button></div><div id="presets"></div><div id="chips4"></div><section id="filters" hidden><div class="toolbar"><label>Източник<select id="srcMC"><option value="">Всички източници</option></select></label><label>От<input type="date" class="blank101" id="fromMC"></label><label>До<input type="date" class="blank101" id="toMC"></label><label>Оценка<select id="gradeMC"><option value="">Всички</option><option value="out">С отклонения</option><option value="3">Понижени</option><option value="2">Завишени</option><option value="1">Нормални</option><option value="0">Без оценка</option></select></label><label>Справки<select id="report"><option value="">Всички справки</option></select></label><label>Вид<select id="kind"><option value="">Всички видове</option></select></label><label>Материал<select id="material"><option value="">Всички материали</option></select></label></div><div id="quick"></div></section></section><div class="viewbar"><h1 id="heading">Динамика</h1><div id="modes" role="group" aria-label="Таблици под графиките"><button id="withRows" aria-pressed="true">Със записи</button><button id="withoutRows" aria-pressed="false">Без записи</button></div></div><p aria-live="polite" id="count"></p><div id="pager110" hidden><button id="prev110">← Назад</button><span id="range110" aria-live="polite"></span><button id="next110">Напред →</button></div><section id="records" tabindex="0" aria-label="Записи"><table><thead><tr><th>Редакция</th><th>Дата</th><th>Показател</th><th>Резултат</th><th>Единица</th><th>Оценка</th><th>MIN</th><th>MAX</th><th>Източник</th><th>Материал</th><th>Вид</th></tr></thead><tbody id="rows"></tbody></table></section><div id="single"></div><div id="cards" hidden></div>
-<footer><span id="guide" hidden>Избери точка за точната стойност или лупата за преглед на целия блок. Светлозелената зона показва въведения референтен интервал. </span>Иконата до резултата показва бележка при посочване или докосване.  Проверете ги по оригиналните документи.</footer></div></main><footer class="bottom"><a hidden style="display:none!important" id="allRecords5" href="https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec" target="_blank" rel="noopener noreferrer">Всички записи ↗</a><a href="#plan10">Декември · →</a><a href="https://www.kuh.ku.edu.tr/" target="_blank" rel="noopener noreferrer">Koç University Hospital ↗</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Токуда ·  отделения ↗</a><a href="https://acibademcityclinic.bg/mladost" target="_blank" rel="noopener noreferrer">Аджибадем Сити Клиник УМБАЛ Младост ↗</a></footer><aside id="tip" role="tooltip" hidden></aside>
-<div id="shade" hidden></div><dialog id="zoom" aria-label="Разгъната графика"></dialog>
-<script src="app.js"></script><link rel="stylesheet" href="overrides.css"><style>#mcNew[hidden],#mcPrintArea{display:none!important}body.mc-lab #labs>:not(#mcNew):not(dialog):not(#mcPrintArea){display:none!important}#mcNew .mcPanel{background:#fff;padding:12px;border-radius:14px;box-shadow:0 4px 18px #164c6810;display:grid;gap:8px}#mcNew input[type=search]{width:100%;border:0;background:#f4f8fa;border-radius:9px;padding:12px;font-size:16px}#mcNew .mcSeg{display:flex;position:relative;background:#edf4f8;border-radius:10px;padding:3px;gap:3px}#mcNew .mcSeg button{flex:1;min-width:0;border:0;background:transparent;color:#245670;padding:9px 3px;border-radius:8px;transition:background .2s,box-shadow .2s}#mcNew .mcSeg button[aria-pressed=true]{background:#007396;color:white;box-shadow:0 2px 6px #00739630}#mcNames,#mcPresets{display:flex;flex-wrap:wrap;gap:6px}#mcNames label{background:#eff5f8;padding:5px 8px;border-radius:7px;font-size:13px}#mcOutput{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}#mcOutput article,#mcZoomBody article,#mcPrintArea article{background:white;border-radius:12px;padding:10px;min-width:0;box-shadow:0 2px 8px #164c6810;overflow-wrap:anywhere}#mcOutput .heading{display:flex;align-items:center;justify-content:space-between;gap:5px}#mcOutput h3{font-size:15px;margin:0}#mcOutput .chart svg,#mcZoomBody svg,#mcPrintArea svg{width:100%;height:auto}#mcOutput table,#mcZoomBody table,#mcPrintArea table{width:100%;min-width:0;table-layout:fixed;font-size:11px}#mcOutput td,#mcOutput th{padding:4px;white-space:normal;overflow-wrap:anywhere}#mcOutput .refs,#mcZoomBody .refs,#mcPrintArea .refs{font-size:11px;border-top:1px solid #dce7ef;padding-top:5px;margin-top:5px}#mcNew .latest{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#mcNew .grade,#mcPrintArea .grade,#mcZoomBody .grade{padding:2px 5px;border-radius:5px;background:#edf2f6;font-size:11px}#mcNew .high,#mcPrintArea .high{background:#fee2e2;color:#991b1b}#mcNew .low,#mcPrintArea .low{background:#fef3c7;color:#92400e}#mcNew .normal,#mcPrintArea .normal{background:#dcfce7;color:#166534}#mcChecks{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mcScale{width:100%}@media(max-width:600px){#mcOutput{grid-template-columns:1fr}}@media print{body.mc-print *{visibility:hidden!important}body.mc-print #mcPrintArea,body.mc-print #mcPrintArea *{visibility:visible!important}body.mc-print #mcPrintArea{display:block!important;position:absolute;inset:0;zoom:var(--mc-scale,.8);color:black;background:white}#mcPrintArea article.short,#mcPrintArea tr,#mcPrintArea svg{break-inside:avoid}#mcPrintArea button{display:none!important}#mcPrintArea .grade{print-color-adjust:exact}}</style><script>(()=>{const $=id=>document.getElementById(id), E=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e},key=s=>String(s??'').trim().toLowerCase();let mode='both',groupBy='marker',type='all',selected=null,zoomNode=null,rows=[];function table(rs){let t=E('table'),h=t.createTHead().insertRow(),b=t.createTBody();let cols=[['Дата','day'],['Показател','marker'],['Резултат','result'],['Единица','unit'],['Оценка','grade'],['MIN','min'],['MAX','max'],['Източник','source'],['Материал','mat'],['Вид','kind'],['Бележка','note'],['№','num'],['Локация','location'],['Категория','cat']];if('lab'==='imaging')cols=[['Дата или период','day'],['Изследване','marker'],['Описана находка','result'],['Дълга ос (cm)','size'],['Източник','source'],['Локация','location'],['Бележка','note']];cols=cols.filter(([_,k])=>rs.some(r=>r[k]));cols.forEach(([n])=>h.append(E('th',n)));rs.forEach(r=>{let tr=b.insertRow();cols.forEach(([n,k])=>{let td=tr.insertCell();td.dataset.label=n;if(k==='grade'&&r[k])td.append(gradeLabel(r[k]));else td.textContent=r[k]||'—'})});return t}
+<div class="bar"><div class="toolbar"><label>Търсене<input id="scanSearch" placeholder="Дата, изследване, находка или източник…" type="search"/></label><label>Вид запис<select id="scanKind"><option value="">Всички записи</option><option>КТ</option><option>ЯМР</option><option>Рентгенография</option><option>Референтен размер</option><option>Консултация</option></select></label></div></div>
+<p aria-live="polite" id="scanCount"></p><div id="findings"></div></section><section hidden="" id="gloss"><div class="viewbar"><h1>Речник</h1><div><button aria-pressed="true" id="tabular">Таблица</button> <button aria-pressed="false" id="tiles">Карти</button></div></div><div class="bar"><div class="toolbar"><label>Показател<input id="searchDict" placeholder="Търси по име или обяснение…" type="search"/></label><label>Материал<select id="dm"><option value="">Всички материали</option></select></label><label>Вид<select id="dk"><option value="">Всички видове</option></select></label></div></div><p aria-live="polite" id="dc"></p><div id="defs"></div></section><div id="labs"><div hidden="" id="mcNew"><h1>Лабораторни изследвания</h1><div class="mcPanel"><div id="mcPresets"></div><input id="mcSearch" placeholder="Търси показател…" type="search"/><div class="mcSeg" id="mcGroup"><button aria-pressed="true" data-v="marker">По показател</button><button data-v="day">По дата</button></div><div class="mcSeg" id="mcMode"><button aria-pressed="true" data-v="both">Със записи</button><button data-v="charts">Без записи</button></div><div class="mcSeg" id="mcType"><button aria-pressed="true" data-v="all">Всички</button><button data-v="multiple">С динамика</button><button data-v="single">Единични</button></div><details><summary>Показатели · множествен избор</summary><button id="mcAll">Всички</button><button id="mcClear">Изчисти</button><div id="mcNames"></div></details><button id="mcPrint">Печат</button><button id="mcRefresh">Обнови</button></div><p id="mcCount"></p><div id="mcOutput"></div></div><dialog id="mcZoom"><h2 id="mcZoomTitle"></h2><button id="mcZoomPrint">Печат</button><button onclick="this.closest('dialog').close()">Затвори</button><div id="mcZoomBody"></div></dialog><dialog id="mcPrintSettings"><h2>Настройки за печат</h2><label>Мащаб <output id="mcScaleValue">80%</output><input id="mcScale" max="150" min="40" step="5" type="range" value="80"/></label><div id="mcChecks"></div><button id="mcDoPrint">Печат / PDF</button><button onclick="this.closest('dialog').close()">Отказ</button></dialog><div id="mcPrintArea"></div><div id="labQuick"><strong id="labCategory"></strong><a hidden="" id="openGoogle108" rel="noopener noreferrer" style="color:#00678b;font:600 15px Segoe UI,sans-serif;text-decoration:underline" target="_blank">Отвори записите в Google ↗</a><span id="stateMC" role="status"></span><button hidden="" id="clearCategory">Всички изследвания</button><button id="refreshMC">↻ Обнови</button><button id="newMC">＋ Нов запис</button></div>
+<section id="toolsMC"><div id="query4"><input aria-label="Показател" id="marker" list="names" placeholder="Търси показател…" type="search"/><datalist id="names"></datalist><button aria-controls="filters" aria-expanded="false" id="expand">Филтри</button><button id="listMC">Записи</button><button id="plotMC">Графики</button><button id="reset">Изчисти</button></div><div id="presets"></div><div id="chips4"></div><section hidden="" id="filters"><div class="toolbar"><label>Източник<select id="srcMC"><option value="">Всички източници</option></select></label><label>От<input class="blank101" id="fromMC" type="date"/></label><label>До<input class="blank101" id="toMC" type="date"/></label><label>Оценка<select id="gradeMC"><option value="">Всички</option><option value="out">С отклонения</option><option value="3">Понижени</option><option value="2">Завишени</option><option value="1">Нормални</option><option value="0">Без оценка</option></select></label><label>Справки<select id="report"><option value="">Всички справки</option></select></label><label>Вид<select id="kind"><option value="">Всички видове</option></select></label><label>Материал<select id="material"><option value="">Всички материали</option></select></label></div><div id="quick"></div></section></section><div class="viewbar"><h1 id="heading">Динамика</h1><div aria-label="Таблици под графиките" id="modes" role="group"><button aria-pressed="true" id="withRows">Със записи</button><button aria-pressed="false" id="withoutRows">Без записи</button></div></div><p aria-live="polite" id="count"></p><div hidden="" id="pager110"><button id="prev110">← Назад</button><span aria-live="polite" id="range110"></span><button id="next110">Напред →</button></div><section aria-label="Записи" id="records" tabindex="0"><table><thead><tr><th>Редакция</th><th>Дата</th><th>Показател</th><th>Резултат</th><th>Единица</th><th>Оценка</th><th>MIN</th><th>MAX</th><th>Източник</th><th>Материал</th><th>Вид</th></tr></thead><tbody id="rows"></tbody></table></section><div id="single"></div><div hidden="" id="cards"></div>
+<footer><span hidden="" id="guide">Избери точка за точната стойност или лупата за преглед на целия блок. Светлозелената зона показва въведения референтен интервал. </span>Иконата до резултата показва бележка при посочване или докосване.  Проверете ги по оригиналните документи.</footer></div></main><footer class="bottom"><a hidden="" href="https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec" id="allRecords5" rel="noopener noreferrer" style="display:none!important" target="_blank">Всички записи ↗</a><a href="#plan10">Декември · →</a><a href="https://www.kuh.ku.edu.tr/" rel="noopener noreferrer" target="_blank">Koç University Hospital ↗</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" rel="noopener noreferrer" target="_blank">Токуда ·  отделения ↗</a><a href="https://acibademcityclinic.bg/mladost" rel="noopener noreferrer" target="_blank">Аджибадем Сити Клиник УМБАЛ Младост ↗</a></footer><aside hidden="" id="tip" role="tooltip"></aside>
+<div hidden="" id="shade"></div><dialog aria-label="Разгъната графика" id="zoom"></dialog>
+<script>if(['#charts','#reports','#records'].includes(location.hash))history.replaceState(null,'','#laboratory'); window.addEventListener('hashchange',()=>{if(['#charts','#reports','#records'].includes(location.hash))location.replace('#laboratory')},true);</script><script src="app.js"></script><script>(()=>{const $=id=>document.getElementById(id), E=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e},key=s=>String(s??'').trim().toLowerCase();let mode='both',groupBy='marker',type='all',selected=null,zoomNode=null,rows=[];function table(rs){let t=E('table'),h=t.createTHead().insertRow(),b=t.createTBody();let cols=[['Дата','day'],['Показател','marker'],['Резултат','result'],['Единица','unit'],['Оценка','grade'],['MIN','min'],['MAX','max'],['Източник','source'],['Материал','mat'],['Вид','kind'],['Бележка','note'],['№','num'],['Локация','location'],['Категория','cat']];if('lab'==='imaging')cols=[['Дата или период','day'],['Изследване','marker'],['Описана находка','result'],['Дълга ос (cm)','size'],['Източник','source'],['Локация','location'],['Бележка','note']];cols=cols.filter(([_,k])=>!['min','max'].includes(k)&&!(groupBy==='marker'&&k==='marker')&&rs.some(r=>r[k]&&r[k]!=='—'));cols.forEach(([n])=>h.append(E('th',n)));rs.forEach(r=>{let tr=b.insertRow();cols.forEach(([n,k])=>{let td=tr.insertCell();td.dataset.label=n;if(k==='grade'&&r[k])td.append(gradeLabel(r[k]));else td.textContent=r[k]||'—'})});return t}
 function chart(rs){let wrap=E('div');wrap.className='chart';let groups=Map.groupBy?Map.groupBy(rs,r=>r.marker+' · '+r.unit):group(rs,r=>r.marker+' · '+r.unit);for(let [name,items] of groups){wrap.append(E('h4',name));let p=items.map(r=>({...r,y:Number(r.result.replace(',','.'))})).filter(r=>Number.isFinite(r.y));if(!p.length){wrap.append(E('p','Няма числови резултати за графика.'));continue}let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 640 220');svg.setAttribute('role','img');svg.setAttribute('aria-label',name);let lo=Math.min(...p.map(r=>r.y)),hi=Math.max(...p.map(r=>r.y)),span=hi-lo||1;let points=p.map((r,i)=>[40+(p.length===1?280:i*560/(p.length-1)),180-(r.y-lo)/span*140]);function s(tag,attrs,text){let e=document.createElementNS(svg.namespaceURI,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;svg.append(e);return e} s('path',{d:'M40 20V180H600',fill:'none',stroke:'#9cb3c4'});s('polyline',{points:points.map(x=>x.join(',')).join(' '),fill:'none',stroke:'#087eae','stroke-width':2});points.forEach(([x,y],i)=>{let c=s('circle',{cx:x,cy:y,r:4,fill:'#087eae'});let title=document.createElementNS(svg.namespaceURI,'title');title.textContent=p[i].day+' · '+p[i].result;c.append(title)});s('text',{x:4,y:40,'font-size':11},String(hi));s('text',{x:4,y:180,'font-size':11},String(lo));s('text',{x:40,y:207,'font-size':12},p[0].day);s('text',{x:600,y:207,'font-size':12,'text-anchor':'end'},p.at(-1).day);wrap.append(svg)}return wrap}
 function group(rs,fn){let m=new Map();rs.forEach(r=>{let k=fn(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m}
-function block(name,rs,zoom=false){let a=E('article');if(rs.length<=5)a.className='short';let head=E('div');head.className='heading';head.append(E('h3',`${name} · ${rs.length} записа`));if(!zoom){let b=E('button','Zoom');b.onclick=()=>{$('mcZoomTitle').textContent=name;zoomNode=block(name,rs,true);$('mcZoomBody').replaceChildren(zoomNode);$('mcZoom').showModal()};head.append(b)}a.append(head);if('lab'==='lab'){let last=rs.at(-1),v=E('div');v.className='latest';v.append(E('strong',last.result+' '+last.unit),E('small',last.day));if(last.grade)v.append(gradeLabel(last.grade));a.append(v)}if('lab'==='lab'&&mode!=='records')a.append(chart(rs));if(mode!=='charts')a.append(table(rs));if('lab'==='lab'){let ref=E('footer');ref.className='refs';let ranges=[...new Set(rs.map(r=>`MIN: ${r.min||'—'} · MAX: ${r.max||'—'} ${r.unit||''}${r.source?' · '+r.source:''}`))];ref.append(E('strong','Референтни стойности'),...ranges.map(x=>E('div',x)));a.append(ref)}return a}
+function block(name,rs,zoom=false){let a=E('article');if(rs.length<=5)a.className='short';let head=E('div');head.className='heading';head.append(E('h3',`${name} · ${rs.length} записа`));if(!zoom){let b=E('button','Zoom');b.onclick=()=>{$('mcZoomTitle').textContent=name;zoomNode=block(name,rs,true);$('mcZoomBody').replaceChildren(zoomNode);$('mcZoom').showModal()};head.append(b)}a.append(head);if('lab'==='lab'){let last=rs.at(-1),v=E('div');v.className='latest';v.append(E('strong',last.result+' '+last.unit),E('small',last.day));if(last.grade && last.grade!=='—')v.append(gradeLabel(last.grade));a.append(v)}if('lab'==='lab'&&mode!=='records')a.append(chart(rs));if(mode!=='charts')a.append(table(rs));if('lab'==='lab'){let ref=E('footer');ref.className='refs';let ranges=[...new Set(rs.map(r=>`MIN: ${r.min||'—'} · MAX: ${r.max||'—'} ${r.unit||''}${r.source?' · '+r.source:''}`))];ref.append(E('strong','Референтни стойности'),...ranges.map(x=>E('div',x)));a.append(ref)}return a}
 function gradeLabel(value){let e=E('span',value),s=key(value);e.className='grade '+(/критич|завиш|над норм/.test(s)?'high':/пониж|под норм/.test(s)?'low':/в норма|нормален/.test(s)?'normal':'other');return e}
 
 function read(){let t=$('rows');rows=[...t.rows].map(tr=>{let c=[...tr.cells].map(x=>x.textContent.trim());return {day:c[1],marker:c[2],result:c[3],unit:c[4],grade:c[5]==='—'?'':c[5],min:c[6],max:c[7],source:c[8],mat:c[9],kind:c[10]}}).filter(r=>r.marker&&r.result);render()}
-function render(){let q=key($('mcSearch').value),all=rows.filter(r=>key(r.marker).includes(q)),counts=group(all,r=>r.marker);$('mcNames').replaceChildren(...[...counts].sort((a,b)=>b[1].length-a[1].length).map(([n,rs])=>{let l=E('label'),i=E('input');i.type='checkbox';i.checked=selected===null||selected.has(n);i.onchange=()=>{if(selected===null)selected=new Set(counts.keys());i.checked?selected.add(n):selected.delete(n);render()};l.append(i,document.createTextNode(n+' · '+rs.length));return l}));let rs=all.filter(r=>(selected===null||selected.has(r.marker))&&(type==='all'||(type==='multiple'?counts.get(r.marker).length>1:counts.get(r.marker).length===1)));let date=r=>r.day.split('.').reverse().join('');rs.sort((a,b)=>date(a).localeCompare(date(b)));let g=[...group(rs,r=>r[groupBy])];if(groupBy==='marker')g.sort((a,b)=>b[1].length-a[1].length);$('mcCount').textContent=rs.length+' записа · '+g.length+' групи (заредени в текущата таблица)';$('mcOutput').replaceChildren(...g.map(([n,r])=>block(n,r)));}
+function render(){let q=key($('mcSearch').value),all=rows.filter(r=>key(r.marker).includes(q)),counts=group(all,r=>r.marker);$('mcNames').replaceChildren(...[...counts].sort((a,b)=>b[1].length-a[1].length).map(([n,rs])=>{let l=E('label'),i=E('input');i.type='checkbox';i.checked=selected===null||selected.has(n);i.onchange=()=>{if(selected===null)selected=new Set(counts.keys());i.checked?selected.add(n):selected.delete(n);render()};l.append(i,document.createTextNode(n+' · '+rs.length));return l}));let rs=all.filter(r=>(selected===null||selected.has(r.marker))&&(type==='all'||(type==='multiple'?counts.get(r.marker).length>1:counts.get(r.marker).length===1)));let date=r=>{let m=r.day.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);return m?m[3].padStart(4,'0')+m[2].padStart(2,'0')+m[1].padStart(2,'0'):r.day};rs.sort((a,b)=>date(a).localeCompare(date(b)));let g=[...group(rs,r=>r[groupBy])];if(groupBy==='marker')g.sort((a,b)=>b[1].length-a[1].length);$('mcCount').textContent=rs.length+' записа · '+g.length+' групи (заредени в текущата таблица)';$('mcOutput').replaceChildren(...g.map(([n,r])=>block(n,r)));if(!g.length)$('mcOutput').append(E('p','Няма заредени записи за избраните филтри.')); }
 for(let [id,fn] of [['mcGroup',v=>groupBy=v],['mcMode',v=>mode=v],['mcType',v=>type=v]])$(id).onclick=e=>{let b=e.target.closest('button');if(!b)return;fn(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};$('mcSearch').oninput=render;$('mcAll').onclick=()=>{selected=null;render()};$('mcClear').onclick=()=>{selected=new Set();render()};$('mcRefresh').onclick=()=>$('refreshMC').click();
 function presets(){let p=$('presets');$('mcPresets').replaceChildren(...[...p.querySelectorAll('button')].map(b=>{let c=E('button',b.textContent);c.onclick=()=>{b.click();$('listMC').click();setTimeout(read,100)};return c}))}new MutationObserver(presets).observe($('presets'),{childList:true,subtree:true});new MutationObserver(read).observe($('rows'),{childList:true,subtree:true,characterData:true});
-function route(){let on=location.hash==='#laboratory';document.body.classList.toggle('mc-lab',on);$('mcNew').hidden=!on;if(on){$('listMC').click();presets();read()}}window.addEventListener('hashchange',()=>setTimeout(route,0));window.addEventListener('load',()=>setTimeout(route,0));
+function route(){let on=['#laboratory','#charts','#reports','#records'].includes(location.hash);document.body.classList.toggle('mc-lab',on);$('mcNew').hidden=!on;if(on){$('labs').hidden=false;$('listMC').click();presets();read()}}window.addEventListener('hashchange',()=>setTimeout(route,0));window.addEventListener('load',()=>setTimeout(route,0));
 let opts=[['.latest','Последен резултат'],['.chart','Графики и динамика'],['table','Лабораторни записи'],['.grade','Цветни оценки'],['.refs','Референтни стойности']];opts.forEach(([sel,n],i)=>{let l=E('label'),c=E('input');c.type='checkbox';c.checked=i!==2;c.id='mcCheck'+i;l.append(c,document.createTextNode(n));$('mcChecks').append(l)});let target;$('mcScale').oninput=()=>$('mcScaleValue').textContent=$('mcScale').value+'%';function print(t){target=t;$('mcPrintSettings').showModal()}$('mcPrint').onclick=()=>print($('mcOutput'));$('mcZoomPrint').onclick=()=>print($('mcZoomBody'));$('mcDoPrint').onclick=()=>{let c=target.cloneNode(true);c.removeAttribute('id');opts.forEach(([sel],i)=>{if(!$('mcCheck'+i).checked)c.querySelectorAll(sel).forEach(e=>e.remove())});$('mcPrintArea').replaceChildren(c);$('mcPrintArea').style.setProperty('--mc-scale',$('mcScale').value/100);$('mcPrintSettings').close();$('mcZoom').close();document.body.classList.add('mc-print');window.print();document.body.classList.remove('mc-print')};})();</script></body></html>
