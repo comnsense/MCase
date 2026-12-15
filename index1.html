@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCase | Медицинско досие</title>
+<title>MCase | Записи</title>
 
 <style>
 /* ============================================================
@@ -35,7 +35,7 @@ body{
   color:var(--ink);
   background:var(--canvas);
   -webkit-font-smoothing:antialiased;
-  padding-bottom:4rem;
+  padding-bottom:3rem;
 }
 
 /* ============================================================
@@ -83,7 +83,7 @@ nav#primary4 summary::after{
 nav#primary4 details[open] > summary::after{transform:rotate(180deg);}
 nav#primary4 details{position:relative;}
 nav#primary4 details > ul{
-  position:absolute; top:100%; left:0; min-width:240px; margin:.35rem 0 0; padding:.4rem;
+  position:absolute; top:100%; left:0; min-width:230px; margin:.35rem 0 0; padding:.4rem;
   list-style:none; background:#fff; border:1px solid var(--line); border-radius:var(--r-md);
   box-shadow:var(--sh-3); z-index:100;
 }
@@ -112,201 +112,142 @@ section[id],article[id],details[id]{scroll-margin-top:calc(var(--menu-h) + 12px)
   display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
   margin:1.5rem 0 .75rem;
 }
-.vitalHeadingMC h1{font-size:1.5rem;margin:0;letter-spacing:-.01em;}
-.vitalHeadingMC h2{font-size:1.05rem;margin:0;}
+.vitalHeadingMC h1{font-size:1.35rem;margin:0;}
+.vitalHeadingMC h2{font-size:1rem;margin:0;}
 .vitalHeadingMC small{color:var(--ink-3);font-size:.8rem;}
 
 /* ============================================================
-   HERO / ВЪВЕДЕНИЕ
+   КОНТРОЛИ ЗА ЗАПИСИ
    ============================================================ */
-.hero{
-  position:relative;overflow:hidden;
-  padding:2rem 1.5rem;margin-bottom:1.5rem;
-  background:linear-gradient(135deg,#0094bd 0%,#007c9e 100%);
-  color:#fff;border-radius:var(--r-lg);
-  box-shadow:var(--sh-2);
-}
-.hero h1{margin:0 0 .35rem;font-size:1.6rem;letter-spacing:-.01em;}
-.hero p{margin:0 0 1rem;opacity:.9;max-width:60ch;}
-.hero .wave{
-  position:absolute;right:-40px;top:-20px;width:340px;height:180px;
-  opacity:.35;pointer-events:none;
-}
-.hero .links{display:flex;flex-wrap:wrap;gap:.5rem;position:relative;z-index:1;}
-.hero .links a{
-  display:inline-flex;align-items:center;gap:.35rem;
-  padding:.55rem 1rem;font-size:.85rem;font-weight:600;
-  color:#fff;text-decoration:none;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
-  border-radius:999px;backdrop-filter:blur(4px);
-  transition:background .15s ease,transform .08s ease;
-}
-.hero .links a:hover{background:rgba(255,255,255,.24);}
-.hero .links a:active{transform:translateY(1px);}
-
-/* ============================================================
-   ДВА ОТДЕЛА
-   ============================================================ */
-.departments{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-  gap:1rem;
-  margin-bottom:1.5rem;
-}
-.dept{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--r-lg);
-  box-shadow:var(--sh-2);
-  overflow:hidden;
-  display:flex;flex-direction:column;
-}
-.dept-head{
-  display:flex;align-items:center;gap:.75rem;
-  padding:1rem 1.15rem;
-  border-bottom:1px solid var(--line);
-  background:#fbfcfc;
-}
-.dept-icon{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:40px;height:40px;flex:0 0 40px;
-  background:var(--accent-soft);color:var(--accent-dark);
-  border-radius:var(--r-md);
-}
-.dept-head h2{margin:0;font-size:1.02rem;}
-.dept-head small{display:block;color:var(--ink-3);font-size:.78rem;font-weight:400;}
-.dept-body{padding:1rem 1.15rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
-.dept-body a{
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-  padding:.6rem .75rem;font-size:.88rem;font-weight:500;
-  color:var(--ink);text-decoration:none;
-  border:1px solid var(--line);border-radius:var(--r-md);
-  background:#fff;box-shadow:var(--sh-1);
-  transition:background .15s ease,border-color .15s ease,transform .08s ease;
-}
-.dept-body a:hover{background:var(--accent-soft);border-color:#bfe2ee;color:var(--accent-dark);}
-.dept-body a:active{transform:translateY(1px);}
-.dept-body a .arrow{color:var(--ink-3);font-size:.85rem;}
-.dept-body a:hover .arrow{color:var(--accent-dark);}
-
-/* ============================================================
-   БЪРЗИ ДЕЙСТВИЯ (grid с икони)
-   ============================================================ */
-.quick-actions{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
-  gap:.75rem;
-  margin-bottom:1.5rem;
-}
-.quick-actions a{
-  display:flex;align-items:center;gap:.6rem;
-  padding:.85rem 1rem;font-size:.88rem;font-weight:600;
-  color:var(--ink);text-decoration:none;
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-md);box-shadow:var(--sh-1);
-  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease;
-}
-.quick-actions a:hover{
-  background:var(--accent-soft);border-color:#bfe2ee;color:var(--accent-dark);
-  box-shadow:var(--sh-2);
-}
-.quick-actions a:active{transform:translateY(1px);}
-.quick-actions a svg{width:22px;height:22px;color:var(--accent);flex:0 0 22px;}
-
-/* ============================================================
-   ГОТОВИ ФИЛТРИ
-   ============================================================ */
-.ready-filters{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:.75rem;
-  margin-bottom:1.5rem;
-}
-.ready-filters a{
-  display:flex;flex-direction:column;gap:.15rem;
-  padding:.75rem .9rem;text-decoration:none;
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-md);box-shadow:var(--sh-1);
-  transition:background .15s ease,border-color .15s ease;
-}
-.ready-filters a:hover{background:var(--accent-soft);border-color:#bfe2ee;}
-.ready-filters a strong{font-size:.88rem;color:var(--ink);font-weight:600;}
-.ready-filters a:hover strong{color:var(--accent-dark);}
-.ready-filters a small{font-size:.76rem;color:var(--ink-3);}
-
-/* ============================================================
-   ПАНЕЛ С ТАБЛИЦА (план / списък)
-   ============================================================ */
-.panel{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-lg);box-shadow:var(--sh-2);
-  overflow:hidden;margin-bottom:1.5rem;
-}
-.panel-head{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  padding:.85rem 1.1rem;border-bottom:1px solid var(--line);
-  background:#fbfcfc;
-}
-.panel-head h2{margin:0;font-size:1rem;}
-.panel-head a{font-size:.82rem;font-weight:600;color:var(--accent-dark);text-decoration:none;}
-.panel-head a:hover{text-decoration:underline;}
-.panel-body{padding:1rem 1.1rem;}
-
-.controls{
-  display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;
+.records-controls{
+  display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;
+  padding:1rem;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);
   margin-bottom:1rem;
 }
-.controls label{display:flex;flex-direction:column;gap:.25rem;font-size:.74rem;font-weight:600;color:var(--ink-2);}
-.controls input,
-.controls select{
-  padding:.5rem .65rem;font:inherit;color:var(--ink);background:#fff;
+.records-controls .group{
+  display:flex;flex-direction:column;gap:.35rem;
+}
+.records-controls .group > span{
+  font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+
+/* Превключвател (групиране) */
+.seg{
+  display:inline-flex;padding:.25rem;background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:var(--r-md);
+}
+.seg button{
+  padding:.45rem .9rem;font:600 .82rem/1 system-ui,sans-serif;
+  color:var(--ink-2);background:transparent;border:none;border-radius:var(--r-sm);
+  cursor:pointer;transition:background .15s ease,color .15s ease;
+}
+.seg button:hover{color:var(--ink);}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;}
+
+/* Търсене */
+.records-search{
+  flex:1 1 220px;display:flex;flex-direction:column;gap:.35rem;
+}
+.records-search input{
+  padding:.55rem .7rem;font:inherit;color:var(--ink);background:#fff;
   border:1px solid var(--line-2);border-radius:var(--r-sm);
 }
-.controls input:focus,
-.controls select:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring);}
-.controls button{
-  padding:.5rem .9rem;font:600 .82rem/1 system-ui,sans-serif;
-  color:var(--ink-2);background:#fff;border:1px solid var(--line-2);
-  border-radius:var(--r-md);cursor:pointer;
-}
-.controls button:hover{border-color:var(--ink-3);color:var(--ink);}
+.records-search input:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring);}
 
-/* Таблица */
-.table-wrap{overflow-x:auto;}
-table.action-table{
+/* Чипове за избор на показатели */
+.marker-chips{
+  display:flex;flex-wrap:wrap;gap:.4rem;
+  margin-bottom:1rem;
+}
+.marker-chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.35rem .7rem;font-size:.78rem;font-weight:600;
+  color:var(--ink-2);background:#fff;border:1px solid var(--line-2);
+  border-radius:999px;cursor:pointer;user-select:none;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.marker-chip:hover{border-color:var(--ink-3);color:var(--ink);}
+.marker-chip[aria-pressed="true"]{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+.marker-chip .count{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.4em;height:1.4em;padding:0 .3em;
+  font-size:.7rem;font-weight:700;
+  background:rgba(0,0,0,.06);border-radius:999px;
+}
+.marker-chip[aria-pressed="true"] .count{background:rgba(255,255,255,.22);}
+.marker-chip.empty{color:var(--ink-3);border-style:dashed;}
+.marker-chip.empty[aria-pressed="true"]{background:var(--ink-3);border-color:var(--ink-3);color:#fff;}
+
+/* ============================================================
+   ГРУПИ
+   ============================================================ */
+.records-groups{display:flex;flex-direction:column;gap:1rem;}
+.records-group{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden;
+}
+.records-group-head{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.85rem 1.1rem;background:#fbfcfc;border-bottom:1px solid var(--line);
+}
+.records-group-head h3{margin:0;font-size:.95rem;font-weight:600;color:var(--ink);}
+.records-group-head small{color:var(--ink-3);font-size:.78rem;}
+.records-group.empty-group{opacity:.65;}
+.records-group.empty-group .records-group-head{background:transparent;}
+
+/* ============================================================
+   ТАБЛИЦА В ГРУПА
+   ============================================================ */
+.records-table-wrap{overflow-x:auto;}
+table.records-table{
   width:100%;border-collapse:separate;border-spacing:0;
   font-size:.88rem;color:var(--ink);
 }
-table.action-table thead th{
+table.records-table thead th{
   position:sticky;top:0;z-index:2;
   padding:.65rem .9rem;text-align:left;
   font-size:.76rem;font-weight:700;color:var(--ink-2);
   background:var(--accent-soft);border-bottom:1px solid var(--line);
   white-space:nowrap;
 }
-table.action-table tbody td{
+table.records-table tbody td{
   padding:.7rem .9rem;border-bottom:1px solid #eef3f5;background:#fff;vertical-align:middle;
 }
-table.action-table tbody tr:last-child td{border-bottom:none;}
-table.action-table tbody tr:hover td{background:#fafcfd;}
-table.action-table a{color:var(--accent-dark);text-decoration:none;font-weight:500;}
-table.action-table a:hover{text-decoration:underline;}
+table.records-table tbody tr:last-child td{border-bottom:none;}
+table.records-table tbody tr:hover td{background:#fafcfd;}
+table.records-table td.nowrap{white-space:nowrap;}
 
-/* Статуси (флагове) — монохромни, в тон с менюто */
-.flag10{
+/* Отклонение — фина лява черта */
+table.records-table tr.is-low td:first-child,
+table.records-table tr.is-high td:first-child{
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+table.records-table tr.is-normal td:first-child{
+  box-shadow:inset 3px 0 0 #9fc3b2;
+}
+
+/* Оценка */
+.flag{
   display:inline-flex;align-items:center;
-  padding:.15rem .5rem;font-size:.72rem;font-weight:700;
+  padding:.1rem .5rem;font-size:.72rem;font-weight:700;
   border-radius:4px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
 }
-.flag10.completed{color:#2f6b52;border-color:#bfe3d2;background:#f1faf5;}
-.flag10.assigned{color:var(--accent-dark);border-color:#bfe2ee;background:var(--accent-soft);}
-.flag10.pending{color:#8a6d1a;border-color:#eadfb0;background:#fbf7e8;}
-.flag10.proposed{color:#5b6b73;border-color:var(--line-2);background:#f7f9fa;}
-.flag10.scheduled{color:var(--accent-dark);border-color:var(--accent);background:var(--accent-soft);}
-.flag10.recommended{color:#7a4fb5;border-color:#dcc8f2;background:#f3e8fd;}
+.flag.low,.flag.high{color:var(--accent-dark);border-color:var(--accent);background:var(--accent-soft);}
+.flag.normal{color:#2f6b52;border-color:#bfe3d2;background:#f1faf5;}
+
+/* Празно */
+.records-empty{
+  padding:2rem 1rem;text-align:center;color:var(--ink-3);
+  font-size:.88rem;background:#fff;border:1px dashed var(--line-2);
+  border-radius:var(--r-md);
+}
 
 /* ============================================================
-   МОБИЛНО
+   МОБИЛНО — таблицата става карти
    ============================================================ */
 @media (max-width:760px){
   header#top{padding:0 .75rem;}
@@ -329,49 +270,71 @@ table.action-table a:hover{text-decoration:underline;}
   }
   nav#primary4 a.action{width:100%;justify-content:center;margin:.35rem 0 0;}
 
-  .hero{padding:1.5rem 1.15rem;}
-  .hero h1{font-size:1.3rem;}
-  .hero .wave{display:none;}
-
-  .departments{grid-template-columns:1fr;}
-  .quick-actions{grid-template-columns:1fr 1fr;}
-  .ready-filters{grid-template-columns:1fr;}
-
-  table.action-table thead{display:none;}
-  table.action-table,
-  table.action-table tbody,
-  table.action-table tr,
-  table.action-table td{display:block;width:100%;}
-  table.action-table tbody tr{
+  table.records-table thead{display:none;}
+  table.records-table,
+  table.records-table tbody,
+  table.records-table tr,
+  table.records-table td{display:block;width:100%;}
+  table.records-table tbody tr{
     margin:.6rem;border:1px solid var(--line);border-radius:var(--r-md);
     overflow:hidden;background:#fff;
   }
-  table.action-table tbody td{
+  table.records-table tbody td{
     display:flex;justify-content:space-between;gap:1rem;
     padding:.55rem .8rem;border-bottom:1px solid #eef3f5;
   }
-  table.action-table tbody td::before{
+  table.records-table tbody td::before{
     content:attr(data-label);
     font-size:.72rem;font-weight:700;color:var(--ink-3);
     text-transform:uppercase;letter-spacing:.04em;
   }
-  table.action-table tbody td:last-child{border-bottom:none;}
+  table.records-table tbody td:last-child{border-bottom:none;}
+  table.records-table tr.is-low td:first-child,
+  table.records-table tr.is-high td:first-child,
+  table.records-table tr.is-normal td:first-child{box-shadow:none;}
 }
 
 /* ============================================================
-   PRINT
+   PRINT — без прекъсвания
    ============================================================ */
 @media print{
   @page{size:A4;margin:14mm 12mm;}
-  header#top,.controls,.quick-actions,.ready-filters{display:none !important;}
+  header#top,
+  .records-controls,
+  .marker-chips,
+  #nav4,
+  nav#primary4{display:none !important;}
   body{background:#fff;padding:0;font-size:11px;}
   main{max-width:none;padding:0;}
-  .departments,.panel,.hero{box-shadow:none;border:1px solid #ccc;border-radius:0;break-inside:avoid;page-break-inside:avoid;}
-  .hero{background:#f3f3f3 !important;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .hero h1,.hero p{color:#000;}
-  .hero .links{display:none;}
-  table.action-table thead th{position:static;background:#f3f3f3 !important;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  table.action-table tbody tr{break-inside:avoid;page-break-inside:avoid;}
+
+  .records-groups{gap:.6rem;}
+  .records-group{
+    box-shadow:none;border:1px solid #ccc;border-radius:0;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .records-group-head{
+    background:#f3f3f3 !important;border-bottom:1px solid #ccc;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  table.records-table thead th{
+    position:static;background:#f3f3f3 !important;color:#000;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  table.records-table tbody tr{
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  table.records-table tbody tr:hover td{background:#fff;}
+  .flag{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .records-group.empty-group{display:none;}   /* празните не се печатат */
+  .records-empty{display:none;}
+
+  /* Таблицата на хартия остава таблица, дори на тясно */
+  table.records-table thead{display:table-header-group;}
+  table.records-table,
+  table.records-table tbody{display:table;}
+  table.records-table tr{display:table-row;}
+  table.records-table td{display:table-cell;}
+  table.records-table td::before{display:none;}
 }
 </style>
 </head>
@@ -396,7 +359,7 @@ table.action-table a:hover{text-decoration:underline;}
     <details>
       <summary>Изследвания</summary>
       <ul>
-        <li><a href="#general">Общи изследвания</a></li>
+        <li><a href="#records">Записи</a></li>
         <li><a href="#laboratory">Лабораторни изследвания</a></li>
         <li><a href="#imaging">Образни изследвания</a></li>
         <li><a href="#vital-signs">Жизнени показатели</a></li>
@@ -438,289 +401,289 @@ table.action-table a:hover{text-decoration:underline;}
      СЪДЪРЖАНИЕ
      ============================================================ -->
 <main>
+  <section id="records">
 
-  <!-- HERO -->
-  <section id="home">
-    <div class="hero">
-      <svg class="wave" viewBox="0 0 400 160" fill="none" stroke="#fff" aria-hidden="true">
-        <circle cx="225" cy="80" r="73" stroke-opacity=".16" stroke-width="2"/>
-        <circle cx="225" cy="80" r="56" stroke-opacity=".22"/>
-        <path d="M5 84H155L175 64L194 104L220 20L248 138L272 62L288 84H400" stroke-width="4" stroke-linejoin="round" stroke-opacity=".68"/>
-      </svg>
-      <h1>Медицинско досие</h1>
-      <p>Общи изследвания и клинично досие на едно място. Избери отдел, за да продължиш.</p>
-      <div class="links">
-        <a href="#general">＋ Общи изследвания</a>
-        <a href="#overview">Медицинско досие</a>
-        <a href="#timeline">Хронология</a>
-        <a href="#plan10">План за декември ↓</a>
+    <div class="vitalHeadingMC">
+      <h1>Записи</h1>
+      <small id="recordsCount">0 записа</small>
+    </div>
+
+    <!-- КОНТРОЛИ -->
+    <div class="records-controls">
+      <div class="group">
+        <span>Групиране</span>
+        <div class="seg" role="group" aria-label="Групиране на записите">
+          <button type="button" id="groupByMarker" aria-pressed="true">По показател</button>
+          <button type="button" id="groupByDate" aria-pressed="false">По дата</button>
+        </div>
       </div>
+
+      <label class="records-search">
+        <span style="font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)">Търсене</span>
+        <input id="recordsSearch" type="search" placeholder="Показател, източник, бележка…">
+      </label>
     </div>
+
+    <!-- ЧИПОВЕ ЗА ПОКАЗАТЕЛИ -->
+    <div class="marker-chips" id="markerChips" aria-label="Избор на показатели"></div>
+
+    <!-- ГРУПИ -->
+    <div class="records-groups" id="recordsGroups"></div>
+
+    <div class="records-empty" id="recordsEmpty" hidden>Няма записи по зададените критерии.</div>
+
   </section>
-
-  <!-- ДВА ОТДЕЛА -->
-  <section id="departments-section">
-    <div class="vitalHeadingMC">
-      <h1>Отдели</h1>
-      <small>2 раздела</small>
-    </div>
-
-    <div class="departments">
-
-      <!-- ОТДЕЛ 1: ОБЩИ ИЗСЛЕДВАНИЯ -->
-      <article class="dept" id="general">
-        <header class="dept-head">
-          <span class="dept-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/>
-            </svg>
-          </span>
-          <div>
-            <h2>Общи изследвания</h2>
-            <small>Лабораторни, образни, жизнени показатели</small>
-          </div>
-        </header>
-        <div class="dept-body">
-          <a href="#laboratory">Лабораторни изследвания <span class="arrow">→</span></a>
-          <a href="#imaging">Образни изследвания <span class="arrow">→</span></a>
-          <a href="#vital-signs">Жизнени показатели <span class="arrow">→</span></a>
-          <a href="#findings-list">Находки <span class="arrow">→</span></a>
-          <a href="#immunology">Имунохематология <span class="arrow">→</span></a>
-          <a href="#charts">Динамика <span class="arrow">→</span></a>
-          <a href="#reports">Справки <span class="arrow">→</span></a>
-          <a href="#compare">Сравнение на периоди <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <!-- ОТДЕЛ 2: МЕДИЦИНСКО ДОСИЕ -->
-      <article class="dept" id="record">
-        <header class="dept-head">
-          <span class="dept-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/>
-            </svg>
-          </span>
-          <div>
-            <h2>Медицинско досие</h2>
-            <small>Хронология, лечение, документи</small>
-          </div>
-        </header>
-        <div class="dept-body">
-          <a href="#overview">Въведение <span class="arrow">→</span></a>
-          <a href="#timeline">Хронология <span class="arrow">→</span></a>
-          <a href="#stays">Хоспитализации и интервенции <span class="arrow">→</span></a>
-          <a href="#treatment">Лечение <span class="arrow">→</span></a>
-          <a href="#meds">Медикаменти <span class="arrow">→</span></a>
-          <a href="#dialysis">Диализа <span class="arrow">→</span></a>
-          <a href="#documents">Документи <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- БЪРЗИ ДЕЙСТВИЯ -->
-  <section id="quick-actions-section">
-    <div class="vitalHeadingMC">
-      <h1>Бързи действия</h1>
-    </div>
-    <div class="quick-actions">
-      <a href="#laboratory">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/>
-        </svg>
-        Лабораторни записи
-      </a>
-      <a href="#charts">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M3 3v18h18M6 15l5-6 4 3 6-8"/>
-        </svg>
-        Графики
-      </a>
-      <a href="#compare">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M3 5h7v15H3zM14 9h7v11h-7z"/>
-        </svg>
-        Сравни периоди
-      </a>
-      <a href="#imaging">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z"/>
-        </svg>
-        Образни изследвания
-      </a>
-      <a href="#medical-team">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M2 21v-2a7 6 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6M18 14q4 1 4 6"/>
-        </svg>
-        Лекуващ екип
-      </a>
-      <a href="#dictionary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/>
-        </svg>
-        Речник на показателите
-      </a>
-    </div>
-  </section>
-
-  <!-- ГОТОВИ ФИЛТРИ -->
-  <section id="ready-filters-section">
-    <div class="vitalHeadingMC">
-      <h1>Готови филтри за записи</h1>
-    </div>
-    <div class="ready-filters">
-      <a href="#records-november"><strong>1–20 ноември</strong><small>Всички показатели</small></a>
-      <a href="#records-crrt-stop"><strong>Спиране на CRRT</strong><small>29.11 – 01.12.2026</small></a>
-      <a href="#records-hb"><strong>Хемоглобин</strong><small>Всички дати</small></a>
-      <a href="#records-crrt-period"><strong>CRRT</strong><small>26–29.11.2026</small></a>
-      <a href="#records-egfr"><strong>eGFR</strong><small>Всички дати</small></a>
-    </div>
-  </section>
-
-  <!-- ПЛАН ЗА ДЕКЕМВРИ -->
-  <section id="plan10">
-    <div class="panel">
-      <header class="panel-head">
-        <h2>План за декември 2026</h2>
-        <a href="#consultations">Всички прегледи →</a>
-      </header>
-      <div class="panel-body">
-
-        <div class="controls">
-          <label>Търсене
-            <input type="search" id="search10" placeholder="Търси действие или дата…">
-          </label>
-          <label>Статус
-            <select id="status10">
-              <option value="">Всички статуси</option>
-              <option>Проведена</option>
-              <option>Назначено</option>
-              <option>Предстои</option>
-              <option>Предложено</option>
-              <option>За записване</option>
-              <option>Насрочена</option>
-              <option>Препоръчано</option>
-            </select>
-          </label>
-          <button type="button" id="reset10">Изчисти</button>
-        </div>
-
-        <p id="count10" role="status" style="font-size:.82rem;color:var(--ink-3);margin:0 0 .5rem;">10 действия</p>
-
-        <div class="table-wrap">
-          <table class="action-table" id="planTable">
-            <thead>
-              <tr>
-                <th>Дата</th>
-                <th>Действие</th>
-                <th>Статус</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Дата">10.12</td>
-                <td data-label="Действие"><a href="#consultation-44">Консултация с д-р Колева</a></td>
-                <td data-label="Статус"><span class="flag10 completed">Проведена</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">14.12</td>
-                <td data-label="Действие"><a href="#laboratory">ПКК, урея, креатинин преди диализа</a></td>
-                <td data-label="Статус"><span class="flag10 assigned">Назначено</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">14.12</td>
-                <td data-label="Действие">Разговор с диализния лекар</td>
-                <td data-label="Статус"><span class="flag10 pending">Предстои</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">14–16.12</td>
-                <td data-label="Действие"><a href="#dialysis">Получаване на диализните протоколи</a></td>
-                <td data-label="Статус"><span class="flag10 proposed">Предложено</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">15–19.12</td>
-                <td data-label="Действие"><a href="#vascular-surgery">Контролен преглед в съдовата хирургия</a></td>
-                <td data-label="Статус"><span class="flag10 pending">За записване</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">16.12</td>
-                <td data-label="Действие"><a href="#visit-nephrology">Консултация с проф. Делийска</a></td>
-                <td data-label="Статус"><span class="flag10 scheduled">Насрочена</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">За насрочване</td>
-                <td data-label="Действие">Кардиология и ехокардиография</td>
-                <td data-label="Статус"><span class="flag10 recommended">Препоръчано</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">За насрочване</td>
-                <td data-label="Действие">КТ без контраст</td>
-                <td data-label="Статус"><span class="flag10 recommended">Препоръчано</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">За насрочване</td>
-                <td data-label="Действие">Пулмологична оценка</td>
-                <td data-label="Статус"><span class="flag10 proposed">Предложено</span></td>
-              </tr>
-              <tr>
-                <td data-label="Дата">За уточняване</td>
-                <td data-label="Действие">NGS</td>
-                <td data-label="Статус"><span class="flag10 recommended">Препоръчано</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <script>
-/* Мобилно меню */
-const navBtn = document.getElementById('nav4');
-const nav = document.getElementById('primary4');
-navBtn?.addEventListener('click', () => {
-  const open = nav.classList.toggle('is-open');
-  navBtn.setAttribute('aria-expanded', open);
+/* ============================================================
+   ДЕМО ДАННИ
+   ============================================================ */
+const RECORDS = [
+  { date:"2026-11-18", marker:"Хемоглобин", result:"69", unit:"g/L", lo:135, hi:180, grade:"low",
+    source:"Токуда", note:"Тежка анемия" },
+  { date:"2026-11-23", marker:"Хемоглобин", result:"70", unit:"g/L", lo:135, hi:180, grade:"low",
+    source:"Реанимация · Младост", note:"" },
+  { date:"2026-11-29", marker:"Хемоглобин", result:"82", unit:"g/L", lo:135, hi:180, grade:"low",
+    source:"Реанимация · Младост", note:"След CRRT" },
+  { date:"2026-12-01", marker:"Хемоглобин", result:"78", unit:"g/L", lo:135, hi:180, grade:"low",
+    source:"Реанимация · Младост", note:"" },
+
+  { date:"2026-10-22", marker:"Креатинин", result:"723.5", unit:"µmol/L", lo:62, hi:106, grade:"high",
+    source:"Токуда", note:"При прием" },
+  { date:"2026-10-28", marker:"Креатинин", result:"462.7", unit:"µmol/L", lo:62, hi:106, grade:"high",
+    source:"Токуда", note:"При изписване" },
+  { date:"2026-11-18", marker:"Креатинин", result:"452", unit:"µmol/L", lo:62, hi:106, grade:"high",
+    source:"Токуда", note:"" },
+  { date:"2026-11-29", marker:"Креатинин", result:"107", unit:"µmol/L", lo:62, hi:106, grade:"normal",
+    source:"Реанимация · Младост", note:"След CRRT" },
+
+  { date:"2026-10-22", marker:"CRP", result:"218.85", unit:"mg/L", lo:0, hi:5, grade:"high",
+    source:"Токуда", note:"" },
+  { date:"2026-11-18", marker:"CRP", result:"155.9", unit:"mg/L", lo:0, hi:5, grade:"high",
+    source:"Токуда", note:"" },
+  { date:"2026-11-29", marker:"CRP", result:"59.3", unit:"mg/L", lo:0, hi:5, grade:"high",
+    source:"Реанимация · Младост", note:"" },
+
+  { date:"2026-11-18", marker:"Албумин", result:"31", unit:"g/L", lo:35, hi:52, grade:"low",
+    source:"Токуда", note:"" },
+  { date:"2026-11-29", marker:"Албумин", result:"31", unit:"g/L", lo:35, hi:52, grade:"low",
+    source:"Реанимация · Младост", note:"" },
+  { date:"2026-11-30", marker:"Албумин", result:"26", unit:"g/L", lo:35, hi:52, grade:"low",
+    source:"Реанимация · Младост", note:"" },
+  { date:"2026-12-01", marker:"Албумин", result:"26", unit:"g/L", lo:35, hi:52, grade:"low",
+    source:"Реанимация · Младост", note:"" },
+
+  /* Показател с 0 записа — отива най-долу */
+  { date:"", marker:"eGFR", result:"", unit:"mL/min", lo:90, hi:"", grade:"",
+    source:"", note:"" }
+];
+
+/* ============================================================
+   СЪСТОЯНИЕ
+   ============================================================ */
+const state = {
+  groupBy: "marker",     // "marker" | "date"
+  query: "",
+  selected: new Set()    // избрани показатели; празно = всички
+};
+
+const $ = sel => document.querySelector(sel);
+
+/* ============================================================
+   ПОМОЩНИ
+   ============================================================ */
+function fmtDate(iso){
+  if(!iso) return "—";
+  const [y,m,d] = iso.split("-");
+  return `${d}.${m}.${y.slice(2)}`;
+}
+function flagClass(g){
+  return g === "low" ? "low" : g === "high" ? "high" : g === "normal" ? "normal" : "";
+}
+function flagLabel(g){
+  return g === "low" ? "Понижен" : g === "high" ? "Завишен" : g === "normal" ? "Нормален" : "—";
+}
+function markerStats(){
+  const map = new Map();
+  RECORDS.forEach(r => {
+    const cur = map.get(r.marker) || { marker:r.marker, count:0 };
+    if(r.result !== "") cur.count++;
+    map.set(r.marker, cur);
+  });
+  return [...map.values()].sort((a,b) => {
+    /* Показатели с по-малко от 1 запис → най-долу */
+    const aEmpty = a.count < 1, bEmpty = b.count < 1;
+    if(aEmpty !== bEmpty) return aEmpty ? 1 : -1;
+    if(a.count !== b.count) return b.count - a.count;
+    return a.marker.localeCompare(b.marker, "bg");
+  });
+}
+
+/* ============================================================
+   ЧИПОВЕ
+   ============================================================ */
+function renderChips(){
+  const wrap = $("#markerChips");
+  const stats = markerStats();
+  wrap.innerHTML = stats.map(s => {
+    const pressed = state.selected.has(s.marker) ? "true" : "false";
+    const cls = s.count < 1 ? "marker-chip empty" : "marker-chip";
+    return `<button type="button" class="${cls}" data-marker="${s.marker}" aria-pressed="${pressed}">
+      ${s.marker}<span class="count">${s.count}</span>
+    </button>`;
+  }).join("");
+}
+$("#markerChips").addEventListener("click", e => {
+  const btn = e.target.closest("[data-marker]");
+  if(!btn) return;
+  const m = btn.dataset.marker;
+  if(state.selected.has(m)) state.selected.delete(m);
+  else state.selected.add(m);
+  renderChips();
+  renderGroups();
 });
-nav?.addEventListener('click', e => {
-  if(e.target.closest('a')){
-    nav.classList.remove('is-open');
-    navBtn?.setAttribute('aria-expanded','false');
+
+/* ============================================================
+   ФИЛТРИРАНЕ
+   ============================================================ */
+function filtered(){
+  const q = state.query.trim().toLowerCase();
+  return RECORDS.filter(r => {
+    if(state.selected.size && !state.selected.has(r.marker)) return false;
+    if(q){
+      const hay = [r.marker, r.source, r.note, r.unit, r.result].join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+/* ============================================================
+   ГРУПИРАНЕ
+   ============================================================ */
+function groupRecords(list){
+  const map = new Map();
+  if(state.groupBy === "marker"){
+    const stats = markerStats();
+    stats.forEach(s => map.set(s.marker, []));
+    list.forEach(r => {
+      if(!map.has(r.marker)) map.set(r.marker, []);
+      map.get(r.marker).push(r);
+    });
+    return [...map.entries()].map(([key, rows]) => ({ key, rows }));
+  } else {
+    /* По дата — сортираме низходящо */
+    list.forEach(r => {
+      const k = r.date || "—";
+      if(!map.has(k)) map.set(k, []);
+      map.get(k).push(r);
+    });
+    return [...map.entries()]
+      .sort((a,b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))
+      .map(([key, rows]) => ({ key, rows }));
+  }
+}
+
+/* ============================================================
+   РЕНДЕР НА ГРУПИТЕ
+   ============================================================ */
+function renderGroups(){
+  const list = filtered();
+  const groups = groupRecords(list);
+  const wrap = $("#recordsGroups");
+  const empty = $("#recordsEmpty");
+
+  $("#recordsCount").textContent = `${list.length} запис${list.length === 1 ? "" : "а"}`;
+
+  if(list.length === 0){
+    wrap.innerHTML = "";
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  wrap.innerHTML = groups.map(g => {
+    const validCount = g.rows.filter(r => r.result !== "").length;
+    const isEmpty = validCount < 1;
+    const title = state.groupBy === "marker" ? g.key : (g.key === "—" ? "Без дата" : fmtDate(g.key));
+
+    const rows = g.rows.length
+      ? g.rows.map(r => {
+          const cls = r.grade ? `is-${r.grade}` : "";
+          return `<tr class="${cls}">
+            <td data-label="Дата" class="nowrap">${fmtDate(r.date)}</td>
+            <td data-label="Показател">${r.marker}</td>
+            <td data-label="Резултат"><strong>${r.result || "—"}</strong></td>
+            <td data-label="Единица">${r.unit || "—"}</td>
+            <td data-label="Оценка">${r.grade ? `<span class="flag ${flagClass(r.grade)}">${flagLabel(r.grade)}</span>` : "—"}</td>
+            <td data-label="Източник">${r.source || "—"}</td>
+            <td data-label="Бележка">${r.note || "—"}</td>
+          </tr>`;
+        }).join("")
+      : `<tr><td colspan="7" data-label="—">Няма записи</td></tr>`;
+
+    return `<section class="records-group ${isEmpty ? "empty-group" : ""}">
+      <header class="records-group-head">
+        <h3>${title}</h3>
+        <small>${validCount} запис${validCount === 1 ? "" : "а"}</small>
+      </header>
+      <div class="records-table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Показател</th>
+              <th>Резултат</th>
+              <th>Единица</th>
+              <th>Оценка</th>
+              <th>Източник</th>
+              <th>Бележка</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }).join("");
+}
+
+/* ============================================================
+   СЪБИТИЯ
+   ============================================================ */
+$("#groupByMarker").addEventListener("click", () => {
+  state.groupBy = "marker";
+  $("#groupByMarker").setAttribute("aria-pressed","true");
+  $("#groupByDate").setAttribute("aria-pressed","false");
+  renderGroups();
+});
+$("#groupByDate").addEventListener("click", () => {
+  state.groupBy = "date";
+  $("#groupByMarker").setAttribute("aria-pressed","false");
+  $("#groupByDate").setAttribute("aria-pressed","true");
+  renderGroups();
+});
+$("#recordsSearch").addEventListener("input", e => {
+  state.query = e.target.value;
+  renderGroups();
+});
+
+/* Мобилно меню */
+const navBtn = $("#nav4"), nav = $("#primary4");
+navBtn?.addEventListener("click", () => {
+  const open = nav.classList.toggle("is-open");
+  navBtn.setAttribute("aria-expanded", open);
+});
+nav?.addEventListener("click", e => {
+  if(e.target.closest("a")){
+    nav.classList.remove("is-open");
+    navBtn?.setAttribute("aria-expanded","false");
   }
 });
 
-/* Филтър за плана */
-const search10 = document.getElementById('search10');
-const status10 = document.getElementById('status10');
-const reset10 = document.getElementById('reset10');
-const count10 = document.getElementById('count10');
-const rows = [...document.querySelectorAll('#planTable tbody tr')];
-
-function applyFilter(){
-  const q = search10.value.trim().toLowerCase();
-  const s = status10.value;
-  let visible = 0;
-  rows.forEach(tr => {
-    const text = tr.textContent.toLowerCase();
-    const status = tr.querySelector('.flag10')?.textContent.trim() || '';
-    const ok = (!q || text.includes(q)) && (!s || status === s);
-    tr.style.display = ok ? '' : 'none';
-    if(ok) visible++;
-  });
-  count10.textContent = `${visible} ${visible === 1 ? 'действие' : 'действия'}`;
-}
-search10.addEventListener('input', applyFilter);
-status10.addEventListener('change', applyFilter);
-reset10.addEventListener('click', () => {
-  search10.value = '';
-  status10.value = '';
-  applyFilter();
-});
-applyFilter();
+/* Старт */
+renderChips();
+renderGroups();
 </script>
 </body>
 </html>
