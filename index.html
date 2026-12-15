@@ -288,15 +288,9 @@ header li a:is(:hover,:focus-visible){background:#eaf3f8}
 #toolsMC #quick{margin-bottom:8px}
 #toolsMC #quick button{overflow-wrap:anywhere;white-space:normal}
 #toolsMC #stateMC{min-width:0;flex:auto;font-size:13px}
-#toolsMC #sync4{margin-top:10px;border-top:1px solid #e6eef4;padding-top:6px;justify-content:space-between}
-#toolsMC #transferMC{margin:0;border:0;padding:0;width:100%}
-#toolsMC #transferMC summary{padding:0 4px;font-size:14px}
-#toolsMC #transferMC summary:before{content:'＋ ';margin-right:5px}
-#toolsMC #transferMC[open] summary:before{content:'− '}
 #toolsMC #chips4:empty{display:none}
 #toolsMC #chips4{margin-top:9px}
 #toolsMC #chips4 button{background:#e8f4fc;color:#145785;overflow-wrap:anywhere;white-space:normal}
-#toolsMC #sync4 a{background:transparent;color:#007399;padding:4px}
 #labQuick{margin:12px 0}
 #labQuick strong{order:-1;font-size:clamp(19px,2vw,25px);margin-right:auto}
 #filters,#toolsMC,#labs,#records,main{min-width:0;max-width:100%}
@@ -304,7 +298,6 @@ header li a:is(:hover,:focus-visible){background:#eaf3f8}
 #toolsMC #reset{background:white}
 #toolsMC #expand[aria-expanded=true]{background:#006e97;color:white}
 #toolsMC #expand:before{margin-right:6px;color:inherit}
-#toolsMC #sync4 button{background:#eaf6ff;color:#006e97}
 #labs #records{max-width:100%;overscroll-behavior-x:contain}
 #top nav details{min-width:0}
 @media(max-width:925px){
@@ -336,7 +329,6 @@ header li a:is(:hover,:focus-visible){background:#eaf3f8}
 #toolsMC #query4{gap:5px}
 #toolsMC #query4 button{font-size:13px;white-space:normal;min-width:0}
 #toolsMC #presets button{font-size:13px;padding:8px 10px;min-height:42px;flex:auto}
-#toolsMC #sync4{gap:3px}
 #toolsMC #stateMC{flex-basis:100%}
 #toolsMC #filters .toolbar{gap:8px}
 #toolsMC #filters label:is(:first-child,:nth-child(4),:nth-child(6),:nth-child(7)){grid-column:1/-1}
@@ -369,19 +361,188 @@ header li a:is(:hover,:focus-visible){background:#eaf3f8}
 #toolsMC #presets button#more4{color:#006e97;background:white;border:1px solid #cee2f0}
 }
 @media(min-width:701px){#toolsMC #presets button#more4{display:none}}
+</style><style>#labQuick{gap:8px;align-items:center;margin:16px 0 12px}
+#labQuick button,#newForm #saveMC{background:linear-gradient(112deg,#008cbe,#00b3d6);border:0;border-radius:11px;box-shadow:0 4px 12px #0087ad20;color:white;padding:9px 15px;min-height:38px;font:600 14px/1.35 "Segoe UI",sans-serif}
+#labQuick button:hover,#newForm #saveMC:hover{background:#007ba4}
+#labQuick #clearCategory{color:#006e97;background:#e4f6fd}
+#labQuick button:disabled,#newForm #saveMC:disabled{background:#627f93;cursor:wait}
+#stateMC{flex:0 1 auto;min-width:0;font:14px "Segoe UI",sans-serif;color:#456178}
+#toolsMC,#tlbar,#imaging .bar,#gloss .bar,#directory fieldset{background:white;border:1px solid #d6e5f1;border-radius:16px;box-shadow:0 4px 16px #0e548009;padding:15px;gap:10px;margin:12px 0;min-width:0}
+#toolsMC #query4{grid-template-columns:minmax(190px,1fr) repeat(4,auto)}
+#toolsMC #query4 button,#tlbar button,.bar .toolbar button,#newForm .fast button,#records .edit5{min-height:40px;padding:8px 14px;border:1px solid #d5e7ee;background:#f3f9fc;color:#155a7a;border-radius:10px;font:600 14px "Segoe UI",sans-serif}
+#toolsMC #query4 button:is([aria-pressed=true],[aria-expanded=true]),#tlbar button:hover,#newForm .fast button:hover,#records .edit5:hover{background:#00799f;color:white;border-color:#00799f}
+#toolsMC #presets button,#toolsMC #quick button,#fast4 a,#ready5 a{border:1px solid #d6e7ef;background:#f5fbff;color:#176480;font-weight:600;line-height:1.3;border-radius:20px;min-height:38px;padding:8px 13px}
+#toolsMC #presets [aria-pressed=true],#toolsMC #quick [aria-pressed=true]{color:white;background:#007da5;border-color:#007da5}
+#ready5{display:flex;flex-wrap:wrap;gap:8px}
+#front #ready5 a{font-size:15px;background:white;text-decoration:none}
+#front #ready5 a:hover,#toolsMC #presets button:hover{border-color:#00a4cc}
+#imaging .bar .toolbar,#gloss .bar .toolbar,#tlbar{width:100%;display:grid;align-items:end;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px}
+#gloss .bar .toolbar{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto}
+#tlbar{grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) repeat(3,auto)}
+#tlbar button,.bar .toolbar button{height:44px}
+#toolsMC #filters label,#imaging .toolbar label,#gloss .toolbar label,#entry .fields>label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;color:#365571;font-size:13px;font-weight:600;grid-column:auto;min-width:0}
+#toolsMC #filters label:nth-child(5){grid-column:span 2}
+#tlbar :is(select,input),#toolsMC #filters .toolbar :is(select,input),#query4 #marker,#imaging .toolbar :is(select,input),#gloss .toolbar :is(select,input),#newForm .fields :is(select,input:not([type=checkbox])),#front #directory input{margin:0;height:44px;min-width:0;max-width:100%;width:100%;background:#f7fbfe;color:#112e4b;border:1px solid #ccdfec;border-radius:10px;padding:0 10px;font:15px "Segoe UI",sans-serif;box-sizing:border-box}
+#front #directory fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#front #directory fieldset label{min-width:0}
+#front #directory #periodTable{overflow-x:auto}
+#records button.edit5{min-height:34px;padding:5px 10px;font-size:13px}
+#entry{width:min(920px,96vw);max-width:96vw;max-height:92dvh;padding:0;overflow:auto;border-radius:20px;border:1px solid #ccdfec;background:white}
+#entry::backdrop{background:#0b294780}
+#entry #newForm{display:block;padding:0 20px}
+#entry .viewbar,#entry .save5{display:flex;gap:10px;justify-content:space-between;align-items:center;position:sticky;top:0;background:white;z-index:2;margin:0;padding:14px 0;border-bottom:1px solid #d9e8f3}
+#entry .save5{bottom:0;top:auto;border-top:1px solid #d9e8f3;border-bottom:0;margin-top:12px}
+#entry #createTitle{font-size:21px;margin:0}
+#entry #newForm .fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#entry #newForm .fields .span5{grid-column:span 2}
+#entry #newForm .fields :is(.wide,#sourceEdit,details){grid-column:1/-1}
+#newForm .sourceRow{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:5px}
+#newForm #plusSource{height:44px}
+#newForm .fields details{border:1px solid #d6e6f0;border-radius:10px;padding:10px;margin:0}
+#newForm summary{color:#00698e;cursor:pointer;font-size:15px}
+#newForm #checksNew{margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#newForm #checksNew label{display:flex;gap:6px;min-height:40px;padding:6px}
+#newForm #checksNew input{flex:none;width:16px;height:16px}
+#newForm .fast{margin:12px 0;gap:6px}
+#newForm .fast button{font-size:13px;padding:6px 10px;min-height:34px}
+#newForm #saveMC{flex:none;min-height:44px}
+#newForm #err{margin:0;font-size:14px}
+#newForm #err:empty{display:none}
+#modeMC{color:#456178}
+footer.bottom{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;font-size:14px}
+footer.bottom a{font-weight:600;text-decoration:none;padding:6px}
+#labs :focus-visible,#newForm :focus-visible,#tlbar :focus-visible,.toolbar :focus-visible{outline:3px solid #00a7cc66;outline-offset:1px}
+@media(max-width:900px){
+#toolsMC #query4,#tlbar,#gloss .bar .toolbar,#imaging .bar .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+#toolsMC #query4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#marker,#tlq,#imaging .toolbar label:first-child,#gloss .toolbar label:first-child,#gloss .toolbar button{grid-column:1/-1}
+#toolsMC #query4 button,#tlbar button{padding:7px 4px;font-size:14px}
+#entry #newForm .fields,#newForm #checksNew{grid-template-columns:repeat(2,minmax(0,1fr))}
+#entry #newForm .fields>*{grid-column:auto!important}
+#entry #newForm .fields :is(.span5,.wide,#sourceEdit,details){grid-column:1/-1!important}
+#labQuick #stateMC{order:3;flex-basis:100%}
+}
+@media(max-width:650px){
+#labQuick strong{flex-basis:100%}
+#toolsMC,#tlbar,#gloss .bar,#imaging .bar{padding:10px}
+#entry #newForm{padding:0 12px}
+#entry .save5{display:grid;grid-template-columns:1fr;gap:6px}
+#entry #createTitle{font-size:18px}
+#entry #newForm .fast button{flex:auto}
+#toolsMC #filters .toolbar label:is(:first-child,:nth-child(n+4)){grid-column:1/-1}
+#toolsMC #query4 button{font-size:13px;padding:6px 1px}
+#newForm #checksNew,#front #directory fieldset{grid-template-columns:minmax(0,1fr)}
+#entry #newForm .fields input:not([type=checkbox]),#entry #newForm .fields select,#tlbar :is(select,input),.toolbar :is(input,select){font-size:16px}
+}
+@media(max-width:420px){
+#toolsMC #query4,#tlbar,#gloss .bar .toolbar,#imaging .bar .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tlm,#tlreset,#gloss .toolbar label,#entry #newForm .fields>label:has([name=day]){grid-column:1/-1!important}
+#entry #newForm .fields{grid-template-columns:minmax(0,1fr)}
+}
+</style><style>
+#care .care6{padding:10px 16px;background:#e6f5fd;color:#00658b;border-radius:12px;font-weight:600;text-decoration:none}
+#home #ready5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#front #home #ready5 a{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:15px;min-height:84px;padding:12px 15px;line-height:1.35;color:#084b70}
+#ready5 small{color:#516d80;font-weight:400;margin-top:4px;font-size:13px}
+#front #home #ready5 a:hover{background:#e5f7ff;border-color:#00abcc}
+@media(max-width:900px){#home #ready5{grid-template-columns:repeat(2,minmax(0,1fr))}#ready5 a:last-child{grid-column:span 2}}
+@media(max-width:420px){#front #home #ready5 a{padding:10px;font-size:14px}#front #top nav summary{font-size:13px;gap:4px}}
+</style><style>#appointments{margin-top:32px;border-top:1px solid #d5e6f1;padding-top:16px}#appointments,#consultation-44,#medical-team{scroll-margin-top:112px}#care .viewbar{flex-wrap:wrap;gap:8px}#care .care6{white-space:nowrap}#consultation-44:target{outline:2px solid #009abd}@media(max-width:1100px){#appointments,#consultation-44,#medical-team{scroll-margin-top:12px}}</style><style>html:has(#entry[open]){overflow:hidden}
+dialog#entry{width:min(960px,96vw);max-width:96vw;max-height:94vh;max-height:94dvh;padding:0;overflow:hidden;border:0;border-radius:20px;box-shadow:0 25px 90px #082b4f42;color:#102f49}
+#entry::backdrop{background:#102e47a1;backdrop-filter:blur(3px)}
+#entry form#newForm{display:flex;flex-direction:column;max-height:94vh;max-height:94dvh;padding:0;margin:0;min-height:0}
+#entry #newForm :is(.viewbar,.save5){position:static;flex:none;display:flex;align-items:center;justify-content:space-between;margin:0;padding:14px 22px;gap:12px;background:white}
+#entry #newForm .viewbar{background:#f2faff;flex-wrap:nowrap}
+#entry #createTitle{font-size:21px;line-height:1.25;color:#103350;letter-spacing:-.3px}
+#entry #context11{font-size:13px;font-weight:500;line-height:1.35;color:#47697f;display:block;margin-top:3px;overflow-wrap:anywhere}
+#entry #cancel{width:38px;height:38px;border:1px solid #d5e5ee;background:white;color:#184d6d;font-size:23px;border-radius:12px;padding:0;flex:none}
+body #toolsMC #filters .toolbar{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.25fr;gap:10px 14px;padding:12px 0 6px;border-top:1px solid #dae7ef}
+body #toolsMC #filters .toolbar label{grid-column:auto;gap:4px;min-width:0;color:#31546c}
+body #toolsMC #filters .toolbar label:nth-child(5){grid-column:span 2}
+body #toolsMC #filters .toolbar :is(select,input){height:39px;background:white;border-radius:7px;font-size:14px;padding:0 8px}
+body #toolsMC #filters input.blank101:not(:focus){color:transparent}
+#filters .blank101:not(:focus)::-webkit-datetime-edit{opacity:0}
+body #toolsMC #quick,body #toolsMC #presets{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+body #toolsMC :is(#quick,#presets) button{padding:7px 10px;font-size:13px;border-radius:8px;overflow-wrap:anywhere;max-width:100%}
+body #toolsMC :is(input,select,button):focus-visible{outline:2px solid #007fa6;outline-offset:2px}
+#directory .key101,#tokuda-treating-doctors .key101{font:15px/1.58 Segoe UI,sans-serif;color:#31495c;margin:18px 0}
+#directory .key101 details,#tokuda-treating-doctors .key101 details{background:white;border:1px solid #d5e5ed;border-radius:10px;padding:12px 16px;margin:8px 0}
+.key101 summary{cursor:pointer;font-weight:650;color:#006384}
+.key101 p{margin:8px 0;max-width:90ch}.key101 li{margin:6px 0}.key101 ul{padding-left:20px}
+@media(max-width:900px){body #toolsMC #filters .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body #toolsMC #filters .toolbar label:is(:first-child,:nth-child(4)){grid-column:1/-1}body #toolsMC #filters .toolbar :is(select,input){font-size:16px;height:44px}}
+@media(max-width:380px){body #toolsMC #filters .toolbar{grid-template-columns:minmax(0,1fr)}body #toolsMC #filters .toolbar label:nth-child(5){grid-column:1/-1}}
+body #stateMC{color:#800020!important;font-weight:600!important}body #treatment-profiles,body #treatment-profiles *{font-family:Segoe UI,Arial,sans-serif!important}body #treatment-profiles :is(.treatment-doctor-content,p,li,dd,td,small,span){color:#37465c!important;line-height:1.55}body #treatment-profiles :is(h3,h4,summary,strong,dt){color:#134e58!important}body #treatment-profiles a:not(.profile-photo){color:#006961!important;text-underline-offset:3px}body #treatment-profiles a:hover{text-decoration:underline}#entry #body11{flex:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 22px;scroll-padding:12px}
+#entry #newForm .fast{margin:0 0 14px;gap:6px;flex-wrap:wrap}
+#entry #newForm .fast button{border-radius:16px;font-size:13px;min-height:32px;padding:6px 11px}
+#entry #newForm .fields{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:12px}
+#entry #newForm .fields>label{grid-column:span var(--span) !important;min-width:0;font:600 13px/1.3 "Segoe UI",sans-serif;gap:5px;color:#37536c}
+#entry #newForm .fields :is(input:not([type=checkbox]),select,textarea){border:1px solid #c9dce8;border-radius:9px;background:#fff;height:41px;width:100%;max-width:100%;min-width:0;color:#142f48;padding:0 10px;font:15px/1.35 "Segoe UI",sans-serif}
+#entry #newForm .fields textarea{resize:vertical;min-height:68px;height:68px;max-height:32vh;padding:10px}
+#entry #newForm .fields :is(input,textarea,select):focus{border-color:#008db9;background:#f8fdff;outline:3px solid #00a5d524}
+#entry #newForm .fields input[name=result]{font-size:17px;font-weight:650;color:#00567b;background:#eefaff;border-color:#84cadf}
+#entry #newForm .fields .sep11{grid-column:1/-1;color:#00658b;font-size:14px;font-weight:700;display:flex;align-items:center;gap:12px;margin:2px 0 0}
+#entry .sep11:after{content:'';flex:1;height:1px;background:#e1ebf2}
+#entry #newForm #sourceEdit,#entry #newForm #tags5{grid-column:1/-1!important}
+#entry #newForm #plusSource{height:41px}
+#entry #tags5 summary{font-weight:600;font-size:14px}
+#entry #newForm .save5{background:#f8fbfd}
+#entry .save5>div:first-child{min-width:0;overflow-wrap:anywhere;max-height:16vh;overflow:auto}
+#entry #modeMC{font-size:12px}
+#entry .buttons11{display:flex;gap:8px;align-items:center;flex:none}
+#entry #back11,#entry #newForm #saveMC{height:42px;min-height:42px;padding:0 17px;border-radius:10px;font:600 14px "Segoe UI",sans-serif}
+#entry #back11{color:#29526a;background:white;border:1px solid #cddddf}
+#entry #back11:hover,#entry #cancel:hover{background:#e2f2fa}
+#entry #newForm #saveMC:disabled{cursor:not-allowed}
+@media(max-width:750px){
+#entry #newForm .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#entry #newForm .fields>label{grid-column:span var(--mobile)!important}
+#entry #newForm .fields :is(input:not([type=checkbox]),select,textarea){font-size:16px;height:44px}
+#entry #newForm :is(.viewbar,.save5),#entry #body11{padding:12px 14px}
+#entry #newForm .save5{align-items:stretch;flex-direction:column;gap:7px}
+#entry .buttons11{display:grid;grid-template-columns:auto minmax(0,1fr)}
+#entry #newForm #saveMC{padding:0 7px;white-space:normal;height:auto}
+#entry #createTitle{font-size:18px}
+#entry #context11{font-size:12px}
+#entry #newForm .fast{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+#entry #newForm .fast button{flex:none}
+}
+@media(max-width:520px){
+dialog#entry{width:100vw;max-width:100vw;border-radius:16px 16px 0 0;margin:auto auto 0}
+#entry #newForm .save5{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#entry #newForm #checksNew{grid-template-columns:1fr}
+}
+@media(max-height:500px){
+#entry #newForm :is(.viewbar,.save5){padding:6px 12px;gap:4px}
+#entry #context11{display:none}
+#entry #body11{padding:9px 12px}
+}
 </style><body><div id="front"><header id="top"><a class="brand" href="#home"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="28" r="24"></circle><path d="M2 28h14l6-9 7 19 6-15 4 5h12"></path></svg>MCase</a>
-<button id="nav4" aria-expanded="false" aria-controls="primary4">☰ Меню</button><nav id="primary4" aria-label="Основно меню"><a href="#home">Начало</a><details><summary>Изследвания</summary><ul><li><a href="#laboratory">Лабораторни изследвания</a></li><li><a href="#imaging">Образни изследвания</a></li><li><a href="#microbiology">Микробиология</a></li><li><a href="#immunology">Имунохематология</a></li></ul></details><details><summary>Медицинско досие</summary><ul><li><a href="#timeline">Хронология</a></li><li><a href="#stays">Хоспитализации</a></li><li><a href="#consultations">Консултации</a></li><li><a href="#treatment">Лечение</a></li><li><a href="#dialysis">Диализа</a></li><li><a href="#procedures">Интервенции</a></li><li><a href="#documents">Документи</a></li><li><a href="#history">Сведения от пациента/семейството (пациентска анамнеза)</a></li></ul></details><details><summary>Анализ</summary><ul><li><a href="#charts">Динамика</a></li><li><a href="#reports">Справки</a></li><li><a href="#compare">Сравнение на периоди</a></li><li><a href="#review">Потенциални пропуски</a></li></ul></details><a href="#dictionary">Речник</a><a class="action" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?usp=sharing">Google Sheets ↗</a></nav></header>
-<div class="frontmain" role="main" id="landing"><section id="home"><div class="hero"><svg class="wave" viewBox="0 0 400 160" fill="none" stroke="#fff" aria-hidden="true"><circle cx="225" cy="80" r="73" stroke-opacity=".16" stroke-width="2"/><circle cx="225" cy="80" r="56" stroke-opacity=".22"/><path d="M5 84H155L175 64L194 104L220 20L248 138L272 62L288 84H400" stroke-width="4" stroke-linejoin="round" stroke-opacity=".68"/></svg><h1>Медицинско досие</h1><div><a href="#new">＋ Нов запис</a><a href="#timeline">Хронология</a><a href="#import" id="import4">От Sheets</a></div></div><h2>Бързи действия</h2><div id="actions4"><a href="#laboratory"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/></svg>Лабораторни записи</a><a href="#charts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Графики</a><a href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h7v15H3zM14 9h7v11h-7z"/></svg>Сравни периоди</a><a href="#imaging"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z"/></svg>Образни изследвания</a><a href="#consultations"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v16H3zM7 3v5M17 3v5M3 10h18M12 13v5M9.5 15.5h5"/></svg>Консултации</a><a href="#dictionary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/></svg>Речник на показателите</a></div><h2>Бързи справки</h2><div id="fast4"></div></section><section id="directory" hidden></section></div></div><header id="legacy" hidden><div><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0094bd" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8"/><path d="M2 17h6l4-9 7 15 4-10 2 4h5"/></svg>MCase</b><nav aria-label="Главно меню"><details name="topmenu"><summary>Изследвания</summary><section><button id="list">Записи</button><button id="plot">Графики</button><button id="scan">Образни изследвания</button></section></details><button id="dict">Речник</button><details name="topmenu" class="therapy"><summary>Лечение</summary><section><a href="#clinical-timeline">Хронология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-tokuda">Токуда · Нефрология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-rt">Лъчелечение</a><a href="https://comnsense.github.io/MCase/izsledvania.html#icuPanel">Интензивно лечение</a></section></details><button id="team">Лекуващ екип</button><button id="visits">Прегледи</button></nav><aside class="actions"><button id="add">＋ Нов запис</button><a class="gs" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?usp=sharing">Google Sheets ↗</a></aside></div></header>
-<dialog id="entry" aria-labelledby="createTitle"><form id="newForm"><div class="viewbar"><h2 id="createTitle">Нов лабораторен запис</h2><button type="button" id="cancel" aria-label="Затвори">×</button></div>
-<div class="fields"><label>Дата *<input name="day" type="date" required></label><label>Показател *<input required name="marker" list="allNames" pattern=".*\S.*"></label><datalist id="allNames"></datalist>
-<label>Резултат *<input required name="result" pattern=".*\S.*"></label><label>Единица<input name="unit" list="units"><datalist id="units"></datalist></label>
-<label>Материал<select name="mat"><option>Кръв</option><option>Урина</option><option>—</option></select></label><label>Вид *<input name="kind" required list="types" pattern=".*\S.*"></label><datalist id="types"></datalist>
-<label>MIN<input name="lo" inputmode="decimal"></label><label>MAX<input name="hi" inputmode="decimal"></label>
-<label>Оценка<select name="grade"><option value="0">Без оценка</option><option value="1">Нормален</option><option value="2">Завишен</option><option value="3">Понижен</option><option value="4">Отклонение</option></select></label><label>Източник<span class="sourceRow"><select id="sources" name="source"></select><button id="plusSource" type="button" aria-label="Добави източник">＋</button></span></label>
-<div id="sourceEdit" hidden><label>Нов източник<input id="sourceName" maxlength="160" placeholder="Име на лаборатория или болница"></label><button type="button" id="useSource">Добави</button></div>
-<fieldset><legend>Справки · множествен избор</legend><div id="checksNew"></div></fieldset>
-<label>Категория<input name="cat" list="cats"></label><datalist id="cats"></datalist><label>Локация<input name="place" list="places"></label><datalist id="places"></datalist><label>№ Резултат<input name="num"></label><label class="wide">Бележка<input name="note"></label></div>
-<p id="err" role="alert"></p><small id="modeMC">Копирай реда и го постави в колона A на празен ред в Sheets (A–Q по предоставения образец). Локалният запис остава само в браузъра.</small><div class="fast"><button id="copyMC">Копирай ред за Sheets</button><button id="saveMC" class="save">Запази локално и продължи</button></div><textarea hidden readonly id="fallbackMC"></textarea></form></dialog>
+<button id="nav4" aria-expanded="false" aria-controls="primary4">☰ Меню</button><nav id="primary4" aria-label="Основно меню"><a href="#home">Начало</a><details><summary>Изследвания</summary><ul><li><a href="#laboratory">Лабораторни изследвания</a></li><li><a href="#imaging">Образни изследвания</a></li><li><a href="#findings-list">Находки</a></li><li><a href="#immunology">Имунохематология</a></li><li><a href="#charts">Динамика</a></li><li><a href="#reports">Справки</a></li><li><a href="#compare">Сравнение на периоди</a></li></ul></details><details><summary>Медицинско досие</summary><ul><li><a href="#timeline">Хронология</a></li><li><a href="#stays">Хоспитализации и интервенции</a></li><li><a href="#treatment">Лечение</a></li><li><a href="#dialysis">Диализа</a></li><li><a href="#documents">Документи</a></li></ul></details><details><summary>Лекуващ екип</summary><ul><li><a href="#medical-team">Лекари и специалисти</a></li><li><a href="#consultations">Прегледи</a></li></ul></details><a href="#dictionary">Речник</a><a class="action" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?usp=sharing">Google Sheets ↗</a></nav></header>
+<div class="frontmain" role="main" id="landing"><section id="home"><div class="hero"><svg class="wave" viewBox="0 0 400 160" fill="none" stroke="#fff" aria-hidden="true"><circle cx="225" cy="80" r="73" stroke-opacity=".16" stroke-width="2"/><circle cx="225" cy="80" r="56" stroke-opacity=".22"/><path d="M5 84H155L175 64L194 104L220 20L248 138L272 62L288 84H400" stroke-width="4" stroke-linejoin="round" stroke-opacity=".68"/></svg><h1>Медицинско досие</h1><div><a href="#new">＋ Нов запис</a><a href="#timeline">Хронология</a><a href="#charts">Динамика</a></div></div><h2>Бързи действия</h2><div id="actions4"><a href="#laboratory"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/></svg>Лабораторни записи</a><a href="#charts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Графики</a><a href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h7v15H3zM14 9h7v11h-7z"/></svg>Сравни периоди</a><a href="#imaging"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z"/></svg>Образни изследвания</a><a href="#medical-team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M2 21v-2a7 6 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6M18 14q4 1 4 6"/></svg>Лекуващ екип</a><a href="#dictionary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/></svg>Речник на показателите</a></div><h2>Готови филтри за записи</h2><div id="ready5"></div></section><template id="key103"><div class="key101"><h2>Ключови медицински находки и взаимовръзки</h2>
+<details><summary>Октомври – декември · Урокултура, CRP и диализен катетър</summary><ul>
+<li>През октомври в урокултурата е изолиран <i>Streptococcus agalactiae</i>.</li>
+<li>CRP отново се повишава от 45,81 mg/L на 28.10 до 183,6 mg/L на 11.11. На 18.11 стойността е 155,9 mg/L.</li>
+<li><b>Сведения от пациента/семейството (пациентска анамнеза)</b> · На 11–12.11 е имало кървене около катетъра, а на 13.11 температурата е достигнала 39 °C.</li>
+<li>Следват дихателни кризи през ноември и на 04.12. При приема на 02.12 е установен забавен кръвоток в дясната подключична вена.</li></ul>
+<p>Последователността на събитията не установява обща причина или инфекция на катетъра.</p></details>
+<details><summary>21–22.11.2026 · Дихателна криза у дома</summary><p><b>Сведения от пациента/семейството (пациентска анамнеза)</b></p>
+<p>Продължителният задух е съпроводен с отделяне на храчки и периодично оригване. По време на дефекация настъпват прилошаване и изпотяване. <strong>Непосредствено след дефекацията задухът, отделянето на храчки и оригването спират едновременно.</strong></p>
+<p>Не се съобщава за болка в гърдите, гърба или корема. Няма видими периферни отоци. Чревната дейност е запазена.</p><p><b>Въпрос за лекаря</b> · Възможна ли е вазовагална реакция при прилошаването и изпотяването? Причината за задуха и внезапното му отшумяване остава неуточнена.</p></details>
+<details><summary>Съдови и образни находки · 23.11 – 05.12.2026</summary><ul><li>23–26.11 · Левостранен плеврален излив и двустранен застой. След дренажа на 24.11 левият излив намалява. На 26.11 е описан и десен излив.</li><li>02.12 · Оток на дясната ръка и забавен кръвоток в дясната подключична вена. Рентгенографията показва обратно развитие на белодробния оток.</li><li>04.12 · Интервенция върху дясната подключична вена и поставяне на постоянен диализен катетър. На рентгенографията са описани нарастване на левия излив и двустранни застойни промени.</li><li>05.12 · При консултацията гръдният хирург описва минимален излив по представената графия и препоръчва проследяване.</li></ul></details></div></template><section id="directory" hidden></section></div></div><header id="legacy" hidden><div><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0094bd" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8"/><path d="M2 17h6l4-9 7 15 4-10 2 4h5"/></svg>MCase</b><nav aria-label="Главно меню"><details name="topmenu"><summary>Изследвания</summary><section><button id="list">Записи</button><button id="plot">Графики</button><button id="scan">Образни изследвания</button></section></details><button id="dict">Речник</button><details name="topmenu" class="therapy"><summary>Лечение</summary><section><a href="#clinical-timeline">Хронология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-tokuda">Токуда · Нефрология</a><a href="https://comnsense.github.io/MCase/izsledvania.html#clinical-rt">Лъчелечение</a><a href="https://comnsense.github.io/MCase/izsledvania.html#icuPanel">Интензивно лечение</a></section></details><button id="team">Лекуващ екип</button><button id="visits">Прегледи</button></nav><aside class="actions"><button id="add">＋ Нов запис</button><a class="gs" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?usp=sharing">Google Sheets ↗</a></aside></div></header>
+<dialog id="entry" aria-labelledby="createTitle"><form id="newForm"><div class="viewbar"><div><h2 id="createTitle">Нов лабораторен запис</h2><small id="context11"></small></div><button type="button" id="cancel" aria-label="Затвори">×</button></div>
+<div id="body11"><div class="fields">
+<div class="sep11">Изследване</div>
+<label style="--span:3;--mobile:2">Дата *<input name="day" type="date" required></label>
+<label style="--span:6;--mobile:2">Показател *<input required name="marker" list="allNames" pattern=".*\S.*"></label>
+<label style="--span:3;--mobile:2">Материал<select name="mat"><option>Кръв</option><option>Урина</option><option>—</option></select></label>
+<label style="--span:3;--mobile:1">Резултат *<input required name="result" pattern=".*\S.*"></label>
+<label style="--span:2;--mobile:1">Единица<input name="unit" list="units"><datalist id="units"></datalist></label>
+<label style="--span:2;--mobile:1">Минимум<input name="lo" inputmode="decimal"></label>
+<label style="--span:2;--mobile:1">Максимум<input name="hi" inputmode="decimal"></label>
+<label style="--span:3;--mobile:2">Оценка<select name="grade"><option value="0">Без оценка</option><option value="1">Нормален</option><option value="2">Завишен</option><option value="3">Понижен</option><option value="4">Отклонение</option></select></label><div class="sep11">Източник и класификация</div>
+<label style="--span:5;--mobile:2">Източник<span class="sourceRow"><select id="sources" name="source"></select><button id="plusSource" type="button" aria-label="Добави източник">＋</button></span></label>
+<label style="--span:4;--mobile:1">Локация<input name="place" list="places"></label>
+<label style="--span:3;--mobile:1">№ на резултат<input name="num"></label><div id="sourceEdit" hidden><label>Нов източник<input id="sourceName" maxlength="160" placeholder="Име на лаборатория или болница"></label><button type="button" id="useSource">Добави</button></div><label style="--span:5;--mobile:2">Вид *<input name="kind" required list="types" pattern=".*\S.*"></label><label style="--span:7;--mobile:2">Категория<input name="cat" list="cats"></label><label style="--span:12;--mobile:2">Бележка<textarea name="note" rows="2" placeholder="Допълнителни сведения към резултата"></textarea></label><details id="tags5"><summary>Справки · множествен избор</summary><div id="checksNew"></div></details></div><datalist id="allNames"></datalist><datalist id="types"></datalist><datalist id="cats"></datalist><datalist id="places"></datalist></div><div class="save5"><div><p id="err" role="alert"></p><small id="modeMC"></small></div><div class="buttons11"><button type="button" id="back11">Отказ</button><button type="submit" id="saveMC" class="save" disabled>Запази в Sheets</button></div></div></form></dialog>
 <main><style>
 #clinical-timeline{max-width:1060px;margin:20px auto;color:#18324b;line-height:1.55}
 #clinical-timeline *{scroll-margin-top:135px}
@@ -1081,7 +1242,7 @@ header li a:is(:hover,:focus-visible){background:#eaf3f8}
 </article>
 <section id="treatment-delays" class="treatment-delays">
 
-    <h3>Забавяне и клинични последици</h3><p>Анализ от предоставения текст. Посочените интервали и причинните връзки подлежат на проверка по първичната документация.</p>
+    <h3>Забавяне и клинични последици</h3>
 
     <div class="delay-grid">
 
@@ -1673,10 +1834,10 @@ header li a:is(:hover,:focus-visible){background:#eaf3f8}
 
 
         </article>
-</div></section><section id="care" hidden><div id="medical-team"><div class="viewbar"><h1>Лекуващ екип</h1></div><div class="scanGrid">
+</div></section><section id="care" hidden><div id="medical-team"><div class="viewbar"><h1>Лекуващ екип</h1><a class="care6" href="#consultations">Прегледи ↓</a></div><div class="scanGrid">
 <article><small>Медицинска онкология</small><h2>Д-р Марчела Колева</h2><p>МЦ „Света София Витоша“</p><button id="openVisit">Преглед от 10.12.2026</button></article>
-<article><small>Лъчелечение</small><h2>Д-р Николай Недев</h2><p>Началник на отделението по лъчелечение · Сити Клиник Младост</p></article>
-<article><small>Кардиология</small><h2>Д-р Юлия Хаджиева</h2><p>Консултация в Токуда · 04.12.2026</p></article></div><section id="tokuda-treating-doctors"><h2>Документирано участвали лекари · Токуда</h2><p class="care-small">Източник: предоставеният текст за епикризата на 05.12.2026 г. Предложените следващи задачи не означават потвърден ангажимент.</p><div class="scroll"><table><thead><tr><th>Лекар</th><th>Специалност / дата</th><th>Документирано участие</th><th>С какво може да помогне сега</th></tr></thead><tbody><tr><td>Проф. д-р Васил Йорданов Червенков</td><td>Съдова хирургия · лекуващ лекар</td><td>Хоспитализация 02–05.12; интервенция на 04.12; поставен постоянен катетър GlidePath 19 cm.</td><td>Контрол на съдовата реконструкция, венозния кръвоток, отока и съдовия достъп.</td></tr><tr><td>Д-р Борис Николаев Илчев</td><td>Съдова хирургия · лекуващ лекар</td><td>Оперативен екип на 04.12; изготвил окончателната епикриза на 05.12.</td><td>Контролен преглед, възстановяване и допълнителна медицинска документация.</td></tr><tr class="priority-known-doctor"><td>Д-р Джулия Ивайлова Хаджиева</td><td>Кардиология · 04.12, 17:51</td><td>Документиран задух при хипертонична криза; назначена антихипертензивна терапия и препоръчана отбременителна хемодиализа при неповлияване.</td><td>Приоритетна повторна консултация: ехокардиография / ФИЛК, АН, лекарствена терапия, съвместна оценка с диализния екип.</td></tr><tr class="priority-known-doctor"><td>Проф. д-р Цветан Раднев Минчев</td><td>Гръдна хирургия · 05.12, 10:14</td><td>Отслабено везикуларно дишане вляво базално, ателектаза и минимален излив по представената графия; препоръчал проследяване без дренаж или пункция към момента.</td><td>Приоритетна повторна оценка на излива и нуждата от процедура при промяна на състоянието. Не се търси резекция на тумора.</td></tr><tr><td>Д-р Соня Илчева</td><td>Анестезиология · 04.12</td><td>Анестезиолог в оперативния екип.</td><td>Периоперативен статус, наблюдение и анестезиологична документация.</td></tr><tr><td>Д-р Иван В. Плачков</td><td>Образна диагностика · 02.12</td><td>Обратно развитие на едем, туморна формация с ателектаза и позицията на катетъра.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr><tr><td>Д-р Калояна В. Калева</td><td>Образна диагностика · 04.12</td><td>Прогресия на левия излив и двустранни застойни промени.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr></tbody></table></div><p class="care-links"><a href="https://comnsense.github.io/MCase/spravochnik.html#treatment-team">Лекари по лечението · оригинална таблица</a><a href="https://comnsense.github.io/MCase/index.html#current-status">Епикриза 05.12 · хронология</a></p><p class="care-small">Предстои получаване на нефрологичната епикриза от 28.10, за да се установят действително лекуващите нефролози. Биографиите и графиците на новоустановените лекари подлежат на проверка.</p></section>
+<article><small>Лъчелечение</small><h2>Д-р Николай Недев</h2><p>Началник на отделението по лъчелечение · Сити Клиник Младост</p><p>По сведения от пациента/семейството д-р Недев преустановява лъчетерапията, водена от д-р Цветомир Ангелов.</p></article>
+<article><small>Кардиология</small><h2>Д-р Юлия Хаджиева</h2><p>Консултация в Токуда · 04.12.2026</p></article></div><section id="tokuda-treating-doctors"><h2>Лекуващ екип · 21.10 – 05.12.2026</h2><div class="key101"><details open><summary>21.10 – 20.11 · Лъчелечение и нефрология</summary><p><b>Д-р Цветомир Ангелов</b> · Прегледи по лъчелечение на 21.10 и 02.11 в Сити Клиник Младост.</p><p><b>Сведения от пациента/семейството (пациентска анамнеза)</b> · Д-р Цветомир Ангелов води лъчетерапията. Д-р Николай Недев я преустановява.</p><p>22–28.10 · Токуда, нефрология и хемодиализа. Имената на лекуващите нефролози не са потвърдени в наличните записи.</p><p>16.11 · Онкологичен преглед. Името на лекаря не е посочено в наличното описание.</p></details><details open><summary>23.11 – 01.12 · Интензивно лечение, Сити Клиник Младост</summary><p>23–25.11 · Кислородотерапия и левостранен плеврален дренаж на 24.11.</p><p>25.11 – 01.12 · Повторен прием и CRRT от 26 до 29.11. За двата престоя липсват потвърдени имена на интензивистите, нефролозите и лекаря, извършил дренажа.</p></details></div><h3>02–05.12 · Токуда, съдова хирургия и консултации</h3><p class="care-small">Източник: предоставеният текст за епикризата на 05.12.2026 г. Предложените следващи задачи не означават потвърден ангажимент.</p><div class="scroll"><table><thead><tr><th>Лекар</th><th>Специалност / дата</th><th>Документирано участие</th><th>С какво може да помогне сега</th></tr></thead><tbody><tr><td>Проф. д-р Васил Йорданов Червенков</td><td>Съдова хирургия · лекуващ лекар</td><td>Хоспитализация 02–05.12; интервенция на 04.12; поставен постоянен катетър GlidePath 19 cm.</td><td>Контрол на съдовата реконструкция, венозния кръвоток, отока и съдовия достъп.</td></tr><tr><td>Д-р Борис Николаев Илчев</td><td>Съдова хирургия · лекуващ лекар</td><td>Оперативен екип на 04.12; изготвил окончателната епикриза на 05.12.</td><td>Контролен преглед, възстановяване и допълнителна медицинска документация.</td></tr><tr class="priority-known-doctor"><td>Д-р Джулия Ивайлова Хаджиева</td><td>Кардиология · 04.12, 17:51</td><td>Документиран задух при хипертонична криза; назначена антихипертензивна терапия и препоръчана отбременителна хемодиализа при неповлияване.</td><td>Приоритетна повторна консултация: ехокардиография / ФИЛК, АН, лекарствена терапия, съвместна оценка с диализния екип.</td></tr><tr class="priority-known-doctor"><td>Проф. д-р Цветан Раднев Минчев</td><td>Гръдна хирургия · 05.12, 10:14</td><td>Отслабено везикуларно дишане вляво базално, ателектаза и минимален излив по представената графия; препоръчал проследяване без дренаж или пункция към момента.</td><td>Приоритетна повторна оценка на излива и нуждата от процедура при промяна на състоянието. Не се търси резекция на тумора.</td></tr><tr><td>Д-р Соня Илчева</td><td>Анестезиология · 04.12</td><td>Анестезиолог в оперативния екип.</td><td>Периоперативен статус, наблюдение и анестезиологична документация.</td></tr><tr><td>Д-р Иван В. Плачков</td><td>Образна диагностика · 02.12</td><td>Обратно развитие на едем, туморна формация с ателектаза и позицията на катетъра.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr><tr><td>Д-р Калояна В. Калева</td><td>Образна диагностика · 04.12</td><td>Прогресия на левия излив и двустранни застойни промени.</td><td>Съпоставяне на предходни и контролни рентгенографии.</td></tr></tbody></table></div><p class="care-links"><a href="https://comnsense.github.io/MCase/spravochnik.html#treatment-team">Лекари по лечението · оригинална таблица</a><a href="https://comnsense.github.io/MCase/index.html#current-status">Епикриза 05.12 · хронология</a></p><p class="care-small">Предстои получаване на нефрологичната епикриза от 28.10, за да се установят действително лекуващите нефролози. Биографиите и графиците на новоустановените лекари подлежат на проверка.</p></section>
 
 <section id="treatment-profiles" aria-labelledby="treatment-profiles-title"><h3 id="treatment-profiles-title">Профили на лекарите</h3><p class="care-links"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Официален указател на отделенията в Токуда</a></p><details class="treatment-doctor-profile" id="doctor-koleva"><summary><strong>Д-р Марчела Димчева Колева</strong><small>Медицинска онкология · УИН 2300006283</small></summary><div class="treatment-doctor-content"><article id="oncology" class="care-topic"><h3>МБАЛ „Света София“ · онкологична координация</h3><article class="care-person care-profile" id="koleva" data-specialty="Медицинска онкология"><div class="profile-top"><a class="profile-photo" href="https://mbal-sofia.com/doctors/97" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://superdoc.bg/photos/doctors/small/w2TpYeboLdGoMu86DLtdpjljt7bI0H05tZqrNApM.jpg" alt="Профилна снимка на Д-р Марчела Колева"></a><div><small>Света София · Медицинска онкология</small><h3>Д-р Марчела Колева</h3><span class="rating-pill">★ 4,9/5 · 204 оценки</span><small class="rating-provenance">предоставена справка · 12.12.2026</small><p class="care-links"><a href="https://mbal-sofia.com/doctors/97" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Официален профил</a><a href="https://superdoc.bg/lekar/marchela-koleva" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Superdoc</a></p></div></div><details class="profile-details"><summary>Квалификация и опит</summary><dl><dt>Образование</dt><dd>МУ София, 1992; медицинска онкология и вътрешни болести, докторат за тумори на глава и шия; международни специализации.</dd><dt>Професионален опит</dt><dd>Основател и началник на медицинска онкология в МБАЛ „Света София“; редки солидни тумори.</dd><dt>Научна дейност</dt><dd>Клинични изпитвания, научни комисии, образователни материали и международни обучения.</dd><dt>График</dt><dd>Актуални часове чрез Superdoc/отделението</dd><dt>Длъжност / титла</dt><dd>Началник и основател на отделение по медицинска онкология · доктор</dd><dt>Специалности</dt><dd>Медицинска онкология и вътрешни болести</dd><dt>Стаж</dt><dd>Над 28 г. според Superdoc</dd><dt>Предходни лечебни заведения</dt><dd>МБАЛ Сердика (2012–2013); УМБАЛ ИСУЛ — Царица Йоанна (до 2018); Св. София.</dd></dl></details><div class="case-question"><strong>Предложен координатор на онкологичната стратегия</strong><p>Предложена връзка между Токуда и лекуващия екип в Koç; обмен на медицински документи и онкологичен план след стабилизация.</p></div><p class="profile-verified"><b>Записване:</b> <a href="https://comnsense.github.io/MCase/tel:028184600">02 818 46 00</a> (регистратура/МЦ) · <b>Проверка:</b> 12.12.2026 · <a href="https://mbal-sofia.com/doctors/97" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Официален профил</a> · <a href="https://superdoc.bg/lekar/marchela-koleva" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Superdoc</a>. Графикът се потвърждава при записване.</p></article></article><p class="care-small">Допълнителен източник: <a href="https://excelsior.bg/doctor/dr-marcela-koleva/">профил в МЦ Excelsior</a> · над 30 години медицински опит според този профил; интерес към тумори с първична множественост и членство в ESMO, ASCO и БАМО.</p><h4>Участие по случая</h4><p>Консултация с близките и назначения за оценка на ефекта от системната терапия и преценка за следваща линия.</p><p><a href="https://comnsense.github.io/MCase/index.html#oncology-review-2026-12-10">МЦ „Света София Витоша“ · преглед № 44 · 10.12.2026, 13:01</a></p>
 <h4>Значение за случая</h4><p>Профилът ѝ в редките солидни тумори е релевантен за онкологичното второ мнение. Прегледът дава конкретен план за оценка на терапевтичния ефект при продължаваща хемодиализа. Публичният профил не уточнява опит конкретно с белодробен ангиосарком при пациенти на хемодиализа.</p>
@@ -1747,21 +1908,21 @@ header li a:is(:hover,:focus-visible){background:#eaf3f8}
 <h4>Участие по случая</h4><p>Посочен като специалист, потвърдил лабораторните резултати от 03.06.2026. <a href="https://comnsense.github.io/MCase/turcia.html#turkey-team">Лабораторен отчет и роли</a>.</p>
 <h4>Значение за случая</h4><p>Лабораторният отчет съдържа потвърдените резултати и сравнителни стойности от май.</p></div></details>
 </section></div>
-<div id="appointments"><div class="viewbar"><h1>Прегледи</h1></div><div class="scanGrid">
+<div id="appointments"><div class="viewbar"><h1>Прегледи</h1><a class="care6" href="#medical-team">↑ Лекуващ екип</a></div><div class="scanGrid">
 <article><small>04.12.2026 · Кардиология</small><h2>Д-р Юлия Хаджиева</h2><p>Консултация по повод задух при хипертонична криза.</p><small>Епикриза · Токуда</small></article>
 <article id="consultation-44"><small>10.12.2026 · Медицинска онкология</small><h2>Преглед № 44 · Д-р Марчела Колева</h2><p>Препоръчани са КТ на гръден кош и корем без контраст, ехокардиография и NGS.</p><small>МЦ „Света София Витоша“</small></article>
 <article><small>16.12.2026 · Планиран преглед</small><h2>Нефрология · Д-р Делийска</h2><p>Сведения от пациента/семейството (пациентска анамнеза)</p></article></div></div><footer>Подбрани записи от досието на Свилен.</footer></section><p id="notice" role="status" hidden></p><section id="imaging" hidden>
 <div class="viewbar"><h1>Образни изследвания</h1></div>
 <div class="bar"><div class="toolbar"><label>Търсене<input type="search" id="scanSearch" placeholder="Дата, изследване, находка или източник…"></label><label>Вид запис<select id="scanKind"><option value="">Всички записи</option><option>КТ</option><option>ЯМР</option><option>Рентгенография</option><option>Референтен размер</option><option>Консултация</option></select></label></div></div>
-<p id="scanCount" aria-live="polite"></p><div id="findings"></div></section><section id="gloss" hidden><div class="viewbar"><h1>Речник</h1><div><button id="tabular" aria-pressed="true">Таблица</button> <button id="tiles" aria-pressed="false">Карти</button></div></div><div class="bar"><div class="toolbar"><label>Показател<input id="searchDict" type="search" placeholder="Търси по име или обяснение…"></label><label>Материал<select id="dm"><option value="">Всички материали</option></select></label><label>Вид<select id="dk"><option value="">Всички видове</option></select></label></div></div><p id="dc" aria-live="polite"></p><div id="defs"></div></section><div id="labs"><div id="labQuick"><button id="newMC">＋ Нов запис</button><strong id="labCategory"></strong><button id="clearCategory" hidden>Всички изследвания</button></div><style>
+<p id="scanCount" aria-live="polite"></p><div id="findings"></div></section><section id="gloss" hidden><div class="viewbar"><h1>Речник</h1><div><button id="tabular" aria-pressed="true">Таблица</button> <button id="tiles" aria-pressed="false">Карти</button></div></div><div class="bar"><div class="toolbar"><label>Показател<input id="searchDict" type="search" placeholder="Търси по име или обяснение…"></label><label>Материал<select id="dm"><option value="">Всички материали</option></select></label><label>Вид<select id="dk"><option value="">Всички видове</option></select></label></div></div><p id="dc" aria-live="polite"></p><div id="defs"></div></section><div id="labs"><div id="labQuick"><strong id="labCategory"></strong><span id="stateMC" role="status">Изчаква се връзка с Sheets</span><button id="clearCategory" hidden>Всички изследвания</button><button id="refreshMC">↻ Обнови</button><button id="newMC">＋ Нов запис</button></div><style>
 #toolsMC{margin:12px 0;background:white;border:1px solid #dbe4ed;border-radius:12px;padding:12px}
 #toolsMC>div,#toolsMC details[open] div,.fast{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #toolsMC button,#toolsMC a,.fast button{font:600 14px system-ui;background:#ebf6fb;color:#00658b;border-radius:7px;padding:9px 12px;text-decoration:none;border:0;cursor:pointer}
 #toolsMC button[aria-pressed=true],#toolsMC .primary,.fast button:first-child{background:#006e97;color:white}
-#toolsMC label{font-size:13px;flex:1;min-width:132px}#toolsMC select,#toolsMC input{width:100%;margin-top:4px}#toolsMC summary{cursor:pointer;color:#00658b;font-weight:600}#toolsMC textarea{width:100%;min-height:90px}#presets{margin:12px 0}#stateMC{font-size:13px;color:#425870;flex:1;min-width:180px}.fast{margin:10px 0}
+#toolsMC label{font-size:13px;flex:1;min-width:132px}#toolsMC select,#toolsMC input{width:100%;margin-top:4px}#toolsMC summary{cursor:pointer;color:#00658b;font-weight:600}#toolsMC textarea{width:100%;min-height:90px}#presets{margin:12px 0}@media screen{body :is(#toolsMC,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools){box-sizing:border-box;max-width:100%;padding:14px;background:#fff;border:1px solid #d5e4ed;border-radius:13px;box-shadow:0 3px 12px #17446108;font-family:Segoe UI,Arial,sans-serif}body :is(#toolsMC #filters,#query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools) :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:42px;padding:0 11px;margin:0;font:15px Segoe UI,Arial,sans-serif;border:1px solid #bdd2df;border-radius:8px;color:#163652;background:#f8fbfd}body :is(#toolsMC #filters,#directory fieldset) input.blank101:not(:focus){color:transparent}body :is(#toolsMC #filters,#gloss .bar,#imaging .bar,#directory fieldset) label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;font:600 13px Segoe UI,Arial,sans-serif;color:#32516a;min-width:0}body :is(#toolsMC #query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#appointments .visitTools) button{min-width:0;min-height:42px;height:auto;margin:0;padding:8px 13px;border-radius:8px;border:1px solid #cee2ec;background:#edf6fb;color:#075e80;font:600 14px Segoe UI,Arial,sans-serif;cursor:pointer}body :is(#toolsMC #query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#appointments .visitTools) button:is(:hover,[aria-pressed=true],[aria-expanded=true]){background:#006b90;color:white;border-color:#006b90}body :is(#toolsMC #filters,#query4,#clinical-timeline,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools) :is(input,select,button):focus-visible{outline:2px solid #0186ae;outline-offset:2px}body #toolsMC #filters .toolbar{margin:12px 0 0;padding:12px 0 0;gap:10px 12px;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) minmax(0,1.15fr)}body #toolsMC :is(#presets,#quick){margin:10px 0 0;gap:6px}body #toolsMC :is(#presets,#quick) button{min-height:34px;background:#eff6fa;color:#245670;font-weight:600;border:1px solid transparent}body #toolsMC :is(#presets,#quick) button[aria-pressed=true]{background:#006b90;color:white}body #toolsMC #chips4:not(:empty){margin-top:10px}body #toolsMC #chips4 button{background:#e2f5f2;color:#105953;min-height:32px;overflow-wrap:anywhere;white-space:normal;max-width:100%}body #gloss .bar .toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr) auto}body #imaging .bar .toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}body #clinical-timeline #tlbar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) repeat(3,auto);gap:8px}body #clinical-timeline{font-family:Segoe UI,Arial,sans-serif;margin:16px auto}body #clinical-timeline #tln{font-size:14px;color:#426079;margin:12px 0}body #clinical-timeline .timeline{margin-top:12px}body #clinical-timeline .timeline-event{padding:0;margin-bottom:10px}body #clinical-timeline .tlhead button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;border:0;border-radius:11px;padding:13px 16px;min-width:0;font-family:inherit}body #clinical-timeline .tlhead button:is(:hover,[aria-expanded=true]){background:#f0f8fc}body #clinical-timeline .tlhead button:after{grid-column:2;grid-row:1/3;content:'＋';font-size:20px}body #clinical-timeline .tlhead button[aria-expanded=true]:after{content:'−'}body #clinical-timeline .tlhead .timeline-date{font-size:13px}body #clinical-timeline .tlhead h3{font-size:17px;line-height:1.35;overflow-wrap:anywhere}body #clinical-timeline .tlbody{padding:0 16px 12px;overflow-wrap:anywhere}body #clinical-timeline .critical .timeline-date{color:#88223a}body #records{border-radius:12px}body #records :is(th,td){padding:9px 10px}body #records tbody tr:nth-child(even):not(:hover){background:#f8fbfd}@media(max-width:960px){body #clinical-timeline #tlbar{grid-template-columns:repeat(3,minmax(0,1fr))}body #clinical-timeline #tlbar #tlq{grid-column:1/3}body #clinical-timeline #tlbar #tlm{grid-column:3}body #toolsMC #filters .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}body #toolsMC #filters .toolbar label:nth-child(n){grid-column:auto}body #toolsMC #filters .toolbar label:is(:first-child,:nth-child(5),:nth-child(4)){grid-column:1/-1}}@media(max-width:760px){body :is(#toolsMC,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools){padding:10px}body #gloss .bar .toolbar,body #imaging .bar .toolbar,body #toolsMC #query4,body #directory fieldset,body #appointments .visitTools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body #gloss .bar .toolbar label,body #imaging .bar .toolbar label{grid-column:auto}body #gloss .bar .toolbar :is(label:first-child,button),body #imaging .bar .toolbar label:first-child,body #query4 #marker,body #clinical-timeline #tlbar :is(#tlq,#tlm),body #appointments #visitSearch{grid-column:1/-1}body :is(#toolsMC #filters,#query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools) :is(input,select){font-size:16px;height:44px;padding:0 6px}body #clinical-timeline #tlbar button{grid-column:auto;padding:6px 2px;font-size:13px}body #clinical-timeline .timeline{margin-left:4px;padding-left:11px}body #clinical-timeline .timeline-event:before{left:-18px;width:7px;height:7px}body #clinical-timeline .tlhead button{padding:11px;gap:4px}body #clinical-timeline .tlbody{padding:0 10px 8px}body #clinical-timeline .tlhead h3{font-size:16px}body #toolsMC :is(#quick,#presets) button{min-height:40px}}@media(max-width:400px){body #toolsMC #filters .toolbar label:nth-child(n),body #directory fieldset label,body #gloss .bar .toolbar label{grid-column:1/-1}}}#stateMC{font-size:13px;color:#425870;flex:1;min-width:180px}.fast{margin:10px 0}@media screen{body #clinical-timeline>h2{font:650 clamp(22px,3vw,26px)/1.3 Segoe UI,sans-serif;letter-spacing:-.6px;color:#087fab;margin:20px 0 14px}body #clinical-timeline #tlbar,body #clinical-timeline .timeline-event{background:#f9fcff;border:1px solid #d6e7f2;border-radius:16px;box-shadow:0 4px 18px #0087ad12}body #clinical-timeline #tlbar :is(select,input,button){border-radius:14px;font:600 15px/1.45 Segoe UI,sans-serif;color:#374857;background:transparent;border:1px solid transparent}body #clinical-timeline #tlbar :is(input,select){background:white;border-color:#d6e7f2;font-weight:400}body #clinical-timeline #tlbar button:hover,body #clinical-timeline .tlhead button:is(:hover,[aria-expanded=true]){background:#e4f3fc;color:#006a94}body #clinical-timeline #tlbar #tlall{background:linear-gradient(110deg,#007aa5,#0085a9);color:white;box-shadow:0 5px 15px #0087ad20}body #clinical-timeline #tlbar #tlall:hover{background:#006b91}body #clinical-timeline .tlhead button{border-radius:15px;align-items:center;color:#374857;padding:14px 20px;grid-template-columns: minmax(0,1fr) 12px}body #clinical-timeline .tlhead button h3{color:inherit;font:600 17px/1.45 Segoe UI,sans-serif}body #clinical-timeline .tlhead button:after,body #clinical-timeline .tlhead button[aria-expanded=true]:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg)}body #clinical-timeline .tlhead button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}body #clinical-timeline .timeline-event:target{border-color:#129ed9}body #clinical-timeline .tlbody{background:white;border-radius:0 0 16px 16px;padding:2px 20px 14px}@media(max-width:760px){body #clinical-timeline .tlhead button,body #clinical-timeline .tlbody{padding:12px}body #clinical-timeline .tlhead button h3{font-size:15px}body #clinical-timeline #tlbar button{font-size:13px;padding:7px 2px;white-space:normal}body #clinical-timeline #tlbar :is(select,input){font-size:16px}}}
 </style>
-<section id="toolsMC"><div id="query4"><input id="marker" aria-label="Показател" type="search" list="names" placeholder="Търси показател…"><datalist id="names"></datalist><button id="expand" aria-expanded="false" aria-controls="filters">Филтри</button><button id="listMC">Записи</button><button id="plotMC">Графики</button><button id="reset">Изчисти</button></div><div id="presets"></div><div id="chips4"></div><section id="filters" hidden><div class="toolbar"><label>Източник<select id="srcMC"><option value="">Всички източници</option></select></label><label>От<input type="date" id="fromMC"></label><label>До<input type="date" id="toMC"></label><label>Оценка<select id="gradeMC"><option value="">Всички</option><option value="out">С отклонения</option><option value="3">Понижени</option><option value="2">Завишени</option><option value="1">Нормални</option><option value="0">Без оценка</option></select></label><label>Справки<select id="report"><option value="">Всички справки</option></select></label><label>Вид<select id="kind"><option value="">Всички видове</option></select></label><label>Материал<select id="material"><option value="">Всички материали</option></select></label></div><div id="quick"></div></section><div id="sync4"><a class="primary" id="openMC" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec">Google приложение ↗</a><button id="refreshMC" hidden>Обнови от Sheets</button><span id="stateMC" role="status">Локални данни · без синхронизация</span><details id="transferMC"><summary>Постави от Sheets</summary><p>Копирай колоните със заглавния ред. Зареждането заменя прегледа до презареждане на страницата. Локалните записи остават запазени отделно.</p><textarea id="pasteMC" aria-label="Редове от Sheets"></textarea><button id="loadMC">Зареди за преглед</button><span id="errorMC" role="alert"></span></details></div></section><div class="viewbar"><h1 id="heading">Динамика</h1><div id="modes" role="group" aria-label="Таблици под графиките"><button id="withRows" aria-pressed="true">Със записи</button><button id="withoutRows" aria-pressed="false">Без записи</button></div></div><p aria-live="polite" id="count"></p><section id="records" tabindex="0" aria-label="Записи"><table><thead><tr><th>Дата</th><th>Показател</th><th>Резултат</th><th>Единица</th><th>Оценка</th><th>MIN</th><th>MAX</th><th>Източник</th><th>Материал</th><th>Вид</th></tr></thead><tbody id="rows"></tbody></table></section><div id="cards" hidden></div><div id="single"></div>
-<footer><span id="guide" hidden>Избери точка за точната стойност или лупата за преглед на целия блок. Светлозелената зона показва въведения референтен интервал. </span>Иконата до резултата показва бележка при посочване или докосване.  Проверете ги по оригиналните документи.</footer></div></main><footer class="bottom"><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Токуда · Официален указател на отделенията ↗</a></footer><aside id="tip" role="tooltip" hidden></aside>
+<section id="toolsMC"><div id="query4"><input id="marker" aria-label="Показател" type="search" list="names" placeholder="Търси показател…"><datalist id="names"></datalist><button id="expand" aria-expanded="false" aria-controls="filters">Филтри</button><button id="listMC">Записи</button><button id="plotMC">Графики</button><button id="reset">Изчисти</button></div><div id="presets"></div><div id="chips4"></div><section id="filters" hidden><div class="toolbar"><label>Източник<select id="srcMC"><option value="">Всички източници</option></select></label><label>От<input type="date" class="blank101" id="fromMC"></label><label>До<input type="date" class="blank101" id="toMC"></label><label>Оценка<select id="gradeMC"><option value="">Всички</option><option value="out">С отклонения</option><option value="3">Понижени</option><option value="2">Завишени</option><option value="1">Нормални</option><option value="0">Без оценка</option></select></label><label>Справки<select id="report"><option value="">Всички справки</option></select></label><label>Вид<select id="kind"><option value="">Всички видове</option></select></label><label>Материал<select id="material"><option value="">Всички материали</option></select></label></div><div id="quick"></div></section></section><div class="viewbar"><h1 id="heading">Динамика</h1><div id="modes" role="group" aria-label="Таблици под графиките"><button id="withRows" aria-pressed="true">Със записи</button><button id="withoutRows" aria-pressed="false">Без записи</button></div></div><p aria-live="polite" id="count"></p><section id="records" tabindex="0" aria-label="Записи"><table><thead><tr><th>Редакция</th><th>Дата</th><th>Показател</th><th>Резултат</th><th>Единица</th><th>Оценка</th><th>MIN</th><th>MAX</th><th>Източник</th><th>Материал</th><th>Вид</th></tr></thead><tbody id="rows"></tbody></table></section><div id="cards" hidden></div><div id="single"></div>
+<footer><span id="guide" hidden>Избери точка за точната стойност или лупата за преглед на целия блок. Светлозелената зона показва въведения референтен интервал. </span>Иконата до резултата показва бележка при посочване или докосване.  Проверете ги по оригиналните документи.</footer></div></main><footer class="bottom"><a id="allRecords5" href="https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec" target="_blank" rel="noopener noreferrer">Всички записи ↗</a><a href="https://www.kuh.ku.edu.tr/" target="_blank" rel="noopener noreferrer">Koç University Hospital ↗</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Токуда · Официален указател на отделенията ↗</a></footer><aside id="tip" role="tooltip" hidden></aside>
 <div id="shade" hidden></div><dialog id="zoom" aria-label="Разгъната графика"></dialog>
 <script>
 const gas=!!window.google?.script?.run;
@@ -1774,7 +1935,7 @@ const presets=[
  ['Дишане',/дишане|дихател|кислород|сатурац|spo2/i],
  ['Кръвотворене',/кръвотвор|костномоз|тромбоцит|неутрофил|лимфоцит|левкоцит|хемоглобин/i],
  ['Онкология',/онколог|химиотерап|лъчелеч/i]];
-let activeMC=-1,remote=[],ready=!gas,busy=false;
+let activeMC=-1,remote=[],ready=false,busy=false;
 const keysMC=['mat','kind','cat','tags','day','marker','','','result','unit','grade','lo','hi','source','note','place','num'];
 const titlesMC='Материал|Вид|Категория|Справки|Дата|Показател|||Резултат|Единица|Оценка|MIN|MAX|Източник|Бележка|Локация|№ Резултат'.split('|');
 function matchMC(r){if(window.specialMC&&!window.specialMC.test([r.kind,r.cat,r.marker,...r.tags].join(" ")))return false;
@@ -1793,18 +1954,12 @@ function buttonsMC(){
  more.onclick=()=>{$('presets').classList.toggle('more4');updateMore()};updateMore();$('presets').append(more)
 
 }
-function parseMC(s){
- let rows=[],row=[],v='',q=false;
- for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'&&(q||!v)){if(q&&s[i+1]==='"'){v+=c;i++}else q=!q}
- else if(!q&&['\t','\n','\r'].includes(c)){row.push(v);v='';if(c!=='\t'){rows.push(row);row=[];if(c==='\r'&&s[i+1]==='\n')i++}}else v+=c}
- if(q)throw Error('Незатворени кавички.');rows.push([...row,v]);return rows
-}
 function importMC(grid){
  const head=grid[0].map(x=>x.trim().toLowerCase()),ix=titlesMC.map(x=>head.indexOf(x.toLowerCase()));
- if([4,5,8].some(i=>ix[i]<0))throw Error('Липсва Дата, Показател или Резултат.');
+ if(ix[11]<0)ix[11]=head.findIndex(k=>k.endsWith(' min'));if(ix[16]<0)ix[16]=head.indexOf('номер на резултат');if([4,5,8].some(i=>ix[i]<0))throw Error('Липсва Дата, Показател или Резултат.');
  let rows=[],bad=0;
- for(const cells of grid.slice(1)){
- const r={};keysMC.forEach((k,i)=>{if(k)r[k]=String(cells[ix[i]]??'').trim()});
+ for(let pos=1;pos<grid.length;pos++){const cells=grid[pos];
+ const r={pos};keysMC.forEach((k,i)=>{if(k)r[k]=String(cells[ix[i]]??'').trim()});
  if(!r.day&&!r.marker&&!r.result)continue;
  let a=r.day.split(/[-./]/);if(a[0].length!==4)a.reverse();r.day=a.map(x=>x.padStart(2,'0')).join('-');
  if(!r.marker||!r.result||!/^\d{4}-\d\d-\d\d$/.test(r.day)||isNaN(Date.parse(r.day))||!new Date(r.day).toISOString().startsWith(r.day)){bad++;continue}
@@ -1817,28 +1972,105 @@ function importMC(grid){
  for(const t of unique(rows.flatMap(r=>r.tags)))if(!(t in reports)){reports[t]=[];$('report').add(new Option(t,t))}
  checksMC();sources=unique(sources.concat(rows.map(r=>r.source)));
  rows.forEach(insert);srcMC();shortcuts();ready=true;
- $('stateMC').textContent=(gas?'Google Sheets':'Поставени данни')+' · '+rows.length+' записа · '+new Date().toLocaleTimeString('bg')+(bad?' · пропуснати '+bad:'');
 }
-function refreshMC(){
- if(busy)return;busy=true;$('stateMC').textContent='Зареждане от Google Sheets…';
- google.script.run.withFailureHandler(e=>{busy=false;$('stateMC').textContent=e.message}).withSuccessHandler(g=>{busy=false;try{importMC(g)}catch(e){$('stateMC').textContent=e.message}}).readMC()
+let editing=null,snapshot=null,frame=null,peer=null,token='',seq=0,pending=null,lastRead=0;
+function directMC(op,args){
+ return new Promise((resolve,reject)=>{
+ const id=++seq,timer=setTimeout(()=>{if(pending?.id===id)pending=null;reject(Error('Няма потвърждение от Sheets.'))},op==='read'?18000:45000);
+ function done(value,err){clearTimeout(timer);if(err)reject(Error(err));else resolve(value)}
+ if(gas){
+ const call=google.script.run.withFailureHandler(e=>done(null,e.message)).withSuccessHandler(v=>done(v));
+ if(op==='read')call.snapshotMC();else call.writeMC(args);return
+ }
+ pending={id,op,args,done};
+ if(peer){sendMC();return}
+ if(frame)frame.remove();
+ frame=document.createElement('iframe');frame.hidden=true;frame.title='Google Sheets';
+ token=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+ frame.src=$('allRecords5').href+'?mcbridge='+token;document.body.append(frame)
+ })
 }
-function flatMC(r){return keysMC.map(k=>k==='day'?r.day.split('-').reverse().join('.'):k==='tags'?r.tags.join('; '):k==='grade'?labels[r.grade]:r[k]||'')}
-function resetMC(){$('transferMC').open=false;activeMC=-1;buttonsMC();for(const id of ['srcMC','gradeMC','fromMC','toMC','report','marker','material','kind'])$(id).value=''}
+function sendMC(){
+ if(!pending||pending.sent)return;
+ const {id,op,args}=pending;pending.sent=true;
+ peer.source.postMessage({id,op,args,token},peer.origin)
+}
+window.addEventListener('message',e=>{
+ if(!frame||!e.data||e.data.token!==token||!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))return;
+ let parent=e.source;for(let i=0;i<6&&parent&&parent!==frame.contentWindow;i++)parent=parent.parent;
+ if(!parent||parent!==frame.contentWindow)return;
+ if(e.data.hello){peer={source:e.source,origin:e.origin};sendMC();return}
+ if(!pending||e.source!==peer?.source||e.data.id!==pending.id)return;
+ const cb=pending.done;pending=null;cb(e.data.value,e.data.error)
+});
+function status5(msg){
+ for(const id of ['stateMC','modeMC','periodState5'])if($(id))$(id).textContent=msg;
+ $('refreshMC').disabled=busy;$('saveMC').disabled=busy||!ready
+}
+async function refreshMC(){
+ if(busy)return;
+ busy=true;status5('Обновяване…');
+ try{
+ const res=await directMC('read');
+ if(!res?.grid?.length)throw Error('Провери версията на скрипта.');
+ const changed=JSON.stringify(res)!==JSON.stringify(snapshot);
+ if(changed||!ready){
+ const selected=[...$('checksNew').querySelectorAll('input:checked')].map(b=>b.value);
+ importMC(res.grid);snapshot=res;
+ if($('entry').open){
+ for(const b of $('checksNew').querySelectorAll('input'))b.checked=selected.includes(b.value);
+ const source=$('sources').value;sourceList(source);choices('allNames',suggestions.concat(remote).map(r=>r.marker))
+ }
+ if($('periodTable'))window.recalc5?.();
+ }
+ lastRead=Date.now();ready=true;
+ status5('Sheets · '+remote.length+' записа · '+new Date().toLocaleTimeString('bg')+(res.grid.length-1>remote.length?' · пропуснати редове '+(res.grid.length-1-remote.length):''))
+ }catch(e){
+ ready=false;peer=null;
+ status5((snapshot?'Последни данни от '+new Date(lastRead).toLocaleTimeString('bg')+' · ':'')+'Няма актуална връзка. Отвори „Всички записи“ с профила на собственика.');
+ }finally{busy=false;$('refreshMC').disabled=false;$('saveMC').disabled=!ready}
+}
+function auto5(){
+ if(document.hidden||busy||$('entry').open||$('zoom').open||Date.now()-lastRead<4000)return;
+ if(!$('labs').hidden&&!main.hidden||location.hash==='#compare')refreshMC()
+}
+function editor5(r){
+ form.reset();editing=null;form.querySelector('.fast').hidden=!!r;
+ $('createTitle').textContent=r?'Редакция на запис':'Нов лабораторен запис';
+ $('saveMC').textContent='Запази в Sheets';
+ if(r){
+ editing={row:snapshot.start+r.pos,sid:snapshot.sid,head:snapshot.grid[0].map(x=>x.trim().toLowerCase()),cells:snapshot.grid[r.pos],original:flatMC(r)};
+ for(const name of keysMC.filter(k=>k&&k!=='tags')){
+ const f=field(name);if(f.tagName==='SELECT'&&![...f.options].some(o=>o.value===r[name]))f.add(new Option(r[name]||'—',r[name]));
+ f.value=r[name]
+ }
+ for(const b of $('checksNew').querySelectorAll('input'))b.checked=r.tags.includes(b.value)
+ }
+ $('saveMC').disabled=busy||!ready;
+ $('context11').textContent=r?[r.marker,r.day.split('-').reverse().join('.'),r.source].filter(Boolean).join(' · '):'Полетата със * са задължителни';
+ $('entry').showModal();$('body11').scrollTop=0;
+ const focusField=field(r?'result':'day');focusField.focus({preventScroll:true});if(r)focusField.select();
+ if(!ready||Date.now()-lastRead>30000)refreshMC()
+}
+
+function flatMC(r){return keysMC.map(k=>k==='day'?(r.day||'').split('-').reverse().join('.'):k==='tags'?r.tags.join('; '):k==='grade'?labels[r.grade]:r[k]||'')}
+function resetMC(){if(location.hash.startsWith('#records-'))$('labCategory').textContent='Лабораторни изследвания';activeMC=-1;buttonsMC();for(const id of ['srcMC','gradeMC','fromMC','toMC','report','marker','material','kind'])$(id).value=''}
 function finishMC(r){
  $('err').textContent='Запазено · '+r.marker+' · '+r.result+' '+r.unit;
  for(const k of ['marker','result','unit','lo','hi','note','cat','kind'])field(k).value='';
  field('grade').value='0';for(const b of $('checksNew').querySelectorAll('input'))b.checked=false;
- field('marker').focus();resetMC();srcMC();shortcuts();navigate(true)
+ $('body11').scrollTop=0;field('marker').focus();resetMC();srcMC();shortcuts();navigate(true)
 }
 function initMC(){
  fastMC();buttonsMC();srcMC();
  for(const id of ['srcMC','gradeMC','fromMC','toMC'])$(id).onchange=draw;
  $('listMC').onclick=()=>navigate(true);$('plotMC').onclick=()=>navigate(false);
- $('loadMC').onclick=()=>{try{importMC(parseMC($('pasteMC').value));$('pasteMC').value='';$('transferMC').open=false;$('errorMC').textContent='';navigate(true)}catch(e){$('errorMC').textContent=e.message}};
- $('openMC').hidden=$('transferMC').hidden=$('copyMC').hidden=gas;
- $('refreshMC').hidden=!gas;$('refreshMC').onclick=refreshMC;
- if(gas){$('modeMC').textContent='Запис в Google Sheets';$('saveMC').textContent='Запиши в Sheets и продължи';refreshMC()}
+ $('refreshMC').onclick=refreshMC;
+ $('rows').onclick=e=>{const b=e.target.closest('button[data-pos]');if(!b||busy)return;const r=remote.find(x=>x.pos===Number(b.dataset.pos));if(r)open5(r)};
+ for(const [id,names,drawFn] of [['scanKind',['scanSearch','scanKind'],renderScans],['dk',['searchDict','dm','dk'],glossary]]){
+ const reset=document.createElement('button');reset.textContent='Изчисти';reset.onclick=()=>{names.forEach(n=>$(n).value='');drawFn()};$(id).closest('.toolbar').append(reset)
+ }
+ setInterval(auto5,60000);window.addEventListener('focus',auto5);window.addEventListener('online',auto5);document.addEventListener('visibilitychange',auto5);window.addEventListener('hashchange',()=>setTimeout(auto5,0));setTimeout(auto5,0);
 }
 function fastMC(){
  const area=document.createElement('div');area.className='fast';
@@ -1903,7 +2135,16 @@ function toggleRows(show){
 }
 $('withRows').onclick=()=>toggleRows(true);
 $('withoutRows').onclick=()=>toggleRows(false);
+function counts101(){
+ for(const id of ['fromMC','toMC'])$(id).classList.toggle('blank101',!$(id).value);
+ const counts=new Map();let total=0;
+ for(const k of group()){const n=indices(k).length,name=data[k][0];total+=n;counts.set(name,(counts.get(name)||0)+n)}
+ const entries=[...counts].filter(x=>x[1]).sort((a,b)=>a[0].localeCompare(b[0],'bg'));
+ $('names').innerHTML=entries.map(([name,n])=>'<option value="'+name+'" label="'+name+' ('+n+')"></option>').join('');
+ $('quick').innerHTML=[['',total],...entries.slice().sort((a,b)=>b[1]-a[1]).slice(0,6)].map(([name,n])=>'<button value="'+name+'">'+(name||'Всички показатели')+' ('+n+')</button>').join('');
+}
 function draw(){
+ counts101();
  $('heading').textContent=listMode?'Записи':'Динамика';
  $('listMC').setAttribute('aria-pressed',String(listMode));$('plotMC').setAttribute('aria-pressed',String(!listMode));
  const chips=$('chips4');chips.replaceChildren();
@@ -1917,7 +2158,12 @@ function draw(){
 
  $('modes').hidden=listMode;
  const q=esc($('marker').value.trim()).toLowerCase();
- const keys=group().filter(k=>indices(k).length&&data[k][0].toLowerCase().includes(q));
+ const exact101=q&&data.some(d=>d[0].toLowerCase()===q);const keys=group().filter(k=>{
+ if(!indices(k).length)return false;
+ const name=data[k][0].toLowerCase();
+ if(q==='хемоглобин')return !/урина/i.test(material(k))&&/^(хемоглобин|hb|hgb|hemoglobin|haemoglobin)(?:$|[ (])/i.test(name);
+ return exact101?name===q:name.includes(q)
+ });
  const total=keys.reduce((sum,k)=>sum+indices(k).length,0);
  const count=new Set(keys.map(k=>data[k][0])).size;
  $('count').textContent=total?count+(count===1?' показател':' показателя')+' · '+total+(total===1?' запис':' записа'):'Няма съвпадащи записи.';
@@ -1934,8 +2180,8 @@ function draw(){
  $('records').scrollTop=0;
  $('rows').innerHTML=keys.flatMap(k=>indices(k).map(i=>({i,k}))).sort((a,b)=>dateAt(a.k,a.i).split('.').reverse().join('').localeCompare(dateAt(b.k,b.i).split('.').reverse().join(''))).map(({i,k})=>{
  const [name,u,type,lo,hi,v]=data[k],g=own[k]?own[k][i].grade:k>=first?singles[k-first][3]:v[i]<lo?3:v[i]>hi?2:1;
- return '<tr'+attr(k,i)+'>'+[dateAt(k,i),name,v[i]+icon(k,i),u||'—',labels[g],own[k][i].lo||'—',own[k][i].hi||'—',own[k]?.[i].source||'Мостра',material(k),type].map((x,j)=>'<td class="'+(j===4?'g'+g:'')+'">'+x+'</td>').join('')+'</tr>';
- }).join('')||'<tr><td colspan="10">Няма записи за избраните филтри.</td></tr>';
+ return '<tr'+attr(k,i)+'><td><button class="edit5" data-pos="'+own[k][i].pos+'">Редактирай</button></td>'+[dateAt(k,i),name,v[i]+icon(k,i),u||'—',labels[g],own[k][i].lo||'—',own[k][i].hi||'—',own[k]?.[i].source||'Мостра',material(k),type].map((x,j)=>'<td class="'+(j===4?'g'+g:'')+'">'+x+'</td>').join('')+'</tr>';
+ }).join('')||'<tr><td colspan="11">Няма записи за избраните филтри.</td></tr>';
  return;
  }
  $('cards').innerHTML=keys.filter(k=>indices(k).length>1).map(k=>card(k)).join('');
@@ -1944,13 +2190,7 @@ function draw(){
 Object.keys(reports).forEach(r=>$('report').add(new Option(r,r)));
 new Set(data.map(d=>d[2])).forEach(x=>$('kind').add(new Option(x,x)));
 ['Кръв','Урина','—'].forEach(x=>$('material').add(new Option(x,x)));
-function shortcuts(){
- const names=[...new Set(group().map(k=>data[k][0]))];
- $('names').innerHTML=names.map(n=>'<option value="'+n+'"></option>').join('');
- $('quick').innerHTML=['',...names.slice(0,6)].map(n=>'<button value="'+n+'">'+(n||'Всички показатели')+'</button>').join('');
- if(!names.some(n=>n.toLowerCase().includes($('marker').value.toLowerCase())))$('marker').value='';
- draw();
-}
+function shortcuts(){draw()}
 $('quick').onclick=e=>{if(e.target.matches('button')){$('marker').value=e.target.value;draw()}};
 $('marker').oninput=draw;
 $('report').onchange=$('kind').onchange=$('material').onchange=shortcuts;
@@ -2060,13 +2300,13 @@ $('reset').onclick=()=>{resetMC();for(const id of ['marker','report','kind','mat
 function care(team){
  leaveScan();closeZoom(false);hide();
  $('labs').hidden=$('gloss').hidden=true;$('care').hidden=false;
- $('medical-team').hidden=!team;$('appointments').hidden=team;
+ $('medical-team').hidden=false;$('appointments').hidden=false;
  for(const id of ['team','visits','dict','list','plot'])$(id).setAttribute('aria-pressed',String(id===(team?'team':'visits')));
  window.scrollTo(0,0);
 }
 $('team').onclick=()=>care(true);
-$('visits').onclick=$('openVisit').onclick=()=>care(false);
-const gradeText=labels,storageKey='mcase.plus.v1',saved=[];
+$('visits').onclick=()=>care(false);$('openVisit').onclick=()=>location.hash='consultation-44';
+const gradeText=labels;
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 function number(x){return /^[-+]?(?:\d+[.,]?\d*|[.,]\d+)$/.test(x)&&Number.isFinite(Number(x.replace(',','.')))?Number(x.replace(',','.')):null}
 function insert(raw){
@@ -2086,18 +2326,10 @@ function insert(raw){
  own[k].forEach((o,i)=>notes[k+'-'+i]=o.note);
 }
 function tagsOf(r){return [...new Set((Array.isArray(r.tags)?r.tags:[r.report]).filter(t=>Object.hasOwn(reports,t)))]}
-if(!gas)for(const [date,h,c,p] of [
-['10-21',67,656],['10-22',70,723.5,218.85],['10-23',53],['10-24',65,649.1],['10-25',77,592.5],['10-28',81,462.7,45.81],['11-11',74,402,183.6],['11-18',69,452,155.9],['11-29',82,107,59.3],['11-30',80,216,97.7],['12-01',78,342,95.8],['12-02',98,364.1,92.2]]){
-[h,c,p].forEach((value,i)=>{
-if(value==null)return;
-insert({day:'2026-'+date,marker:['Хемоглобин','Креатинин','CRP'][i],unit:['g/L','µmol/L','mg/L'][i],mat:'Кръв',kind:i?'Биохимия':'Хематология',tags:['Общ клиничен статус',...(i===0?['Анемия','Костномозъчна функция']:i===1?['Бъбречна функция']:[])],result:String(value),lo:'',hi:'',grade:0,source:'Хронология · '+(date==='10-21'?'Лъчелечение':date<'11' || date==='12-02'?'Токуда':date<'11-29'?'Лъчелечение':'Сити Клиник Младост'),note:date==='11-29'?'След продължителна бъбречнозаместителна терапия.':''});
-})}
-let blocked=false;
-if(!gas)try{for(const r of JSON.parse(localStorage.getItem(storageKey)||'[]')){insert(r);saved.push(r)}}catch{blocked=true}
 const form=$('newForm'),field=n=>form.elements.namedItem(n);
-const srcKey='mcase.sources.v1';
-let sources=['Ръчно въведен','Токуда','Сити Клиник Младост','Koç University Hospital','ЛИНА','Медилаб',...saved.map(r=>r.source)];
-try{sources.push(...JSON.parse(localStorage.getItem(srcKey)||'[]'))}catch{}
+
+let sources=['Ръчно въведен','Токуда','Сити Клиник Младост','Koç University Hospital','ЛИНА','Медилаб'];
+
 const unique=items=>[...new Set(items.filter(Boolean))];
 function sourceList(selected){
  sources=unique(sources);
@@ -2109,7 +2341,7 @@ function addSource(){
  if(!n){$('sourceName').focus();return false}
  const value=sources.find(x=>x.toLowerCase()===n.toLowerCase())||n;
  if(!sources.includes(value))sources.push(value);
- try{localStorage.setItem(srcKey,JSON.stringify(sources))}catch{$('err').textContent='Неуспешно запазване на източника.';return false}
+
  sourceList(value);$('sourceEdit').hidden=true;$('sourceName').value='';$('err').textContent='';return true
 }
 $('plusSource').onclick=()=>{$('sourceEdit').hidden=!$('sourceEdit').hidden;if(!$('sourceEdit').hidden)$('sourceName').focus()};
@@ -2119,24 +2351,25 @@ function checksMC(){$('checksNew').innerHTML=Object.keys(reports).map(t=>'<label
 }checksMC();
 function choices(id,items){$(id).replaceChildren(...unique(items).sort((a,b)=>a.localeCompare(b,'bg')).map(v=>new Option(v,v)))}
 let suggestions=[...data.slice(0,baseSize).map(([marker,unit,kind],k)=>({marker,unit,kind,mat:material(k)})),...definitions.map(([marker,mat,kind])=>({marker,mat,kind}))];
-field('marker').oninput=()=>{
+field('marker').oninput=()=>{if(editing)return;
  const q=field('marker').value.trim().toLowerCase();
- const historyMC=remote.concat(saved).reverse().filter(r=>r.marker.toLowerCase()===q);const old=historyMC.find(r=>r.source===field('source').value)||historyMC[0];
+ const historyMC=remote.slice().reverse().filter(r=>r.marker.toLowerCase()===q);const old=historyMC.find(r=>r.source===field('source').value)||historyMC[0];
  const match=old||suggestions.find(r=>r.marker.toLowerCase()===q);
  field('grade').value='0';if(!match){for(const k of ['lo','hi','unit','cat','kind'])field(k).value='';for(const b of $('checksNew').querySelectorAll('input'))b.checked=false;return}
  for(const n of ['unit','kind','mat','cat','lo','hi'])field(n).value=(['lo','hi'].includes(n)&&match.source!==field('source').value?'':match[n]||'');
  const tags=old?tagsOf(old):[];
  for(const box of $('checksNew').querySelectorAll('input'))box.checked=tags.includes(box.value);
 };
-$('add').onclick=()=>{
+$('add').onclick=()=>open5(null);
+function open5(r){
  closeZoom(false);hide();$('err').textContent='';
  $('sourceEdit').hidden=true;$('sourceName').value='';
- const all=suggestions.concat(remote,saved);choices('cats',all.map(r=>r.cat));choices('places',all.map(r=>r.place));
+ const all=suggestions.concat(remote);choices('cats',all.map(r=>r.cat));choices('places',all.map(r=>r.place));
  choices('allNames',all.map(r=>r.marker));choices('types',all.map(r=>r.kind));choices('units',all.map(r=>r.unit));
- sourceList($('sources').value||saved.at(-1)?.source);
- $('entry').showModal()
+ sourceList(r?.source);
+ $('tags5').open=false;editor5(r)
 };
-$('cancel').onclick=()=>$('entry').close();
+$('back11').onclick=$('cancel').onclick=()=>$('entry').close();
 $('newForm').onsubmit=async e=>{
  e.preventDefault();
  if(!$('sourceEdit').hidden&&$('sourceName').value.trim()&&!addSource())return;
@@ -2144,24 +2377,33 @@ $('newForm').onsubmit=async e=>{
  r.tags=new FormData(e.target).getAll('tags');
  if(busy||!ready){$('err').textContent='Изчакай успешно зареждане от Sheets.';return}
  if(number(r.lo)!==null&&number(r.hi)!==null&&number(r.lo)>number(r.hi)){$('err').textContent='Провери MIN и MAX';return}
- if(gas){
- busy=true;form.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
- const unlock=()=>{busy=false;form.querySelectorAll('input,button,select').forEach(x=>x.disabled=false)};
- $('err').textContent='Записване…';
- google.script.run.withFailureHandler(e=>{unlock();$('err').textContent=e.message+' Провери таблицата преди повторение.'}).withSuccessHandler(()=>{unlock();remote.push(r);insert(r);finishMC(r)}).appendMC(flatMC(r));return
- }
- if(e.submitter!==$('saveMC')){
- const line=flatMC(r).map(x=>String(x).replace(/[\t\r\n]+/g,' ').replace(/^(?=[=+@]|-(?!\d))/,"'")).join('\t');
- const f=$('fallbackMC');f.value=line;f.hidden=false;f.select();
- try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(line);f.hidden=true;$('err').textContent='Копирано · постави с Ctrl+V в Sheets.'}catch{$('err').textContent='Натисни Ctrl+C за избрания ред.'}return
- }
- if(!r.source)r.source='Ръчно въведен';
+ if(e.submitter!==$('saveMC'))return;
+ const wasEdit=editing;
+ const values=flatMC(r);
+ if(wasEdit&&JSON.stringify([...r.tags].sort())===JSON.stringify(wasEdit.original[3].split('; ').filter(Boolean).sort()))values[3]=wasEdit.original[3];
+ const payload={values,edit:wasEdit};
+ const missing=[[4,'Дата'],[5,'Показател'],[8,'Резултат']].filter(([i])=>!String(values[i]??'').trim()).map(([,label])=>label);
+ if(missing.length){busy=false;$('err').textContent='Попълнете '+missing.join(', ')+'.';return}
+ busy=true;form.querySelectorAll('input,button,select,textarea').forEach(x=>x.disabled=true);
+ $('err').textContent='Записване в Sheets…';
  try{
- if(blocked)throw Error();
- localStorage.setItem(storageKey,JSON.stringify([...saved,r]));
- }catch{$('err').textContent='Браузърът не позволява локално запазване. Записът не е добавен.';return}
- saved.push(r);insert(r);finishMC(r);
+ const response=await directMC('write',payload);if(response!==true)throw Error(response?.message||'Sheets не потвърди записа.');
+ }catch(error){
+ $('err').textContent=error.message;
+ if(!error.message.includes('Попълнете')&&!error.message.includes('Невалидна дата')&&!error.message.includes('Няма промени')){
+ $('err').textContent+=' Провери реда преди повторен запис.';ready=false;peer=null
+ }
+ return
+ }finally{
+ busy=false;form.querySelectorAll('input,button,select,textarea').forEach(x=>x.disabled=false);$('saveMC').disabled=!ready
+ }
+ editing=null;ready=false;
+ if(wasEdit){$('entry').close();$('notice').hidden=false;$('notice').textContent='Промените са записани в Sheets.'}
+ else finishMC(r);
+ await refreshMC()
 };
+$('entry').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('entry').addEventListener('close',()=>{editing=null;if(!ready){lastRead=0;auto5()}});
 initMC();shortcuts();navigate(false);
 if(!gas&&/^https?:$/.test(location.protocol)){
  fetch('./rechnik.tsv',{cache:'no-store'}).then(res=>res.ok?res.text():'').then(text=>{
@@ -2183,10 +2425,10 @@ if(!gas&&/^https?:$/.test(location.protocol)){
 const tl=$('clinical-timeline'),events=[...tl.querySelectorAll('.timeline-event')],analysis=$('treatment-delays');
 const rows=events.map((a,i)=>{
  const date=a.querySelector('.timeline-date'),h=a.querySelector('h3'),title=h.textContent.trim(),text=a.textContent.replace(/\s+/g,' ').toLowerCase();
- const head=document.createElement('div'),b=document.createElement('button'),link=document.createElement('a'),body=document.createElement('div');
+ const head=document.createElement('div'),b=document.createElement('button'),body=document.createElement('div');
  head.className='tlhead';body.className='tlbody';body.id='body-'+a.id;
- b.append(date,h);link.href='#'+a.id;link.textContent='Връзка';link.title=title;
- head.append(b,link);body.append(...a.childNodes);a.append(head,body);
+ b.append(date,h);
+ head.append(b);body.append(...a.childNodes);a.append(head,body);
  const show=v=>{body.hidden=!v;b.setAttribute('aria-expanded',String(v))};
  b.setAttribute('aria-controls',body.id);b.onclick=()=>show(body.hidden);show(false);
  return {a,show,text,month:i===0?'TR':date.textContent.match(/\.(\d{2})\.2026/)?.[1]}
@@ -2256,14 +2498,15 @@ openView();
 (()=>{
 const landing=$('landing'),dir=$('directory'),tl=$('clinical-timeline');
 const sections={
- stays:['acute-kidney-injury','respiratory-crisis-2','icu-readmission','icu-discharge','vascular-surgery','discharge-risk'],
+ 'findings-list':['renal-ultrasound','blood-transfusion','pleural-drainage','hypertension-0312','respiratory-crisis-3','imaging'],
+ stays:['acute-kidney-injury','respiratory-crisis-2','blood-transfusion','pleural-drainage','icu-readmission','crrt','icu-discharge','vascular-surgery','vascular-operation','discharge-risk'],
  treatment:['clinical-timeline','treatment-turkey','rt-start','rt-continuation','crrt','vascular-surgery','oncology-review','medical-team'],
- procedures:['blood-transfusion','pleural-drainage','vascular-operation','vascular-surgery'],
+
  dialysis:['acute-kidney-injury','catheter-fever','respiratory-crisis-2','crrt','vascular-operation','nephrology-review'],
  documents:['laboratory','imaging','consultation-44','clinical-timeline','medical-team'],
  history:[...tl.querySelectorAll('.timeline-event')].filter(a=>/анамнез|семейств|по данни на пациента/i.test(a.textContent)).map(a=>a.id)
 };
-const names={'clinical-timeline':'Клинична хронология','consultation-44':'Преглед № 44 · 10.12.2026','medical-team':'Лекуващ екип','vascular-operation':'04.12.2026 · Оперативна интервенция'};
+const names={'findings-list':'Интересни находки','hypertension-0312':'03.12.2026 · Артериално налягане','clinical-timeline':'Клинична хронология','consultation-44':'Преглед № 44 · 10.12.2026','medical-team':'Лекуващ екип','vascular-operation':'04.12.2026 · Оперативна интервенция'};
 const label=k=>names[k]||document.querySelector('#top a[href="#'+k+'"]')?.textContent||k;
 function period(){
  const days=unique(Object.values(own).flat().map(r=>r.day)).sort(),mid=days.length>>1;
@@ -2282,16 +2525,16 @@ function period(){
  const cell=r=>r?r.v.join(' / ')+'<br><small>'+esc(r.day.split('-').reverse().join('.'))+'</small>':'—';
  $('periodTable').innerHTML=result.size?'<table><thead><tr><th>Показател</th><th>А</th><th>Б</th></tr></thead><tbody>'+[...result].map(([k,a])=>'<tr><td>'+k+'</td><td>'+cell(a[0])+'</td><td>'+cell(a[1])+'</td></tr>').join('')+'</tbody></table>':'Няма числови резултати за тези периоди.'
  }
- inputs.forEach(x=>x.onchange=calc);calc()
+ inputs.forEach(x=>x.onchange=calc);window.recalc5=()=>{const d=unique(remote.map(r=>r.day)).sort(),m=d.length>>1;inputs.forEach((x,i)=>{if(!x.value)x.value=d[[0,Math.max(0,m-1),m,d.length-1][i]]||''});calc()};calc()
 }
 function landingView(k){
- leaveScan();closeZoom(false);hide();main.hidden=true;landing.hidden=false;document.querySelector('footer.bottom').hidden=true;
+ leaveScan();closeZoom(false);hide();main.hidden=true;landing.hidden=false;document.querySelector('footer.bottom').hidden=false;
  $('home').hidden=k!=='home';dir.hidden=k==='home';window.scrollTo(0,0);
  if(k==='home'){return}
  dir.innerHTML='<h1>'+esc(label(k))+'</h1>';
- if(k==='compare'){period();return}
+ if(k==='compare'){dir.insertAdjacentHTML('beforeend','<p id="periodState5" role="status"></p>');$('periodState5').textContent=$('stateMC').textContent;period();return}
  if(k==='history')dir.insertAdjacentHTML('beforeend','<p>Събития с пациентска анамнеза. Всеки запис отваря пълния контекст, включително документираните находки.</p>');
- if(k==='documents')dir.insertAdjacentHTML('beforeend','<p>Раздели и извлечения от досието</p>');
+ if(k==='findings-list')dir.append($('key103').content.cloneNode(true)); if(k==='documents')dir.insertAdjacentHTML('beforeend','<p>Раздели и извлечения от досието</p>');
  for(const id of sections[k]||[]){
  const el=$(id),a=document.createElement('a');a.href='#'+id;
  a.textContent=el?.matches('.timeline-event')?el.querySelector('.timeline-date').textContent.trim()+' · '+el.querySelector('h3').textContent.trim():label(id);dir.append(a)
@@ -2299,32 +2542,45 @@ function landingView(k){
 }
 $('newMC').onclick=()=>$('add').click();
 $('clearCategory').onclick=()=>location.hash='laboratory';
-$('import4').textContent=gas?'Обнови от Sheets':'От Sheets';
- presets.forEach(([text],i)=>{const a=document.createElement('a');a.href='#report-'+i;a.textContent=text;$('fast4').append(a)});
+const focus6=[
+ ['november','1–20 ноември','Всички показатели','2026-11-01','2026-11-20',''],
+ ['crrt-stop','Спиране на CRRT','29.11 – 01.12.2026','2026-11-29','2026-12-01',''],
+ ['hb','Хемоглобин','Всички дати','','','Хемоглобин'],
+ ['crrt-period','CRRT','26–29.11.2026','2026-11-26','2026-11-29',''],
+ ['egfr','eGFR','Всички дати','','','eGFR']
+];
+focus6.forEach(([key,title,detail])=>{const a=document.createElement('a');a.href='#records-'+key;a.textContent=title;const sub=document.createElement('small');sub.textContent=detail;a.append(sub);$('ready5').append(a)});
  const mobileNav=$('nav4');
 function collapse4(){mobileNav.setAttribute('aria-expanded','false');collapseMenus()}
 mobileNav.onclick=()=>mobileNav.setAttribute('aria-expanded',String(mobileNav.getAttribute('aria-expanded')!=='true'));
 document.addEventListener('click',e=>{if(e.target.closest('#top a')||!e.target.closest('#top'))collapse4()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')collapse4()});
 function route(){
- const k=location.hash.slice(1)||'home';
+ const k=location.hash==='#procedures'?'stays':location.hash.slice(1)||'home';
  if($(k)&&tl.contains($(k)))return;
  window.specialMC=null;
- if(k==='new'||k==='import'||/^report-[0-7]$/.test(k)){
+ const focus=focus6.find(f=>k==='records-'+f[0]);
+ if(focus){
+ resetMC();$('labCategory').textContent='Лабораторни изследвания';$('clearCategory').hidden=true;
+ $('filters').hidden=true;$('expand').setAttribute('aria-expanded','false');
+ $('fromMC').value=focus[3];$('toMC').value=focus[4];$('marker').value=focus[5];
+ shortcuts();navigate(true);return
+ }
+ if(k==='new'||/^report-[0-7]$/.test(k)){
  resetMC();$('labCategory').textContent='Лабораторни изследвания';$('clearCategory').hidden=true;
  $('filters').hidden=true;$('expand').setAttribute('aria-expanded','false');
  if(k.startsWith('report-')){activeMC=Number(k.slice(7));buttonsMC()}
  shortcuts();navigate(true);
  if(k==='new'&&!$('entry').open)$('add').click();
- if(k==='import'){if(gas)refreshMC();else{$('transferMC').open=true;$('pasteMC').focus()}}
+
  return
  }
- if(k==='timeline'||k==='review'){location.replace(k==='timeline'?'#clinical-timeline':'#treatment-delays');return}
+ if(k==='timeline'){location.replace('#clinical-timeline');return}
  if(k==='imaging')return $('scan').click();
  if(k==='dictionary')return $('dict').click();
- if(k==='consultations'||k==='consultation-44'||k==='medical-team'){
+ if(['consultations','appointments','consultation-44','medical-team'].includes(k)){
  care(k==='medical-team');
- if(k==='consultation-44')$('consultation-44').scrollIntoView();return
+ if(k!=='medical-team')$(k==='consultation-44'?k:'appointments').scrollIntoView({block:'start'});return
  }
  if(['charts','reports','laboratory','microbiology','immunology'].includes(k)){
  resetMC();window.specialMC=k==='microbiology'?/микробиол|култур|посяв|бактериол/i:k==='immunology'?/имунохемат|coombs|кумбс|кръвна група|алоантител|резус/i:null;
