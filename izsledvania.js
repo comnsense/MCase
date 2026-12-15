@@ -1,19 +1,21 @@
 'use strict';
-// Configure a private, authorized JSON/CSV endpoint here. No public sharing required.
-const DATA_URL = '';
-const $=id=>document.getElementById(id), E=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
-let rows=[],selected=new Set(),zoomNode=null;
-const norm=s=>String(s??'').trim(), key=s=>norm(s).toLowerCase().replace(/^\ufeff/,'');
-function parse(text){if(/^\s*[\[{]/.test(text)){let j=JSON.parse(text);return j.grid??j.rows??j.data??j}const line=text.split(/\r?\n/)[0],sep=line.includes('\t')?'\t':line.includes(';')?';':',';let grid=[],r=[],v='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){v+='"';i++}else q=!q}else if(!q&&c===sep){r.push(v);v=''}else if(!q&&c==='\n'){r.push(v.replace(/\r$/,''));grid.push(r);r=[];v=''}else v+=c}if(v||r.length){r.push(v);grid.push(r)}return grid}
-const aliases={day:['дата','day','date'],marker:['показател','marker'],result:['резултат','result'],unit:['единица','unit'],grade:['оценка','grade'],min:['min','референтни стойности min'],max:['max'],source:['източник','source'],mat:['материал','mat'],kind:['вид','kind'],note:['бележка','note'],num:['№ резултат','номер на резултат','num']};
-function iso(s){let m=s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:s.slice(0,10)}
-function load(grid){if(!Array.isArray(grid)||!grid.length)throw Error('Няма данни');let objects=Array.isArray(grid[0])?grid.slice(1).map(r=>Object.fromEntries(grid[0].map((h,i)=>[key(h),r[i]]))):grid.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[key(k),v])));let next=objects.map(o=>Object.fromEntries(Object.entries(aliases).map(([k,a])=>[k,norm(a.map(x=>o[x]).find(v=>v!=null))]))).filter(r=>r.marker&&r.day&&r.result!=='');if(!next.length)throw Error('Липсват валидни Дата, Показател и Резултат');rows=next.map(r=>({...r,day:iso(r.day)}));selected.clear();$('source').replaceChildren(new Option('Всички',''),...[...new Set(rows.map(r=>r.source).filter(Boolean))].sort().map(s=>new Option(s,s)));$('status').textContent=`Заредени ${rows.length} записа`;render()}
-function base(){return rows.filter(r=>(!$('source').value||r.source===$('source').value)&&(!$('from').value||r.day>=$('from').value)&&(!$('to').value||r.day<=$('to').value))}
-function names(){let counts=new Map(rows.map(r=>[r.marker,0]));base().forEach(r=>counts.set(r.marker,counts.get(r.marker)+1));return [...counts].filter(([n])=>key(n).includes(key($('search').value))).sort((a,b)=>(a[1]<=1)-(b[1]<=1)||b[1]-a[1]||a[0].localeCompare(b[0],'bg'))}
-function table(rs){let t=E('table'),h=t.createTHead().insertRow(),b=t.createTBody();let cols=[['Дата','day'],['Показател','marker'],['Резултат','result'],['Единица','unit'],['Оценка','grade'],['MIN','min'],['MAX','max'],['Източник','source'],['Материал','mat'],['Вид','kind'],['Бележка','note'],['№','num']];cols=cols.filter(([_,k])=>rs.some(r=>r[k]));cols.forEach(([n])=>h.append(E('th',n)));rs.forEach(r=>{let tr=b.insertRow();cols.forEach(([n,k])=>{let td=tr.insertCell();td.dataset.label=n;td.textContent=r[k]||'—'})});return t}
-function chart(rs){let wrap=E('div');wrap.className='chart';let groups=Map.groupBy?Map.groupBy(rs,r=>r.marker+' · '+r.unit):group(rs,r=>r.marker+' · '+r.unit);for(let [name,items] of groups){wrap.append(E('h4',name));let p=items.map(r=>({...r,y:Number(r.result.replace(',','.'))})).filter(r=>Number.isFinite(r.y));if(!p.length){wrap.append(E('p','Няма числови резултати за графика.'));continue}let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 640 220');svg.setAttribute('role','img');svg.setAttribute('aria-label',name);let lo=Math.min(...p.map(r=>r.y)),hi=Math.max(...p.map(r=>r.y)),span=hi-lo||1;let points=p.map((r,i)=>[40+(p.length===1?280:i*560/(p.length-1)),180-(r.y-lo)/span*140]);function s(tag,attrs,text){let e=document.createElementNS(svg.namespaceURI,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;svg.append(e);return e} s('path',{d:'M40 20V180H600',fill:'none',stroke:'#9cb3c4'});s('polyline',{points:points.map(x=>x.join(',')).join(' '),fill:'none',stroke:'#087eae','stroke-width':2});points.forEach(([x,y],i)=>{let c=s('circle',{cx:x,cy:y,r:4,fill:'#087eae'});let title=document.createElementNS(svg.namespaceURI,'title');title.textContent=p[i].day+' · '+p[i].result;c.append(title)});s('text',{x:4,y:40,'font-size':11},String(hi));s('text',{x:4,y:180,'font-size':11},String(lo));s('text',{x:40,y:207,'font-size':12},p[0].day);s('text',{x:600,y:207,'font-size':12,'text-anchor':'end'},p.at(-1).day);wrap.append(svg)}return wrap}
-function group(rs,fn){let m=new Map();rs.forEach(r=>{let k=fn(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m}
-function block(name,rs,zoom=false){let a=E('article');if(rs.length<=5)a.className='short';let head=E('div');head.className='heading';head.append(E('h3',`${name} · ${rs.length} записа`));if(!zoom){let b=E('button','Zoom');b.onclick=()=>{$('zoomTitle').textContent=name;zoomNode=block(name,rs,true);$('zoomBody').replaceChildren(zoomNode);$('zoom').showModal()};head.append(b)}a.append(head);if($('view').value!=='records')a.append(chart(rs));if(zoom||$('view').value!=='charts')a.append(table(rs));return a}
-function render(){let ns=names();$('markers').replaceChildren(...ns.map(([n,c])=>{let l=E('label'),i=E('input');i.type='checkbox';i.checked=selected.has(n);i.onchange=()=>{i.checked?selected.add(n):selected.delete(n);render()};l.append(i,E('span',n),E('small',c));return l}));$('total').textContent=`· ${ns.length}`;let rs=base().filter(r=>(!selected.size||selected.has(r.marker))&&key(r.marker).includes(key($('search').value))).sort((a,b)=>a.day.localeCompare(b.day));let g=[...group(rs,r=>r[$('group').value])];if($('group').value==='marker')g.sort((a,b)=>(a[1].length<=1)-(b[1].length<=1)||b[1].length-a[1].length||a[0].localeCompare(b[0],'bg'));$('count').textContent=`${rs.length} записа · ${g.length} групи · ${selected.size||'всички'} избрани показатели`;$('output').replaceChildren(...g.map(([n,r])=>block(n,r)));}
-function print(node,title){$('printArea').replaceChildren(E('h2',title),node.cloneNode(true));window.print()}
-$('print').onclick=()=>print($('output'),'Лабораторни изследвания');$('zoomPrint').onclick=()=>print(zoomNode,$('zoomTitle').textContent);$('close').onclick=()=>$('zoom').close();$('all').onclick=()=>{names().forEach(([n])=>selected.add(n));render()};$('clear').onclick=()=>{selected.clear();render()};['search','source','from','to','group','view'].forEach(id=>$(id).addEventListener('input',render));$('file').onchange=async()=>{try{load(parse(await $('file').files[0].text()))}catch(e){$('status').textContent=e.message}};async function refresh(){if(!DATA_URL){$('status').textContent='Импортирай CSV/TSV от Google Sheets или настрой DATA_URL в JS.';return}try{let r=await fetch(DATA_URL);if(!r.ok)throw Error('HTTP '+r.status);load(parse(await r.text()))}catch(e){$('status').textContent='Грешка при зареждане: '+e.message}}$('refresh').onclick=refresh;render();refresh();
+
+const SHEET_ID =
+    '1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI';
+
+const GIDS = {
+    lab: '1147732343',
+    imaging: '1488035205'
+};
+
+const ENDPOINTS = {
+    lab: '',
+    imaging: ''
+};
+
+const sheetUrl = () =>
+    `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?gid=${GIDS[$('dataset').value]}`;
+
+const dataUrl = () =>
+    ENDPOINTS[$('dataset').value] ||
+    `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GIDS[$('dataset').value]}`;
