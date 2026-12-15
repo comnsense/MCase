@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCase | Изследвания</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f9fd;color:#092e55;font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+a{color:#006e99;text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:#f9fcffed;backdrop-filter:blur(20px);border-bottom:1px solid #d6e7f2;box-shadow:0 4px 18px #0087ad12}
+header>div{width:min(1560px,97.8%);margin:auto;display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:9px;color:#0b2850;font-size:24px;font-weight:700;letter-spacing:-1px}
+.brand svg{width:32px}
+header nav{flex:1;display:flex;align-items:center;gap:14px;justify-content:center}
+header nav a{color:#374857;font-size:16px;padding:10px 14px;border-radius:9px}
+header nav a:hover{background:#ebf6fb;color:#007aa7;text-decoration:none}
+.gs{background:#425182;color:white;padding:10px 16px;border-radius:8px;font-size:14px}
+.gs:hover{background:#30416e;text-decoration:none}
+main{width:min(1560px,97.8%);margin:24px auto}
+h1{font-size:32px;letter-spacing:-.8px;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 12px;color:#123e5d}
+.sub{color:#5d6e7c;font-size:14px;margin:0 0 20px}
+.bar{background:white;border:1px solid #d6e5f1;border-radius:16px;box-shadow:0 4px 16px #0e548009;padding:15px;margin:0 0 14px}
+.toolbar{display:grid;grid-template-columns:minmax(200px,2fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#365571;min-width:0}
+input,select,button{font:15px "Segoe UI",sans-serif;height:42px;border:1px solid #ccdfec;border-radius:9px;padding:0 10px;background:#f7fbfe;color:#112e4b;width:100%;min-width:0}
+button{cursor:pointer;background:#f3f9fc;color:#155a7a;font-weight:600}
+button:hover{background:#00799f;color:white;border-color:#00799f}
+button:disabled{opacity:.5;cursor:wait}
+input[type=search]{background:white;border-color:#85bfdf}
+#state{font-size:13px;color:#456178;margin:10px 0 0;min-height:20px}
+#state.error{color:#ac2840;font-weight:600}
+#count{font-size:14px;color:#446887;margin:0 0 10px}
+#records{background:white;border:1px solid #d5e8f5;border-radius:16px;box-shadow:0 6px 20px #267eb009;overflow:auto;max-height:70vh}
+#records table{width:100%;min-width:1200px;border-collapse:separate;border-spacing:0;margin:0}
+#records th,#records td{padding:8px 10px;text-align:left;border-bottom:1px solid #deedf7;font-size:14px;white-space:nowrap}
+#records th{position:sticky;top:0;background:#e8f4fa;color:#17496c;font-weight:600;font-size:13px;z-index:1}
+#records td{font-weight:400}
+#records td.marker{font-weight:650;color:#123e5d}
+#records tr:hover{background:#f1faff}
+.g1{color:#00634c;font-weight:600}
+.g2{color:#cf1832;font-weight:600}
+.g3{color:#1356a4;font-weight:600}
+.g0{color:#486074}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+#cards article{background:white;border:1px solid #bddff6;border-radius:14px;box-shadow:0 5px 16px rgba(30,105,152,.085);padding:16px;min-width:0}
+#cards h3{font-size:17px;margin:0 0 6px;color:#123e5d;font-weight:650}
+#cards .meta{font-size:13px;color:#516173;margin:0 0 10px}
+#cards .val{font-size:24px;font-weight:650;color:#103d56;margin:8px 0}
+#cards .val small{font-size:13px;color:#536477;font-weight:400;margin-left:6px}
+#cards .note{font-size:13px;color:#37465c;margin:10px 0 0;padding-top:10px;border-top:1px solid #e3edf3;white-space:pre-wrap;overflow-wrap:anywhere}
+#cards .src{font-size:12px;color:#62778a;margin:8px 0 0}
+#scanGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#scanGrid article{display:flex;flex-direction:column;background:white;border:1px solid #bddff6;border-radius:14px;box-shadow:0 5px 16px rgba(30,105,152,.085);padding:16px;min-width:0}
+#scanGrid .date{font-size:13px;color:#466689;font-weight:600;margin:0 0 8px}
+#scanGrid h3{font-size:17px;margin:0 0 8px;color:#123e5d;font-weight:650}
+#scanGrid p{font-size:14px;color:#253f56;margin:0 0 12px;line-height:1.55}
+#scanGrid small{font-size:12px;color:#62778a;margin-top:auto;padding-top:10px;border-top:1px solid #e0edf5}
+.tabs{display:flex;gap:4px;background:white;border:1px solid #cfe0eb;border-radius:10px;padding:4px;margin:0 0 14px;width:fit-content}
+.tabs button{border:0;background:transparent;color:#365977;font-weight:600;padding:8px 16px;height:auto}
+.tabs button[aria-pressed=true]{background:#e2f2fa;color:#085a86}
+footer{text-align:center;color:#5d6e7c;font-size:13px;padding:24px 0 40px}
+@media(max-width:1040px){#cards,#scanGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .toolbar{grid-template-columns:1fr 1fr}
+  .toolbar label:first-child{grid-column:1/-1}
+  #cards,#scanGrid{grid-template-columns:1fr}
+  h1{font-size:26px}
+  header>div{flex-wrap:wrap}
+  header nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}
+  #records th,#records td{font-size:13px;padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="29" cy="28" r="24"></circle>
+        <path d="M2 28h14l6-9 7 19 6-15 4 5h12"></path>
+      </svg>
+      MCase
+    </a>
+    <nav>
+      <a href="#labs" id="navLabs">Лабораторни</a>
+      <a href="#imaging" id="navImaging">Образни</a>
+      <a href="https://comnsense.github.io/MCase/" target="_blank" rel="noopener">Начало ↗</a>
+    </nav>
+    <a class="gs" target="_blank" rel="noopener noreferrer"
+       href="https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid=1147732343#gid=1147732343">
+      Google Sheets ↗
+    </a>
+  </div>
+</header>
+
+<main>
+  <h1>Изследвания</h1>
+  <p class="sub">Лабораторни резултати и образни находки от медицинското досие.</p>
+
+  <!-- Tabs -->
+  <div class="tabs" role="tablist">
+    <button id="tabLabs" role="tab" aria-pressed="true">Лабораторни</button>
+    <button id="tabImaging" role="tab" aria-pressed="false">Образни</button>
+  </div>
+
+  <!-- LABS VIEW -->
+  <section id="labsView">
+    <div class="bar">
+      <div class="toolbar">
+        <label>Търсене
+          <input id="q" type="search" placeholder="Показател, бележка, източник…">
+        </label>
+        <label>Категория
+          <select id="fCat"><option value="">Всички</option></select>
+        </label>
+        <label>Оценка
+          <select id="fGrade">
+            <option value="">Всички</option>
+            <option value="нормален">Нормален</option>
+            <option value="завишен">Завишен</option>
+            <option value="понижен">Понижен</option>
+            <option value="отклонение">Отклонение</option>
+          </select>
+        </label>
+        <label>Период
+          <select id="fPeriod">
+            <option value="">Всички</option>
+            <option value="30">Последните 30 дни</option>
+            <option value="90">Последните 90 дни</option>
+            <option value="365">Последната година</option>
+          </select>
+        </label>
+      </div>
+      <p id="state">Свързване с данните…</p>
+    </div>
+
+    <p id="count"></p>
+
+    <div id="records">
+      <table>
+        <thead>
+          <tr>
+            <th>Материал</th>
+            <th>Вид</th>
+            <th>Категория</th>
+            <th>Справки</th>
+            <th>Дата</th>
+            <th>Показател</th>
+            <th>Резултат</th>
+            <th>Единица</th>
+            <th>Оценка</th>
+            <th>Min</th>
+            <th>Max</th>
+            <th>Източник</th>
+            <th>Бележка</th>
+            <th>Локация</th>
+            <th>№</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- IMAGING VIEW -->
+  <section id="imagingView" hidden>
+    <p id="scanCount"></p>
+    <div id="scanGrid"></div>
+  </section>
+
+  <footer>
+    <p>Данните се четат от Google Sheets през защитен bridge. Запис — само от собственик.</p>
+  </footer>
+</main>
+
+<script>
+// ============================================================
+// MCase — свързване към Code.gs през postMessage bridge
+// ============================================================
+const BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec';
+
+const MCASE = {
+  token: null,
+  win: null,
+  pending: new Map(),
+  nextId: 1,
+  version: '',
+  grid: [],
+  head: [],
+  imaging: [],
+  labs: [],
+  ready: false
+};
+
+// ---------- 1. Инициализация на bridge ----------
+function initBridge() {
+  const token = [...crypto.getRandomValues(new Uint8Array(16))]
+    .map(b => b.toString(16).padStart(2, '0')).join('');
+  MCASE.token = token;
+
+  const iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  iframe.src = `${BRIDGE_URL}?mcbridge=${token}`;
+  document.body.appendChild(iframe);
+  MCASE.win = iframe.contentWindow;
+
+  window.addEventListener('message', e => {
+    const m = e.data;
+    if (!m || m.token !== token) return;
+
+    if (m.hello) {
+      setState('Зареждане на данните…');
+      loadSnapshot();
+      return;
+    }
+    const cb = MCASE.pending.get(m.id);
+    if (!cb) return;
+    MCASE.pending.delete(m.id);
+    if (m.error) cb.reject(new Error(m.error));
+    else cb.resolve(m.value);
+  });
+
+  // Timeout за сигурност
+  setTimeout(() => {
+    if (!MCASE.ready) setState('Няма отговор от Google. Отворете страницата директно в Google или проверете deployment.', true);
+  }, 12000);
+}
+
+function callBridge(op, args) {
+  return new Promise((resolve, reject) => {
+    if (!MCASE.win) { reject(new Error('Bridge не е готов.')); return; }
+    const id = MCASE.nextId++;
+    MCASE.pending.set(id, { resolve, reject });
+    MCASE.win.postMessage({ token: MCASE.token, id, op, args }, '*');
+    setTimeout(() => {
+      if (MCASE.pending.has(id)) {
+        MCASE.pending.delete(id);
+        reject(new Error('Timeout при заявката.'));
+      }
+    }, 15000);
+  });
+}
+
+function setState(msg, isError = false) {
+  const el = document.getElementById('state');
+  el.textContent = msg;
+  el.className = isError ? 'error' : '';
+}
+
+// ---------- 2. Зареждане на snapshot ----------
+async function loadSnapshot() {
+  try {
+    const snap = await callBridge('read', { version: MCASE.version });
+    if (snap && snap.unchanged) {
+      setState('Данните са актуални.');
+      return;
+    }
+    if (!snap || !snap.grid) {
+      setState('Не са получени данни.', true);
+      return;
+    }
+    MCASE.version = snap.version || '';
+    MCASE.grid = snap.grid;
+    MCASE.head = snap.head || [];
+    MCASE.imaging = snap.imaging || [];
+    MCASE.ready = true;
+    MCASE.labs = parseLabs(snap.grid);
+
+    populateFilters();
+    renderLabs();
+    renderImaging();
+    setState(`Заредени ${MCASE.labs.length} лабораторни реда, ${Math.max(0, MCASE.imaging.length - 1)} образни находки.`);
+  } catch (err) {
+    console.error(err);
+    setState('Грешка при зареждане: ' + err.message, true);
+  }
+}
+
+// ---------- 3. Парсване на лабораторните редове ----------
+// Колони (по подразбиране от Code.gs):
+// 0 Материал, 1 Вид, 2 Категория, 3 Справки, 4 Дата, 5 Показател,
+// 6 (празно), 7 (Категория), 8 Резултат, 9 Единица, 10 Оценка,
+// 11 Min, 12 Max, 13 Източник, 14 Бележка, 15 Локация, 16 № Резултат
+function parseLabs(grid) {
+  if (!Array.isArray(grid) || grid.length < 2) return [];
+  const rows = grid.slice(1);
+  return rows.map(r => ({
+    material: r[0] || '',
+    kind: r[1] || '',
+    category: r[2] || '',
+    refs: r[3] || '',
+    date: r[4] || '',
+    marker: r[5] || '',
+    result: r[8] || '',
+    unit: r[9] || '',
+    grade: (r[10] || '').toLowerCase(),
+    min: r[11] || '',
+    max: r[12] || '',
+    source: r[13] || '',
+    note: r[14] || '',
+    place: r[15] || '',
+    num: r[16] || ''
+  }));
+}
+
+// ---------- 4. Помощни ----------
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function parseDateBG(str) {
+  // ДД.ММ.ГГГГ → Date
+  const m = String(str || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (!m) return null;
+  return new Date(+m[3], +m[2] - 1, +m[1]);
+}
+
+function gradeClass(g) {
+  if (g === 'нормален') return 'g1';
+  if (g === 'завишен') return 'g2';
+  if (g === 'понижен') return 'g3';
+  if (g === 'отклонение') return 'g3';
+  return 'g0';
+}
+
+// ---------- 5. Филтри ----------
+function populateFilters() {
+  const catSel = document.getElementById('fCat');
+  const cats = new Set();
+  MCASE.labs.forEach(l => {
+    (l.category || '').split(';').map(s => s.trim()).filter(Boolean).forEach(c => cats.add(c));
+  });
+  const sorted = [...cats].sort((a, b) => a.localeCompare(b, 'bg'));
+  catSel.innerHTML = '<option value="">Всички</option>' +
+    sorted.map(c => `<option>${esc(c)}</option>`).join('');
+}
+
+function applyFilters() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const cat = document.getElementById('fCat').value;
+  const grade = document.getElementById('fGrade').value;
+  const period = document.getElementById('fPeriod').value;
+
+  let cutoff = null;
+  if (period) {
+    cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - Number(period));
+  }
+
+  return MCASE.labs.filter(l => {
+    if (cat && !(l.category || '').split(';').map(s => s.trim()).includes(cat)) return false;
+    if (grade && l.grade !== grade) return false;
+    if (cutoff) {
+      const d = parseDateBG(l.date);
+      if (!d || d < cutoff) return false;
+    }
+    if (q) {
+      const hay = [l.marker, l.note, l.source, l.place, l.category, l.refs, l.result, l.unit]
+        .join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+// ---------- 6. Рендиране на лабораторни ----------
+function renderLabs() {
+  const rows = applyFilters();
+  const tbody = document.getElementById('tbody');
+
+  // Сортиране: най-нови първо
+  rows.sort((a, b) => {
+    const da = parseDateBG(a.date);
+    const db = parseDateBG(b.date);
+    if (!da && !db) return 0;
+    if (!da) return 1;
+    if (!db) return -1;
+    return db - da;
+  });
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="15" style="text-align:center;color:#5d6e7c;padding:24px">Няма записи по зададените филтри.</td></tr>';
+    document.getElementById('count').textContent = '0 записа';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(l => `
+    <tr>
+      <td>${esc(l.material)}</td>
+      <td>${esc(l.kind)}</td>
+      <td>${esc(l.category)}</td>
+      <td>${esc(l.refs)}</td>
+      <td>${esc(l.date)}</td>
+      <td class="marker">${esc(l.marker)}</td>
+      <td>${esc(l.result)}</td>
+      <td>${esc(l.unit)}</td>
+      <td class="${gradeClass(l.grade)}">${esc(l.grade)}</td>
+      <td>${esc(l.min)}</td>
+      <td>${esc(l.max)}</td>
+      <td>${esc(l.source)}</td>
+      <td>${esc(l.note)}</td>
+      <td>${esc(l.place)}</td>
+      <td>${esc(l.num)}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('count').textContent =
+    `${rows.length} от ${MCASE.labs.length} записа`;
+}
+
+// ---------- 7. Рендиране на образни ----------
+function renderImaging() {
+  const rows = Array.isArray(MCASE.imaging) ? MCASE.imaging.slice(1) : [];
+  const grid = document.getElementById('scanGrid');
+  if (!rows.length) {
+    grid.innerHTML = '<p style="color:#5d6e7c;padding:24px">Няма образни находки.</p>';
+    document.getElementById('scanCount').textContent = '0 находки';
+    return;
+  }
+  grid.innerHTML = rows.map(r => `
+    <article>
+      <div class="date">${esc(r[0])}</div>
+      <h3>${esc(r[1])}</h3>
+      <p>${esc(r[2])}</p>
+      <small>${esc(r[3])}</small>
+    </article>
+  `).join('');
+  document.getElementById('scanCount').textContent = `${rows.length} находки`;
+}
+
+// ---------- 8. Tabs ----------
+function switchTab(name) {
+  const isLabs = name === 'labs';
+  document.getElementById('tabLabs').setAttribute('aria-pressed', isLabs);
+  document.getElementById('tabImaging').setAttribute('aria-pressed', !isLabs);
+  document.getElementById('labsView').hidden = !isLabs;
+  document.getElementById('imagingView').hidden = isLabs;
+}
+
+// ---------- 9. Старт ----------
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('tabLabs').addEventListener('click', () => switchTab('labs'));
+  document.getElementById('tabImaging').addEventListener('click', () => switchTab('imaging'));
+
+  ['q', 'fCat', 'fGrade', 'fPeriod'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderLabs);
+  });
+
+  initBridge();
+});
+</script>
+</body>
+</html>
