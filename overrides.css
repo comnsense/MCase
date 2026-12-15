@@ -1,0 +1,21 @@
+#toolsMC #filters .toolbar,#toolsMC #filters :is(select,input),#imaging .toolbar :is(select,input),#tlbar :is(select,input),#gloss .toolbar :is(select,input){border:0!important;box-shadow:none!important} :is(select,input,button,a):focus-visible{outline:2px solid #326ba6;outline-offset:2px}
+
+
+body :is(#toolsMC #filters,#query4,#tlbar,#imaging .bar,#imaging .toolbar,#gloss .bar,#gloss .toolbar,#directory fieldset,#appointments .visitTools) :is(label,select,input),body :is(#toolsMC #filters,#toolsMC #filters .toolbar,#tlbar,#imaging .bar,#gloss .bar,#directory fieldset,#appointments .visitTools){border:0!important;outline:0!important;box-shadow:none!important;background-image:none;}
+body :is(#toolsMC #filters,#query4,#tlbar,#imaging .bar,#imaging .toolbar,#gloss .bar,#gloss .toolbar,#directory fieldset,#appointments .visitTools) :is(select,input):focus-visible{outline:0!important;background-color:#eaf5fa!important;box-shadow:none!important;}
+body :is(#toolsMC #filters,#query4,#tlbar,#imaging .bar,#gloss .bar,#directory fieldset,#appointments .visitTools) label:has(:checked){box-shadow:none!important;}
+
+
+
+#labQuick :is(#openGoogle108,#refreshMC,#newMC){display:none!important;}
+#gloss .toolbar label,#toolsMC label:has(select),#toolsMC label:has(input){border:0!important;outline:0!important;box-shadow:none!important;}
+#gloss .toolbar label::before,#gloss .toolbar label::after,#toolsMC label:has(select)::before,#toolsMC label:has(select)::after{border:0!important;box-shadow:none!important;outline:0!important;}
+
+
+#saveToastMC{position:fixed;bottom:20px;right:20px;max-width:min(420px,90vw);padding:14px 18px;border-radius:8px;background:#075e75;color:white;z-index:2147483647;box-shadow:0 4px 18px #0002}#saveToastMC[data-ok="false"]{background:#9b3030}#saveToastMC[hidden]{display:none}
+
+body :is(#stateMC,#modeMC,#periodState5){font-size:18px!important;font-weight:600!important;line-height:1.5}body :is(#stateMC,#modeMC,#periodState5):empty{display:none!important}
+
+.vitalHeadingMC{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}.vitalHeadingMC h1{margin:0}#vitalLoadMC{font-size:18px;font-weight:600;color:#800020;line-height:1.5}#vitalLoadMC:empty{display:none!important}
+
+.vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 20px}.vgrid article{border:1px solid #dce5ed;border-radius:8px;padding:12px;min-width:0}.vgrid article p{font-size:clamp(18px,2.1vw,28px);font-weight:650;margin:8px 0;color:#174e78}.vgrid article small{display:block;color:#52677b;font-size:12px}.vgrid article p small{display:inline;font-size:12px}.vitalEntryMC{margin:12px 0 20px}.vitalEntryMC summary{cursor:pointer;font-weight:600;color:#174e78}.vform,.vitalFiltersMC{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.vform label,.vitalFiltersMC label{display:flex;flex-direction:column;gap:4px;flex:1 1 130px;min-width:0}.vitalFiltersMC :is(label,input,select){border:0!important;box-shadow:none!important}.vitalFiltersMC input,.vitalFiltersMC select{background:#f2f6f9;padding:8px}.vitalHeadingMC h2{margin:0}.vitalHeadingMC small{color:#52677b}#vstatus:empty{display:none}@media(max-width:850px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
