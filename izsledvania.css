@@ -281,7 +281,59 @@ tbody tr:hover {
     line-height: 1.35;
     overflow-wrap: break-word;
 }
+/* Скриване на колона „Вид“ */
+#output table th:nth-child(7),
+#output table td:nth-child(7) {
+    display: none;
+}
 
+/* Оптимизиране на ширината */
+#output table {
+    width: 100%;
+    min-width: 0;
+    table-layout: auto;
+}
+
+/* Дата */
+#output table td:nth-child(1) {
+    white-space: nowrap;
+}
+
+/* Резултат */
+#output table td:nth-child(2) {
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+    color: var(--blue);
+}
+
+/* Единица и оценка */
+#output table td:nth-child(3),
+#output table td:nth-child(4) {
+    white-space: nowrap;
+}
+
+/* Източник */
+#output table td:nth-child(5) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+/* Компактни клетки */
+#output table th,
+#output table td {
+    padding: 5px 4px;
+    word-break: normal;
+}
+
+/* Скриване и при печат */
+@media print {
+    #printArea table th:nth-child(7),
+    #printArea table td:nth-child(7) {
+        display: none !important;
+    }
+}
 /* Material and type */
 
 #output td:nth-child(6),
