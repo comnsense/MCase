@@ -1,0 +1,1 @@
+for(const [mode,label] of [['all','Всички'],['out','Извън норма'],['normal','В норма']]){const b=document.createElement('button');b.type='button';b.dataset.mode=mode;b.textContent=label;b.onclick=()=>{gradeMode=mode;syncGradePills();render()};document.getElementById('gradePills').append(b)}syncGradePills();
