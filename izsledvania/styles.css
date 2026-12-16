@@ -85,9 +85,3 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #00
 #pickList{display:flex;flex-wrap:wrap;gap:7px}#pickList label{font-size:14px;padding:6px 9px;border:1px solid #d2e0e7;border-radius:10px;box-shadow:0 2px 6px #173c600a;background:#f5f8fa}#pickList label:has(input:checked){background:#e2f2f7;border-color:#a6c8d6}#pickList small{font-size:12px}
 .included button,.quick-filters button,.views button{font-size:14px!important;border-radius:10px!important}.recordcard,.chartcard,.dict-card{border-radius:10px!important;box-shadow:0 2px 8px #173c6010!important}.recordcard th{background:#e7f1f6!important}.recordcard td{border-bottom:1px solid #e3e8eb}
 }
-
-/* Larger selection controls */
-@media screen {
- input[type="checkbox"] { width:20px; height:20px; min-width:20px; accent-color:#007e9f; cursor:pointer; flex-shrink:0; vertical-align:middle; }
- summary::marker { font-size:19px; color:#086581; }
-}

@@ -1,3 +1,4 @@
+const SHEETS={laboratory:1147732343,imaging:1488035205,other:427727208};
 
 const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=location.hash==='#charts'?'charts':'records';const fields={day:'Дата',mat:'Материал',kind:'Вид',source:'Източник',grade:'Оценка'};function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');data=grid.slice(1).map(r=>Object.fromEntries(Object.entries(map).map(([k,i])=>[k,String(r[i]??'').trim()]))).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort().map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
 const pickKey=r=>JSON.stringify([r.marker,r.unit,r.mat]);let picked=null;
@@ -47,7 +48,7 @@ function load(){
  const id=nextId++;
  $('status').textContent='Обновяване…';
  pending={id,timer:setTimeout(()=>{pending=null;$('status').textContent='Google не отговори. Опитайте отново.'},15000)};
- (peer||frame.contentWindow).postMessage({token,id,op:'read',args:{version:''}},peerOrigin||'*');
+ (peer||frame.contentWindow).postMessage({token,id,op:'read',args:{version:'',gids:SHEETS}},peerOrigin||'*');
 }
 window.addEventListener('message',e=>{
  const m=e.data;
@@ -66,3 +67,4 @@ setTimeout(()=>{if(!ready)$('status').textContent='Няма връзка с Goog
 
 ;
 const topNav=document.getElementById('top');const syncNav=()=>document.documentElement.style.setProperty('--nav-height',topNav.getBoundingClientRect().height+'px');syncNav();if(window.ResizeObserver)new ResizeObserver(syncNav).observe(topNav);const menus=[...topNav.querySelectorAll('details')];menus.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)menus.filter(x=>x!==d).forEach(x=>x.open=false)}));document.addEventListener('click',e=>{if(!topNav.contains(e.target))menus.forEach(d=>d.open=false)});
+function syncSheetLink(){const a=document.querySelector('.google-records-link');const gid=SHEETS[view]||SHEETS.laboratory;a.href='https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid='+gid+'#gid='+gid;a.textContent='Google Sheets ↗';}window.addEventListener('hashchange',syncSheetLink);syncSheetLink();
