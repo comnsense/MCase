@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -5,13 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MCase</title>
 
-    <meta http-equiv="refresh" content="0; url=./main/index.html">
-
     <script>
-        window.location.replace("./main/index.html");
+        const hash = window.location.hash;
+
+        const isResearch =
+            /^#(laboratory|imaging|microbiology|vital-signs|dictionary|reports|compare|records|charts)/i.test(hash);
+
+        const target = isResearch
+            ? "./izsledvania/index.html"
+            : "./main/index.html";
+
+        window.location.replace(
+            target + window.location.search + hash
+        );
     </script>
 </head>
 <body>
-    <a href="./main/index.html">Отвори MCase</a>
+    <noscript>
+        <a href="./main/index.html">Начало</a>
+        <a href="./izsledvania/index.html">Изследвания</a>
+    </noscript>
 </body>
 </html>
