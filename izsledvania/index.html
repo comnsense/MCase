@@ -22,25 +22,27 @@ $('recordsBtn').onclick=()=>{$('groupMode').value='all';location.hash='lab';swit
 
 const BRIDGE_URL='https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec';
 const token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-let frame, ready=false, pending=null, nextId=1;
+let frame, peer, peerOrigin, ready=false, pending=null, nextId=1;
 function load(){
  if(!ready){$('status').textContent='Изчакване на Google…';return;}
  if(pending)return;
  const id=nextId++;
  $('status').textContent='Обновяване…';
  pending={id,timer:setTimeout(()=>{pending=null;$('status').textContent='Google не отговори. Опитайте отново.'},15000)};
- frame.contentWindow.postMessage({token,id,op:'read',args:{version:''}},'*');
+ (peer||frame.contentWindow).postMessage({token,id,op:'read',args:{version:''}},peerOrigin||'*');
 }
 window.addEventListener('message',e=>{
  const m=e.data;
- if(!frame||e.source!==frame.contentWindow||!m||m.token!==token)return;
- if(m.hello){ready=true;load();return;}
+ if(!frame||!m||m.token!==token)return;
+ if(!/^https:\/\/(?:script\.google\.com|[a-z0-9-]+(?:-script)?\.googleusercontent\.com)$/i.test(e.origin))return;
+ if(m.hello){peer=e.source;peerOrigin=e.origin;ready=true;load();return;}
+ if(e.source!==peer)return;
  if(!pending||m.id!==pending.id)return;
  clearTimeout(pending.timer);pending=null;
  try{if(m.error)throw Error(m.error);if(!Array.isArray(m.value?.grid))throw Error('Липсва grid в отговора.');parse(m.value.grid)}catch(err){$('status').textContent='Грешка: '+err.message}
 });
-frame=document.createElement('iframe');frame.hidden=true;frame.setAttribute('aria-hidden','true');frame.src=BRIDGE_URL+'?mcbridge='+encodeURIComponent(token);document.body.append(frame);
-$('refresh').onclick=load;
+frame=document.createElement('iframe');frame.style.display="none";frame.setAttribute('aria-hidden','true');frame.src=BRIDGE_URL+'?mcbridge='+encodeURIComponent(token);document.body.append(frame);
+$('refresh').onclick=()=>{if(ready)load();else{ $('status').textContent='Повторно свързване…'; frame.src=BRIDGE_URL+'?mcbridge='+encodeURIComponent(token); }};
 $('status').textContent='Свързване с Google Sheets…';
-setTimeout(()=>{if(!ready)$('status').textContent='Няма връзка с Google. Проверете deployment или импортирайте TSV.'},12000);
+setTimeout(()=>{if(!ready)$('status').textContent='Няма връзка с Google. Проверете deployment или импортирайте TSV.'},30000);
 </script></html>
