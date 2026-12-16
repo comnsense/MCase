@@ -1,0 +1,26 @@
+@page { size: A4; margin: 10mm; }
+@media print {
+  html, body { background: white !important; color: #111 !important; height: auto !important; overflow: visible !important; }
+  body { margin: 0 !important; padding: 0 !important; }
+  #top, .module-bar, .filters, #picker, #status, .google-records-link, #dictSearch, #dictFilters, .quick-filters, button, .zoomToolbar, iframe { display: none !important; }
+  main { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; zoom: var(--print-scale, 1); transform: none !important; }
+  .module-heading { margin: 0 0 8px !important; }
+  h1 { font-size: 18pt !important; }
+  h2,h3 { break-after: avoid; }
+  [hidden] { display: none !important; }
+  .mini,.scroll,.extra-table { overflow: visible !important; max-height: none !important; }
+  #records,#charts { display: block; }
+  #records[hidden],#charts[hidden] { display:none !important; }
+  article { box-shadow: none !important; background: white !important; margin: 0 0 8px !important; }
+  .chartcard,.recordcard,.timeline,.dict-card { break-inside: auto; }
+  svg,.top,.refs,tr { break-inside: avoid; }
+  svg { max-width: 100%; max-height: 65mm; }
+  table { width: 100% !important; min-width: 0 !important; border-collapse: collapse; table-layout: auto; }
+  th,td { position: static !important; white-space: normal !important; overflow-wrap: anywhere; padding: 3px 5px !important; font-size: 9pt; }
+  thead { display: table-header-group; }
+  .badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  dialog:not([open]) { display: none !important; }
+  body:has(#zoomDialog[open]) main, body:has(#detail[open]) main { display: none !important; }
+  dialog[open] { position: static !important; display: block !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; zoom: var(--print-scale,1); }
+  dialog::backdrop { display: none !important; }
+}
