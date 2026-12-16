@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="bg"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>MCase | Медицинско досие</title><link href="styles.css" rel="stylesheet"/><link href="overrides.css" rel="stylesheet"/><style>#mcNew[hidden],#mcPrintArea{display:none!important}body.mc-lab #labs>:not(#mcNew):not(dialog):not(#mcPrintArea){display:none!important}#mcNew .mcPanel{background:#fff;padding:12px;border-radius:14px;box-shadow:0 4px 18px #164c6810;display:grid;gap:8px}#mcNew input[type=search]{width:100%;border:0;background:#f4f8fa;border-radius:9px;padding:12px;font-size:16px}#mcNew .mcSeg{display:flex;position:relative;background:#edf4f8;border-radius:10px;padding:3px;gap:3px}#mcNew .mcSeg button{flex:1;min-width:0;border:0;background:transparent;color:#245670;padding:9px 3px;border-radius:8px;transition:background .2s,box-shadow .2s}#mcNew .mcSeg button[aria-pressed=true]{background:#007396;color:white;box-shadow:0 2px 6px #00739630}#mcNames,#mcPresets{display:flex;flex-wrap:wrap;gap:6px}#mcNames label{background:#eff5f8;padding:5px 8px;border-radius:7px;font-size:13px}#mcOutput{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}#mcOutput article,#mcZoomBody article,#mcPrintArea article{background:white;border-radius:12px;padding:10px;min-width:0;box-shadow:0 2px 8px #164c6810;overflow-wrap:anywhere}#mcOutput .heading{display:flex;align-items:center;justify-content:space-between;gap:5px}#mcOutput h3{font-size:15px;margin:0}#mcOutput .chart svg,#mcZoomBody svg,#mcPrintArea svg{width:100%;height:auto}#mcOutput table,#mcZoomBody table,#mcPrintArea table{width:100%;min-width:0;table-layout:fixed;font-size:11px}#mcOutput td,#mcOutput th{padding:4px;white-space:normal;overflow-wrap:anywhere}#mcOutput .refs,#mcZoomBody .refs,#mcPrintArea .refs{font-size:11px;border-top:1px solid #dce7ef;padding-top:5px;margin-top:5px}#mcNew .latest{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#mcNew .grade,#mcPrintArea .grade,#mcZoomBody .grade{padding:2px 5px;border-radius:5px;background:#edf2f6;font-size:11px}#mcNew .high,#mcPrintArea .high{background:#fee2e2;color:#991b1b}#mcNew .low,#mcPrintArea .low{background:#fef3c7;color:#92400e}#mcNew .normal,#mcPrintArea .normal{background:#dcfce7;color:#166534}#mcChecks{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mcScale{width:100%}@media(max-width:600px){#mcOutput{grid-template-columns:1fr}}@media print{body.mc-print *{visibility:hidden!important}body.mc-print #mcPrintArea,body.mc-print #mcPrintArea *{visibility:visible!important}body.mc-print #mcPrintArea{display:block!important;position:absolute;inset:0;zoom:var(--mc-scale,.8);color:black;background:white}#mcPrintArea article.short,#mcPrintArea tr,#mcPrintArea svg{break-inside:avoid}#mcPrintArea button{display:none!important}#mcPrintArea .grade{print-color-adjust:exact}}</style><style>
 [hidden]{display:none!important} #labs{min-width:0} body.mc-lab #labs{display:block!important} body.mc-lab #mcNew{display:block!important} #mcNew{max-width:1360px;margin:auto;color:#153c59} #mcNew .mcPanel{border:0;gap:8px;background:#fff} #mcNew button,#mcPrintSettings button,#mcZoom button{border:0;border-radius:8px;background:#edf4f8;color:#245670;padding:7px 12px;cursor:pointer;font:inherit;box-shadow:none} #mcNew button[aria-pressed=true]{background:#087c9e;color:white} #mcNew .mcSeg{max-width:100%;width:100%;overflow:hidden} #mcNew .mcSeg button{font-size:13px;white-space:normal} #mcNew input[type=search]{box-shadow:inset 0 1px 5px #163c5910;outline-offset:2px} #mcOutput{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start} #mcOutput article,#mcZoomBody article,#mcPrintArea article{border:0;min-width:0;background:#fff;padding:10px} #mcOutput .chart h4{display:none} #mcOutput .latest strong{font-size:22px;color:#174e78} #mcOutput table,#mcZoomBody table,#mcPrintArea table{display:table!important;width:100%;table-layout:auto;font-size:11px;min-width:0!important;border-collapse:collapse} #mcOutput th,#mcOutput td,#mcZoomBody td,#mcPrintArea td{padding:4px;white-space:normal;overflow-wrap:anywhere;border:0} #mcOutput th{background:#eaf2f8} #mcOutput tbody tr:nth-child(even){background:#f4f8fb} #mcOutput .refs{background:#f5f8fa;border:0;border-radius:6px;padding:6px} #mcNew details{padding:6px;border:0} #mcNew .grade{display:inline-block} #mcZoom,#mcPrintSettings{width:min(94vw,800px);max-height:90vh;overflow:auto;border:0;border-radius:14px;padding:16px} #mcPrintSettings{max-width:500px} #mcZoom::backdrop,#mcPrintSettings::backdrop{background:#163c5966} #mcNames{max-height:220px;overflow:auto} #mcNames label{display:flex;align-items:center;gap:5px} #mcPresets button{font-size:13px} #mcNew :focus-visible{outline:2px solid #55a7c3;outline-offset:2px} @media(max-width:600px){#mcOutput{grid-template-columns:1fr} #mcOutput table{font-size:10px} #mcOutput article{padding:7px} #mcChecks{grid-template-columns:1fr}} @media print{body.mc-print #front,body.mc-print #legacy,body.mc-print main>:not(#labs),body.mc-print #labs>:not(#mcPrintArea),body.mc-print>dialog{display:none!important} body.mc-print #mcPrintArea{position:static!important;inset:auto!important;display:block!important} body.mc-print main,body.mc-print #labs{width:100%!important;margin:0!important;padding:0!important} #mcPrintArea>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start} #mcPrintArea article{box-shadow:none;border:1px solid #dce7ef} #mcPrintArea tr{break-inside:avoid} #mcPrintArea thead{display:table-header-group}}
+</style><style>
+
+/* Compact laboratory cards */
+#mcNew{max-width:1800px}
+#mcOutput{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:10px;align-items:start}
+#mcOutput article{overflow-x:auto;overflow-wrap:normal;scrollbar-width:thin}
+#mcOutput table,#mcZoomBody table,#mcPrintArea table{table-layout:auto!important;width:100%;font-size:11px}
+#mcOutput th,#mcOutput td,#mcZoomBody th,#mcZoomBody td,#mcPrintArea th,#mcPrintArea td{overflow-wrap:normal!important;word-break:normal!important;padding:5px 4px;vertical-align:middle}
+#mcOutput th,#mcZoomBody th{white-space:nowrap!important}
+:is(#mcOutput,#mcZoomBody,#mcPrintArea) td:is([data-label="Дата"],[data-label="Резултат"],[data-label="Единица"],[data-label="Оценка"],[data-label="Материал"]){white-space:nowrap!important;font-variant-numeric:tabular-nums}
+:is(#mcOutput,#mcZoomBody,#mcPrintArea) td[data-label="Резултат"]{font-weight:750;font-size:13px;color:#17688e}
+:is(#mcOutput,#mcZoomBody,#mcPrintArea) .grade{display:inline-block;white-space:nowrap!important;overflow-wrap:normal!important}
+#mcOutput .chart svg{max-height:155px}
+#mcOutput .refs{background:#f5f6f7;border:0;border-radius:6px;padding:7px}
+@media(max-width:650px){#mcOutput{grid-template-columns:minmax(0,1fr)}}
+@media print{#mcPrintArea table{min-width:0!important}#mcPrintArea tr{break-inside:avoid}}
 </style></head>
 
 <body><div id="front"><header id="top"><a class="brand" href="#home"><svg aria-hidden="true" fill="none" height="56" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 56 56" width="56"><circle cx="29" cy="28" r="24"></circle><path d="M2 28h14l6-9 7 19 6-15 4 5h12"></path></svg>MCase</a>
@@ -1604,137 +1620,7 @@
 <h4>Квалификация и професионален опит</h4><p>Специалист по медицинска биохимия в Koç University Hospital. <a href="https://www.kuh.ku.edu.tr/doctors/said-incir">Официален профил в Koç</a>.</p>
 <h4>Участие по случая</h4><p>Посочен като специалист, потвърдил лабораторните резултати от 03.06.2026. <a href="https://comnsense.github.io/MCase/turcia.html#turkey-team">Лабораторен отчет и роли</a>.</p>
 <h4>Значение за случая</h4><p>Лабораторният отчет съдържа потвърдените резултати и сравнителни стойности от май.</p></div></details>
-</section>
-
-<section id="specialty-tasks">
-    <h2>Задачи по специалности</h2>
-
-    <p class="care-small">
-        Необходими консултации и въпроси за обсъждане
-        с цел стабилизиране на пациента и оценка на
-        възможността за продължаване на онкологичното лечение.
-    </p>
-
-    <div class="scroll">
-        <table>
-            <thead>
-                <tr>
-                    <th>Специалност</th>
-                    <th>Основни задачи</th>
-                    <th>Очакван резултат</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><b>Нефрология</b></td>
-                    <td>
-                        <label><input type="checkbox"> Оценка на адекватността на хемодиализата</label>
-                        <label><input type="checkbox"> Остатъчна бъбречна функция</label>
-                        <label><input type="checkbox"> Течностен баланс</label>
-                        <label><input type="checkbox"> Междудиализна динамика</label>
-                        <label><input type="checkbox"> Бъбречно обусловена анемия</label>
-                    </td>
-                    <td>Оптимизиран диализен режим и план за проследяване.</td>
-                </tr>
-                <tr>
-                    <td><b>Хематология</b></td>
-                    <td>
-                        <label><input type="checkbox"> Причини за тежката анемия</label>
-                        <label><input type="checkbox"> Директен Coombs IgG +++</label>
-                        <label><input type="checkbox"> Оценка за хемолиза</label>
-                        <label><input type="checkbox"> Железен обмен</label>
-                        <label><input type="checkbox"> Костномозъчна функция</label>
-                        <label><input type="checkbox"> Трансфузионен план</label>
-                    </td>
-                    <td>Изясняване на анемията и план за нейното овладяване.</td>
-                </tr>
-                <tr>
-                    <td><b>Кардиология</b></td>
-                    <td>
-                        <label><input type="checkbox"> Ехокардиография и LVEF</label>
-                        <label><input type="checkbox"> Сърдечна недостатъчност</label>
-                        <label><input type="checkbox"> Белодробен застой</label>
-                        <label><input type="checkbox"> Артериално налягане</label>
-                    </td>
-                    <td>Оценка на сърдечния резерв и риска от декомпенсация.</td>
-                </tr>
-                <tr>
-                    <td><b>Пулмология</b></td>
-                    <td>
-                        <label><input type="checkbox"> Актуална оценка на плевралните изливи</label>
-                        <label><input type="checkbox"> Дихателна функция</label>
-                        <label><input type="checkbox"> Причини за дихателните кризи</label>
-                        <label><input type="checkbox"> Необходимост от кислородотерапия</label>
-                    </td>
-                    <td>Изясняване на механизма на дихателните нарушения.</td>
-                </tr>
-                <tr>
-                    <td><b>Гръдна хирургия</b></td>
-                    <td>
-                        <label><input type="checkbox"> Оценка на плевралните изливи</label>
-                        <label><input type="checkbox"> Преценка за терапевтично дрениране</label>
-                        <label><input type="checkbox"> Оценка на туморната компресия</label>
-                    </td>
-                    <td>Становище относно необходимостта от интервенция.</td>
-                </tr>
-                <tr>
-                    <td><b>Съдова хирургия</b></td>
-                    <td>
-                        <label><input type="checkbox"> Позиция и проходимост на PermCath</label>
-                        <label><input type="checkbox"> Венозен отток от дясната ръка</label>
-                        <label><input type="checkbox"> Усложнения след 04.12.2026</label>
-                        <label><input type="checkbox"> Възможна връзка с дихателните кризи</label>
-                    </td>
-                    <td>Оценка на безопасността на диализния достъп.</td>
-                </tr>
-                <tr>
-                    <td><b>Микробиология и инфекциозни болести</b></td>
-                    <td>
-                        <label><input type="checkbox"> Персистиращо повишен CRP</label>
-                        <label><input type="checkbox"> Катетър-свързана инфекция</label>
-                        <label><input type="checkbox"> Необходимост от хемокултури</label>
-                        <label><input type="checkbox"> Преглед на антибиотичното лечение</label>
-                    </td>
-                    <td>Установяване или изключване на активна инфекция.</td>
-                </tr>
-                <tr>
-                    <td><b>Медицинска онкология</b></td>
-                    <td>
-                        <label><input type="checkbox"> Актуална образна диагностика</label>
-                        <label><input type="checkbox"> Туморна динамика</label>
-                        <label><input type="checkbox"> Допълнително NGS изследване</label>
-                        <label><input type="checkbox"> Терапевтични възможности при хемодиализа</label>
-                        <label><input type="checkbox"> Координация с Koç University Hospital</label>
-                    </td>
-                    <td>План за последващо онкологично лечение.</td>
-                </tr>
-                <tr>
-                    <td><b>Лъчелечение</b></td>
-                    <td>
-                        <label><input type="checkbox"> Проведени фракции и обща доза</label>
-                        <label><input type="checkbox"> Ефект от проведеното лечение</label>
-                        <label><input type="checkbox"> Пострадиационни усложнения</label>
-                    </td>
-                    <td>Оценка на резултатите от лъчелечението.</td>
-                </tr>
-                <tr>
-                    <td><b>Координиращ лекар</b></td>
-                    <td>
-                        <label><input type="checkbox"> Обединяване на медицинските становища</label>
-                        <label><input type="checkbox"> Преглед на медикаментите</label>
-                        <label><input type="checkbox"> План за стабилизиране</label>
-                        <label><input type="checkbox"> Оценка на транспортоспособността</label>
-                        <label><input type="checkbox"> Координация на приема в Турция</label>
-                    </td>
-                    <td>Единен медицински план с определени отговорности.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-
-</div>
+</section></div>
 <footer>Подбрани записи от досието на Свилен.</footer></section><p hidden="" id="notice" role="status"></p><section hidden="" id="imaging">
 <div class="viewbar"><h1>Образни изследвания</h1></div>
 <div class="bar"><div class="toolbar"><label>Търсене<input id="scanSearch" placeholder="Дата, изследване, находка или източник…" type="search"/></label><label>Вид запис<select id="scanKind"><option value="">Всички записи</option><option>КТ</option><option>ЯМР</option><option>Рентгенография</option><option>Референтен размер</option><option>Консултация</option></select></label></div></div>
@@ -1742,10 +1628,10 @@
 <section id="toolsMC"><div id="query4"><input aria-label="Показател" id="marker" list="names" placeholder="Търси показател…" type="search"/><datalist id="names"></datalist><button aria-controls="filters" aria-expanded="false" id="expand">Филтри</button><button id="listMC">Записи</button><button id="plotMC">Графики</button><button id="reset">Изчисти</button></div><div id="presets"></div><div id="chips4"></div><section hidden="" id="filters"><div class="toolbar"><label>Източник<select id="srcMC"><option value="">Всички източници</option></select></label><label>От<input class="blank101" id="fromMC" type="date"/></label><label>До<input class="blank101" id="toMC" type="date"/></label><label>Оценка<select id="gradeMC"><option value="">Всички</option><option value="out">С отклонения</option><option value="3">Понижени</option><option value="2">Завишени</option><option value="1">Нормални</option><option value="0">Без оценка</option></select></label><label>Справки<select id="report"><option value="">Всички справки</option></select></label><label>Вид<select id="kind"><option value="">Всички видове</option></select></label><label>Материал<select id="material"><option value="">Всички материали</option></select></label></div><div id="quick"></div></section></section><div class="viewbar"><h1 id="heading">Динамика</h1><div aria-label="Таблици под графиките" id="modes" role="group"><button aria-pressed="true" id="withRows">Със записи</button><button aria-pressed="false" id="withoutRows">Без записи</button></div></div><p aria-live="polite" id="count"></p><div hidden="" id="pager110"><button id="prev110">← Назад</button><span aria-live="polite" id="range110"></span><button id="next110">Напред →</button></div><section aria-label="Записи" id="records" tabindex="0"><table><thead><tr><th>Редакция</th><th>Дата</th><th>Показател</th><th>Резултат</th><th>Единица</th><th>Оценка</th><th>MIN</th><th>MAX</th><th>Източник</th><th>Материал</th><th>Вид</th></tr></thead><tbody id="rows"></tbody></table></section><div id="single"></div><div hidden="" id="cards"></div>
 <footer><span hidden="" id="guide">Избери точка за точната стойност или лупата за преглед на целия блок. Светлозелената зона показва въведения референтен интервал. </span>Иконата до резултата показва бележка при посочване или докосване.  Проверете ги по оригиналните документи.</footer></div></main><footer class="bottom"><a hidden="" href="https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec" id="allRecords5" rel="noopener noreferrer" style="display:none!important" target="_blank">Всички записи ↗</a><a href="#plan10">Декември · →</a><a href="https://www.kuh.ku.edu.tr/" rel="noopener noreferrer" target="_blank">Koç University Hospital ↗</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" rel="noopener noreferrer" target="_blank">Токуда ·  отделения ↗</a><a href="https://acibademcityclinic.bg/mladost" rel="noopener noreferrer" target="_blank">Аджибадем Сити Клиник УМБАЛ Младост ↗</a></footer><aside hidden="" id="tip" role="tooltip"></aside>
 <div hidden="" id="shade"></div><dialog aria-label="Разгъната графика" id="zoom"></dialog>
-<script>if(['#charts','#reports','#records'].includes(location.hash))history.replaceState(null,'','#laboratory'); window.addEventListener('hashchange',()=>{if(['#charts','#reports','#records'].includes(location.hash))location.replace('#laboratory')},true);</script><script src="app.js"></script><script>(()=>{const $=id=>document.getElementById(id), E=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e},key=s=>String(s??'').trim().toLowerCase();let mode='both',groupBy='marker',type='all',selected=null,zoomNode=null,rows=[];function table(rs){let t=E('table'),h=t.createTHead().insertRow(),b=t.createTBody();let cols=[['Дата','day'],['Показател','marker'],['Резултат','result'],['Единица','unit'],['Оценка','grade'],['MIN','min'],['MAX','max'],['Източник','source'],['Материал','mat'],['Вид','kind'],['Бележка','note'],['№','num'],['Локация','location'],['Категория','cat']];if('lab'==='imaging')cols=[['Дата или период','day'],['Изследване','marker'],['Описана находка','result'],['Дълга ос (cm)','size'],['Източник','source'],['Локация','location'],['Бележка','note']];cols=cols.filter(([_,k])=>!['min','max'].includes(k)&&!(groupBy==='marker'&&k==='marker')&&rs.some(r=>r[k]&&r[k]!=='—'));cols.forEach(([n])=>h.append(E('th',n)));rs.forEach(r=>{let tr=b.insertRow();cols.forEach(([n,k])=>{let td=tr.insertCell();td.dataset.label=n;if(k==='grade'&&r[k])td.append(gradeLabel(r[k]));else td.textContent=r[k]||'—'})});return t}
-function chart(rs){let wrap=E('div');wrap.className='chart';let groups=Map.groupBy?Map.groupBy(rs,r=>r.marker+' · '+r.unit):group(rs,r=>r.marker+' · '+r.unit);for(let [name,items] of groups){wrap.append(E('h4',name));let p=items.map(r=>({...r,y:Number(r.result.replace(',','.'))})).filter(r=>Number.isFinite(r.y));if(!p.length){wrap.append(E('p','Няма числови резултати за графика.'));continue}let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 640 220');svg.setAttribute('role','img');svg.setAttribute('aria-label',name);let lo=Math.min(...p.map(r=>r.y)),hi=Math.max(...p.map(r=>r.y)),span=hi-lo||1;let points=p.map((r,i)=>[40+(p.length===1?280:i*560/(p.length-1)),180-(r.y-lo)/span*140]);function s(tag,attrs,text){let e=document.createElementNS(svg.namespaceURI,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;svg.append(e);return e} s('path',{d:'M40 20V180H600',fill:'none',stroke:'#9cb3c4'});s('polyline',{points:points.map(x=>x.join(',')).join(' '),fill:'none',stroke:'#087eae','stroke-width':2});points.forEach(([x,y],i)=>{let c=s('circle',{cx:x,cy:y,r:4,fill:'#087eae'});let title=document.createElementNS(svg.namespaceURI,'title');title.textContent=p[i].day+' · '+p[i].result;c.append(title)});s('text',{x:4,y:40,'font-size':11},String(hi));s('text',{x:4,y:180,'font-size':11},String(lo));s('text',{x:40,y:207,'font-size':12},p[0].day);s('text',{x:600,y:207,'font-size':12,'text-anchor':'end'},p.at(-1).day);wrap.append(svg)}return wrap}
+<script>if(['#charts','#reports','#records'].includes(location.hash))history.replaceState(null,'','#laboratory'); window.addEventListener('hashchange',()=>{if(['#charts','#reports','#records'].includes(location.hash))location.replace('#laboratory')},true);</script><script src="app.js"></script><script>(()=>{const $=id=>document.getElementById(id), E=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e},key=s=>String(s??'').trim().toLowerCase();let mode='both',groupBy='marker',type='all',selected=null,zoomNode=null,rows=[];function table(rs){let t=E('table'),h=t.createTHead().insertRow(),b=t.createTBody();let cols=[['Дата','day'],['Показател','marker'],['Резултат','result'],['Единица','unit'],['Оценка','grade'],['MIN','min'],['MAX','max'],['Източник','source'],['Материал','mat'],['Вид','kind'],['Бележка','note'],['№','num'],['Локация','location'],['Категория','cat']];if('lab'==='imaging')cols=[['Дата или период','day'],['Изследване','marker'],['Описана находка','result'],['Дълга ос (cm)','size'],['Източник','source'],['Локация','location'],['Бележка','note']];cols=cols.filter(([_,k])=>!['min','max','kind'].includes(k)&&!(groupBy==='marker'&&k==='marker')&&rs.some(r=>r[k]&&r[k]!=='—'));cols.forEach(([n])=>h.append(E('th',n)));rs.forEach(r=>{let tr=b.insertRow();cols.forEach(([n,k])=>{let td=tr.insertCell();td.dataset.label=n;if(k==='grade'&&r[k])td.append(gradeLabel(r[k]));else td.textContent=r[k]||'—'})});return t}
+function chart(rs){let wrap=E('div');wrap.className='chart';let groups=Map.groupBy?Map.groupBy(rs,r=>r.marker+' · '+r.unit):group(rs,r=>r.marker+' · '+r.unit);for(let [name,items] of groups){let p=items.map(r=>({...r,y:Number(r.result.replace(',','.'))})).filter(r=>Number.isFinite(r.y));if(p.length<2)continue;wrap.append(E('h4',name));let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 640 220');svg.setAttribute('role','img');svg.setAttribute('aria-label',name);let lo=Math.min(...p.map(r=>r.y)),hi=Math.max(...p.map(r=>r.y)),span=hi-lo||1;let points=p.map((r,i)=>[40+(p.length===1?280:i*560/(p.length-1)),180-(r.y-lo)/span*140]);function s(tag,attrs,text){let e=document.createElementNS(svg.namespaceURI,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;svg.append(e);return e} s('path',{d:'M40 20V180H600',fill:'none',stroke:'#9cb3c4'});s('polyline',{points:points.map(x=>x.join(',')).join(' '),fill:'none',stroke:'#087eae','stroke-width':2});points.forEach(([x,y],i)=>{let c=s('circle',{cx:x,cy:y,r:4,fill:'#087eae'});let title=document.createElementNS(svg.namespaceURI,'title');title.textContent=p[i].day+' · '+p[i].result;c.append(title)});s('text',{x:4,y:40,'font-size':11},String(hi));s('text',{x:4,y:180,'font-size':11},String(lo));s('text',{x:40,y:207,'font-size':12},p[0].day);s('text',{x:600,y:207,'font-size':12,'text-anchor':'end'},p.at(-1).day);wrap.append(svg)}return wrap}
 function group(rs,fn){let m=new Map();rs.forEach(r=>{let k=fn(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m}
-function block(name,rs,zoom=false){let a=E('article');if(rs.length<=5)a.className='short';let head=E('div');head.className='heading';head.append(E('h3',`${name} · ${rs.length} записа`));if(!zoom){let b=E('button','Zoom');b.onclick=()=>{$('mcZoomTitle').textContent=name;zoomNode=block(name,rs,true);$('mcZoomBody').replaceChildren(zoomNode);$('mcZoom').showModal()};head.append(b)}a.append(head);if('lab'==='lab'){let last=rs.at(-1),v=E('div');v.className='latest';v.append(E('strong',last.result+' '+last.unit),E('small',last.day));if(last.grade && last.grade!=='—')v.append(gradeLabel(last.grade));a.append(v)}if('lab'==='lab'&&mode!=='records')a.append(chart(rs));if(mode!=='charts')a.append(table(rs));if('lab'==='lab'){let ref=E('footer');ref.className='refs';let ranges=[...new Set(rs.map(r=>`MIN: ${r.min||'—'} · MAX: ${r.max||'—'} ${r.unit||''}${r.source?' · '+r.source:''}`))];ref.append(E('strong','Референтни стойности'),...ranges.map(x=>E('div',x)));a.append(ref)}return a}
+function block(name,rs,zoom=false){let a=E('article');if(rs.length<=5)a.className='short';let head=E('div');head.className='heading';head.append(E('h3',`${name} · ${rs.length} записа`));if(!zoom){let b=E('button','Zoom');b.onclick=()=>{$('mcZoomTitle').textContent=name;zoomNode=block(name,rs,true);$('mcZoomBody').replaceChildren(zoomNode);$('mcZoom').showModal()};head.append(b)}a.append(head);if('lab'==='lab'){let last=rs.at(-1),v=E('div');v.className='latest';v.append(E('strong',last.result+' '+last.unit),E('small',last.day));if(last.grade && last.grade!=='—')v.append(gradeLabel(last.grade));a.append(v)}if('lab'==='lab'&&mode!=='records'){let graph=chart(rs);if(graph.childElementCount)a.append(graph)}if(mode!=='charts'||rs.length===1)a.append(table(rs));if('lab'==='lab'){let ref=E('footer');ref.className='refs';let ranges=[...new Set(rs.map(r=>`MIN: ${r.min||'—'} · MAX: ${r.max||'—'} ${r.unit||''}${r.source?' · '+r.source:''}`))];ref.append(E('strong','Референтни стойности'),...ranges.map(x=>E('div',x)));a.append(ref)}return a}
 function gradeLabel(value){let e=E('span',value),s=key(value);e.className='grade '+(/критич|завиш|над норм/.test(s)?'high':/пониж|под норм/.test(s)?'low':/в норма|нормален/.test(s)?'normal':'other');return e}
 
 function read(){let t=$('rows');rows=[...t.rows].map(tr=>{let c=[...tr.cells].map(x=>x.textContent.trim());return {day:c[1],marker:c[2],result:c[3],unit:c[4],grade:c[5]==='—'?'':c[5],min:c[6],max:c[7],source:c[8],mat:c[9],kind:c[10]}}).filter(r=>r.marker&&r.result);render()}
