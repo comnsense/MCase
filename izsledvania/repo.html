@@ -1,0 +1,325 @@
+<section id="reports" class="reports">
+
+  <div class="reports-head">
+    <h1>Справки и динамика</h1>
+    <button type="button" class="btn btn-soft" onclick="window.print()">🖨 Печат</button>
+  </div>
+
+  <!-- Табове: По показател / По дата -->
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" class="active" data-tab="by-marker">По показател</button>
+    <button role="tab" aria-selected="false" data-tab="by-date">По дата</button>
+  </div>
+
+  <!-- Филтри: Със записи / Без записи -->
+  <div class="filters">
+    <label>
+      Покажи
+      <select id="filterMode">
+        <option value="all">Всички</option>
+        <option value="with">Със записи</option>
+        <option value="without">Без записи</option>
+      </select>
+    </label>
+
+    <label>
+      Динамика
+      <select id="filterDynamics">
+        <option value="all">Всички</option>
+        <option value="dynamic">С динамика</option>
+        <option value="single">Единични</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Настройки за печат -->
+  <details class="accordion print-settings">
+    <summary>Настройки за печат</summary>
+    <div class="acc-body">
+
+      <label>
+        Формат
+        <select id="paperSize">
+          <option>A4</option>
+          <option>A5</option>
+          <option>Letter</option>
+        </select>
+      </label>
+
+      <label>
+        Мащаб
+        <input type="range" id="printScale" min="40" max="150" step="10" value="80">
+        <output id="printScaleOut">80%</output>
+      </label>
+
+      <div class="full">
+        <div class="sep-title">Съдържание</div>
+        <div class="checks">
+          <label><input type="checkbox" checked data-print="title"> Заглавие</label>
+          <label><input type="checkbox" checked data-print="patient"> Данни за пациента</label>
+          <label><input type="checkbox" checked data-print="period"> Период</label>
+          <label><input type="checkbox" checked data-print="summary"> Обобщение</label>
+          <label><input type="checkbox" checked data-print="last"> Последен резултат</label>
+          <label><input type="checkbox" checked data-print="charts"> Графики и динамика</label>
+          <label><input type="checkbox" data-print="records"> Лабораторни записи</label>
+          <label><input type="checkbox" checked data-print="grades"> Цветни оценки</label>
+          <label><input type="checkbox" checked data-print="ranges"> Референтни стойности</label>
+          <label><input type="checkbox" checked data-print="sources"> Източници</label>
+          <label><input type="checkbox" data-print="notes"> Бележки</label>
+        </div>
+        <div class="checks-actions">
+          <button type="button" class="btn btn-sm" id="checkAll">Всички</button>
+          <button type="button" class="btn btn-sm" id="checkNone">Изчисти</button>
+        </div>
+      </div>
+
+      <div class="full print-preview">
+        <strong>Схематичен предварителен изглед</strong>
+        <span id="previewScale">80%</span>
+      </div>
+
+      <div class="full">
+        <button type="button" class="btn btn-soft btn-sm" id="resetScale">Възстанови мащаба · 100%</button>
+      </div>
+
+      <p class="note full">
+        Мащабът ще управлява пропорционално графиките, таблиците, шрифтовете и отстоянията само при печат. Броят записи остава винаги видим. Реалното страниране ще бъде автоматично в HTML, а не чрез изрязване на съдържанието.
+      </p>
+
+      <button type="button" class="btn btn-primary full" id="exportBtn">
+        OK · Експорт / Печат
+      </button>
+
+    </div>
+  </details>
+
+  <!-- Съдържание на справката (пример) -->
+  <div class="report-content" id="reportContent">
+    <!-- тук се рендират графики/таблици -->
+  </div>
+
+</section>
+
+
+<style> /* ============================================================
+   СПРАВКИ И ДИНАМИКА
+   ============================================================ */
+.reports {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.reports-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.reports-head h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #0f2633;
+}
+
+/* Табове */
+.tabs {
+  display: inline-flex;
+  gap: .25rem;
+  padding: .25rem;
+  margin-bottom: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: 0 2px 6px rgba(24,54,68,.04);
+}
+.tabs button {
+  padding: .5rem .95rem;
+  font: 600 .85rem/1 inherit;
+  color: var(--ink-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.tabs button:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.tabs button.active { background: var(--accent); color: #fff; }
+
+/* Филтри */
+.reports .filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.25rem 1.25rem;
+  margin-bottom: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: 0 2px 8px rgba(24,54,68,.03);
+}
+.reports .filters label {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.reports .filters select {
+  padding: .65rem .75rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.reports .filters select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,147,196,.14);
+}
+
+/* Настройки за печат */
+.print-settings {
+  margin-bottom: 1.5rem;
+}
+
+/* Чекбокси */
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: .35rem .75rem;
+  margin: .5rem 0 .75rem;
+}
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .85rem;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.checks input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.checks-actions {
+  display: flex;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+
+.sep-title {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: .75rem 0 .35rem;
+}
+
+/* Мащаб */
+.print-settings input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.print-settings output {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+/* Предварителен изглед */
+.print-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem .85rem;
+  font-size: .82rem;
+  color: var(--ink-2);
+  background: var(--surface-soft);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-sm);
+}
+.print-preview strong { color: var(--ink); }
+.print-preview span {
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.note.full { margin: .75rem 0 0; font-size: .8rem; color: var(--ink-3); }
+
+/* ============================================================
+   ПЕЧАТ
+   ============================================================ */
+@media print {
+  body { background: #fff; }
+  header#top, .reports-head .btn, .tabs, .filters,
+  .print-settings, .checks-actions, .btn {
+    display: none !important;
+  }
+  .reports { padding: 0; max-width: none; }
+
+  /* Мащаб при печат — управлява се от JS чрез CSS променлива */
+  .report-content {
+    zoom: var(--print-scale, 0.8);
+  }
+
+  /* Скриване на изключените секции */
+  .report-content [data-print-section][hidden] { display: none !important; }
+} </style> <script> /* ============================================================
+   СПРАВКИ — мащаб, чекбокси, експорт
+   ============================================================ */
+(function () {
+  const scaleInput = document.getElementById('printScale');
+  const scaleOut   = document.getElementById('printScaleOut');
+  const preview    = document.getElementById('previewScale');
+  const resetBtn   = document.getElementById('resetScale');
+  const exportBtn  = document.getElementById('exportBtn');
+  const checkAll   = document.getElementById('checkAll');
+  const checkNone  = document.getElementById('checkNone');
+  const checks     = document.querySelectorAll('[data-print]');
+
+  // Мащаб
+  function setScale(v) {
+    scaleInput.value = v;
+    scaleOut.textContent = v + '%';
+    preview.textContent = v + '%';
+    document.documentElement.style.setProperty('--print-scale', v / 100);
+  }
+  scaleInput.addEventListener('input', e => setScale(+e.target.value));
+  resetBtn.addEventListener('click', () => setScale(100));
+
+  // Чекбокси
+  function applyChecks() {
+    checks.forEach(cb => {
+      const key = cb.dataset.print;
+      const sec = document.querySelector(`[data-print-section="${key}"]`);
+      if (sec) sec.hidden = !cb.checked;
+    });
+  }
+  checks.forEach(cb => cb.addEventListener('change', applyChecks));
+
+  checkAll.addEventListener('click', () => {
+    checks.forEach(cb => cb.checked = true);
+    applyChecks();
+  });
+  checkNone.addEventListener('click', () => {
+    checks.forEach(cb => cb.checked = false);
+    applyChecks();
+  });
+
+  // Експорт / печат
+  exportBtn.addEventListener('click', () => {
+    applyChecks();
+    window.print();
+  });
+
+  // Начално състояние
+  setScale(80);
+  applyChecks();
+})(); </script>
