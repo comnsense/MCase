@@ -1522,6 +1522,56 @@ body #labs #toolsMC #filters .toolbar label:nth-child(6){grid-column:1/-1}
 #toolsMC label{font-size:13px;flex:1;min-width:132px}#toolsMC select,#toolsMC input{width:100%;margin-top:4px}#toolsMC summary{cursor:pointer;color:#00658b;font-weight:600}#toolsMC textarea{width:100%;min-height:90px}#presets{margin:12px 0}@media screen{body :is(#toolsMC,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools){box-sizing:border-box;max-width:100%;padding:14px;background:#fff;border:1px solid #d5e4ed;border-radius:13px;box-shadow:0 3px 12px #17446108;font-family:Segoe UI,Arial,sans-serif}body :is(#toolsMC #filters,#query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools) :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:42px;padding:0 11px;margin:0;font:15px Segoe UI,Arial,sans-serif;border:1px solid #bdd2df;border-radius:8px;color:#163652;background:#f8fbfd}body :is(#toolsMC #filters,#directory fieldset) input.blank101:not(:focus){color:transparent}body :is(#toolsMC #filters,#gloss .bar,#imaging .bar,#directory fieldset) label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;font:600 13px Segoe UI,Arial,sans-serif;color:#32516a;min-width:0}body :is(#toolsMC #query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#appointments .visitTools) button{min-width:0;min-height:42px;height:auto;margin:0;padding:8px 13px;border-radius:8px;border:1px solid #cee2ec;background:#edf6fb;color:#075e80;font:600 14px Segoe UI,Arial,sans-serif;cursor:pointer}body :is(#toolsMC #query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#appointments .visitTools) button:is(:hover,[aria-pressed=true],[aria-expanded=true]){background:#006b90;color:white;border-color:#006b90}body :is(#toolsMC #filters,#query4,#clinical-timeline,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools) :is(input,select,button):focus-visible{outline:2px solid #0186ae;outline-offset:2px}body #toolsMC #filters .toolbar{margin:12px 0 0;padding:12px 0 0;gap:10px 12px;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) minmax(0,1.15fr)}body #toolsMC :is(#presets,#quick){margin:10px 0 0;gap:6px}body #toolsMC :is(#presets,#quick) button{min-height:34px;background:#eff6fa;color:#245670;font-weight:600;border:1px solid transparent}body #toolsMC :is(#presets,#quick) button[aria-pressed=true]{background:#006b90;color:white}body #toolsMC #chips4:not(:empty){margin-top:10px}body #toolsMC #chips4 button{background:#e2f5f2;color:#105953;min-height:32px;overflow-wrap:anywhere;white-space:normal;max-width:100%}body #gloss .bar .toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr) auto}body #imaging .bar .toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}body #clinical-timeline #tlbar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) repeat(3,auto);gap:8px}body #clinical-timeline{font-family:Segoe UI,Arial,sans-serif;margin:16px auto}body #clinical-timeline #tln{font-size:14px;color:#426079;margin:12px 0}body #clinical-timeline .timeline{margin-top:12px}body #clinical-timeline .timeline-event{padding:0;margin-bottom:10px}body #clinical-timeline .tlhead button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;border:0;border-radius:11px;padding:13px 16px;min-width:0;font-family:inherit}body #clinical-timeline .tlhead button:is(:hover,[aria-expanded=true]){background:#f0f8fc}body #clinical-timeline .tlhead button:after{grid-column:2;grid-row:1/3;content:'＋';font-size:20px}body #clinical-timeline .tlhead button[aria-expanded=true]:after{content:'−'}body #clinical-timeline .tlhead .timeline-date{font-size:13px}body #clinical-timeline .tlhead h3{font-size:17px;line-height:1.35;overflow-wrap:anywhere}body #clinical-timeline .tlbody{padding:0 16px 12px;overflow-wrap:anywhere}body #clinical-timeline .critical .timeline-date{color:#88223a}body #records{border-radius:12px}body #records :is(th,td){padding:9px 10px}body #records tbody tr:nth-child(even):not(:hover){background:#f8fbfd}@media(max-width:960px){body #clinical-timeline #tlbar{grid-template-columns:repeat(3,minmax(0,1fr))}body #clinical-timeline #tlbar #tlq{grid-column:1/3}body #clinical-timeline #tlbar #tlm{grid-column:3}body #toolsMC #filters .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}body #toolsMC #filters .toolbar label:nth-child(n){grid-column:auto}body #toolsMC #filters .toolbar label:is(:first-child,:nth-child(5),:nth-child(4)){grid-column:1/-1}}@media(max-width:760px){body :is(#toolsMC,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools){padding:10px}body #gloss .bar .toolbar,body #imaging .bar .toolbar,body #toolsMC #query4,body #directory fieldset,body #appointments .visitTools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body #gloss .bar .toolbar label,body #imaging .bar .toolbar label{grid-column:auto}body #gloss .bar .toolbar :is(label:first-child,button),body #imaging .bar .toolbar label:first-child,body #query4 #marker,body #clinical-timeline #tlbar :is(#tlq,#tlm),body #appointments #visitSearch{grid-column:1/-1}body :is(#toolsMC #filters,#query4,#clinical-timeline #tlbar,#gloss .bar,#imaging .bar,#directory fieldset,#appointments .visitTools) :is(input,select){font-size:16px;height:44px;padding:0 6px}body #clinical-timeline #tlbar button{grid-column:auto;padding:6px 2px;font-size:13px}body #clinical-timeline .timeline{margin-left:4px;padding-left:11px}body #clinical-timeline .timeline-event:before{left:-18px;width:7px;height:7px}body #clinical-timeline .tlhead button{padding:11px;gap:4px}body #clinical-timeline .tlbody{padding:0 10px 8px}body #clinical-timeline .tlhead h3{font-size:16px}body #toolsMC :is(#quick,#presets) button{min-height:40px}}@media(max-width:400px){body #toolsMC #filters .toolbar label:nth-child(n),body #directory fieldset label,body #gloss .bar .toolbar label{grid-column:1/-1}}}#stateMC{font-size:13px;color:#425870;flex:1;min-width:180px}.fast{margin:10px 0}@media screen{body #clinical-timeline>h2{font:650 clamp(22px,3vw,26px)/1.3 Segoe UI,sans-serif;letter-spacing:-.6px;color:#087fab;margin:20px 0 14px}body #clinical-timeline #tlbar,body #clinical-timeline .timeline-event{background:#f9fcff;border:1px solid #d6e7f2;border-radius:16px;box-shadow:0 4px 18px #0087ad12}body #clinical-timeline #tlbar :is(select,input,button){border-radius:14px;font:600 15px/1.45 Segoe UI,sans-serif;color:#374857;background:transparent;border:1px solid transparent}body #clinical-timeline #tlbar :is(input,select){background:white;border-color:#d6e7f2;font-weight:400}body #clinical-timeline #tlbar button:hover,body #clinical-timeline .tlhead button:is(:hover,[aria-expanded=true]){background:#e4f3fc;color:#006a94}body #clinical-timeline #tlbar #tlall{background:linear-gradient(110deg,#007aa5,#0085a9);color:white;box-shadow:0 5px 15px #0087ad20}body #clinical-timeline #tlbar #tlall:hover{background:#006b91}body #clinical-timeline .tlhead button{border-radius:15px;align-items:center;color:#374857;padding:14px 20px;grid-template-columns: minmax(0,1fr) 12px}body #clinical-timeline .tlhead button h3{color:inherit;font:600 17px/1.45 Segoe UI,sans-serif}body #clinical-timeline .tlhead button:after,body #clinical-timeline .tlhead button[aria-expanded=true]:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg)}body #clinical-timeline .tlhead button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}body #clinical-timeline .timeline-event:target{border-color:#129ed9}body #clinical-timeline .tlbody{background:white;border-radius:0 0 16px 16px;padding:2px 20px 14px}@media(max-width:760px){body #clinical-timeline .tlhead button,body #clinical-timeline .tlbody{padding:12px}body #clinical-timeline .tlhead button h3{font-size:15px}body #clinical-timeline #tlbar button{font-size:13px;padding:7px 2px;white-space:normal}body #clinical-timeline #tlbar :is(select,input){font-size:16px}}}
 
 
+#specialty-tasks td {
+    vertical-align: top;
+}
+
+#specialty-tasks td:first-child {
+    width: 21%;
+}
+
+#specialty-tasks td:last-child {
+    width: 28%;
+}
+
+#specialty-tasks label {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 3px 0;
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+#specialty-tasks input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: #527fae;
+}
+
+#specialty-tasks label:has(input:checked) {
+    color: #78838e;
+    text-decoration: line-through;
+}
+
+#specialty-tasks label:hover {
+    background: #f7f8fa;
+}
+
+@media print {
+    #specialty-tasks tr {
+        break-inside: avoid;
+    }
+
+    #specialty-tasks label {
+        font-size: 11px;
+        padding: 2px 0;
+    }
+}
+
 /* MCase – окончателен стил на полетата */
 body #entry #newForm .fields > label,
 body #entry #newForm .fields > label:is(:hover,:focus-within,:has(:checked),:has([required])),
