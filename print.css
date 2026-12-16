@@ -24,3 +24,5 @@
   dialog[open] { position: static !important; display: block !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; zoom: var(--print-scale,1); }
   dialog::backdrop { display: none !important; }
 }
+
+@media print{.display-controls,.module-heading,#dictStatus{display:none!important}}
