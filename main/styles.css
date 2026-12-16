@@ -93,3 +93,34 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #00
 #clinical-timeline .event-body details{margin:5px 0;padding:6px 8px}
 #clinical-timeline .event-body summary{font-size:14px;line-height:1.4}
 }
+
+/* Compact appointment directory and restored timeline */
+#appointments{min-width:0;font-size:13px;line-height:1.45;scroll-margin-top:calc(var(--nav-height,70px) + 12px)}
+#appointments .viewbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#appointments .viewbar h1{font-size:24px;color:#007d9e;margin:0}
+#appointments .visitTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#appointments .visitTools input{flex:1 1 220px;min-width:0}
+#appointments .visitTools :is(input,select,button){min-height:34px;padding:6px 10px;font-size:13px!important;border:0;border-radius:8px;background:#eef3f6;box-shadow:none}
+#appointments .visitCards{display:grid;gap:8px}
+#appointments .visitCards article{background:#f5f8fa;border-radius:10px;padding:12px 14px;box-shadow:0 2px 6px #173c600b;border:1px solid #e5ecef}
+#appointments .visitCards article[hidden]{display:none!important}
+#appointments .visitCards h2{font-size:16px;line-height:1.35;margin:7px 0;color:#173e5b}
+#appointments .visitCards p{font-size:13px;margin:5px 0;line-height:1.5}
+#appointments .visitCards small{font-size:12px;color:#526675}
+#appointments .visitTag{display:inline-block;margin-right:8px;padding:3px 7px;border-radius:5px;background:#e4edf5;color:#245d78;font-size:11px;font-weight:600}
+#appointments [data-status=done] .visitTag{background:#e5f1eb;color:#27654c}
+#appointments [data-status=review] .visitTag{background:#f6eee1;color:#80552b}
+#appointments .visitLinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#appointments .visitLinks a{font-size:12px!important;padding:4px 8px;border:0;box-shadow:none;border-radius:6px!important;background:#e7f0f5}
+@media screen{
+#clinical-timeline{background:transparent}
+#clinical-timeline .timeline{border-left:2px solid #c9e2e9;margin-left:8px;padding-left:18px}
+#clinical-timeline .timeline-event{background:#f5f9fa!important;border:1px solid #dfe8ec!important;border-radius:10px!important;margin:0 0 6px!important;box-shadow:0 2px 6px #173c600a!important}
+#clinical-timeline .timeline-event:before{display:block;left:-26px;top:18px;width:10px;height:10px}
+#clinical-timeline .event-fold{background:transparent;padding:0 12px}
+#clinical-timeline .event-fold>summary h3{font-size:14px}
+#clinical-timeline .event-body{font-size:13px}
+}
+@media screen {
+body{font-size:14px;line-height:1.45} #landing,#care,#clinical-timeline{min-width:0} #landing h2,#care h1,#care h2,#clinical-timeline h2{font-size:22px;line-height:1.25} #landing h3,#care h3{font-size:16px;line-height:1.35} #care p,#landing p{line-height:1.45} #care :is(td,th),#landing :is(td,th){font-size:13px;padding:6px 8px} #care .visitCards h2{font-size:16px} #care .treatment-doctor-profile summary{font-size:15px} #care .treatment-doctor-profile summary small{font-size:12px} #care .treatment-doctor-content{font-size:13px} #clinical-timeline .timeline-event:before{content:'';position:absolute;display:block;left:-26px;top:18px;border-radius:50%;background:#007e9f;border:2px solid white} #clinical-timeline .timeline-event.critical:before{background:#a32d4b} #clinical-timeline .event-fold>summary{padding:8px 0} #treatment-delays summary{cursor:pointer;font-weight:600;font-size:14px} #tlbar :is(input,select,button){font-size:13px!important;min-height:34px;padding:6px 9px} [hidden]{display:none!important}
+}

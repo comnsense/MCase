@@ -85,3 +85,20 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #00
 #pickList{display:flex;flex-wrap:wrap;gap:7px}#pickList label{font-size:14px;padding:6px 9px;border:1px solid #d2e0e7;border-radius:10px;box-shadow:0 2px 6px #173c600a;background:#f5f8fa}#pickList label:has(input:checked){background:#e2f2f7;border-color:#a6c8d6}#pickList small{font-size:12px}
 .included button,.quick-filters button,.views button{font-size:14px!important;border-radius:10px!important}.recordcard,.chartcard,.dict-card{border-radius:10px!important;box-shadow:0 2px 8px #173c6010!important}.recordcard th{background:#e7f1f6!important}.recordcard td{border-bottom:1px solid #e3e8eb}
 }
+@media screen {
+#picker{background:#edf2f5!important;border:0!important;box-shadow:none!important;border-radius:10px;padding:10px 12px}
+#pickList{display:flex;flex-wrap:wrap;gap:5px;max-height:300px;overflow:auto}
+#pickList button{border:0!important;border-radius:999px!important;box-shadow:none!important;background:#f8fbfc!important;color:#195d98!important;font-size:12px!important;padding:5px 10px!important;min-height:28px;font-weight:600}
+#pickList button[aria-pressed=true]{background:#195d98!important;color:white!important}
+.filters :is(input,select,button),.views button{box-shadow:none!important;border:0!important;font-size:13px!important;border-radius:6px!important}
+.filters{gap:6px!important}.views button[aria-pressed=true]{background:#dcecf8!important}
+}
+
+/* Compact toolbar layout */
+.module-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.module-heading h1{margin:0}
+.module-heading .google-records-link{display:inline-flex;align-items:center;padding:7px 12px;background:#e8f1f5;color:#245d78;font-size:13px!important;text-decoration:none;white-space:nowrap;box-shadow:none}
+.module-actions{display:flex;gap:5px;align-items:center;flex:none}
+.module-actions button{font-size:13px!important;padding:7px 10px;box-shadow:none!important;border:0!important;white-space:nowrap}
+@media(max-width:700px){.module-bar{flex-wrap:wrap}.module-bar .views{flex:1 0 100%}.module-actions{margin-left:auto}}
+@media print{.module-heading .google-records-link{display:none!important}}
