@@ -128,3 +128,41 @@ body{font-size:14px;line-height:1.45} #landing,#care,#clinical-timeline{min-widt
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45} h1{font-size:24px!important} h2{font-size:18px} h3{font-size:15px} #primary4 :is(a,summary){font-size:13px!important} :is(td,th){font-size:13px;overflow-wrap:anywhere} #care table{width:100%;min-width:0!important;table-layout:fixed} #care :is(section,article,div),#appointments .visitCards article{min-width:0;max-width:100%} #appointments .visitCards{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important} #appointments .visitCards h2{font-size:15px!important} #care p{overflow-wrap:anywhere} #clinical-timeline .timeline-event{position:relative} #clinical-timeline .event-fold[open]>summary{background:#e2f1f8;border-radius:8px} #clinical-timeline .event-fold>summary{padding:9px 8px} #clinical-timeline .event-fold>summary h3{font-size:15px!important} #clinical-timeline .timeline-date{font-size:12px!important} }
 
 html,body,main,.frontmain{background:#fff!important}
+
+/* Mobile layout — overrides, screen only */
+@media screen and (max-width: 768px) {
+  html, body { width: 100%; max-width: 100%; margin: 0; }
+  main, .frontmain { width: 100%; max-width: 100%; min-width: 0; padding: 10px; }
+  main :is(section, article, details, div), .frontmain :is(section, article, details, div) { min-width: 0; max-width: 100%; }
+  main :is(img, svg, iframe), .frontmain :is(img, svg, iframe) { max-width: 100%; }
+  main img, .frontmain img { height: auto; }
+  .scroll, .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  main table, .frontmain table, #care table {
+    display: block !important; width: 100% !important; max-width: 100% !important;
+    min-width: 0 !important; overflow-x: auto !important;
+    table-layout: auto !important; -webkit-overflow-scrolling: touch;
+  }
+  main :is(th,td), .frontmain :is(th,td), #care :is(th,td) {
+    font-size: 12px; padding: 6px 8px; vertical-align: top;
+    min-width: 72px; white-space: normal; overflow-wrap: normal; word-break: normal;
+  }
+  main td:first-child, .frontmain td:first-child { min-width: 95px; }
+  main :is(p,a,li), .frontmain :is(p,a,li) { overflow-wrap: anywhere; }
+  #top, #primary4 { max-width: 100%; min-width: 0; }
+  #primary4 > *, #primary4 .menu-drop { min-width: 0; max-width: 100%; }
+  #primary4 .menu-drop { overflow-y: auto; }
+  .controls10, #tlbar, #actions4, .links110, .visitTools { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  :is(input, select, textarea, button) { max-width: 100%; min-width: 0; }
+  input, select, textarea { font-size: 16px !important; }
+  #home, .case110, .key101, #care, .treatment-delays { padding: 12px; }
+  #clinical-timeline .timeline { margin-left: 4px; padding-left: 14px; }
+  #clinical-timeline .timeline-event:before { left: -22px; }
+  dialog { width: calc(100% - 16px); max-width: 100%; max-height: 92dvh; overflow: auto; }
+}
+@media screen and (max-width: 480px) {
+  #actions4, #appointments .visitCards, #ngs .turkey-kpis { grid-template-columns: minmax(0, 1fr) !important; }
+  h1 { font-size: 21px !important; }
+  #primary4 :is(a,summary) { font-size: 12px !important; }
+}
+
+ .coord-accent{border-left:4px solid #48769b;background:#f2f5f8;padding:14px 16px;margin:16px 0;border-radius:8px;color:#243746}.coord-accent h2{margin:0 0 8px}
