@@ -66,7 +66,7 @@ footer{text-align:center;color:#5d6e7c;font-size:13px;padding:24px 0 40px}
   #records th,#records td{font-size:13px;padding:6px 8px}
 }
 </style>
-</head>
+<link rel="stylesheet" href="../visual.css"></head>
 <body>
 
 <header>
@@ -229,23 +229,10 @@ async function loadLabs() {
     const head = rows[headerIdx].map(x => (x || '').trim().toLowerCase());
     const data = rows.slice(headerIdx + 1).filter(r => r.some(c => c && c.trim()));
 
+    const get = (r, ...names) => {const i=names.map(n=>head.indexOf(n)).find(i=>i>=0);return i===undefined?'':String(r[i]??'').trim();};
     MCASE.labs = data.map(r => ({
-      material: r[0] || '',
-      kind: r[1] || '',
-      category: r[2] || '',
-      refs: r[3] || '',
-      date: r[4] || '',
-      marker: r[5] || '',
-      result: r[8] || '',
-      unit: r[9] || '',
-      grade: (r[10] || '').toLowerCase(),
-      min: r[11] || '',
-      max: r[12] || '',
-      source: r[13] || '',
-      note: r[14] || '',
-      place: r[15] || '',
-      num: r[16] || ''
-    }));
+      material:get(r,'материал'),kind:get(r,'вид'),category:get(r,'категория'),refs:get(r,'справки'),date:get(r,'дата'),marker:get(r,'показател'),result:get(r,'резултат'),unit:get(r,'единица'),grade:get(r,'оценка').toLowerCase(),min:get(r,'min','референтни стойности min'),max:get(r,'max','референтни стойности max'),source:get(r,'източник'),note:get(r,'бележка'),place:get(r,'локация'),num:get(r,'№ резултат','номер на резултат')
+    })).filter(r=>r.date&&r.marker&&r.result!=='');
 
     MCASE.ready = true;
     populateFilters();

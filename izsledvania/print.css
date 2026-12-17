@@ -26,3 +26,6 @@
 }
 
 @media print{.display-controls,.module-heading,#dictStatus{display:none!important}}
+
+@media print{.primary-record-filters,.compare-tools,#compare>details,.mcase-footer,.settings-menu{display:none!important}}
+@media print{#records:not([hidden]),#charts:not([hidden]){display:block!important}.recordcard,.chartcard,.timeline,.dict-card{break-inside:avoid-page!important;page-break-inside:avoid!important}.mini,.scroll,.mcase-table-scroll{overflow:visible!important;max-height:none!important}thead{display:table-header-group!important}tr{break-inside:avoid!important}#zoomContent{overflow:visible!important}body:has(dialog[open]) footer{display:none!important}}
