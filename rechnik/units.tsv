@@ -1,0 +1,74 @@
+﻿Единица оригинал	Нормализиран запис (само синтаксис)	Източник
+%	%	CL024; Рамус; Цибалаб
+% (NGSP)	%(NGSP)	Цибалаб
+---	---	CL024
+10*12/L	10*12/L	Рамус
+10*3/uL	10*3/uL	CL024
+10*6/uL	10*6/uL	CL024
+10*9/L	10*9/L	Рамус
+G/l	10*9/L	Рамус
+IU/L	[IU]/L	Цибалаб
+IU/ml	[IU]/mL	Рамус; Цибалаб
+L/L	L/L	Рамус; Цибалаб
+T/l	10*12/L	Рамус
+U/L	U/L	CL024; Цибалаб
+U/l	U/L	Цибалаб
+U/ml	U/mL	Рамус; Цибалаб
+[BAU]/ml	[BAU]/ml	CL024
+[IU]/L	[IU]/L	CL024
+[IU]/mL	[IU]/mL	CL024
+[arb'U]/L	[arb'U]/L	CL024
+[arb'U]/mL	[arb'U]/mL	CL024
+[pH]	[pH]	CL024
+cells/µl	{cells}/uL	Рамус
+fL	fL	CL024; Рамус; Цибалаб
+g/24h	g/(24.h)	Цибалаб
+g/L	g/L	CL024; Рамус; Цибалаб
+g/dL	g/dL	CL024
+g/l	g/L	Рамус
+kU/l	kU/L	Рамус
+mIU/L	m[IU]/L	Цибалаб
+mIU/ml	mIU/ml	Рамус
+mL/(24.h)	mL/(24.h)	CL024
+m[IU]/L	m[IU]/L	CL024
+m[IU]/mL	m[IU]/mL	CL024
+mg/(24.h)	mg/(24.h)	CL024
+mg/L	mg/L	CL024; Цибалаб
+mg/dL	mg/dL	CL024
+ml/L	mL/L	Цибалаб
+mm/h	mm/h	CL024; Цибалаб
+mmol/(24.h)	mmol/(24.h)	CL024
+mmol/24h	mmol/(24.h)	Цибалаб
+mmol/L	mmol/L	CL024; Цибалаб
+mosm/kg	mosm/kg	CL024
+ng/dL	ng/dL	CL024
+ng/mL	ng/mL	CL024; Цибалаб
+ng/mL/h	ng/mL/h	CL024
+ng/ml	ng/mL	Рамус; Цибалаб
+nmol/(24.h)	nmol/(24.h)	CL024
+nmol/L	nmol/L	CL024; Цибалаб
+pg	pg	CL024; Рамус; Цибалаб
+pg/mL	pg/mL	CL024
+pg/ml	pg/mL	Рамус; Цибалаб
+pmol/L	pmol/L	CL024; Цибалаб
+pmol/l	pmol/L	Рамус
+s	s	CL024; Цибалаб
+sec	s	Рамус
+to <0.008 ng/ml	to<0.008ng/ml	Рамус
+u[IU]/mL	u[IU]/mL	CL024
+ug/L	ug/L	CL024
+ug/mL	ug/mL	CL024
+umol/L	umol/L	CL024
+x10^12/L	10*12/L	Цибалаб
+x10^9/L	10*9/L	Цибалаб
+{INR}	{INR}	CL024; Цибалаб
+{cells}/uL	{cells}/uL	CL024
+{titer}	{titer}	CL024
+µU/ml	uU/ml	Рамус
+µg/24h	ug/24h	Рамус
+µg/L	ug/L	Цибалаб
+µg/l	ug/L	Рамус
+µmol/L	umol/L	Цибалаб
+µmol/l	umol/L	Рамус; Цибалаб
+μg/L	ug/L	Цибалаб
+μmol/L	umol/L	Цибалаб
