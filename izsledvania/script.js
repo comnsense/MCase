@@ -1,8 +1,33 @@
+if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#dynamics');
 const SHEETS={laboratory:1147732343,imaging:1488035205,other:427727208};
 
-const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=location.hash==='#charts'?'charts':'records';const fields={day:'Дата',mat:'Материал',kind:'Вид',source:'Източник',grade:'Оценка'};function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');data=grid.slice(1).map(r=>Object.fromEntries(Object.entries(map).map(([k,i])=>[k,String(r[i]??'').trim()]))).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
+const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['#charts','#dynamics'].includes(location.hash)?'charts':'records';const fields={day:'Дата',mat:'Материал',kind:'Вид',source:'Източник',grade:'Оценка'};function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');data=grid.slice(1).map(r=>Object.fromEntries(Object.entries(map).map(([k,i])=>[k,String(r[i]??'').trim()]))).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
 let gradeMode='all';
-function matchesGrade(r){if(gradeMode==='all')return true;const g=r.grade.toLowerCase();const abnormal=/пониж|завиш|извън|висок|нисък|отклонение|под норм|над норм/.test(g)&&!/без отклонение/.test(g);return gradeMode==='out'?abnormal:!abnormal&&(/^(в норма|норма|нормален|нормална|нормално|normal)$/.test(g.trim())||/без отклонение/.test(g));}
+// Preserve the laboratory's explicit assessment. Use numerical limits only when
+// the assessment is absent or unrecognized, never invent a reference interval.
+function gradeClass(r){
+ const g=String(r.grade??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+ const v=num(r.result), lo=num(r.min), hi=num(r.max);
+ const validBounds=!(Number.isFinite(lo)&&Number.isFinite(hi)&&lo>hi);
+ const numeric=()=>{
+   if(!Number.isFinite(v)||!validBounds)return 'unknown';
+   if(Number.isFinite(lo)&&v<lo)return 'low';
+   if(Number.isFinite(hi)&&v>hi)return 'high';
+   if(Number.isFinite(lo)&&Number.isFinite(hi))return 'normal';
+   return 'unknown';
+ };
+ if(/^(?:без (?:отклонение|отклонения)|без патологични отклонения|в норма|норма|нормал(?:ен|на|но|ни)|норм\.?|normal|within range|в референтни(?:те)? (?:граници|стойности))$/.test(g))return 'normal';
+ if(/пониж|под (?:норм|реф)|нисък|ниска|ниско|ниски|намален|^low$|^l$|↓/.test(g))return 'low';
+ if(/завиш|повиш|над (?:норм|реф)|висок|висока|високо|високи|^high$|^h$|↑/.test(g))return 'high';
+ if(/извън|отклонение|отклонения|ненорм|абнорм|abnormal|out of range|^патологич|не (?:е )?в норма/.test(g)){
+   const n=numeric();return n==='low'||n==='high'?n:'out';
+ }
+ return numeric();
+}
+function matchesGrade(r){
+ const c=gradeClass(r);
+ return gradeMode==='all'||(gradeMode==='normal'?c==='normal':['low','high','out'].includes(c));
+}
 function syncGradePills(){document.querySelectorAll('#gradePills button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===gradeMode)));}
 const alpha=(a,b)=>String(a).localeCompare(String(b),'bg',{numeric:true,sensitivity:'base'});const visible=k=>!['source','note'].includes(k)||$(k==='source'?'showSource':'showNote').checked;const optional=(r,k)=>visible(k)?E('div',r[k]||'—'):document.createDocumentFragment();const pickKey=r=>JSON.stringify([r.marker,r.unit,r.mat]);let picked=null;
 function updatePicker(rows){
@@ -38,8 +63,13 @@ function filteredRows(){const q=$('q').value.trim().toLowerCase();return data.fi
 for(const k of Object.keys(fields))$(k).onchange=render;$('q').oninput=render;$('reset').onclick=()=>{gradeMode='all';syncGradePills();$('q').value='';$('dictSearch').value='';picked=null;$('pickSearch').value='';$('pickOnly').checked=false;for(const k of Object.keys(fields))$(k).value='';render()};
 
 function dateKey(s){if(/^\d{1,2}\.\d{4}$/.test(s)){const [m,y]=s.split('.');return Date.UTC(+y,+m-1,1)}const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(s)||0}
-function num(s){return /^[-+]?\d+(?:[.,]\d+)?$/.test(s)?Number(s.replace(',','.')):NaN}
-function badge(r){const b=E('span',r.grade||'без оценка');b.className='badge '+(/пониж/i.test(r.grade)?'low':/завиш/i.test(r.grade)?'high':/норм/i.test(r.grade)?'normal':'');return b}
+function num(s){const t=String(s??'').trim();return /^[-+]?\d+(?:[.,]\d+)?$/.test(t)?Number(t.replace(',','.')):NaN}
+function badge(r){
+ const c=gradeClass(r),labels={normal:'В норма',low:'Под нормата',high:'Над нормата',out:'Извън норма',unknown:'Без оценка'};
+ const b=E('span',labels[c]);b.className='badge '+c;
+ if(r.grade)b.title='Оценка в източника: '+r.grade;
+ return b;
+}
 // Shape-preserving cubic interpolation: no artificial extrema between measurements.
 function smoothChartPath(points){
  if(!points.length)return '';
@@ -96,7 +126,7 @@ function makeCard(rows,zoom=false){
    el('path',{d:path,stroke:'#187e94','stroke-width':2,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'});
    const detail=E('div');detail.className='pointdetail';detail.hidden=true;const dots=[];
    xy.forEach((p,i)=>{
-     const r=pts[i],c=el('circle',{cx:p[0],cy:p[1],r:zoom?3.2:2.6,stroke:'#fff','stroke-width':'.9',fill:/пониж|под норм/i.test(r.grade)?'#285c91':/завиш|над норм/i.test(r.grade)?'#b54462':/норм/i.test(r.grade)?'#08735b':'#607985'});
+     const r=pts[i],c=el('circle',{cx:p[0],cy:p[1],r:zoom?3.2:2.6,stroke:'#fff','stroke-width':'.9',fill:({low:'#285c91',high:'#b54462',normal:'#08735b',out:'#b54462',unknown:'#607985'})[gradeClass(r)]});
      const title=el('title',{},r.day+': '+r.result+' '+r.unit,c);dots.push(c);c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label',title.textContent);
      const choose=()=>{dots.forEach(d=>d.setAttribute('aria-pressed',String(d===c)));detail.hidden=false;detail.replaceChildren(E('strong',r.day+' · '+r.result+' '+r.unit),optional(r,'source'),badge(r),deviation(r),optional(r,'note'))};
      c.onclick=choose;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}};
@@ -114,7 +144,21 @@ function renderRecords(rs){
  const groups=new Map();for(const r of rs){const key=JSON.stringify([r.marker,r.unit,r.mat]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
  const cards=[...groups.values()].filter(groupAllowed).sort((a,b)=>a[0].marker.localeCompare(b[0].marker,'bg')).map(g=>{g.sort((a,b)=>dateKey(b.day)-dateKey(a.day));const a=E('article');a.className='recordcard';const top=E('div');top.className='top';top.append(E('h3',g[0].marker),dictButton(g[0]),E('small',g.length+' записа · '+[g[0].unit,g[0].mat].filter(Boolean).join(' · ')));a.append(top);if(g.length===1){const r=g[0];a.classList.add('singlecard');const v=E('div',r.result+' '+r.unit);v.className='latest';a.append(v,E('small',r.day+(visible('source')?' · '+r.source:'')),badge(r),optional(r,'note'));if($('showRefs').checked&&(r.min||r.max)){const ref=E('div',(r.min||'—')+' – '+(r.max||'—')+' '+r.unit);ref.className='refs';a.append(ref)}return a}const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of ['Дата','Резултат','Оценка',...(visible('source')?['Източник']:[]),...(visible('note')?['Бележка']:[]),'Инфо'])head.append(E('th',t));const body=table.createTBody();for(const r of g){const tr=body.insertRow();for(const k of ['day','result','grade','source','note'].filter(visible)){const td=tr.insertCell();if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}const b=E('button','i');b.className='info';b.onclick=()=>{$('details').replaceChildren(E('h2',r.marker),...['Дата: '+r.day,'Резултат: '+r.result+' '+r.unit,'Референтни стойности: '+(r.min||'—')+' – '+(r.max||'—'),...(visible('note')?['Бележка: '+(r.note||'—')]:[]),...(visible('source')?['Източник: '+(r.source||'—')]:[])].map(t=>E('p',t)));$('detail').showModal()};tr.insertCell().append(b)}wrap.append(table);a.append(wrap);const last=g[0];if($('showRefs').checked&&(last.min||last.max)){const ref=E('div','Референтни стойности · '+(last.min||'—')+' – '+(last.max||'—')+' '+last.unit+' · '+last.day);ref.className='refs';a.append(ref)}a.append(deviation(last));return a});$('records').replaceChildren(...cards);if(!cards.length)$('records').append(E('p','Няма записи по избраните филтри.'));
 }
-function renderCharts(rs){const groups=new Map();for(const r of rs){const key=JSON.stringify([r.marker,r.unit,r.mat]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}$('charts').replaceChildren(...[...groups.values()].filter(groupAllowed).sort((a,b)=>alpha(a[0].marker,b[0].marker)).map(g=>makeCard(g.sort((a,b)=>dateKey(a.day)-dateKey(b.day)))))}
+function renderCharts(rs){
+ const groups=new Map();
+ for(const r of rs){const key=pickKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+ const ordered=[...groups.values()].sort((a,b)=>alpha(a[0].marker,b[0].marker));
+ const single=ordered.filter(g=>g.length===1&&groupAllowed(g));
+ const multiple=ordered.filter(g=>g.length>=2);
+ const root=$('charts');root.replaceChildren();
+ for(const [label,items] of [['Единични записи',single],['Динамики с два или повече записа',multiple]]){
+   if(!items.length)continue;
+   const h=E('h2',label);h.className='chart-group-heading';root.append(h);
+   for(const g of items)root.append(makeCard(g.sort((a,b)=>dateKey(a.day)-dateKey(b.day))));
+ }
+ if(!root.children.length)root.append(E('p','Няма резултати по избраните филтри.'));
+}
+
 const printSettings={records:'100',charts:'100',imaging:'100',other:'100',dictionary:'100',compare:'100'};
 let imagingRows=[];function renderImaging(){const root=$('imaging');root.replaceChildren();if(!imagingRows.length){root.append(E('p','Няма заредени образни изследвания. Необходим е отговор от Google Sheets с листа „Образни изследвания“.'));return;}for(const r of [...imagingRows].sort((a,b)=>dateKey(b.day)-dateKey(a.day))){const a=E('article');a.className='timeline';a.append(E('small',r.day+' · '+r.source),E('h3',r.kind),E('p',r.note));if(r.size)a.append(E('small','Дълга ос: '+r.size+' cm'));root.append(a)}}
 function parseImaging(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))return;const h=grid[0].map(x=>String(x).trim().toLowerCase());const ix=(...n)=>n.map(x=>h.indexOf(x)).find(x=>x>=0)??-1;imagingRows=grid.slice(1).map(r=>Object.fromEntries(Object.entries({day:ix('дата или период','дата'),kind:ix('изследване','вид'),note:ix('описана находка','находка'),source:ix('източник'),size:ix('дълга ос (cm)')}).map(([k,i])=>[k,String(r[i]??'')]))).filter(r=>r.day||r.kind);renderImaging()}
