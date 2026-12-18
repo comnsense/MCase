@@ -68,6 +68,46 @@ footer.investigations-footer {box-sizing:border-box;width:calc(100% - 32px);max-
 #pickList {display:grid!important;}
 #pickList .marker-pill {width:100%;border-radius:8px!important;color:#284351;}
 #pickList .marker-pill input {position:static;opacity:1;width:15px;height:15px;flex:none;}
-#pickList .marker-pill:has(input:checked) {background:#edf6f8;color:#284351;}
+/* Selected markers: deliberate high contrast against all legacy pill rules. */
+#picker #pickList .marker-pill {
+  background:#f4f7f9 !important;
+  color:#243b4d !important;
+  border:1px solid #dce5eb !important;
+  opacity:1 !important;
+}
+#picker #pickList .marker-pill span {
+  color:inherit !important;
+  opacity:1 !important;
+}
+#picker #pickList .marker-pill small {
+  background:#e2ebf1 !important;
+  color:#243b4d !important;
+  opacity:1 !important;
+  border-radius:6px;
+  padding:2px 6px;
+}
+#picker #pickList .marker-pill:has(input:checked),
+#picker #pickList .marker-pill:has(input:indeterminate) {
+  background:#21536b !important;
+  border-color:#21536b !important;
+  color:#fff !important;
+}
+#picker #pickList .marker-pill:has(input:checked) small,
+#picker #pickList .marker-pill:has(input:indeterminate) small {
+  background:#fff !important;
+  color:#21536b !important;
+}
+#picker #pickList .marker-pill input {
+  accent-color:#0b7285 !important;
+  position:static !important;
+  opacity:1 !important;
+  width:16px !important;
+  height:16px !important;
+  flex:0 0 16px;
+}
+#picker #pickList .marker-pill:focus-within {
+  outline:2px solid #08788a;
+  outline-offset:2px;
+}
 #charts .chart-group-heading {grid-column:1/-1;margin:12px 0 2px;padding:0 0 6px;border-bottom:1px solid #e6edf0;font-size:16px;line-height:1.35;color:#244a61;}
 @media print {#charts .chart-group-heading {break-after:avoid-page;page-break-after:avoid;}}
