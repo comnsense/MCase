@@ -2,7 +2,8 @@ if(!location.hash)history.replaceState(null,'',location.pathname+location.search
 const SHEETS={laboratory:1147732343,imaging:1488035205,other:427727208};
 
 const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['#charts','#dynamics'].includes(location.hash)?'charts':'records';const fields={day:'Дата',mat:'Материал',kind:'Вид',source:'Източник',grade:'Оценка'};function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');data=grid.slice(1).map(r=>Object.fromEntries(Object.entries(map).map(([k,i])=>[k,String(r[i]??'').trim()]))).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
-let gradeMode='all';
+const initialGrade=new URLSearchParams(location.search).get('grade');
+let gradeMode=['normal','out'].includes(initialGrade)?initialGrade:'all';
 // Preserve the laboratory's explicit assessment. Use numerical limits only when
 // the assessment is absent or unrecognized, never invent a reference interval.
 function gradeClass(r){
