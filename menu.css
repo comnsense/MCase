@@ -75,3 +75,25 @@
 @media screen and (max-width:340px) {
 .mc-menu-style #actions4 {grid-template-columns:1fr!important;}
 }
+
+/* MCase START edition: compact action buttons and clear disclosure chevrons. */
+@media screen {
+.mc-menu-style .mc-disclosure-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;}
+.mc-menu-style .mc-disclosure{display:inline-flex;align-items:center;gap:12px;min-height:44px;}
+.mc-menu-style .mc-chevron{display:inline-block;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 2px 4px;transition:transform .15s;}
+.mc-menu-style .mc-disclosure[aria-expanded=true] .mc-chevron{transform:rotate(225deg);margin-bottom:-4px;}
+.mc-menu-style .mc-disclosure::after{content:none!important;}
+.mc-menu-style :is(#mcGroupPanel,#mcViewPanel,#mcFilterPanel){min-width:0;max-width:100%;}
+.mc-menu-style #picker>summary{display:none;}
+.mc-menu-style #picker[open]{margin:8px 0;}
+.mc-menu-style [hidden]{display:none!important;}
+.mc-menu-style .hospital-team-links{margin:12px 0;}
+.mc-menu-style.mc-coord-page .coord-nav a{background:var(--mc-menu-bg);border:1px solid var(--mc-menu-border);border-radius:28px;box-shadow:var(--mc-menu-shadow);padding:10px 16px;color:var(--mc-menu-ink);}
+.mc-menu-style.mc-coord-page #actions{border-color:#b8e3e7;background:#f8fcfd;}
+.mc-menu-style.mc-coord-page .coord-card,.mc-menu-style.mc-coord-page section{border-color:#e1e9ed;}
+.mc-menu-style.mc-coord-page .legal-trigger{white-space:normal;text-align:left;}
+.mc-menu-style.mc-coord-page .coord-scroll{max-width:100%;overflow-x:auto;}
+.mc-menu-style.mc-coord-page #medical-management td:first-child{overflow-wrap:anywhere;}
+.mc-menu-style #home .shortcuts a:last-child{font-weight:750;border-color:#94d8de!important;}
+}
+@media print{.mc-disclosure-bar,#mcGroupPanel,#mcViewPanel,#mcFilterPanel,#picker,#printScale{display:none!important;}}
