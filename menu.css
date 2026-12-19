@@ -1,0 +1,77 @@
+/* MCase — new visual style for navigation and functional buttons only.
+   Existing JavaScript retains ownership of states, filters, and dialog actions. */
+@media screen {
+.mc-menu-style {
+ --mc-menu-ink:#195267;
+ --mc-menu-border:#d5e7ee;
+ --mc-menu-bg:linear-gradient(#fff,#f1f8fb);
+ --mc-menu-shadow:0 3px 8px #214f6817,0 1px 2px #214f6810;
+ --mc-menu-active:linear-gradient(#e0faf8,#c8eef1);
+}
+.mc-menu-style #top {background:#fff!important;box-shadow:0 3px 15px #214f6810!important;gap:12px;}
+.mc-menu-style #top .brand {color:#203842!important;font-weight:750;}
+.mc-menu-style #top .brand svg {color:#008b99!important;}
+.mc-menu-style #primary4 {background:#f1f8fa!important;border:1px solid #dcecef!important;border-radius:16px!important;gap:4px!important;padding:4px!important;min-width:0;}
+.mc-menu-style #primary4 > a,
+.mc-menu-style #primary4 > details > summary {
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ background:transparent!important;box-shadow:none!important;border:0!important;
+ color:#195267!important;border-radius:12px!important;font:600 14px/1.35 system-ui,sans-serif!important;
+ padding:9px 12px!important;min-height:40px;text-decoration:none;white-space:normal;
+}
+.mc-menu-style #primary4 > details[open] > summary,
+.mc-menu-style #primary4 > a:hover,
+.mc-menu-style #primary4 > details > summary:hover,
+.mc-menu-style #primary4 a[aria-current="page"] {background:#e5f5f8!important;color:#005976!important;}
+.mc-menu-style #primary4 .menu-drop {background:white!important;padding:7px!important;border:1px solid #dae7ed!important;border-radius:16px!important;box-shadow:0 8px 26px #16445d26!important;}
+.mc-menu-style #primary4 .menu-drop a {display:flex;justify-content:flex-start;align-items:center;min-height:38px;color:#195267!important;border-radius:10px!important;}
+.mc-menu-style #primary4 .menu-drop a:hover {background:#e5f5f8!important;}
+.mc-menu-style :is(button,.links110 a,.care-links a,.visitLinks a,.shortcuts a,.mc-print-button) {
+ color:var(--mc-menu-ink)!important;background:var(--mc-menu-bg)!important;
+ border:1px solid var(--mc-menu-border)!important;border-radius:28px!important;
+ box-shadow:var(--mc-menu-shadow)!important;font:600 14px/1.35 system-ui,sans-serif!important;
+ padding:10px 16px!important;min-height:42px;cursor:pointer;text-decoration:none;
+}
+.mc-menu-style :is(.views,.module-actions,.mc-print-top,.picktools,.links110,.shortcuts,#tlbar,.visitTools) {
+ flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%;
+}
+.mc-menu-style :is(.views,.module-actions,.mc-print-top,.picktools,#tlbar,.visitTools) button,
+.mc-menu-style .links110 a,
+.mc-menu-style .shortcuts a {display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.mc-menu-style :is(.views,.module-actions,.mc-print-top) button svg {width:19px;height:19px;flex-shrink:0;}
+.mc-menu-style :is(button,.links110 a,.care-links a,.visitLinks a,.shortcuts a):hover:not(:disabled) {background:#e5f5f8!important;color:#005976!important;}
+.mc-menu-style button:disabled {opacity:.55;cursor:not-allowed;}
+.mc-menu-style :is(button[aria-pressed=true],button[aria-expanded=true],button.active,#refresh) {background:var(--mc-menu-active)!important;border-color:#94d8de!important;color:#00596b!important;}
+.mc-menu-style #newRecord,.mc-menu-style #recordSave {background:linear-gradient(130deg,#047c92,#0b9ca4)!important;color:white!important;border-color:#068b99!important;}
+.mc-menu-style #newRecord:hover,.mc-menu-style #recordSave:hover {background:#00798a!important;color:white!important;}
+.mc-menu-style #gradePills button {border-radius:28px!important;min-height:36px;padding:8px 14px!important;}
+.mc-menu-style #gradePills button[data-mode="normal"] {background:#e8f5ee!important;color:#176544!important;border-color:#bfddcc!important;}
+.mc-menu-style #gradePills button[data-mode="out"] {background:#fcebed!important;color:#a52e45!important;border-color:#efc6ce!important;}
+.mc-menu-style #gradePills button[data-mode="normal"][aria-pressed=true] {background:#19754f!important;color:#fff!important;}
+.mc-menu-style #gradePills button[data-mode="out"][aria-pressed=true] {background:#b6374c!important;color:#fff!important;}
+.mc-menu-style #picker>summary {color:#195267!important;}
+.mc-menu-style #actions4 a {border:1px solid #e3edf2!important;box-shadow:0 4px 14px #16445d10!important;border-radius:20px!important;min-height:89px;font-size:14px!important;color:#195267!important;}
+.mc-menu-style #actions4 a:hover {background:#e5f5f8!important;color:#005976!important;}
+.mc-menu-style #actions4 svg {color:#00859a!important;}
+.mc-menu-style #home .hero {background:linear-gradient(110deg,#036684,#12a9b5)!important;}
+.mc-menu-style #home .hero .shortcuts {display:flex;flex-wrap:wrap;gap:10px;}
+.mc-menu-style :is(.mc-edit-record,.chart-zoom,button.info,.dict-action-records,.dict-action-dynamics) {min-height:30px;padding:5px 10px!important;font-size:12px!important;}
+.mc-menu-style :is(button,summary,#primary4 a,.links110 a,#actions4 a):focus-visible {outline:3px solid #efa123!important;outline-offset:3px;}
+.mc-menu-style #top select,.mc-menu-style .module-bar select {border:1px solid #cfe2e9!important;border-radius:9px!important;background:#fff!important;}
+}
+@media screen and (max-width:700px) {
+.mc-menu-style #top {gap:4px;padding:8px 12px!important;}
+.mc-menu-style #primary4 {width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px!important;}
+.mc-menu-style #primary4 > details {min-width:0;}
+.mc-menu-style #primary4 > a,.mc-menu-style #primary4 > details > summary {padding:8px 7px!important;font-size:12px!important;min-height:36px;}
+.mc-menu-style #primary4 .menu-drop {max-width:calc(100vw - 32px);}
+.mc-menu-style .module-bar .views {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow:visible!important;position:static!important;}
+.mc-menu-style :is(.module-actions,.mc-print-top) {width:100%;justify-content:center;}
+.mc-menu-style :is(button,.links110 a,.shortcuts a) {font-size:13px!important;padding:9px 12px!important;}
+.mc-menu-style .views button {min-width:0;white-space:normal!important;}
+.mc-menu-style .module-bar {position:static!important;}
+.mc-menu-style #actions4 {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media screen and (max-width:340px) {
+.mc-menu-style #actions4 {grid-template-columns:1fr!important;}
+}
