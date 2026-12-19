@@ -2,7 +2,22 @@ if(!location.hash)history.replaceState(null,'',location.pathname+location.search
 const SHEETS={laboratory:1147732343,imaging:1488035205,other:427727208};
 
 const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['#charts','#dynamics'].includes(location.hash)?'charts':'records';const fields={day:'Дата',mat:'Материал',kind:'Вид',source:'Източник',grade:'Оценка'};let mcSnapshot=null;
-function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');data=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
+// Resolve old rows with Date and Material reversed; preserve the raw Sheets row for editing.
+function mcDateText(value){
+ const t=String(value??'').trim(), iso=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), bg=t.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+ if(!iso&&!bg)return '';
+ const [y,m,d]=iso?[+iso[1],+iso[2],+iso[3]]:[+bg[3],+bg[2],+bg[1]];
+ const dt=new Date(Date.UTC(y,m-1,d));
+ return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?[String(d).padStart(2,'0'),String(m).padStart(2,'0'),y].join('.'):'';
+}
+let mcSwapped=0;
+function normalizeMCRow(r){
+ const inDate=mcDateText(r.day),inMaterial=mcDateText(r.mat);
+ if(!inDate&&inMaterial&&!/[0-9]/.test(r.day)){[r.day,r.mat]=[inMaterial,r.day];mcSwapped++}
+ else if(inDate)r.day=inDate;
+ return r;
+}
+function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');mcSwapped=0;data=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).map(normalizeMCRow).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
 const initialGrade=new URLSearchParams(location.search).get('grade');
 let gradeMode=['normal','out'].includes(initialGrade)?initialGrade:'all';
 // Preserve the laboratory's explicit assessment. Use numerical limits only when
@@ -61,7 +76,7 @@ function updatePicker(rows){
 
 $('pickSearch').oninput=()=>updatePicker(filteredRows());$('pickOnly').onchange=()=>updatePicker(filteredRows());$('pickAll').onclick=()=>{picked=null;render()};$('pickNone').onclick=()=>{picked=new Set();render()};$('pickApply').onclick=()=>{$('picker').open=false;render()};
 function matchesSearch(r,q){const d=dictMatch(r);return normDict([r.marker,r.mat,r.kind,r.unit,r.doc,r.serial,r.source,...(d||[])].join(' ')).includes(normDict(q));}
-function filteredRows(){const q=$('q').value.trim().toLowerCase();return data.filter(r=>matchesSearch(r,q)&&Object.keys(fields).every(k=>k==='grade'||!$(k).value||$(k).value===r[k])&&matchesGrade(r));} function render(){let rs=filteredRows();updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа';if(view==='charts')renderCharts(rs);if(view==='dictionary')renderDictionary();if(view==='compare')window.renderCompare?.()}
+function filteredRows(){const q=$('q').value.trim().toLowerCase();return data.filter(r=>matchesSearch(r,q)&&Object.keys(fields).every(k=>k==='grade'||!$(k).value||$(k).value===r[k])&&matchesGrade(r));} function render(){let rs=filteredRows();updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа'+(mcSwapped?' · '+mcSwapped+' реда с разменени дата и материал (поправени при показване)':'');if(view==='charts')renderCharts(rs);if(view==='dictionary')renderDictionary();if(view==='compare')window.renderCompare?.()}
 for(const k of Object.keys(fields))$(k).onchange=render;$('q').oninput=render;$('reset').onclick=()=>{gradeMode='all';syncGradePills();$('q').value='';$('dictSearch').value='';picked=null;$('pickSearch').value='';$('pickOnly').checked=false;for(const k of Object.keys(fields))$(k).value='';render()};
 
 function dateKey(s){if(/^\d{1,2}\.\d{4}$/.test(s)){const [m,y]=s.split('.');return Date.UTC(+y,+m-1,1)}const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(s)||0}
@@ -229,6 +244,16 @@ function openRecord(r=null){
  $('recordDialog').showModal();formField('marker').focus();
 }
 function writeRecord(values,edit){
+ if(!values[3]||!values[4]||!values[5])return Promise.reject(Error('Попълнете Дата, Показател и Резултат.'));
+ if(!mcDateText(values[3]))return Promise.reject(Error('Невалидна дата. Използвайте ДД.ММ.ГГГГ.'));
+ const header=mcSnapshot?.grid?.[0]?.map(x=>String(x).trim().toLowerCase())||[];
+ if(mcSnapshot?.writeProtocol!=='mc13-v2'){
+   // An old 17-column deployment must not interpret a 13-column payload as a legacy record.
+   if(edit||header.includes('документ')||header.includes('№')||header.length<17)
+     return Promise.reject(Error('Google Apps Script е стара версия. Качете новия Code.gs и обновете deployment (New version). Записът не е изпратен.'));
+   values=[values[1],values[2],'','',values[3],values[4],'','',values[5],values[6],values[7],values[8],values[9],values[11],values[12],'',values[10]];
+ }
+
  if(!ready||!peer||pending)return Promise.reject(Error('Връзката е заета или не е готова. Обновете.'));
  const id=nextId++;
  return new Promise((resolve,reject)=>{
