@@ -26,6 +26,27 @@
 .mc-system a{color:#17688e}
 @media(max-width:700px){.mc-system{padding:14px}.mc-system .mc-priority{grid-template-columns:1fr}}
 @media print{.mc-system{max-width:none;padding:0}.mc-system .mc-panel{border:0;padding:0;break-inside:auto}.mc-system .mc-priority article{break-inside:avoid}.mc-flow li:not(:last-child)::after{display:none}.mc-system .mc-alert{background:white;color:#222}}
+
+.mc-system .mc-referral-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0}
+.mc-referral-table th,.mc-referral-table td{padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #e6eaed}
+.mc-referral-table th:first-child{width:36%}
+.mc-referral-table th{background:#f0f5f7;color:#284e60}
+.mc-system .mc-doc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mc-system .mc-doc-head h3{margin:0}
+.mc-system .mc-doc-progress{display:block;width:100%;height:8px;accent-color:#537a8b;margin:14px 0}
+.mc-system .mc-doc-list{display:grid;gap:0}
+.mc-system .mc-doc-item{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:10px;padding:13px 0;border-bottom:1px solid #e6eaed;cursor:pointer}
+.mc-system .mc-doc-item input{width:18px;height:18px;margin:3px 0 0;accent-color:#537a8b}
+.mc-system .mc-doc-item span{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;min-width:0;overflow-wrap:anywhere}
+.mc-system .mc-doc-item strong{color:#234e61;line-height:1.4}
+.mc-system .mc-doc-item small{font-size:.92em;color:#52636e}
+.mc-system .mc-doc-item:has(input:checked) strong{color:#4d6658}
+.mc-system .mc-doc-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mc-system .mc-doc-controls button{font:inherit;padding:9px 13px;border:1px solid #dfe4e7;background:#fff;border-radius:22px;cursor:pointer}
+.mc-system .mc-doc-controls button:focus-visible{outline:2px solid #537a8b}
+.mc-system .mc-copy-fallback{width:100%;min-height:120px;margin:10px 0;padding:10px;font:inherit}
+@media(max-width:600px){.mc-system .mc-doc-item span{grid-template-columns:1fr;gap:3px}.mc-referral-table td,.mc-referral-table th{padding:8px 6px;font-size:13px}}
+@media print{.mc-system .mc-doc-controls,.mc-copy-fallback{display:none!important}.mc-system .mc-doc-item{break-inside:avoid}}
 </style>
 </head>
 <body class="mc-menu-style mc-dialysis-page">
@@ -54,6 +75,20 @@
 </ol>
 <div class="mc-alert"><strong>Важно</strong><p>Еднократна консултация не означава автоматично, че специалистът е поел цялостно или безсрочно наблюдение. Необходимо е да се уточнят отговорният лекар, конкретните назначения и срокът за следващ преглед.</p></div>
 </section>
+<section class="mc-panel" id="referral-3">
+<h2>Направление № 3: първичен и вторичен преглед</h2>
+<p>Едно медицинско направление за консултация или съвместно лечение по НЗОК позволява първичен преглед и необходимите последващи вторични прегледи при същия специалист.</p>
+<table class="mc-referral-table"><thead><tr><th scope="col">Преглед</th><th scope="col">Условия</th></tr></thead><tbody>
+<tr><td>Първичен</td><td>До 30 календарни дни от издаване на направлението.</td></tr>
+<tr><td>Вторичен</td><td>В рамките на 30 календарни дни от първичния преглед, по преценка на специалиста.</td></tr>
+<tr><td>Допълнителни вторични прегледи</td><td>Броят се определя според медицинската необходимост; не е задължително ограничен до един.</td></tr>
+<tr><td>Ново направление</td><td>Не е необходимо за вторичните прегледи при същия специалист в определения срок. За нов специалист или след този срок може да е нужно ново направление, по лекарска преценка.</td></tr>
+</tbody></table>
+<h3>Какво означава това при Свилен?</h3>
+<ul><li>Да се организира официален преглед при нефролог или друг необходим специалист.</li><li>Да се уточнят планът за лечение, изследванията и срокът за следващ преглед.</li><li>При вторичния преглед специалистът да оцени назначените резултати и при необходимост да коригира лечението.</li></ul>
+<div class="mc-alert"><strong>Разграничение</strong><p>Вторичните извънболнични прегледи с направление № 3 са различни от контролните прегледи след хоспитализация. За предвидените по клинична пътека и вписани в епикризата болнични контроли по общия ред не е нужно ново направление.</p></div>
+<p class="mc-muted">Източници: <a href="https://www.nhif.bg/bg/nzok-za-teb/useful/996" target="_blank" rel="noopener noreferrer">НЗОК – необходимост от специалист</a>, <a href="https://www.nhif.bg/bg/euro/answers/58935" target="_blank" rel="noopener noreferrer">разяснение от 28.10.2026 г.</a>, <a href="https://www.nhif.bg/bg/euro/answers/58464" target="_blank" rel="noopener noreferrer">вторичен преглед при същия специалист</a>.</p>
+</section>
 <section class="mc-panel" id="next-actions">
 <h2>Какво трябва да организираме сега?</h2><p>Предложение за обсъждане с лекуващите специалисти, приоритетно в рамките на Токуда:</p>
 <div class="mc-priority">
@@ -64,10 +99,11 @@
 <article><h3>Личен лекар</h3><p>Обща оценка и медицински направления според показанията.</p></article>
 </div>
 <p>При всеки специалист трябва да бъде изяснено дали прегледът е еднократен, или лекарят поема последващо проследяване.</p>
-<div class="mc-alert"><strong>Основен организационен приоритет</strong><p>Ако отделните специалисти не могат да осигурят съвместна работа, въпросът за медицинската координация следва да се постави пред медицинския директор на болницата.</p></div>
+<div class="mc-alert"><strong>Основен организационен приоритет</strong><p><strong>Установяване на конкретен медицински специалист, който да поеме активното проследяване, да оценява лабораторните и образните изследвания, да назначава необходимото лечение и да координира взаимодействието между специалистите.</strong></p><p>Ако отделните специалисти не могат да осигурят съвместна работа, въпросът за медицинската координация следва да се постави пред медицинския директор на болницата.</p></div>
 <p>При тежък задух, гръдна болка или внезапно тежко влошаване се търси спешна медицинска помощ, без да се изчаква планирана консултация.</p>
 <div class="mc-page-links"><a href="coordinatori.html#specialisti">Препоръчани специалисти и консултанти</a><a href="coordinatori.html#actions">Последващи медицински действия</a><a href="coordinatori.html#contacts">Контакти за координация</a></div>
 </section>
+<section class="mc-panel" id="required-docs"><h2>Документи, които следва да бъдат изискани</h2><p>Регистър за проверка и събиране на необходимата документация. Отметката означава, че документът е наличен или проверен от потребителя, а не потвърдена медицинска дейност.</p><div class="mc-doc-head"><h3>Регистър на необходимата документация</h3><span id="docCount" role="status" aria-live="polite">0 от 10</span></div><progress id="docProgress" class="mc-doc-progress" value="0" max="10" aria-label="Събрани документи"></progress><div class="mc-doc-list"><label class="mc-doc-item"><input type="checkbox" data-doc="controls"><span><strong>Контролни прегледи</strong><small>Амбулаторни листове от проведените контролни прегледи по съответните клинични пътеки.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="rt"><span><strong>Лъчелечение</strong><small>Амбулаторен лист от контролния преглед на 02.12.2026 г. при д-р Цветомир Ангелов, ако е проведен.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="icu"><span><strong>Интензивно лечение</strong><small>Реанимационен лист, приложен към ИЗ № 24789 (номерът е по предоставеното обобщение).</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="hd-basis"><span><strong>Хемодиализа</strong><small>Актуално направление или друго документално основание за провеждане на диализното лечение.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="hd-protocols"><span><strong>Хемодиализа</strong><small>Диализни протоколи и документирани лекарски назначения.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="nephrology"><span><strong>Нефрология</strong><small>Индивидуален план за лечение и проследяване на бъбречната функция, ако е изготвен.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="transfusion"><span><strong>Кръвопреливане</strong><small>Трансфузионни протоколи, лекарски назначения и имунохематологични изследвания.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="palliative"><span><strong>Палиативно лечение</strong><small>Документ за насочване към палиативно лечение, ако е издаден.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="oxygen"><span><strong>Кислородотерапия</strong><small>Медицински назначения за домашна кислородотерапия, ако са издадени.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="coord"><span><strong>Координация</strong><small>Документ или писмено потвърждение за последващо поемане на пациента от специалист или лечебно заведение, ако има такова.</small></span></label></div><div class="mc-doc-controls"><button type="button" id="copyPending">Копирай оставащите документи</button></div><p id="docMessage" role="status" aria-live="polite"></p><textarea id="docFallback" class="mc-copy-fallback" hidden readonly aria-label="Оставащи документи за ръчно копиране"></textarea><p class="mc-muted">Отметките се запазват само в текущия браузър. Не се изпращат към Google Sheets. Липсваща документация не означава доказана липса на медицинска дейност.</p></section>
 <section class="mc-panel" id="sources"><h2>Официални източници</h2>
 <ul class="mc-source-list">
 <li><a href="https://www.nhif.bg/bg/nrd/2026-2028/medical" target="_blank" rel="noopener noreferrer">НРД за медицинските дейности 2026–2028 г. и приложенията към него</a></li>
@@ -76,4 +112,28 @@
 <li><a href="https://www.nhif.bg/bg/nzok-za-teb/useful/996" target="_blank" rel="noopener noreferrer">НЗОК – направления и вторични прегледи</a></li>
 <li><a href="coordinatori.html#legal">MCase – нормативна уредба и медицински роли</a></li>
 </ul></section>
-</main><footer class="mc-footer"><h2>Полезни връзки</h2><div class="mc-footer-grid"><div><h3>Токуда</h3><a href="https://acibademcityclinic.bg/tokuda/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Отделения</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" target="_blank" rel="noopener noreferrer">Съдова хирургия</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/09df58b2-2d70-428f-9703-9f941ca68af3" target="_blank" rel="noopener noreferrer">Кардиология</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/483c6311-5992-46e6-992e-6c4014a08490" target="_blank" rel="noopener noreferrer">Интензивно лечение</a></div><div><h3>Сити Клиник Младост</h3><a href="https://acibademcityclinic.bg/mladost/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/vitosha/" target="_blank" rel="noopener noreferrer">Сити Клиник Витоша</a></div><div><h3>Други лечебни заведения</h3><a href="https://www.mbal-sofia.com/contacts" target="_blank" rel="noopener noreferrer">Св. София</a><a href="https://lozenetz-hospital.bg/" target="_blank" rel="noopener noreferrer">УМБАЛ Лозенец</a><a href="https://mcmedcross.com/speczialnosti/nefrologiya/" target="_blank" rel="noopener noreferrer">МедКрос · нефрология</a><a href="https://www.kuh.ku.edu.tr/contact" target="_blank" rel="noopener noreferrer">Koç University Hospital</a></div></div></footer></body></html>
+</main><footer class="mc-footer"><h2>Полезни връзки</h2><div class="mc-footer-grid"><div><h3>Токуда</h3><a href="https://acibademcityclinic.bg/tokuda/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Отделения</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" target="_blank" rel="noopener noreferrer">Съдова хирургия</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/09df58b2-2d70-428f-9703-9f941ca68af3" target="_blank" rel="noopener noreferrer">Кардиология</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/483c6311-5992-46e6-992e-6c4014a08490" target="_blank" rel="noopener noreferrer">Интензивно лечение</a></div><div><h3>Сити Клиник Младост</h3><a href="https://acibademcityclinic.bg/mladost/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/vitosha/" target="_blank" rel="noopener noreferrer">Сити Клиник Витоша</a></div><div><h3>Други лечебни заведения</h3><a href="https://www.mbal-sofia.com/contacts" target="_blank" rel="noopener noreferrer">Св. София</a><a href="https://lozenetz-hospital.bg/" target="_blank" rel="noopener noreferrer">УМБАЛ Лозенец</a><a href="https://mcmedcross.com/speczialnosti/nefrologiya/" target="_blank" rel="noopener noreferrer">МедКрос · нефрология</a><a href="https://www.kuh.ku.edu.tr/contact" target="_blank" rel="noopener noreferrer">Koç University Hospital</a></div></div></footer><script>
+(() => {
+ const key='mcase-required-docs-v1';
+ const items=[...document.querySelectorAll('#required-docs input[data-doc]')];
+ const count=document.getElementById('docCount'),progress=document.getElementById('docProgress');
+ const message=document.getElementById('docMessage'),fallback=document.getElementById('docFallback');
+ let saved=[];
+ try{const x=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(x))saved=x;}catch{}
+ items.forEach(el=>{el.checked=saved.includes(el.dataset.doc);el.addEventListener('change',()=>sync(true));});
+ function sync(persist){
+   const selected=items.filter(x=>x.checked).map(x=>x.dataset.doc);
+   count.textContent=selected.length+' от '+items.length;progress.value=selected.length;
+   if(persist){try{localStorage.setItem(key,JSON.stringify(selected));message.textContent='';}catch{message.textContent='Отметките не могат да се запазят в този браузър.';}}
+   fallback.hidden=true;
+ }
+ sync(false);
+ document.getElementById('copyPending').addEventListener('click',async()=>{
+   const remaining=items.filter(x=>!x.checked).map(x=>{const label=x.closest('label');return label.querySelector('strong').textContent+' – '+label.querySelector('small').textContent;});
+   if(!remaining.length){message.textContent='Всички документи са отбелязани.';return;}
+   const value=remaining.map(x=>'• '+x).join('\n');
+   try{await navigator.clipboard.writeText(value);message.textContent='Оставащите документи са копирани.';}
+   catch{fallback.value=value;fallback.hidden=false;fallback.focus();fallback.select();message.textContent='Копирайте текста от полето.';}
+ });
+})();
+</script></body></html>
