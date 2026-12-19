@@ -67,7 +67,7 @@
    const body=table.createTBody();
    for(const k of selectedNames){
     const tr=body.insertRow();tr.append(E('th',JSON.parse(k).filter(Boolean).join(' · ')));
-    for(const d of selected)tr.insertCell().textContent=groups.get(k).filter(r=>r.day===d).map(r=>r.result).join(' / ')||'—';
+    for(const d of selected){const rows=groups.get(k).filter(r=>r.day===d),cell=tr.insertCell();cell.textContent=rows.map(r=>r.result).join(' / ')||'—';cell.title=rows.map(r=>[r.result,r.doc?'Документ: '+r.doc:'',r.source].filter(Boolean).join(' · ')).join('\n')}
    }
    wrap.append(table);
   }

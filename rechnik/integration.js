@@ -1,6 +1,7 @@
 (function(global){
 'use strict';
 function mount(form,opts={}){
+ form._mcReferenceAbort?.abort();const abort=new AbortController();form._mcReferenceAbort=abort;
  const previous=form.querySelector('#mc-reference-panel');
  if(previous)previous.remove();
  const fields=form.querySelector('#fields');
@@ -60,14 +61,14 @@ function mount(form,opts={}){
    return 'Диапазонът е предложен във формата. Провери приложимостта преди „Запази в Sheets“.';
   }
  });
- marker.addEventListener('input',onMarkerChange);
- marker.addEventListener('change',onMarkerChange);
+ marker.addEventListener('input',onMarkerChange,{signal:abort.signal});
+ marker.addEventListener('change',onMarkerChange,{signal:abort.signal});
  for(const f of [unit,min,max])f.addEventListener('input',()=>{
   if(!applied)return;
   // Changing the unit invalidates both generated bounds; a manual range edit invalidates its provenance.
   if(f===unit){removeGenerated();msg.textContent='Променена единица: справочният диапазон е премахнат.'}
   else {removeProvenance();applied.generated.delete(f);msg.textContent='Ръчно редактиран диапазон: справочният източник вече не е приложен.'}
- });
+ },{signal:abort.signal});
 }
 global.MCaseReferenceIntegration={mount};
 })(window);
