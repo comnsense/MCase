@@ -1,0 +1,66 @@
+.registry{padding-top:32px}
+.registry h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:0 0 8px}
+.registry>p,.registry #specialisti>p{margin:8px 0 22px}
+.registry .regtools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.regtools :is(input,button){border:1px solid #cadee5;border-radius:22px;font:inherit;color:#145368;padding:9px 16px;background:white;min-width:0}
+.regtools button{background:#edf8fa;cursor:pointer;font-weight:600}
+.regtools button:hover,.registry summary:hover,#roles summary:hover{background:#e5f5f7}
+.regtools input{flex:1 1 270px}
+.registry details,#roles{margin:12px 0;border:1px solid #d6e5eb;border-radius:15px;box-shadow:0 3px 10px #194a6109;background:white;padding:0;min-width:0}
+.registry summary,#roles>summary{cursor:pointer;padding:16px 18px;font-weight:650;color:#174e63;border-radius:14px}
+.registry details[open]>summary,#roles[open]>summary{background:#eff8fa;border-radius:14px 14px 0 0}
+.registry .episode summary{display:grid;grid-template-columns:125px 1fr 180px 22px;gap:14px;align-items:center;list-style:none}
+.episode summary::-webkit-details-marker{display:none}
+.episode summary:after{content:'+';font-size:22px;color:#00778d;text-align:center}
+.episode[open] summary:after{content:'−'}
+.episode b{color:#006e85;font-variant-numeric:tabular-nums}
+.episode small{display:block;color:#546a75;font-size:14px;font-weight:400;margin-top:3px}
+.registry details>:not(summary),#roles>:not(summary){margin:14px 18px;max-width:calc(100% - 36px);overflow-wrap:anywhere}
+.episode p{margin:10px 0}
+.episode strong{color:#174c61}
+#i871{padding:10px 18px;background:#eef8fa;border-radius:12px;scroll-margin-top:100px}
+.coord-scroll,#roles .coord-scroll,#appointments .mc-scroll{overflow:auto}
+#roles table,#appointments .mc-scroll table{border-collapse:collapse;width:100%;font-size:14px}
+#roles :is(td,th),#appointments .mc-scroll :is(td,th){padding:10px;text-align:left;border-bottom:1px solid #dce8ee}
+#roles th,#appointments th{background:#edf6f9}
+#roles .coord-card{padding:14px;border:1px solid #dce8ee;border-radius:12px}
+#appointments .visitCards article[data-status=documented] .visitTag{background:#ffedef;color:#ab1b31;font-weight:700}
+#care #appointments .visitCards{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))!important;gap:14px}
+#care #appointments .visitCards article{background:#fff;border:1px solid #dbe8ed;padding:16px;border-radius:15px}
+#appointments .visitTag{margin-bottom:5px}
+#appointments .xray{padding:0;margin:6px 0;border:none;box-shadow:none}
+#appointments .xray summary{color:#006982;cursor:pointer;font-size:13px;font-weight:650;padding:4px 0}
+#appointments .xray p{background:#edf7fa;padding:10px;border-radius:10px}
+#dialysis-legal>a{display:block;margin:6px 0}
+.registry [hidden]{display:none!important}
+@media(max-width:700px){
+.mc-dialysis-content.registry{padding:18px 12px}
+.registry .episode summary{grid-template-columns:minmax(0,1fr) 22px;gap:6px;padding:14px}
+.episode summary span{grid-column:1}
+.episode summary:after{grid-column:2;grid-row:1}
+.episode summary span:last-child small{display:inline;margin-left:12px}
+.registry table,#roles table,#appointments .mc-scroll table{min-width:590px}
+.regtools button{font-size:13px;flex:auto;padding:9px}
+}
+@media print{.registry .regtools{display:none}.registry details{box-shadow:none}.registry summary{break-after:avoid}.registry tr{break-inside:avoid}.coord-scroll{overflow:visible}.registry .episode summary:after{display:none}}
+.mc-system details.mc-panel{padding:0;scroll-margin-top:88px;box-shadow:0 3px 12px #16394e09;margin:12px auto}
+.mc-system details>summary{cursor:pointer;padding:17px 20px;font-size:17px;font-weight:650;color:#144d63;border-radius:15px}
+.mc-system details[open]>summary{background:#edf7f9;border-radius:15px 15px 0 0}
+.mc-system details>summary:hover{background:#e3f3f6}
+.mc-system details>:not(summary){margin:15px 20px}
+.mc-system .mc-flow{counter-reset:step;gap:0}
+.mc-system .mc-flow li{padding:12px 0 12px 46px;border:0;border-bottom:1px solid #e6eef1;border-radius:0}
+.mc-system .mc-flow li:before{counter-increment:step;content:counter(step);position:absolute;left:2px;top:11px;width:30px;height:30px;display:grid;place-items:center;background:#e5f4f7;color:#00617a;font-weight:700;border-radius:50%}
+.mc-system .mc-flow li:after{display:none}
+#medical-team>.scanGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:18px 0}
+#medical-team>.scanGrid>article,#care .treatment-doctor-profile,#tokuda-treating-doctors .key101 details{padding:16px;border:1px solid #dce8ee;border-radius:15px;box-shadow:0 4px 12px #18476009;background:white;margin:0 0 10px}
+#medical-team>.scanGrid article h3,#care .viewbar h1{color:#144d63}
+#care .viewbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#care .viewbar a,.write-mail{display:inline-flex;background:#e4f4f7;color:#065b72;border-radius:22px;padding:10px 16px;font-weight:650;text-decoration:none;box-shadow:0 3px 9px #13405112}
+#medical-management .coord-scroll{margin-top:14px}
+#medical-management table{min-width:0;width:100%}
+#medical-management td{overflow-wrap:anywhere;white-space:normal}
+#care summary{cursor:pointer;color:#11536c;font-weight:650}
+#care :is(.coord-scroll,.mc-scroll,.scroll){overflow:auto;max-width:100%}
+#care :is(.coord-scroll,.mc-scroll,.scroll) table{min-width:600px!important;table-layout:auto!important}
+@media(max-width:620px){.mc-system details>summary{font-size:16px;padding:14px}.mc-system details>:not(summary){margin:12px}.mc-system{padding:12px}}

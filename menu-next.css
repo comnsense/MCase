@@ -1,96 +1,22 @@
-/* MCase: neutral navigation, responsive tables, separate dialysis page. */
-@media screen {
-.mc-menu-style {
- --mc-menu-bg:#fff; --mc-menu-border:#dfe4e7; --mc-menu-active:#fff;
- --mc-menu-shadow:0 2px 6px #223a4810; --mc-menu-ink:#254e60;
-}
-.mc-menu-style #primary4 {background:transparent!important;border-color:#e4e9ec!important;box-shadow:none!important;}
-.mc-menu-style :is(#primary4>a,#primary4>details>summary,.menu-drop a):hover,
-.mc-menu-style #primary4>details[open]>summary {background:#fff!important;text-decoration:underline;}
-.mc-menu-style :is(button,.links110 a,.care-links a,.visitLinks a,.shortcuts a,.mc-print-button,.coord-nav a,#actions4 a,.mc-page-links a) {
- background:#fff!important;background-image:none!important;color:#254e60!important;border:1px solid #dfe4e7!important;
- box-shadow:0 2px 6px #2133440c!important;border-radius:22px!important;
-}
-.mc-menu-style :is(button,.links110 a,.care-links a,.visitLinks a,.shortcuts a,.coord-nav a,#actions4 a,.mc-page-links a):hover:not(:disabled) {
- background:#fff!important;border-color:#91a9b5!important;text-decoration:underline;
-}
-.mc-menu-style :is(button[aria-pressed=true],button[aria-expanded=true],button.active,#gradePills button[aria-pressed=true]) {
- background:#fff!important;color:#153a4a!important;border:2px solid #7295a4!important;font-weight:750!important;
-}
-.mc-menu-style :is(button#newRecord,button#recordSave,#refresh,#gradePills button[data-mode="normal"],#gradePills button[data-mode="out"]) {
- background:#fff!important;color:#254e60!important;border-color:#b8c5cc!important;
-}
-.mc-menu-style #gradePills button[aria-pressed=true] {border:2px solid #7295a4!important;color:#153a4a!important;background:#fff!important;}
-.mc-menu-style :is(button,.links110 a,.shortcuts a,#actions4 a,.coord-nav a) svg {display:none!important;}
-.mc-menu-style #home .shortcuts a:last-child {border-color:#dfe4e7!important;}
-.mc-menu-style #home .links110 {justify-content:center;flex-wrap:wrap;}
-.mc-menu-style #actions4 a {min-height:54px!important;display:flex;align-items:center;justify-content:center;text-align:center;padding:11px!important;}
-.mc-menu-style #picker #pickList .marker-pill {background:#fff!important;border:1px solid #e0e6ea!important;color:#304452!important;border-radius:8px!important;gap:5px!important;padding:4px 6px!important;min-height:30px!important;font-size:11.5px!important;line-height:1.3;}
-.mc-menu-style #picker #pickList .marker-pill:has(input:checked),
-.mc-menu-style #picker #pickList .marker-pill:has(input:indeterminate) {background:#f7fafb!important;border-color:#a6bbc4!important;color:#254e60!important;}
-.mc-menu-style #picker #pickList .marker-pill small {background:#f1f4f6!important;color:#3e5662!important;padding:1px 5px!important;border-radius:5px!important;}
-.mc-menu-style #picker #pickList .marker-pill input {width:13px!important;height:13px!important;flex-basis:13px!important;}
-}
-@media screen and (min-width:1000px){
-.mc-main-page #top {display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;}
-.mc-main-page #top .brand {justify-self:start;}
-.mc-main-page #primary4 {grid-column:2;justify-self:center;justify-content:center;}
-}
-@media screen and (min-width:701px) and (max-width:999px){
-.mc-main-page #top {justify-content:center!important;}
-.mc-main-page #primary4 {justify-content:center;}
-}
-.mc-scroll {overflow-x:auto;max-width:100%;min-width:0;}
-.mc-scroll table {border-collapse:collapse;width:100%;display:table;min-width:560px;overflow:visible;}
-.mc-scroll td,.mc-scroll th {padding:9px 10px;text-align:left;border-bottom:1px solid #e6eaed;vertical-align:top;}
-.mc-scroll th {background:#f0f5f7;color:#284e60;font-weight:650;}
-.mc-visits-extra {margin:22px 0;padding:16px;border:1px solid #e0e5e8;border-radius:12px;background:white;}
-.mc-muted {color:#576772;font-size:.92em;}
-.mc-footer {max-width:1180px;margin:32px auto 0;padding:20px 24px 28px;border-top:1px solid #e2e8eb;text-align:left;background:#fff;color:#284451;}
-.mc-footer h2 {font-size:17px;margin:0 0 14px;}
-.mc-footer-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
-.mc-footer-grid h3 {font-size:14px;margin:0 0 8px;}
-.mc-footer-grid a {display:block;color:#17688e;font-size:13px;overflow-wrap:anywhere;line-height:1.8;text-decoration:none;}
-.mc-footer-grid a:hover {text-decoration:underline;}
-.mc-dialysis-page {margin:0;background:#fff;color:#263746;font:15px/1.55 system-ui,sans-serif;}
-.mc-page-header {display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:18px;padding:12px 24px;border-bottom:1px solid #e6ecf0;}
-.mc-page-brand {display:flex;align-items:center;gap:8px;font-size:19px;font-weight:750;color:#254e60;text-decoration:none;}
-.mc-page-header nav,.mc-page-links {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
-.mc-page-header nav a,.mc-page-links a {color:#254e60;text-decoration:none;border:1px solid #dfe4e7;border-radius:22px;padding:9px 13px;background:#fff;}
-.mc-dialysis-content {max-width:1140px;margin:auto;padding:24px;}
-.mc-dialysis-content a {color:#17688e;}
-.mc-dialysis-content h1 {font-size:clamp(25px,4vw,34px);color:#163f54;}
-.mc-dialysis-content h2 {font-size:20px;color:#234e61;}
-.mc-panel {margin:16px 0;padding:18px;border:1px solid #e0e6e9;border-radius:12px;min-width:0;}
-.mc-panel h2 {margin-top:0;}
-.mc-page-links {justify-content:flex-start;}
-@media(max-width:700px){
- .mc-footer,.mc-dialysis-content {padding:14px;}
- .mc-footer-grid {grid-template-columns:1fr 1fr;gap:14px;}
- .mc-page-header {padding:10px;}
- .mc-visits-extra,.mc-panel {padding:12px;}
- .mc-scroll table {min-width:540px;}
-}
-@media(max-width:400px){.mc-footer-grid {grid-template-columns:1fr;}}
-@page {size:A4;margin:13mm;}
-@media print{
- .mc-footer,.mc-page-header,.mc-page-links {display:none!important;}
- .mc-print-timeline #front,.mc-print-timeline footer,.mc-print-timeline main>:not(#clinical-timeline),.mc-print-timeline #tlbar,.mc-print-timeline #tln {display:none!important;}
- .mc-print-timeline main,.mc-print-timeline #clinical-timeline,.mc-print-timeline .timeline {display:block!important;position:static!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;}
- .mc-print-timeline .timeline-event:not([hidden]):not(.route-hidden) {display:block!important;box-shadow:none!important;border:1px solid #ddd!important;break-inside:avoid-page;page-break-inside:avoid;margin:0 0 10pt!important;padding:8pt!important;}
- .mc-print-timeline .timeline-event[hidden],.mc-print-timeline .timeline-event.route-hidden {display:none!important;}
- .mc-print-timeline #clinical-timeline .timeline-event.print-long-event {break-inside:auto;page-break-inside:auto;}
- .mc-print-timeline .print-subsection,.mc-print-timeline tr {break-inside:avoid;page-break-inside:avoid;}
- .mc-print-timeline .timeline-event details {overflow:visible!important;}
- .mc-print-timeline .timeline-event table {display:table!important;width:100%!important;overflow:visible!important;}
- .mc-print-timeline .timeline-event th,.mc-print-timeline .timeline-event td {font-size:9pt;overflow-wrap:anywhere;}
- .mc-print-timeline .timeline-event h3,.mc-print-timeline .timeline-event h4,.mc-print-timeline summary {break-after:avoid-page;page-break-after:avoid;}
- .mc-print-timeline .timeline-event summary::after {display:none!important;}
- .mc-print-timeline .timeline-event a {color:inherit;text-decoration:none;}
-}
-@media screen {
-.mc-menu-style #gradePills button[data-mode="normal"][aria-pressed=true],
-.mc-menu-style #gradePills button[data-mode="out"][aria-pressed=true] {
- background:#fff!important;color:#153a4a!important;border:2px solid #7295a4!important;
-}
-}
+.mc-dialysis-page{font:15px/1.55 system-ui;margin:0;color:#233f50}
+.mc-dialysis-page *{box-sizing:border-box}
+.mc-dialysis-content{max-width:1120px;padding:24px;margin:auto}
+.mc-dialysis-page a{color:#006883}
+.mc-dialysis-page .mc-panel{border:1px solid #deeaee;border-radius:16px;background:white;padding:18px;margin:18px 0}
+.mc-dialysis-page :is(h1,h2,h3){line-height:1.25;color:#16475c}
+.mc-dialysis-page table{width:100%;border-collapse:collapse}
+.mc-dialysis-page :is(td,th){padding:11px 14px;text-align:left;border-bottom:1px solid #dde9ee;vertical-align:top}
+.mc-dialysis-page th{background:#edf6f9}
+.mc-scroll{overflow:auto;max-width:100%}
+.mc-muted{color:#526a79}
+.mc-footer{margin:30px auto 0;border-top:1px solid #dbe8ed;padding:18px clamp(16px,5vw,70px);background:#f7fbfc;text-align:left}
+.mc-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:18px}
+.mc-footer-grid a{display:block;color:#126681;text-decoration:none;line-height:1.8}
+.mc-footer-grid a:hover{text-decoration:underline}
+#recordDialog{width:min(760px,94vw);max-height:90vh;overflow:auto;border:1px solid #d4e4eb;border-radius:20px;padding:20px}
+.mc-entry-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mc-entry-fields label{display:grid;gap:4px}
+.mc-entry-fields :is(input,textarea,select){width:100%;min-width:0;box-sizing:border-box}
+.mc-entry-wide{grid-column:1/-1}
+.mc-entry-actions{margin-top:16px}
+@media print{.mc-footer,.mc-disclosure-bar,.mc-page-header,.mc-page-links,.mc-print-timeline :is(#top,#landing,#care,#tlbar,.route-hidden){display:none!important}}

@@ -1,7 +1,6 @@
 (function(global){
 'use strict';
 function mount(form,opts={}){
- form._mcReferenceAbort?.abort();const abort=new AbortController();form._mcReferenceAbort=abort;
  const previous=form.querySelector('#mc-reference-panel');
  if(previous)previous.remove();
  const fields=form.querySelector('#fields');
@@ -11,7 +10,7 @@ function mount(form,opts={}){
  if(!marker||!unit||!min||!max||!note)return;
  const api=global.MCaseReference, panel=document.createElement('details');
  panel.id='mc-reference-panel';panel.className='mc-integration';
- const title=document.createElement('summary');title.textContent='Речник · Референтни стойности';
+ const title=document.createElement('summary');title.textContent='Значение и референтни стойности';
  const msg=document.createElement('p');msg.className='mc-integration-message';msg.setAttribute('role','status');
  const holder=document.createElement('div');panel.append(title,msg,holder);fields.after(panel);
  let applied=null,chosenCode=api.exactCode(marker.value);
@@ -37,7 +36,7 @@ function mount(form,opts={}){
   onSelect({code,name,officialName}){
    const existing=api.exactCode(marker.value);
    if(trim(marker.value)&&existing!==code){
-    msg.textContent='Показателят във формата е различен. Ако искаш да го смениш, изчисти или редактирай полето „Показател“.';
+    msg.textContent='За прехвърляне избери същия показател във формата.';
     return;
    }
    if(!trim(marker.value)){
@@ -61,14 +60,17 @@ function mount(form,opts={}){
    return 'Диапазонът е предложен във формата. Провери приложимостта преди „Запази в Sheets“.';
   }
  });
- marker.addEventListener('input',onMarkerChange,{signal:abort.signal});
- marker.addEventListener('change',onMarkerChange,{signal:abort.signal});
+ form._mcReferenceAbort?.abort();
+ form._mcReferenceAbort=new AbortController();
+ const {signal}=form._mcReferenceAbort;
+ marker.addEventListener('input',onMarkerChange,{signal});
+ marker.addEventListener('change',onMarkerChange,{signal});
  for(const f of [unit,min,max])f.addEventListener('input',()=>{
   if(!applied)return;
   // Changing the unit invalidates both generated bounds; a manual range edit invalidates its provenance.
   if(f===unit){removeGenerated();msg.textContent='Променена единица: справочният диапазон е премахнат.'}
   else {removeProvenance();applied.generated.delete(f);msg.textContent='Ръчно редактиран диапазон: справочният източник вече не е приложен.'}
- },{signal:abort.signal});
+ },{signal});
 }
 global.MCaseReferenceIntegration={mount};
 })(window);

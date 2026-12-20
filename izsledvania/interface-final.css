@@ -68,46 +68,49 @@ footer.investigations-footer {box-sizing:border-box;width:calc(100% - 32px);max-
 #pickList {display:grid!important;}
 #pickList .marker-pill {width:100%;border-radius:8px!important;color:#284351;}
 #pickList .marker-pill input {position:static;opacity:1;width:15px;height:15px;flex:none;}
-/* Selected markers: deliberate high contrast against all legacy pill rules. */
-#picker #pickList .marker-pill {
-  background:#f4f7f9 !important;
-  color:#243b4d !important;
-  border:1px solid #dce5eb !important;
-  opacity:1 !important;
+@media screen {
+ #picker {padding:8px 10px;box-shadow:none}
+ #picker .picktools {gap:6px;margin:6px 0}
+ #picker #pickList {gap:4px;padding:3px;margin:4px 0;align-items:stretch}
+ #picker #pickList .marker-pill {
+   box-sizing:border-box;min-height:32px;padding:3px 8px;gap:6px;box-shadow:none;
+   background:white!important;color:#294a59!important;border:1px solid #dce7eb!important;
+   border-radius:7px!important;opacity:1!important;
+ }
+ #picker #pickList .marker-pill span {color:inherit!important;opacity:1!important;line-height:1.28}
+ #picker #pickList .marker-pill small {
+   --control:13px;background:#f2f6f8!important;color:#456271!important;
+   opacity:1!important;border-radius:5px;padding:0 5px;
+ }
+ #picker #pickList .marker-pill:has(input:is(:checked,:indeterminate)) {
+   background:#edf9f9!important;border-color:#b9dfe1!important;color:#124c56!important;
+ }
+ #picker #pickList .marker-pill:has(input:is(:checked,:indeterminate)) small {
+   background:white!important;color:#20636a!important;
+ }
+ #picker #pickList .marker-pill input {
+   accent-color:#087b84!important;position:static!important;opacity:1!important;
+   width:15px!important;height:15px!important;min-height:0!important;flex:0 0 15px;
+ }
+ body.mc-menu-style main #picker :is(.picktools button,#pickApply,#pickSearch) {
+   min-height:32px!important;height:auto!important;padding:3px 10px!important;
+   background:#f7fbfc!important;border:1px solid #d4e5e9!important;
+   border-radius:8px!important;box-shadow:none!important;
+ }
+ body.mc-menu-style main #picker #pickApply {
+   margin-top:3px;background:#e2f5f5!important;color:#12545e!important;border-color:#aadadd!important;
+ }
+ #picker #pickList .marker-pill:focus-within,#picker button:focus-visible {
+   outline:2px solid #08788a;outline-offset:1px;
+ }
 }
-#picker #pickList .marker-pill span {
-  color:inherit !important;
-  opacity:1 !important;
+@media (hover:hover) {
+ body.mc-menu-style main #picker :is(button,#pickApply):hover,
+ #picker #pickList .marker-pill:hover {background:#ddf2f4!important;border-color:#78b9c1!important}
 }
-#picker #pickList .marker-pill small {
-  background:#e2ebf1 !important;
-  color:#243b4d !important;
-  opacity:1 !important;
-  border-radius:6px;
-  padding:2px 6px;
-}
-#picker #pickList .marker-pill:has(input:checked),
-#picker #pickList .marker-pill:has(input:indeterminate) {
-  background:#21536b !important;
-  border-color:#21536b !important;
-  color:#fff !important;
-}
-#picker #pickList .marker-pill:has(input:checked) small,
-#picker #pickList .marker-pill:has(input:indeterminate) small {
-  background:#fff !important;
-  color:#21536b !important;
-}
-#picker #pickList .marker-pill input {
-  accent-color:#0b7285 !important;
-  position:static !important;
-  opacity:1 !important;
-  width:16px !important;
-  height:16px !important;
-  flex:0 0 16px;
-}
-#picker #pickList .marker-pill:focus-within {
-  outline:2px solid #08788a;
-  outline-offset:2px;
+@media (pointer:coarse) {
+ body.mc-menu-style main #picker :is(.picktools button,#pickApply,#pickSearch),
+ #picker #pickList .marker-pill {min-height:40px!important}
 }
 #charts .chart-group-heading {grid-column:1/-1;margin:12px 0 2px;padding:0 0 6px;border-bottom:1px solid #e6edf0;font-size:16px;line-height:1.35;color:#244a61;}
 @media print {#charts .chart-group-heading {break-after:avoid-page;page-break-after:avoid;}}

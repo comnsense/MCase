@@ -1,0 +1,16 @@
+#medical-team .scanGrid:has(>article:only-child){grid-template-columns:1fr}
+#medical-team #roles{margin-top:18px}
+#home #plan10 #plan-pair{display:grid;grid-template-columns:100%;gap:16px;margin-block:16px}
+#home #plan10 #plan-pair section{min-width:0;margin:0}
+#plan-pair .mc-scroll{max-width:100%;overflow:auto}
+@media(min-width:1200px){
+ #home #plan10 #plan-pair{grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr)}
+ #home #plan10 #plan-pair table{min-width:0;width:100%;table-layout:auto}
+ #home #plan10 #plan-pair :is(td,th){padding:10px 6px;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+ #home #plan10 #plan-pair .flag10{white-space:normal}
+}
+.registry :is(.stay-team,.episode,#tokuda-treating-doctors){scroll-margin-top:100px}
+.registry .stay-team{margin:10px 0;box-shadow:none;border:1px solid #dce8eb;border-radius:12px}
+.registry .stay-team>summary{padding:14px;color:#16485c;cursor:pointer;font-weight:700}
+.registry .stay-team>div{padding:0 16px 14px;min-width:0}
+.registry .team-jump{display:inline-block;margin:8px 0;color:#006579;text-decoration:underline;text-underline-offset:3px}

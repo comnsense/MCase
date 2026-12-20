@@ -1,0 +1,42 @@
+#home .coord-note{margin:18px 0;padding:16px 20px;background:#f6f9fa;color:#304c59;border-radius:14px}
+#home .coord-note h2{margin:0;color:#254859;font-size:19px}
+#home .coord-note p{margin:6px 0 10px}
+#home .coord-note a,#roles td a,.to-team{color:#08647a;text-underline-offset:3px}
+#care .viewbar .team-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#care .viewbar .team-nav a{font-size:15px;padding:8px 14px}
+#plan10,#visit-followups,#visit-missing{scroll-margin-top:calc(var(--nav-height,80px) + 14px)}
+#home #plan10 .mc-visits-extra{background:#fff;margin:16px 0;padding:16px;border:1px solid #dfeaec;border-radius:14px;min-width:0}
+#home #plan10 .mc-visits-extra h2{font-size:20px;margin:0 0 14px}
+#home #visit-followups .mc-scroll,#tokuda-treating-doctors .scroll,#tokuda-treating-doctors .tok111{max-width:100%;overflow-x:auto}
+#home #visit-followups table{border-collapse:collapse;min-width:660px;width:100%;text-align:left}
+#home #visit-followups :is(th,td){padding:10px 12px;border-bottom:1px solid #e1eaef;font-size:15px;line-height:1.45}
+#home #visit-followups th{background:#edf6f9}
+#home #visit-followups .links110{margin:12px 0 0}
+#home #visit-missing li{margin:5px 0;line-height:1.5}
+#home #visit-missing p{color:#516974;margin:10px 0 0;font-size:14px}
+.registry .to-team{display:inline-block;margin-left:12px}
+.registry #tokuda-treating-doctors .key101 details{max-width:100%;box-shadow:none}
+.registry #tokuda-treating-doctors .scroll table{min-width:750px}
+.registry #tokuda-treating-doctors .care-links{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:850px){#home #visit-missing ul{columns:2;column-gap:32px}#home #visit-missing li{break-inside:avoid}}
+@media(max-width:640px){.registry .to-team{display:block;margin:8px 0}#home #plan10 .mc-visits-extra{padding:12px}}
+#home .coord-note{background:transparent;padding:6px 0;border:0;box-shadow:none;backdrop-filter:none}
+#home .coord-note a{display:inline-block;margin:4px 20px 4px 0}
+#home #plan10 :is(#recommended-actions,#medical-management,#next-actions){scroll-margin-top:calc(var(--nav-height,80px) + 14px)}
+#home #recommended-actions table{border-collapse:collapse;min-width:540px;width:100%;text-align:left}
+#home #recommended-actions :is(td,th){font-size:15px;line-height:1.45;padding:10px 12px;border-bottom:1px solid #e1eaef}
+#home #recommended-actions th{background:#edf6f9}
+#home #recommended-actions tr>:last-child{width:24%}
+#home .plan-date{margin:12px 0;font-size:15px;line-height:1.55}
+#home #medical-management .coord-scroll{overflow:auto}
+#home #medical-management table{width:100%;border-collapse:collapse}
+#home #medical-management :is(td,th){text-align:left;border-bottom:1px solid #e1eaef;padding:9px 12px;font-size:15px}
+#home #medical-management th{background:#edf6f9}
+#home #medical-management td a{overflow-wrap:anywhere;white-space:normal}
+#home #medical-management .write-mail{white-space:normal;max-width:100%}
+#home #medical-management .source-note{color:#516974;font-size:14px}
+#home #next-actions{border:1px solid #dfeaec;border-radius:14px;padding:16px;box-shadow:none;background:white}
+#home #next-actions summary{cursor:pointer;color:#214d61;font-weight:650;font-size:18px}
+#home #medical-management>summary{cursor:pointer;font-weight:700;color:#214d61;line-height:1.4}
+#home #medical-management>summary:hover{color:#00657b}
+#home #medical-management[open]>summary{margin-bottom:12px}

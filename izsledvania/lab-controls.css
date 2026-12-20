@@ -1,0 +1,47 @@
+.combined{grid-column:1/-1;min-width:0}
+.combined h2{color:#17475b;font-size:19px;margin:4px 0 12px}
+.combined td small{display:block;color:#546e7b;margin-top:3px}
+.combined table{width:100%;border-collapse:collapse}
+@media screen{
+body.mc-menu-style main{font-size:17px}
+body.mc-menu-style main :is(input,select,label,button,td,th,#status,.marker-pill){font-size:15px!important;line-height:1.4}
+body.mc-menu-style main :is(.recordcard,.chartcard,.timeline) h3{font-size:19px!important}
+body.mc-menu-style main :is(small,.badge,.chart-meta,.refs,.deviation,.chart-zoom,.mc-edit-record){font-size:14px!important}
+body.mc-menu-style #mcDisclosureBar,body.mc-menu-style main .module-bar{gap:10px;margin:12px 0;align-items:center}
+body.mc-menu-style main :is(.views,.module-actions,.group-pills,#gradePills){gap:5px!important}
+body.mc-menu-style main :is(.module-bar,#mcDisclosureBar,#gradePills,.picktools) button,body.mc-menu-style main #pickApply{
+ background:#f6fafb!important;border:1px solid #d5e5ea!important;color:#21546a!important;border-radius:20px!important;
+ min-height:34px!important;height:auto!important;padding:6px 13px!important;font:600 15px/1.35 system-ui!important;box-shadow:0 2px 4px #1249580a!important;cursor:pointer;white-space:nowrap;transform:none!important}
+body.mc-menu-style main :is(.module-bar,#mcDisclosureBar,#gradePills,.picktools) button:is(:hover,[aria-pressed=true],[aria-expanded=true]),body.mc-menu-style main #newRecord{
+ background:#d8f4f4!important;border-color:#94d4d7!important;color:#075965!important}
+body.mc-menu-style main #gradePills button[data-mode=normal][aria-pressed=true]{background:#dcf6e8!important;border-color:#9bd6bb!important;color:#175d43!important}
+body.mc-menu-style main #gradePills button[data-mode=out][aria-pressed=true]{background:#ffeaef!important;border-color:#edb3be!important;color:#95243c!important}
+body.mc-menu-style main #mcGroupPanel .primary-record-filters{margin:0;padding:0;border:0;background:none;box-shadow:none}
+body.mc-menu-style main #mcViewPanel .display-controls{display:flex;align-items:center;gap:10px 15px;padding:12px 0;margin:0 0 10px;border:solid #e2edf0;border-width:1px 0;background:white;flex-wrap:wrap}
+body.mc-menu-style main #mcViewPanel label,.picktools label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#204b5d;font-weight:550;padding:0;margin:0}
+body.mc-menu-style main #mcViewPanel #gradePills{flex-wrap:nowrap}
+body.mc-menu-style main #mcViewPanel #gradePills button{padding:5px 10px!important;min-height:32px!important}
+body.mc-menu-style main :is(#mcViewPanel,.picktools) input[type=checkbox]{
+ appearance:none;display:inline-block;position:relative;cursor:pointer;flex:none;margin:0;padding:0!important;
+ width:31px!important;height:18px!important;min-height:18px!important;min-width:31px!important;border:none;border-radius:20px!important;background:#b7c9d1!important}
+body.mc-menu-style main :is(#mcViewPanel,.picktools) input[type=checkbox]:checked{background:#087d89!important}
+body.mc-menu-style main :is(#mcViewPanel,.picktools) input[type=checkbox]:before{content:'';position:absolute;inset:3px auto auto 3px;width:12px;height:12px;background:white;border-radius:50%}
+body.mc-menu-style main :is(#mcViewPanel,.picktools) input[type=checkbox]:checked:before{left:16px}
+body.mc-menu-style main :is(button,input,select):focus-visible{outline:2px solid #00677a;outline-offset:3px}
+body.mc-menu-style main #cols{width:52px!important;min-width:0;min-height:32px;padding:4px 6px;border-radius:10px;border:1px solid #cadfe6}
+body.mc-menu-style main :is(#mcDisclosureBar,#mcViewPanel,#mcGroupPanel,#groupLabel,#recordGroup,.display-controls,label)[hidden]{display:none!important}
+body.mc-menu-style main .combined .mini{overflow:auto;max-height:none}
+body.mc-menu-style main .combined :is(th,td){padding:10px 12px;text-align:left;white-space:normal;min-width:95px}
+body.mc-menu-style main .combined th{background:#eff7f9;color:#204b5d}
+body.mc-menu-style main .combined tr:hover{background:#f6fbfc}
+body.mc-menu-style main button.info{width:auto;height:auto;border-radius:14px;padding:4px 8px}
+@media(max-width:700px){body.mc-menu-style main #mcViewPanel .display-controls{gap:12px}body.mc-menu-style main #mcViewPanel #gradePills{flex-wrap:wrap;width:100%}body.mc-menu-style main .module-bar :is(.views,.module-actions){display:flex;flex-wrap:wrap}body.mc-menu-style main :is(.module-bar,#mcDisclosureBar) button{padding:6px 10px!important}}
+}
+@media print{#mcViewPanel,#mcDisclosureBar{display:none!important}.combined{break-inside:auto!important}.combined tr{break-inside:avoid}}
+@media screen and (min-width:1200px){
+body.mc-menu-style main #mcViewPanel .display-controls{gap:9px;justify-content:space-between}
+body.mc-menu-style main #mcViewPanel label{font-weight:500;gap:4px;letter-spacing:-.24px}
+body.mc-menu-style main #mcViewPanel #gradePills button{padding:5px 7px!important;font-weight:550!important;letter-spacing:-.15px}
+body.mc-menu-style main #mcViewPanel #gradePills{gap:3px!important}
+body.mc-menu-style main #mcViewPanel #cols{width:44px!important}
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCase | Здравна система България</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../menu-next.css?v=20261219-next">
+<link rel="stylesheet" href="../menu.css"><link rel="stylesheet" href="../menu-next.css?v=20261219-next">
 <style>
 .mc-system{max-width:1120px;margin:auto;padding:24px}
 .mc-system h1{font-size:clamp(25px,4vw,36px);line-height:1.2;color:#173c50;margin:0 0 14px}
@@ -48,7 +48,7 @@
 @media(max-width:600px){.mc-system .mc-doc-item span{grid-template-columns:1fr;gap:3px}.mc-referral-table td,.mc-referral-table th{padding:8px 6px;font-size:13px}}
 @media print{.mc-system .mc-doc-controls,.mc-copy-fallback{display:none!important}.mc-system .mc-doc-item{break-inside:avoid}}
 </style>
-</head>
+<link rel="stylesheet" href="records.css"><html><head><link rel="stylesheet" href="timeline28.css"><link rel="preload" href="../fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="../type.css?v=40"></head></html></head>
 <body class="mc-menu-style mc-dialysis-page">
 <header class="mc-page-header"><a class="mc-page-brand" href="index.html#home"><img src="../favicon.svg" alt="" width="34" height="34"> MCase</a>
 <nav aria-label="Навигация"><a href="index.html#home">Начало</a><a href="index.html#appointments">Прегледи</a><a href="dializa.html#clinical-pathways">Клинични пътеки</a><a href="coordinatori.html">Лекуващ екип</a></nav></header>
@@ -67,7 +67,7 @@
 <h2>Какво правим, когато няма медицински координатор?</h2>
 <p>Използваме установения медицински ред и търсим изрично поемане на ангажимент за последващо проследяване.</p>
 <ol class="mc-flow">
-<li><h3>Личен лекар</h3><p>Обща медицинска оценка и насочване.</p></li>
+<li><h3>Личен лекар</h3><p>Преглед и преценка за издаване на <span><a href="#referral-3">направление № 3 за специалист</a>.</span></p></li>
 <li><h3>Официален преглед при специалист</h3><p>Диагностична оценка, лечение и документирани медицински назначения.</p></li>
 <li><h3>Контролни изследвания</h3><p>Провеждане на назначените изследвания в определените от лекаря срокове.</p></li>
 <li><h3>Последващ преглед при специалиста</h3><p>Оценка на ефективността и при необходимост промяна на лечението. При преглед по направление от НЗОК вторичните прегледи се определят от специалиста в рамките на 30 календарни дни от първичния преглед. <a href="https://www.nhif.bg/bg/nzok-za-teb/useful/996" target="_blank" rel="noopener noreferrer">НЗОК</a></p></li>
@@ -76,7 +76,7 @@
 <div class="mc-alert"><strong>Важно</strong><p>Еднократна консултация не означава автоматично, че специалистът е поел цялостно или безсрочно наблюдение. Необходимо е да се уточнят отговорният лекар, конкретните назначения и срокът за следващ преглед.</p></div>
 </section>
 <section class="mc-panel" id="referral-3">
-<h2>Направление № 3: първичен и вторичен преглед</h2>
+<h2>Направление № 3 · първичен и вторичен преглед</h2>
 <p>Едно медицинско направление за консултация или съвместно лечение по НЗОК позволява първичен преглед и необходимите последващи вторични прегледи при същия специалист.</p>
 <table class="mc-referral-table"><thead><tr><th scope="col">Преглед</th><th scope="col">Условия</th></tr></thead><tbody>
 <tr><td>Първичен</td><td>До 30 календарни дни от издаване на направлението.</td></tr>
@@ -89,35 +89,21 @@
 <div class="mc-alert"><strong>Разграничение</strong><p>Вторичните извънболнични прегледи с направление № 3 са различни от контролните прегледи след хоспитализация. За предвидените по клинична пътека и вписани в епикризата болнични контроли по общия ред не е нужно ново направление.</p></div>
 <p class="mc-muted">Източници: <a href="https://www.nhif.bg/bg/nzok-za-teb/useful/996" target="_blank" rel="noopener noreferrer">НЗОК – необходимост от специалист</a>, <a href="https://www.nhif.bg/bg/euro/answers/58935" target="_blank" rel="noopener noreferrer">разяснение от 28.10.2026 г.</a>, <a href="https://www.nhif.bg/bg/euro/answers/58464" target="_blank" rel="noopener noreferrer">вторичен преглед при същия специалист</a>.</p>
 </section>
-<section class="mc-panel" id="next-actions">
-<h2>Какво трябва да организираме сега?</h2><p>Предложение за обсъждане с лекуващите специалисти, приоритетно в рамките на Токуда:</p>
-<div class="mc-priority">
-<article><h3>Нефролог</h3><p>Поемане на продължително нефрологично лечение и проследяване.</p></article>
-<article><h3>Хематолог</h3><p>Оценка на тежката рецидивираща анемия.</p></article>
-<article><h3>Кардиолог</h3><p>Оценка на сърдечната функция и повтарящите се кризи.</p></article>
-<article><h3>Пулмолог</h3><p>Оценка на дихателното състояние и плевралните изливи.</p></article>
-<article><h3>Личен лекар</h3><p>Обща оценка и медицински направления според показанията.</p></article>
-</div>
-<p>При всеки специалист трябва да бъде изяснено дали прегледът е еднократен, или лекарят поема последващо проследяване.</p>
-<div class="mc-alert"><strong>Основен организационен приоритет</strong><p><strong>Установяване на конкретен медицински специалист, който да поеме активното проследяване, да оценява лабораторните и образните изследвания, да назначава необходимото лечение и да координира взаимодействието между специалистите.</strong></p><p>Ако отделните специалисти не могат да осигурят съвместна работа, въпросът за медицинската координация следва да се постави пред медицинския директор на болницата.</p></div>
-<p>При тежък задух, гръдна болка или внезапно тежко влошаване се търси спешна медицинска помощ, без да се изчаква планирана консултация.</p>
-<div class="mc-page-links"><a href="coordinatori.html#specialisti">Препоръчани специалисти и консултанти</a><a href="coordinatori.html#actions">Последващи медицински действия</a><a href="coordinatori.html#contacts">Контакти за координация</a></div>
-</section>
-<section class="mc-panel" id="required-docs"><h2>Документи, които следва да бъдат изискани</h2><p>Регистър за проверка и събиране на необходимата документация. Отметката означава, че документът е наличен или проверен от потребителя, а не потвърдена медицинска дейност.</p><div class="mc-doc-head"><h3>Регистър на необходимата документация</h3><span id="docCount" role="status" aria-live="polite">0 от 10</span></div><progress id="docProgress" class="mc-doc-progress" value="0" max="10" aria-label="Събрани документи"></progress><div class="mc-doc-list"><label class="mc-doc-item"><input type="checkbox" data-doc="controls"><span><strong>Контролни прегледи</strong><small>Амбулаторни листове от проведените контролни прегледи по съответните клинични пътеки.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="rt"><span><strong>Лъчелечение</strong><small>Амбулаторен лист от контролния преглед на 02.12.2026 г. при д-р Цветомир Ангелов, ако е проведен.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="icu"><span><strong>Интензивно лечение</strong><small>Реанимационен лист, приложен към ИЗ № 24789 (номерът е по предоставеното обобщение).</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="hd-basis"><span><strong>Хемодиализа</strong><small>Актуално направление или друго документално основание за провеждане на диализното лечение.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="hd-protocols"><span><strong>Хемодиализа</strong><small>Диализни протоколи и документирани лекарски назначения.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="nephrology"><span><strong>Нефрология</strong><small>Индивидуален план за лечение и проследяване на бъбречната функция, ако е изготвен.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="transfusion"><span><strong>Кръвопреливане</strong><small>Трансфузионни протоколи, лекарски назначения и имунохематологични изследвания.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="palliative"><span><strong>Палиативно лечение</strong><small>Документ за насочване към палиативно лечение, ако е издаден.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="oxygen"><span><strong>Кислородотерапия</strong><small>Медицински назначения за домашна кислородотерапия, ако са издадени.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="coord"><span><strong>Координация</strong><small>Документ или писмено потвърждение за последващо поемане на пациента от специалист или лечебно заведение, ако има такова.</small></span></label></div><div class="mc-doc-controls"><button type="button" id="copyPending">Копирай оставащите документи</button></div><p id="docMessage" role="status" aria-live="polite"></p><textarea id="docFallback" class="mc-copy-fallback" hidden readonly aria-label="Оставащи документи за ръчно копиране"></textarea><p class="mc-muted">Отметките се запазват само в текущия браузър. Не се изпращат към Google Sheets. Липсваща документация не означава доказана липса на медицинска дейност.</p></section>
-<section class="mc-panel" id="sources"><h2>Официални източници</h2>
+<details class="mc-panel" id="required-docs"><summary>Документи, които следва да бъдат изискани</summary><div class="mc-doc-head"><h3>Регистър на необходимата документация</h3><span id="docCount" role="status" aria-live="polite">0 от 10</span></div><progress id="docProgress" class="mc-doc-progress" value="0" max="10" aria-label="Събрани документи"></progress><div class="mc-doc-list"><label class="mc-doc-item"><input type="checkbox" data-doc="controls"><span><strong>Контролни прегледи</strong><small>Амбулаторни листове от проведените контролни прегледи по съответните клинични пътеки.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="rt"><span><strong>Лъчелечение</strong><small>Амбулаторен лист от контролния преглед на 02.12.2026 г. при д-р Цветомир Ангелов, ако е проведен.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="icu"><span><strong>Интензивно лечение</strong><small>Реанимационен лист, приложен към ИЗ № 24789 (номерът е по предоставеното обобщение).</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="hd-basis"><span><strong>Хемодиализа</strong><small>Актуално направление или друго документално основание за провеждане на диализното лечение.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="hd-protocols"><span><strong>Хемодиализа</strong><small>Диализни протоколи и документирани лекарски назначения.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="nephrology"><span><strong>Нефрология</strong><small>Индивидуален план за лечение и проследяване на бъбречната функция, ако е изготвен.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="transfusion"><span><strong>Кръвопреливане</strong><small>Трансфузионни протоколи, лекарски назначения и имунохематологични изследвания.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="palliative"><span><strong>Палиативно лечение</strong><small>Документ за насочване към палиативно лечение, ако е издаден.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="oxygen"><span><strong>Кислородотерапия</strong><small>Медицински назначения за домашна кислородотерапия, ако са издадени.</small></span></label><label class="mc-doc-item"><input type="checkbox" data-doc="coord"><span><strong>Координация</strong><small>Документ или писмено потвърждение за последващо поемане на пациента от специалист или лечебно заведение, ако има такова.</small></span></label></div><p id="docMessage" role="status" aria-live="polite"></p></details>
+<details class="mc-panel" id="sources"><summary>Официални източници</summary>
 <ul class="mc-source-list">
 <li><a href="https://www.nhif.bg/bg/nrd/2026-2028/medical" target="_blank" rel="noopener noreferrer">НРД за медицинските дейности 2026–2028 г. и приложенията към него</a></li>
 <li><a href="https://www.nhif.bg/bg/nzok-za-teb/useful/955" target="_blank" rel="noopener noreferrer">НЗОК – контролни прегледи след изписване</a></li>
 <li><a href="https://www.nhif.bg/bg/people/rights" target="_blank" rel="noopener noreferrer">НЗОК – права и задължения на пациента</a></li>
 <li><a href="https://www.nhif.bg/bg/nzok-za-teb/useful/996" target="_blank" rel="noopener noreferrer">НЗОК – направления и вторични прегледи</a></li>
 <li><a href="coordinatori.html#legal">MCase – нормативна уредба и медицински роли</a></li>
-</ul></section>
-</main><footer class="mc-footer"><h2>Полезни връзки</h2><div class="mc-footer-grid"><div><h3>Токуда</h3><a href="https://acibademcityclinic.bg/tokuda/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Отделения</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" target="_blank" rel="noopener noreferrer">Съдова хирургия</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/09df58b2-2d70-428f-9703-9f941ca68af3" target="_blank" rel="noopener noreferrer">Кардиология</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/483c6311-5992-46e6-992e-6c4014a08490" target="_blank" rel="noopener noreferrer">Интензивно лечение</a></div><div><h3>Сити Клиник Младост</h3><a href="https://acibademcityclinic.bg/mladost/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/vitosha/" target="_blank" rel="noopener noreferrer">Сити Клиник Витоша</a></div><div><h3>Други лечебни заведения</h3><a href="https://www.mbal-sofia.com/contacts" target="_blank" rel="noopener noreferrer">Св. София</a><a href="https://lozenetz-hospital.bg/" target="_blank" rel="noopener noreferrer">УМБАЛ Лозенец</a><a href="https://mcmedcross.com/speczialnosti/nefrologiya/" target="_blank" rel="noopener noreferrer">МедКрос · нефрология</a><a href="https://www.kuh.ku.edu.tr/contact" target="_blank" rel="noopener noreferrer">Koç University Hospital</a></div></div></footer><script>
+</ul></details>
+</main><footer class="mc-footer"><h2>Полезни връзки</h2><div class="mc-footer-grid"><div><h3>Токуда</h3><a href="https://acibademcityclinic.bg/tokuda/bg/patient-information" target="_blank" rel="noopener noreferrer">Информация за пациенти</a><a href="https://acibademcityclinic.bg/tokuda/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments" target="_blank" rel="noopener noreferrer">Отделения</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/dcae4bfa-cd4d-49d9-ad12-bf836c0b63a3" target="_blank" rel="noopener noreferrer">Съдова хирургия</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/09df58b2-2d70-428f-9703-9f941ca68af3" target="_blank" rel="noopener noreferrer">Кардиология</a><a href="https://acibademcityclinic.bg/tokuda/bg/medical-activities/departments/483c6311-5992-46e6-992e-6c4014a08490" target="_blank" rel="noopener noreferrer">Интензивно лечение</a></div><div><h3>Сити Клиник Младост</h3><a href="https://acibademcityclinic.bg/mladost/" target="_blank" rel="noopener noreferrer">Болница</a><a href="https://acibademcityclinic.bg/vitosha/" target="_blank" rel="noopener noreferrer">Сити Клиник Витоша</a></div><div><h3>Други лечебни заведения</h3><a href="https://www.mbal-sofia.com/contacts" target="_blank" rel="noopener noreferrer">Св. София</a><a href="https://lozenetz-hospital.bg/" target="_blank" rel="noopener noreferrer">УМБАЛ Лозенец</a><a href="https://mcmedcross.com/speczialnosti/nefrologiya/" target="_blank" rel="noopener noreferrer">МедКрос · нефрология</a><a href="https://www.kuh.ku.edu.tr/contact" target="_blank" rel="noopener noreferrer">Koç University Hospital</a></div><div><h3>НЗОК</h3><a href="https://www.nhif.bg/bg/pis" target="_blank" rel="noopener noreferrer">ПИС · Провери КП по ЕГН</a></div></div></footer><script>
 (() => {
  const key='mcase-required-docs-v1';
  const items=[...document.querySelectorAll('#required-docs input[data-doc]')];
  const count=document.getElementById('docCount'),progress=document.getElementById('docProgress');
- const message=document.getElementById('docMessage'),fallback=document.getElementById('docFallback');
+ const message=document.getElementById('docMessage');
  let saved=[];
  try{const x=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(x))saved=x;}catch{}
  items.forEach(el=>{el.checked=saved.includes(el.dataset.doc);el.addEventListener('change',()=>sync(true));});
@@ -125,15 +111,9 @@
    const selected=items.filter(x=>x.checked).map(x=>x.dataset.doc);
    count.textContent=selected.length+' от '+items.length;progress.value=selected.length;
    if(persist){try{localStorage.setItem(key,JSON.stringify(selected));message.textContent='';}catch{message.textContent='Отметките не могат да се запазят в този браузър.';}}
-   fallback.hidden=true;
+
  }
  sync(false);
- document.getElementById('copyPending').addEventListener('click',async()=>{
-   const remaining=items.filter(x=>!x.checked).map(x=>{const label=x.closest('label');return label.querySelector('strong').textContent+' – '+label.querySelector('small').textContent;});
-   if(!remaining.length){message.textContent='Всички документи са отбелязани.';return;}
-   const value=remaining.map(x=>'• '+x).join('\n');
-   try{await navigator.clipboard.writeText(value);message.textContent='Оставащите документи са копирани.';}
-   catch{fallback.value=value;fallback.hidden=false;fallback.focus();fallback.select();message.textContent='Копирайте текста от полето.';}
- });
 })();
-</script></body></html>
+function followPlan(){if(location.hash==='#next-actions')location.replace('index.html#next-actions')}
+window.addEventListener('hashchange',followPlan);followPlan();</script><script src="coordinatori.js"></script></body></html>

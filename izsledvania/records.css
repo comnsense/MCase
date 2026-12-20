@@ -1,0 +1,21 @@
+#toggleBar:not([hidden]),.expandTools,.archiveHead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+#toggleBar[hidden],.notUsed,#picker summary,.resultScroll[hidden],#nzis[hidden],#records[hidden]{display:none!important}
+#picker{padding:10px}
+#toggleBar button:after,.resultTitle:after{content:"⌄";margin-left:7px;display:inline-block;color:#08758a}
+#toggleBar button[aria-expanded=true]:after,.resultTitle[aria-expanded=true]:after{transform:rotate(180deg)}
+#toggleBar button.filtered:before{content:"●";color:#028599;margin-right:6px}
+@media screen{
+body main .module-bar .views{background:transparent!important;gap:9px!important;overflow:visible!important}
+body main .module-bar :is(.views,.module-actions) button,body main .module-bar #refresh,body #toggleBar button,body .expandTools button,#archiveClear{border-radius:28px!important;background:linear-gradient(#fff,#f1f8fb)!important;color:#195267!important;border:1px solid #d5e7ee!important;box-shadow:0 3px 8px #214f6817,0 1px 2px #214f6810!important;padding:10px 16px!important;min-height:40px;font:600 14px system-ui!important;cursor:pointer}
+body main .module-bar .views button[aria-pressed=true],body #toggleBar button[aria-expanded=true],body main .module-bar #refresh{background:linear-gradient(#e0faf8,#c8eef1)!important;color:#00596b!important;border-color:#94d8de!important;box-shadow:0 3px 9px #04798c24!important}
+body main .module-bar :is(.views,.module-actions) button:hover,#toggleBar button:hover{transform:translateY(-1px);box-shadow:0 5px 12px #174f7426!important}
+#modulePrint:before,#modulePrint:after,.mc-print-top:after{content:none!important}
+#records .resultGroup,#archiveList .resultGroup{margin:8px 0;padding:0;border:1px solid #dce9ef;border-radius:14px;overflow:hidden;background:white}
+body button.resultTitle{display:flex;align-items:center;gap:12px;background:#f7fbfd!important;color:#164b60!important;border:0!important;width:100%;padding:13px 15px!important;box-shadow:none!important;text-align:left;cursor:pointer;flex-wrap:wrap;white-space:normal}
+.resultTitle strong{margin-right:auto}.resultTitle small{background:#e2eff5;border-radius:20px;padding:3px 10px}.resultTitle span{font-size:13px}
+.resultScroll{max-height:58vh;overflow:auto}.resultScroll table{min-width:100%;width:max-content}.resultScroll th{position:sticky;top:0;background:#e6f4f7;z-index:1}
+.resultScroll :is(td,th){padding:9px 13px;border-bottom:1px solid #e8eff3;text-align:left;max-width:330px;white-space:normal;overflow-wrap:anywhere}
+.resultScroll tr:hover{background:#f1fafb}.archiveHead input{flex:1;min-width:200px;padding:12px;border:1px solid #cadee6;border-radius:12px}
+@media(max-width:650px){body main .module-bar .views #compareBtn{grid-column:auto;grid-row:auto}body main .module-bar .views button,#toggleBar button{padding:9px 6px!important;font-size:13px!important}#toggleBar:not([hidden]){display:grid;grid-template-columns:1fr 1fr}.resultTitle strong{flex:1 0 70%}}
+}
+@media print{#toggleBar,#topicsBar,.expandTools,.archiveHead input,.primary-record-filters,.display-controls{display:none!important}body .resultGroup .resultTitle{display:block!important;background:none!important;color:black!important;text-align:left}.resultTitle :is(span,small),.resultTitle:after{display:none!important}.resultScroll{overflow:visible}.resultScroll table{width:100%;font-size:9pt}.resultScroll tr{break-inside:avoid}}

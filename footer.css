@@ -1,0 +1,5 @@
+@media screen{
+body:has(.mainEnd){min-height:100vh;display:flex;flex-direction:column}
+.mainEnd{margin-top:auto;padding:20px 16px;border-top:1px solid #dce9ec;color:#4c6573;background:#f7fbfc;font:500 14px/1.5 system-ui;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px}
+.mainEnd a{color:#095e76;text-decoration:none;font-weight:600}.mainEnd a:hover{text-decoration:underline}}
+@media print{.mainEnd{display:none}}

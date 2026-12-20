@@ -34,34 +34,40 @@ function search(query,filter='all'){
  const exact=exactCode(query);
  return searchIndex.filter(({r,hay})=>(filter==='all'||(filter==='available'?r['Брой записи източник']>0:filter==='pending'?['ТЪРСИ_ДИАПАЗОН','ИЗТОЧНИК_ЗА_ПРОВЕРКА'].includes(r.Статус):r.Статус===filter))&&terms.every(t=>hay.includes(t))).map(x=>x.r).sort((a,b)=>(a.CL024===exact?-1:b.CL024===exact?1:0));
 }
+const publicRanges=new Map([...rangesByCode].map(([key,rows])=>[key,rows.filter(rangeSafe)]));
 function mount(root,opts={}){
  if(!root)return;
  const compact=!!opts.compact;
  root.classList.add('mc-ref');if(compact)root.classList.add('mc-compact');
  root.replaceChildren();
- let query=opts.initialQuery||'',filter='all',page=0,selected=exactCode(query)||(!compact?'01-000-02':null),chosen=null,rangeSource='',sex='',sampleValue='';
- const head=el('div','mc-head'),h=el(compact?'h3':'h1','',compact?'Речник и референтни стойности':'Речник и референтни стойности');head.append(h,el('div','mc-muted',compact?'Избери показател, след това диапазон. Не се променят въведени оригинални граници.':'Номенклатура CL024 · публични каталози · справочни диапазони, не универсални медицински норми.'));root.append(head);
+ let query=opts.initialQuery||'',filter=compact?'available':'all',page=0,selected=exactCode(query)||(!compact?'01-000-02':null),chosen=null,rangeSource='',sex='',sampleValue='';
+ const head=el('div','mc-head'),h=el(compact?'h3':'h1','',compact?'Речник и референтни стойности':'Речник и референтни стойности');head.append(h,el('div','mc-muted',compact?'Избери показател, след това диапазон. Не се променят въведени оригинални граници.':'Номенклатура CL024 · публични каталози · справочни диапазони, не универсални медицински норми.'));if(!compact)root.append(head);
  if(!compact){const stats=el('div','mc-counts');for(const [n,t] of [[data.registry.length,'Кодове НЗИС'],[rangesByCode.size,'С публични данни'],[data.ranges.length,'Публикувани записи'],[data.registry.filter(r=>r.Статус==='ТЪРСИ_ДИАПАЗОН'||r.Статус==='ИЗТОЧНИК_ЗА_ПРОВЕРКА').length,'За допълване/проверка']]){let box=el('div','mc-stat');box.append(el('strong','',n.toLocaleString('bg-BG')),el('span','mc-muted',t));stats.append(box)}root.append(stats)}
  const toolbar=el('div','mc-toolbar'),q=el('input');q.type='search';q.placeholder='Показател, код CL024, LOINC…';q.setAttribute('aria-label','Търсене в речника');q.value=query;
  const fs=el('select');fs.setAttribute('aria-label','Филтър по покритие');
  for(const [v,t] of [['all','Всички показатели'],['available','С публични диапазони'],['pending','За допълване / проверка'],['БЕЗ_ЧИСЛОВА_ЕДИНИЦА_В_CL024','Без числова единица'],['НЕ_ЛАБОРАТОРЕН_ИНТЕРВАЛ','Други медицински резултати']]){const o=el('option','',t);o.value=v;fs.append(o)}
- toolbar.append(q,fs);root.append(toolbar);
+ if(compact){q.placeholder='Търси показател с публични диапазони';toolbar.append(q)}else toolbar.append(q,fs);root.append(toolbar);
  const cols=el('div','mc-cols'),list=el('div','mc-list'),details=el('div','mc-detail');cols.append(list,details);root.append(cols);
  const size=compact?5:12;
  function drawList(){
-  const found=search(query,filter);let max=Math.max(0,Math.ceil(found.length/size)-1);page=Math.max(0,Math.min(max,page));list.replaceChildren();
+  const found=search(query,filter).filter(r=>!compact||publicRanges.get(r.CL024)?.length);
+  if(compact&&selected&&!found.some(r=>r.CL024===selected)){selected=null;chosen=null;drawDetail()}let max=Math.max(0,Math.ceil(found.length/size)-1);page=Math.max(0,Math.min(max,page));list.replaceChildren();
   if(!found.length)list.append(el('div','mc-empty','Няма съвпадения.'));
-  for(const r of found.slice(page*size,(page+1)*size)){let b=el('button','mc-list-item');b.type='button';b.setAttribute('aria-pressed',String(selected===r.CL024));b.append(el('strong','',preferred(r)),el('span','mc-muted',r.CL024+' · '+status(r)));b.addEventListener('click',()=>pick(r.CL024,true));list.append(b)}
-  const pg=el('div','mc-pagebar'),prev=el('button','','‹'),next=el('button','','›');prev.type=next.type='button';prev.disabled=page===0;next.disabled=page===max;prev.setAttribute('aria-label','Предишна страница');next.setAttribute('aria-label','Следваща страница');prev.onclick=()=>{page--;drawList()};next.onclick=()=>{page++;drawList()};pg.append(prev,el('span','mc-muted',found.length?((page*size+1)+'–'+Math.min((page+1)*size,found.length)+' от '+found.length):'0'),next);list.append(pg)
+  for(const r of found.slice(page*size,(page+1)*size)){let b=el('button','mc-list-item');b.type='button';b.setAttribute('aria-pressed',String(selected===r.CL024));b.append(el('strong','',preferred(r)));if(!compact)b.append(el('span','mc-muted',r.CL024+' · '+status(r)));b.addEventListener('click',()=>pick(r.CL024,true));list.append(b)}
+  if(compact&&!max)return;const pg=el('div','mc-pagebar'),prev=el('button','','‹'),next=el('button','','›');prev.type=next.type='button';prev.disabled=page===0;next.disabled=page===max;prev.setAttribute('aria-label','Предишна страница');next.setAttribute('aria-label','Следваща страница');prev.onclick=()=>{page--;drawList()};next.onclick=()=>{page++;drawList()};pg.append(prev,el('span','mc-muted',found.length?((page*size+1)+'–'+Math.min((page+1)*size,found.length)+' от '+found.length):'0'),next);list.append(pg)
  }
  function pick(code,user){selected=code;chosen=null;rangeSource='';sex='';sampleValue='';if(user&&opts.onSelect){let r=byCode.get(code);opts.onSelect({code,name:preferred(r),officialName:r.Наименование,dictionary:explain(code)})}drawList();drawDetail()}
  function drawDetail(){
-  details.replaceChildren();let r=byCode.get(selected);if(!r){details.append(el('div','mc-empty','Избери показател от регистъра.'));return}
-  let dict=explain(selected),rs=rangesByCode.get(selected)||[];
+  details.replaceChildren();let r=byCode.get(selected);if(!r){if(compact)return;details.append(el('div','mc-empty','Избери показател от регистъра.'));return}
+  let dict=explain(selected),rs=(compact?publicRanges:rangesByCode).get(selected)||[];
+  if(compact){
+   if(!rs.length)return;
+   details.append(el('h3','',preferred(r)),el('div','mc-text',dict?.Обяснение||r.Наименование));
+  }else{
   details.append(el('div','mc-detail-name',preferred(r)),el('div','mc-muted',r.Наименование));
   const tags=el('div','mc-tags');for(const t of ['CL024: '+r.CL024,r.LOINC?'LOINC: '+r.LOINC:'',r.UCUM&&r.UCUM!=='---'?'UCUM: '+r.UCUM:'',dict?.Материал||'',dict?.Вид||''])if(t)tags.append(el('span','mc-tag',t));details.append(tags);
   details.append(el('div','mc-text',dict?.Обяснение||'За този код няма отделно обяснение в речника. Официалното наименование е налично.'));
-  details.append(el('div','mc-divider'));let rh=el('div','mc-range-head');rh.append(el('h3','','Референтни стойности'),el('span','mc-muted',rs.length+' публикувани записи'));details.append(rh);
+  }details.append(el('div','mc-divider'));let rh=el('div','mc-range-head');rh.append(el('h3','','Референтни стойности'),el('span','mc-muted',rs.length+' публикувани записи'));details.append(rh);
   if(!rs.length){details.append(el('div','mc-warning','Няма намерен публикуван диапазон. MIN и MAX остават празни.'));return}
   const fl=el('div','mc-filters'),src=el('select'),sx=el('select');src.setAttribute('aria-label','Източник');sx.setAttribute('aria-label','Пол');
   for(const [v,t] of [['','Всички източници'],...[...new Set(rs.map(x=>x.Източник))].sort().map(x=>[x,x])]){let o=el('option','',t);o.value=v;src.append(o)}
@@ -74,15 +80,15 @@ function mount(root,opts={}){
   for(const x of out){let row=el('tr',chosen===x?'mc-chosen':''),sel=el('td'),radio=el('input');radio.type='radio';radio.name=group;radio.checked=chosen===x;radio.setAttribute('aria-label','Избери диапазон '+x.Източник+' '+x['Възраст/условие']+' '+x['Оригинален диапазон']);radio.onchange=()=>{chosen=x;drawDetail()};sel.append(radio);row.append(sel);let context=el('td');context.append(sourceLink(x),el('div','mc-muted',[x.Пол,x['Възраст/условие']].filter(Boolean).join(' · ')||'Пол / възраст не са посочени'),el('div','mc-muted',x.Статус==='ЧИСЛОВА_ГРАНИЦА'?'':x.Статус.replaceAll('_',' ').toLowerCase()));row.append(context);row.append(el('td','',[(x['Оператор MIN']||''),x.MIN||'—'].join(' ').trim()),el('td','',[(x['Оператор MAX']||''),x.MAX||'—'].join(' ').trim()),el('td','',x['Единица източник']||'—'));body.append(row)}
   if(!out.length){let row=el('tr'),cell=el('td','mc-empty','Няма диапазони за този филтър.');cell.colSpan=5;row.append(cell);body.append(row)}
   table.append(body);wrap.append(table);details.append(wrap);
-  if(!chosen){details.append(el('p','mc-muted','Избери конкретен ред според лаборатория, метод, възраст, пол и мерна единица.'));return}
+  if(!chosen){if(compact)return;details.append(el('p','mc-muted','Избери конкретен ред според лаборатория, метод, възраст, пол и мерна единица.'));return}
   let x=chosen,info=el('div','mc-range-info');info.append(el('strong','',x['Оригинален диапазон']||'Няма числова граница'),el('div','',([x['Показател източник'],x['Материал източник'],x.Метод].filter(Boolean)).join(' · ')),el('div','',x['Съвместимост единици'].replaceAll('_',' ').toLowerCase()),el('div','',x['Вид диапазон'].replaceAll('_',' ').toLowerCase()),sourceLink(x));if(x.Бележка)info.append(el('div','mc-muted',x.Бележка));details.append(info);
   if(!rangeSafe(x)){details.append(el('div','mc-warning','Диапазонът има непълни данни или изисква проверка. Няма автоматично сравнение или попълване.'));return}
   if(!compact){let lbl=el('label','','Примерен резултат в '+(x['Единица източник']||'единицата на източника')),inp=el('input');inp.inputMode='decimal';inp.placeholder='Въведи число';inp.value=sampleValue;lbl.append(inp);details.append(el('div','mc-divider'),el('h3','','Проверка на стойност'),lbl);let result=el('div','mc-result','Въведи стойност за математическо сравнение.');details.append(result);function update(){sampleValue=inp.value;let a=compare(sampleValue,x);result.dataset.tone=a.state==='within'?'ok':a.state==='unknown'?'':'bad';result.textContent=sampleValue.trim()?a.text+(a.pct===null||a.pct===undefined?'':(' · '+fmt(a.pct)+'% отклонение')):'Въведи стойност за математическо сравнение.'}inp.oninput=update;update()}
   if(opts.onApply){let alert=el('div','mc-muted','');const actions=el('div','mc-actions'),btn=el('button','mc-primary','Предложи MIN / MAX във формата');btn.type='button';btn.disabled=!applyAllowed(x);btn.onclick=()=>{const res=opts.onApply({code:r.CL024,name:preferred(r),range:x});alert.textContent=typeof res==='string'?res:'Проверете формата.'};actions.append(btn);details.append(actions,alert);if(btn.disabled)details.append(el('div','mc-warning','Тази граница не се прехвърля автоматично: текущата форма поддържа само двустранни числови интервали с включени краища.'))}
  }
- q.addEventListener('input',()=>{query=q.value;page=0;drawList()});fs.addEventListener('change',()=>{filter=fs.value;page=0;drawList()});
+ q.addEventListener('input',()=>{query=q.value;page=0;if(compact)pick(exactCode(query),false);else drawList()});fs.addEventListener('change',()=>{filter=fs.value;page=0;drawList()});
  drawList();drawDetail();
- return {search(value){q.value=value||'';query=q.value;page=0;const code=exactCode(query);if(code){pick(code,false)}else drawList()},select(code){if(byCode.has(code))pick(code,false)},destroy(){root.replaceChildren()}};
+ return {search(value){q.value=value||'';query=q.value;page=0;const code=exactCode(query);if(code){pick(code,false)}else if(compact)pick(null,false);else drawList()},select(code){if(byCode.has(code))pick(code,false)},destroy(){root.replaceChildren()}};
 }
 global.MCaseReference={mount,search,exactCode,compare,applyAllowed,preferred,get(code){return byCode.get(code)},ranges(code){return rangesByCode.get(code)||[]}};
 })(window);
