@@ -272,12 +272,15 @@ function load(){
  (peer||frame.contentWindow).postMessage({token,id,op:'read',args:{version:'',gids:SHEETS}},peerOrigin||'*');
 }
 window.addEventListener('message',e=>{
- const m=e.data;
+ let m=e.data;
  if(!frame||!m||m.token!==token)return;
  if(!/^https:\/\/(?:script\.google\.com|[a-z0-9-]+(?:-script)?\.googleusercontent\.com)$/i.test(e.origin))return;
  if(m.hello){let w=e.source;for(let i=0;i<8&&w&&w!==frame.contentWindow;i++){const next=w.parent;if(next===w)break;w=next}if(w!==frame.contentWindow)return;peer=e.source;peerOrigin=e.origin;ready=true;load();return;}
  if(e.source!==peer)return;
  if(!pending||m.id!==pending.id)return;
+ if(typeof m.error==='string' && /профилът на собственика|като собственик на таблицата/i.test(m.error)){
+   m={...m,error:'Google Sheets използва стара версия на MCase. Нужно е обновяване на Google Apps Script до версия 49. Вход от посетителя не е нужен.'};
+ }
  const reply=pending;clearTimeout(reply.timer);pending=null;
  if(reply.op==='write'){if(m.error)reply.reject(Error(m.error));else if(m.value!==true)reply.reject(Error(m.value?.message||'Записът не е потвърден.'));else reply.resolve(true);return;}
  try{if(m.error)throw Error(m.error);if(!Array.isArray(m.value?.grid))throw Error('Липсва grid в отговора.');parseOther(m.value);parseImaging(m.value.imaging?.grid||m.value.imaging||m.value.sheets?.["Образни изследвания"]?.grid||m.value.sheets?.["Образни изследвания"]);mcSnapshot=m.value;parse(m.value.grid)}catch(err){$('status').textContent='Грешка: '+err.message}
