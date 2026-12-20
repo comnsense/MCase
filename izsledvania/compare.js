@@ -1,127 +1,222 @@
 (()=>{
- const root=$('compare'), chosen=new Set(), days=new Set();
- let initialized=false,from='',to='',query='',onlySelected=false;
- const sources=new Set();
- let bySource=false,allSources=true;
+ const root=$('compare');
+ const initial=()=>({mode:'pair',pair:[],range:[],dates:null,markers:null,sources:null,bySource:false,query:'',common:false});
+ let state=initial();
  const sourceOf=r=>(r.source||'').trim();
- const sourceName=s=>s||'Без посочен източник';
- const key=r=>JSON.stringify([r.marker,r.unit,r.mat]);
- const iso=d=>new Date(dateKey(d)).toISOString().slice(0,10);
+ const sourceName=v=>v||'Без посочен източник';
+ const button=(label,fn)=>{const b=E('button',label);b.type='button';b.onclick=fn;return b};
+ const block=(cls,tag='div')=>{const el=E(tag);el.className=cls;return el};
+ const markerLabel=k=>JSON.parse(k).filter(Boolean).join(' · ');
+ const all=(set,k)=>set===null||set.has(k);
+ window.resetComparison=()=>{state=initial();window.renderCompare()};
  window.renderCompare=()=>{
-  const origins=[...new Set(data.map(sourceOf))].sort((a,b)=>a&&b?alpha(a,b):a?-1:1);
-  if(allSources)origins.forEach(v=>sources.add(v));
+  root.replaceChildren();
+  if(!data.length){root.append(E('h2','Сравни периоди'));return}
+  $('status').textContent='';
+  const dates=[...new Set(data.map(r=>r.day).filter(d=>mcDateText(d)))].sort((a,b)=>dateKey(a)-dateKey(b));
+  if(!dates.length){root.append(E('p','Няма записи с валидна дата.'));return}
   const groups=new Map();
-  for(const r of data){const k=key(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
-  const names=[...groups.keys()].sort((a,b)=>{const x=JSON.parse(a),y=JSON.parse(b);return alpha(x[0],y[0])||alpha(x[1],y[1])||alpha(x[2],y[2])});
-  const dates=[...new Set(data.map(r=>r.day).filter(Boolean))].sort((a,b)=>dateKey(a)-dateKey(b));
-  if(!initialized&&dates.length){initialized=true;dates.slice(-3).forEach(d=>days.add(d))}
-  const openState=Object.fromEntries([...root.querySelectorAll('details[data-picker]')].map(d=>[d.dataset.picker,d.open]));
-  root.replaceChildren(E('h2','Сравни периоди'));
-  const tools=E('div');tools.className='compare-tools compare-period';
-  for(const [label,v,set] of [['От',from,x=>from=x],['До',to,x=>to=x]]){
-   const l=E('label',label),i=E('input');i.type='date';i.value=v;i.onchange=()=>set(i.value);l.append(i);tools.append(l);
+  for(const row of data){
+   const key=pickKey(row);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(row);
   }
-  const msg=E('span');msg.className='compare-message';msg.setAttribute('role','status');
-  const add=E('button','Добави периода');add.type='button';add.onclick=()=>{
-   if(from&&to&&from>to){msg.textContent='Началната дата трябва да е преди крайната.';return}
-   const inRange=dates.filter(d=>(!from||iso(d)>=from)&&(!to||iso(d)<=to));
-   inRange.forEach(d=>days.add(d));refreshDates();drawTable();msg.textContent=inRange.length?'Добавени дати: '+inRange.length:'Няма дати в периода.';
+  const names=[...groups.keys()].sort((a,b)=>alpha(markerLabel(a),markerLabel(b)));
+  const origins=[...new Set(data.map(sourceOf))].sort((a,b)=>a&&b?alpha(a,b):a?-1:1);
+  const recent=dates.slice(-2);
+  const bar=block('cmp-bar compare-tools');
+  const mode=E('select');mode.setAttribute('aria-label','Начин на сравнение');
+  for(const [k,v] of [['pair','Две дати'],['range','Период'],['dates','Избрани дати']])mode.add(new Option(v,k));
+  mode.value=state.mode;
+  const datesUI=block('cmp-dates');
+  bar.append(mode,datesUI);
+  const filterBar=block('cmp-filter compare-tools');
+  const q=E('input');q.type='search';q.value=state.query;q.placeholder='Търси показател или тема…';q.setAttribute('aria-label','Търси показател или тема');
+  const common=E('input');common.type='checkbox';common.checked=state.common;
+  const label=E('label','Само общите');label.prepend(common);label.title='Показатели с резултат на всяка избрана дата';
+  const options=block('cmp-options compare-tools');
+  const panel=block('cmp-panel');panel.hidden=true;
+  const info=block('cmp-info','p');info.setAttribute('role','status');
+  const wrap=block('scroll compare-results');wrap.tabIndex=0;
+  filterBar.append(q,label,options);
+  root.append(bar,filterBar,panel,info,wrap);
+  const activeDates=()=>{
+   if(state.mode==='dates')return dates.filter(d=>all(state.dates,d));
+   if(state.mode==='range')return dates.filter(d=>dateKey(d)>=dateKey(state.range[0])&&dateKey(d)<=dateKey(state.range[1]));
+   return dates.filter(d=>(state.pair.length?state.pair:recent).includes(d));
   };
-  tools.append(add,msg);root.append(tools);
-  const modes=E('div');modes.className='compare-tools source-modes';
-  modes.setAttribute('role','group');modes.setAttribute('aria-label','Сравнение');
-  for(const [name,value] of [['По дати',false],['По източници',true]]){
-   const b=E('button',name);b.type='button';b.setAttribute('aria-pressed',String(bySource===value));
-   b.onclick=()=>{
-    bySource=value;
-    for(const item of modes.children)item.setAttribute('aria-pressed',String(item===b));
-    sourcePanel.open=bySource;
-    drawTable();
-   };
-   modes.append(b);
-  }
-  root.append(modes);
-  let refreshDates=()=>{},sourcePanel;
-  for(const [title,items,set,type] of [['Дати',dates,days,'dates'],['Източници',origins,sources,'sources'],['Показатели',names,chosen,'markers']]){
-   const details=E('details');details.dataset.picker=type;details.open=openState[type]??(type!=='sources'||bySource);
-   if(type==='sources')sourcePanel=details;
-   details.className='compare-picker';const summary=E('summary');details.append(summary);
-   const bar=E('div');bar.className='compare-tools';
-   const panel=E('div');panel.className='compare-pills compare-'+type;
-   const label=k=>type==='dates'?k:JSON.parse(k).filter(Boolean).join(' · ');
-   const searchMatches=()=>items.filter(k=>type!=='markers'||normDict(label(k)).includes(normDict(query)));
-   const filtered=()=>searchMatches().filter(k=>type!=='markers'||!onlySelected||set.has(k));
-   const updateCount=()=>{summary.textContent=title+' · '+items.filter(k=>set.has(k)).length+(type==='sources'?' от '+items.length:'')};
-   const draw=()=>{
-    panel.replaceChildren();
-    for(const k of filtered()){
-     const l=E('label');l.className='compare-choice';
-     const c=E('input');c.type='checkbox';c.checked=set.has(k);
-     const text=E('span');text.className='compare-choice-text';
-     if(type==='sources')text.textContent=sourceName(k);else if(type==='dates')text.textContent=k;
-     else{const [name,unit,mat]=JSON.parse(k);text.append(E('strong',name));const meta=E('small',[unit,mat].filter(Boolean).join(' · '));if(meta.textContent)text.append(meta)}
-     c.onchange=()=>{c.checked?set.add(k):set.delete(k);if(type==='sources')allSources=items.every(x=>set.has(x));updateCount();if(onlySelected&&type==='markers'&&!c.checked)draw();drawTable()};
-     l.append(c,text);panel.append(l);
+  function drawDates(){
+   datesUI.replaceChildren();
+   if(state.mode==='dates'){
+    datesUI.append(button('Избери дати',()=>popup('dates')));
+    return;
+   }
+   const range=state.mode==='range';
+   const span=range?state.range:state.pair;
+   const defaults=range?[dates[0],dates.at(-1)]:[recent[0],recent.at(-1)];
+   const values=span.length&&span.every(d=>dates.includes(d))?span:defaults;
+   if(!range&&span.length&&values===defaults)state.pair=[];
+   if(range)state.range=values;
+   for(let i=0;i<2;i++){
+    const select=E('select');select.setAttribute('aria-label',i?'До':'От');
+    for(const d of [...dates].reverse()){
+     const opt=new Option(d,d);opt.disabled=!range&&dates.length>1&&d===values[1-i];select.add(opt);
     }
-    if(!panel.children.length)panel.append(E('p','Няма съвпадения.'));
-    updateCount();
-   };
-   if(type==='markers'){
-    const q=E('input');q.type='search';q.placeholder='Търси показател…';q.setAttribute('aria-label','Търси показател');q.value=query;q.oninput=()=>{query=q.value;draw()};bar.append(q);
+    select.value=values[i];
+    select.onchange=()=>{
+     const updated=values.slice();updated[i]=select.value;
+     updated.sort((a,b)=>dateKey(a)-dateKey(b));
+     state[state.mode]=updated;drawDates();updateMarkerList?.();drawTable();
+    };
+    if(i)datesUI.append(E('span','→'));
+    datesUI.append(select);
    }
-   for(const [txt,fn] of [['Всички',()=>searchMatches().forEach(k=>set.add(k))],['Изчисти',()=>set.clear()]]){
-    const b=E('button',txt);b.type='button';b.onclick=()=>{fn();if(type==='sources')allSources=items.every(x=>set.has(x));draw();drawTable()};bar.append(b);
-   }
-   if(type==='markers'){
-    const l=E('label','Само избраните'),c=E('input');c.type='checkbox';c.checked=onlySelected;c.onchange=()=>{onlySelected=c.checked;draw()};l.prepend(c);bar.append(l);
-   }
-   details.append(bar,panel);root.append(details);draw();if(type==='dates')refreshDates=draw;
+   if(range){
+    for(const n of [7,30])datesUI.append(button(n+' дни',()=>{
+     const last=dates.at(-1);
+     state.range=[dates.find(d=>dateKey(d)>=dateKey(last)-(n-1)*86400000),last];
+     drawDates();updateMarkerList?.();drawTable();
+    }));
+   }else if(state.pair.length)datesUI.append(button('Последните две',()=>{state.pair=[];drawDates();updateMarkerList?.();drawTable()}));
   }
-  const wrap=E('div');wrap.className='scroll compare-results';root.append(wrap);
+  mode.onchange=()=>{
+   if(mode.value==='dates'&&!state.dates)state.dates=new Set(activeDates());
+   state.mode=mode.value;panel.hidden=true;drawDates();drawTable();
+   if(state.mode==='dates')popup('dates');
+  };
+  let updateMarkerList=null;
+  function markerList(){
+   const tools=block('compare-tools marker-tools'),list=block('marker-list'),info=block('marker-info','span');
+   const search=E('input'),only=E('input'),label=E('label','Само избраните');
+   search.type='search';search.placeholder='Търси показател…';search.setAttribute('aria-label','Търси в показателите');
+   only.type='checkbox';label.prepend(only);
+   info.setAttribute('role','status');
+   list.setAttribute('role','group');list.setAttribute('aria-label','Показатели за сравнение');
+   const available=()=>{
+    const days=new Set(activeDates());
+    return names.filter(k=>groups.get(k).some(r=>days.has(r.day)&&all(state.sources,sourceOf(r))));
+   };
+   const matches=k=>!search.value.trim()||normDict(markerLabel(k)).includes(normDict(search.value))||groups.get(k).some(r=>matchesSearch(r,search.value));
+   const visible=items=>items.filter(k=>matches(k)&&(!only.checked||all(state.markers,k)));
+   function count(items){
+    info.textContent='Избрани: '+items.filter(k=>all(state.markers,k)).length+' от '+items.length;
+   }
+   function draw(){
+    const items=available();
+    list.replaceChildren();count(items);
+    for(const k of visible(items)){
+     const row=block('marker-line','label'),box=E('input');
+     const [title,unit,material]=JSON.parse(k);
+     box.type='checkbox';box.checked=all(state.markers,k);
+     box.onchange=()=>{
+      if(!state.markers)state.markers=new Set(names);
+      if(box.checked)state.markers.add(k);else state.markers.delete(k);
+      if(only.checked)draw();else count(items);
+      drawTable();
+     };
+     row.append(box,E('span',title),E('small',[unit,material].filter(Boolean).join(' · ')));
+     list.append(row);
+    }
+    if(!list.children.length)list.append(E('p',!items.length?'Няма показатели за избраните дати и източници.':only.checked?'Няма избрани показатели в този списък.':'Няма съвпадения.'));
+   }
+   const select=button('Всички',()=>{
+    if(!search.value.trim())state.markers=null;
+    else if(state.markers)available().filter(matches).forEach(k=>state.markers.add(k));
+    draw();drawTable();
+   });
+   search.oninput=()=>{select.textContent=search.value.trim()?'Добави намерените':'Всички';draw()};
+   only.onchange=draw;
+   tools.append(search,select,button('Изчисти',()=>{state.markers=new Set();only.checked=false;draw();drawTable()}),label,info,button('Готово',()=>{panel.hidden=true;markerBtn.focus()}));
+   panel.append(tools,list);draw();
+   updateMarkerList=draw;
+  }
+  function popup(type){
+   if(!panel.hidden&&panel.dataset.kind===type){panel.hidden=true;return}
+   panel.dataset.kind=type;panel.hidden=false;panel.replaceChildren();updateMarkerList=null;
+   if(type==='markers')return markerList();
+   const items=type==='dates'?[...dates].reverse():origins;
+   const text=type==='sources'?sourceName:x=>x;
+   const list=block('compare-pills compare-'+type),tools=block('compare-tools');
+   const search=E('input');search.type='search';search.placeholder='Търси в списъка…';search.setAttribute('aria-label',search.placeholder);
+   const filtered=()=>items.filter(k=>normDict(text(k)).includes(normDict(search.value)));
+   const update=()=>{drawList();drawTable()};
+   function drawList(){
+    list.replaceChildren();
+    for(const k of filtered()){
+     const l=block('compare-choice','label'),check=E('input');check.type='checkbox';check.checked=all(state[type],k);
+     check.onchange=()=>{
+      if(!state[type])state[type]=new Set(items);
+      if(check.checked)state[type].add(k);else state[type].delete(k);
+      drawTable();
+     };
+     l.append(check,E('span',text(k)));list.append(l);
+    }
+    if(!list.children.length)list.append(E('p','Няма съвпадения.'));
+   }
+   search.oninput=drawList;
+   tools.append(search,button('Всички',()=>{state[type]=search.value?new Set(filtered()):type==='dates'?new Set(items):null;update()}),
+    button('Изчисти',()=>{state[type]=new Set();update()}),button('Готово',()=>{panel.hidden=true}));
+   panel.append(tools,list);drawList();
+  }
+  const markerBtn=button('Показатели',()=>popup('markers')),sourceBtn=button('Източници',()=>popup('sources'));
+  const bySource=button('По източници',()=>{state.bySource=!state.bySource;drawTable()});
+  options.append(markerBtn,sourceBtn,bySource);
+  q.oninput=()=>{state.query=q.value;drawTable()};
+  common.onchange=()=>{state.common=common.checked;drawTable()};
   function drawTable(){
+   const selected=activeDates(),set=new Set(selected),active=origins.filter(v=>all(state.sources,v));
+   markerBtn.textContent=state.markers?'Показатели · '+names.filter(k=>state.markers.has(k)&&groups.get(k).some(r=>set.has(r.day)&&all(state.sources,sourceOf(r)))).length:'Показатели';
+   sourceBtn.textContent=state.sources?'Източници · '+active.length:'Източници';
+   bySource.setAttribute('aria-pressed',String(state.bySource));
+   common.disabled=selected.length<2;
    wrap.replaceChildren();
-   const selected=dates.filter(d=>days.has(d)),selectedNames=names.filter(k=>chosen.has(k));
-   if(!selected.length||!selectedNames.length){wrap.append(E('p','Изберете дати и показатели.'));return}
-   const active=origins.filter(v=>sources.has(v));
-   if(!active.length){wrap.append(E('p','Изберете източник.'));return}
-   const table=E('table');table.className='compare-table';
-   if(bySource)table.classList.add('by-source');
-   const hr=table.createTHead().insertRow();
-   for(const v of bySource?['Показател','Дата',...active.map(sourceName)]:['Показател',...selected]){
-    const th=E('th',v);th.scope='col';hr.append(th);
+   if(!selected.length||!active.length){info.textContent=!selected.length?'Изберете поне една дата.':'Изберете поне един източник.';return}
+   const rows=[];
+   for(const k of names){
+    if(!all(state.markers,k))continue;
+    const days=new Map();
+    for(const r of groups.get(k)){
+     if(!set.has(r.day)||!all(state.sources,sourceOf(r)))continue;
+     if(!days.has(r.day))days.set(r.day,[]);
+     days.get(r.day).push(r);
+    }
+    if(!days.size||(state.common&&days.size!==selected.length))continue;
+    if(state.query.trim()&&!Array.from(days.values()).flat().some(r=>matchesSearch(r,state.query)))continue;
+    rows.push({k,days});
+   }
+   rows.sort((a,b)=>b.days.size-a.days.size);
+   info.textContent=rows.length?'Показатели: '+rows.length+' · Дати: '+selected.length+(selected.length===1?' · Изберете още една дата за сравнение.':''):'Няма съвпадащи резултати. Променете избора или натиснете „Изчисти“.';
+   if(!rows.length)return;
+   const table=block('compare-table','table');if(state.bySource)table.classList.add('by-source');
+   const head=table.createTHead().insertRow();
+   for(const txt of state.bySource?['Показател','Дата',...active.map(sourceName)]:['Показател',...selected]){
+    const th=E('th',txt);th.scope='col';head.append(th);
    }
    const body=table.createTBody();
    function rowFor(k){
-    const tr=body.insertRow(),th=E('th',JSON.parse(k).filter(Boolean).join(' · '));
-    th.scope='row';tr.append(th);return tr;
+    const tr=body.insertRow(),[name,unit,mat]=JSON.parse(k),th=E('th',name);th.scope='row';
+    th.append(E('small',[unit,mat].filter(Boolean).join(' · ')));tr.append(th);return tr;
    }
-   function fill(cell,rows){
-    cell.textContent=rows.map(r=>r.result).join(' / ')||'—';
-    cell.title=rows.map(r=>[r.result,r.doc?'Документ: '+r.doc:'',sourceName(sourceOf(r))].filter(Boolean).join(' · ')).join('\n');
+   function fill(cell,values=[]){
+    if(!values.length){cell.textContent='—';return}
+    for(const r of values){
+     const result=E('span',r.result);result.className='cmp-value '+gradeClass(r);
+     result.title=[r.grade,r.doc,sourceName(sourceOf(r))].filter(Boolean).join(' · ');
+     cell.append(result);
+    }
    }
-   for(const k of selectedNames){
-    const byDay=new Map();
-    for(const r of groups.get(k)){
-     if(!days.has(r.day)||!sources.has(sourceOf(r)))continue;
-     if(!byDay.has(r.day))byDay.set(r.day,[]);
-     byDay.get(r.day).push(r);
-    }
-    if(!bySource){
-     const tr=rowFor(k);
-     for(const d of selected)fill(tr.insertCell(),byDay.get(d)||[]);
-     continue;
-    }
-    for(const d of selected){
-     const rows=byDay.get(d);
-     if(!rows)continue;
+   for(const {k,days} of rows){
+    if(!state.bySource){
+     const tr=rowFor(k);for(const d of selected)fill(tr.insertCell(),days.get(d));
+    }else for(const d of selected){
+     if(!days.has(d))continue;
      const tr=rowFor(k);tr.insertCell().textContent=d;
-     for(const v of active)fill(tr.insertCell(),rows.filter(r=>sourceOf(r)===v));
+     for(const v of active)fill(tr.insertCell(),days.get(d).filter(r=>sourceOf(r)===v));
     }
    }
-   if(!body.rows.length){wrap.append(E('p','Няма резултати за избраните дати, показатели и източници.'));return}
    wrap.append(table);
   }
-  drawTable();
+  drawDates();drawTable();
  };
- if(location.hash==='#compare')renderCompare();
+ if(location.hash==='#compare')window.renderCompare();
 })();
