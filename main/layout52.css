@@ -1,0 +1,55 @@
+.mc52{--ink52:#163e52;--accent52:#09687a;--line52:#d5e5e9}
+body.mc52 #top,body.mc52 .mc-page-header{display:flex!important;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;position:static!important;padding:12px 16px}
+body.mc52 .mc52nav{display:flex;align-items:center;gap:3px;flex-wrap:wrap;border-radius:16px;background:#f3f8fa}
+body.mc52 .mc52nav a{font-size:15px!important;color:var(--ink52);text-decoration:none;padding:9px 11px!important;white-space:nowrap;font-weight:600;border-radius:12px}
+body.mc52 .mc52nav a:is(:hover,[aria-current],[data-current]){background:#d9f1f3!important;color:#085360!important}
+.mc52 .path52,.mc52 .encounters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.mc52 .encounters{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mc52 #home .path52 section,.mc52 .encounters article,.mc52 #medical-team .scanGrid>article{background:white;border:1px solid var(--line52);border-radius:15px;padding:18px;min-width:0;margin:0;box-shadow:0 3px 12px #194a6108}
+.mc52 #home .path52 h2,.mc52 .encounters h3{margin:0 0 10px;font-size:18px!important;line-height:1.35;color:var(--ink52)}
+.mc52 .path52 a,.mc52 .aux52 a,.mc52 .visitLinks a{color:var(--accent52);font-weight:550;text-decoration:none;font-size:16px!important;line-height:1.45}
+.mc52 .path52 a{display:block;padding:9px 0;border-top:1px solid #e8f0f3}
+.mc52 :is(.path52,.aux52,.visitLinks) a:hover{text-decoration:underline;text-underline-offset:4px}
+.mc52 :is(.jump52,.aux52,.visitLinks){display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.mc52 .jump52{gap:8px;margin:20px 0}
+.mc52 .jump52 a{background:#e8f6f7;color:#13586b;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:600}
+.mc52 .jump52 a:hover{background:#cdecef}
+.mc52 .registry>section{padding:18px 0 8px;border-top:1px solid var(--line52)}
+.mc52 .registry h2{color:var(--ink52);margin:8px 0 14px}
+.mc52 .registry :is(.mc-scroll,.coord-scroll,.scroll){overflow:auto;max-width:100%}
+.mc52 .registry table{width:100%;border-collapse:collapse}
+.mc52 .registry :is(td,th){padding:10px;border-bottom:1px solid #e2ecef;vertical-align:top;text-align:left}
+.mc52 .registry th{background:#eff7f9}
+.mc52 .registry .encounters article{display:flex;align-items:flex-start;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.mc52 .encounters :is(p,h3,.visitLinks){margin:0}
+.mc52 .encounters .visitTag{font-size:14px!important;font-weight:600;color:#12695c;background:#e4f5ef;padding:4px 9px;border-radius:7px}
+.mc52 .encounters [data-status=documented] .visitTag{color:#235671;background:#edf5fa}
+.mc52 .encounters small,.mc52 .treatment-doctor-profile summary small{color:#495f6a;display:block;font-size:15px!important}
+.mc52 .registry .encounters details{margin:0;width:100%}
+.mc52 .registry :target{scroll-margin-top:14px}
+.mc52 .registry :is(article,details):target{outline:2px solid #328a98;outline-offset:2px}
+.mc52 #medical-team .scanGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+@media(max-width:1100px){.mc52 .path52,.mc52 .encounters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ body.mc52 #top,body.mc52 .mc-page-header{padding:8px!important;gap:6px;max-width:100%}
+ body.mc52 .mc52nav{width:100%;max-width:100%;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;box-sizing:border-box;scrollbar-width:thin}
+ body.mc52 .mc52nav a{flex:none;padding:8px!important}
+ .mc52 .path52,.mc52 .encounters{grid-template-columns:minmax(0,1fr);gap:10px}
+ .mc52 .registry{padding:14px}
+ .mc52 .jump52 a{font-size:15px!important;padding:8px 10px}
+ .mc52 #home .path52 section{padding:12px 15px}
+ .mc52 #medical-team #tokuda-treating-doctors>details{margin:9px;max-width:calc(100% - 18px)}
+}
+@media print{.mc52 .jump52,.mc52 .aux52,.mc52 .mc52nav{display:none!important}.mc52 .encounters{display:block}.mc52 .encounters article{break-inside:avoid}}
+.mc52 #home .start52{padding:20px 24px;border-radius:16px;background:#edf7f8;border:1px solid #d5e9ec}
+.mc52 #home .start52 h1{font-size:clamp(24px,3vw,32px)!important;color:var(--ink52)!important;letter-spacing:-.03em;margin:0 0 12px}
+.start52 nav{display:flex;flex-wrap:wrap;gap:8px}
+.mc52 #home .start52 a{padding:9px 13px;border-radius:10px;background:white;border:1px solid #cde2e7;font-weight:600;text-decoration:none;color:#155568}
+.mc52 #home .start52 a:last-child,.mc52 #home .start52 a:hover{background:#09687a;color:white}
+.mc52 #home #plan-pair .label52 th{text-align:left;color:#15576b;background:#eef7f9;font-weight:600;font-size:15px!important;padding:7px 10px}
+.mc52 #home .past52{margin:8px 0 18px;padding:12px 16px;border-radius:10px;background:#f2f7f7}
+.mc52 #home #plan-pair>section{align-self:start}
+.mc52 #home #case-links{margin:28px 0 8px}
+.mc52 #home #visit-missing summary{cursor:pointer;font-weight:600}
+@media(min-width:1000px){.mc52 #home #next-actions .mc-priority{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:760px){.mc52 #home .start52{padding:14px}.mc52 #home .start52 nav{display:grid;grid-template-columns:1fr 1fr}.mc52 #home .start52 a{font-size:14px!important;padding:8px;overflow-wrap:anywhere}.mc52 #home #plan-pair .label52 th{display:block;width:100%}}

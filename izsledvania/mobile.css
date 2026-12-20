@@ -1,0 +1,26 @@
+#labMenu,#labSection,#labDone{display:none!important}
+@media screen and (max-width: 960px){
+ html{scroll-padding-top:0!important}
+ body.mc-menu-style #top,body.mc-menu-style main .module-bar,body.mc-menu-style main .module-bar .views{
+  position:static!important;top:auto!important;z-index:auto!important;backdrop-filter:none!important
+ }
+ body.mc-menu-style #top{padding:7px 12px!important;justify-content:space-between!important;gap:6px!important}
+ body.mc-menu-style #top .brand{margin:0 auto 0 0!important}
+ body.mc-menu-style #top #labMenu,body.mc-menu-style main #labDone{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px!important}
+ body.mc-menu-style #top #labMenu[aria-expanded=false] ~ :is(#primary4,.mc-print-top){display:none!important}
+ body.mc-menu-style #top #primary4{order:3;flex:1 0 100%}
+ body.mc-menu-style main .module-bar{display:flex!important;flex-wrap:wrap!important;margin:6px 0!important;padding:0!important;gap:6px!important;box-shadow:none!important;background:transparent!important}
+ body.mc-menu-style main .module-bar .views{display:none!important}
+ body.mc-menu-style main #labSection{display:block!important;flex:1 1 190px;width:100%;min-width:0;height:42px!important;font-size:16px!important;font-weight:600!important;color:#124e60;background-color:#f1f8fa;border:1px solid #c8dfe3;border-radius:10px;padding:5px 10px}
+ body.mc-menu-style main .module-bar .module-actions,body.mc-menu-style main #mcDisclosureBar:not([hidden]){display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important;padding:0!important}
+ body.mc-menu-style main .module-bar .module-actions{flex:1 1 290px}
+ body.mc-menu-style main #mcDisclosureBar:not([hidden]){margin:6px 0!important}
+ body.mc-menu-style main .module-bar .module-actions button,body.mc-menu-style main #mcDisclosureBar .mc-disclosure{flex:1 0 auto;min-height:40px!important;padding:6px 7px!important;font-size:14px!important;box-shadow:none!important}
+ body.mc-menu-style main #mcDisclosureBar:has(#mcFiltersToggle[aria-expanded=false]) :is(#reportDates,#mcGroupPanel),
+ body.mc-menu-style main #mcDisclosureBar:has(#mcFiltersToggle[aria-expanded=false]) ~ #mcViewPanel{display:none!important}
+ body.mc-menu-style #reportDates{flex-basis:100%}
+ body.mc-menu-style main #labDone{width:100%;margin:8px 0;background:#e1f4f4!important;color:#105661!important}
+ body.mc-menu-style main #mcViewPanel #gradePills{flex-wrap:wrap!important}
+ body.mc-menu-style main .module-heading{margin:0!important;padding:0!important}
+ body.mc-menu-style main .module-heading h1{font-size:20px!important;margin:6px 0!important}
+}

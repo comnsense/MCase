@@ -1,7 +1,7 @@
 if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#dynamics');
 const SHEETS={laboratory:1147732343,imaging:1488035205,other:427727208};
 
-const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['#charts','#dynamics'].includes(location.hash)?'charts':'records';const fields={day:'Дата',mat:'Материал',kind:'Вид',source:'Източник',grade:'Оценка'};let mcSnapshot=null;
+const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['#charts','#dynamics'].includes(location.hash)?'charts':'records';const fields={'day': 'Дата', 'kind': 'Вид', 'mat': 'Материал', 'marker': 'Показател', 'unit': 'Единица', 'result': 'Резултат', 'grade': 'Оценка', 'min': 'MIN', 'max': 'MAX', 'doc': 'Документ', 'source': 'Източник', 'note': 'Бележка'};const typedFilters=new Set(['result','min','max','doc','note']);let mcSnapshot=null;
 // Resolve old rows with Date and Material reversed; preserve the raw Sheets row for editing.
 function mcDateText(value){
  const t=String(value??'').trim(), iso=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), bg=t.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
@@ -17,7 +17,7 @@ function normalizeMCRow(r){
  else if(inDate)r.day=inDate;
  return r;
 }
-function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');mcSwapped=0;data=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).map(normalizeMCRow).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
+function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка'),keywords:ix('keywords','keywords -hidden','keywords - hidden','ключови думи')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');bloodLoaded=true;mcSwapped=0;data=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).map(normalizeMCRow).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){if(typedFilters.has(k))continue;let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}render()}
 const initialGrade=new URLSearchParams(location.search).get('grade');
 let gradeMode=['normal','out'].includes(initialGrade)?initialGrade:'all';
 // Preserve the laboratory's explicit assessment. Use numerical limits only when
@@ -75,7 +75,9 @@ function updatePicker(rows){
 }
 
 $('pickSearch').oninput=()=>updatePicker(filteredRows());$('pickOnly').onchange=()=>updatePicker(filteredRows());$('pickAll').onclick=()=>{picked=null;render()};$('pickNone').onclick=()=>{picked=new Set();render()};$('pickApply').onclick=()=>{$('picker').open=false;render()};
-function matchesSearch(r,q){const d=dictMatch(r);return normDict([r.marker,r.mat,r.kind,r.unit,r.doc,r.serial,r.source,...(d||[])].join(' ')).includes(normDict(q));}
+function matchesSearch(r,q){if(!q)return true;
+ const words=normDict([...Object.keys(fields).map(k=>r[k]),r.keywords,...(dictMatch(r)||[])].join(' '));
+ return normDict(q).split(' ').every(word=>words.includes(word));}
 function newestFirst(a,b){
  return dateKey(b.day)-dateKey(a.day)||(b._pos||0)-(a._pos||0);
 }
@@ -96,7 +98,17 @@ $('reportAll').onclick=()=>{clearPeriod();$('day').value='';render()};
 function filteredRows(){
  const inPeriod=reportPeriod();
  const q=$('q').value.trim().toLowerCase();
- const rows=data.filter(r=>inPeriod(r)&&matchesSearch(r,q)&&Object.keys(fields).every(k=>k==='grade'||!$(k).value||$(k).value===r[k]));
+ const tests=Object.keys(fields).filter(k=>$(k).value.trim()).map(k=>{
+  const v=$(k).value.trim();
+  if(!typedFilters.has(k))return r=>r[k]===v;
+  if(['result','min','max'].includes(k)){
+   const decimal=x=>String(x).trim().replace(',','.');
+   const num=decimal(v);
+   return r=>!!r[k]&&(decimal(r[k])===num||(Number.isFinite(Number(num))&&Number(decimal(r[k]))===Number(num)));
+  }
+  return r=>normDict(r[k]).includes(normDict(v));
+ });
+ const rows=data.filter(r=>inPeriod(r)&&tests.every(test=>test(r))&&matchesSearch(r,q));
  if(gradeMode==='all')return rows;
  // Select whole series by the latest dated result within the current filters.
  const latest=new Map();
@@ -109,8 +121,8 @@ function filteredRows(){
  for(const [key,row] of latest)if(matchesGrade(row))allowed.add(key);
  return rows.filter(row=>allowed.has(pickKey(row)));
 }
-function render(){let rs=filteredRows();updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа'+(mcSwapped?' · '+mcSwapped+' реда с разменени дата и материал (поправени при показване)':'');if(view==='charts')renderCharts(rs);if(view==='dictionary')renderDictionary();if(view==='compare')window.renderCompare?.()}
-for(const k of Object.keys(fields))$(k).onchange=render;$('day').onchange=()=>{clearPeriod();render()};$('q').oninput=render;$('reset').onclick=()=>{clearPeriod();gradeMode='all';syncGradePills();$('q').value='';$('dictSearch').value='';picked=null;$('pickSearch').value='';$('pickOnly').checked=false;for(const k of Object.keys(fields))$(k).value='';render()};
+function render(){if(view==='blood')return renderBlood();let rs=filteredRows();updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа'+(mcSwapped?' · '+mcSwapped+' реда с разменени дата и материал (поправени при показване)':'');if(view==='charts')renderCharts(rs);if(view==='dictionary')renderDictionary();if(view==='compare')window.renderCompare?.()}
+for(const k of Object.keys(fields))$(k)[typedFilters.has(k)?'oninput':'onchange']=render;$('day').onchange=()=>{clearPeriod();render()};$('q').oninput=render;$('reset').onclick=()=>{$('bloodDay').value='';clearPeriod();gradeMode='all';syncGradePills();$('q').value='';$('dictSearch').value='';picked=null;$('pickSearch').value='';$('pickOnly').checked=false;for(const k of Object.keys(fields))$(k).value='';render()};
 
 function dateKey(s){if(/^\d{1,2}\.\d{4}$/.test(s)){const [m,y]=s.split('.');return Date.UTC(+y,+m-1,1)}const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(s)||0}
 function num(s){const t=String(s??'').trim();return /^[-+]?\d+(?:[.,]\d+)?$/.test(t)?Number(t.replace(',','.')):NaN}
@@ -193,7 +205,7 @@ function renderRecords(rs){
 
  const groups=new Map();for(const r of rs){const key=JSON.stringify([r.marker,r.unit,r.mat]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
  const singles=[...groups.values()].filter(g=>g.length===1).sort((a,b)=>alpha(a[0].marker,b[0].marker));
- const cards=[...groups.values()].filter(g=>g.length>1).sort((a,b)=>a[0].marker.localeCompare(b[0].marker,'bg')).map(g=>{g.sort(newestFirst);const a=E('article');a.className='recordcard';const top=E('div');top.className='top';top.append(E('h3',g[0].marker),dictButton(g[0]),E('small',g.length+' записа · '+[g[0].unit,g[0].mat].filter(Boolean).join(' · ')));a.append(top);const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of ['Дата','Резултат','Оценка',...(visible('source')?['Източник']:[]),...(visible('note')?['Бележка']:[]),'Документ','Инфо',''])head.append(E('th',t));const body=table.createTBody();for(const r of g){const tr=body.insertRow();for(const k of ['day','result','grade','source','note'].filter(visible)){const td=tr.insertCell();if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}tr.insertCell().textContent=r.doc||'—';const b=E('button','Виж');b.className='info';b.onclick=()=>{$('details').replaceChildren(E('h2',r.marker),...['Дата: '+r.day,'Резултат: '+r.result+' '+r.unit,'Референтни стойности: '+(r.min||'—')+' – '+(r.max||'—'),'Документ: '+(r.doc||'—'), '№: '+(r.serial||'—'),...(visible('note')?['Бележка: '+(r.note||'—')]:[]),...(visible('source')?['Източник: '+(r.source||'—')]:[])].map(t=>E('p',t)));$('detail').showModal()};tr.insertCell().append(b);tr.insertCell().append(editRecordButton(r))}wrap.append(table);a.append(wrap);const last=g[0];if($('showRefs').checked&&(last.min||last.max)){const ref=E('div','Референтни стойности · '+(last.min||'—')+' – '+(last.max||'—')+' '+last.unit+' · '+last.day);ref.className='refs';a.append(ref)}a.append(deviation(last));return a});if(singles.length)cards.unshift(singleTable(singles));$('records').replaceChildren(...cards);if(!cards.length)$('records').append(E('p','Няма записи по избраните филтри.'));
+ const cards=[...groups.values()].filter(g=>g.length>1).sort((a,b)=>a[0].marker.localeCompare(b[0].marker,'bg')).map(g=>{g.sort(newestFirst);const a=E('article');a.className='recordcard';const top=E('div');top.className='top';top.append(E('h3',g[0].marker),dictButton(g[0]),E('small',g.length+' записа · '+[g[0].unit,g[0].mat].filter(Boolean).join(' · ')));a.append(top);const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of ['Дата','Резултат','Оценка',...(visible('source')?['Източник']:[]),...(visible('note')?['Бележка']:[]),'Документ','Инфо',''])head.append(E('th',t));const body=table.createTBody();for(const r of g){const tr=body.insertRow();for(const k of ['day','result','grade','source','note'].filter(visible)){const td=tr.insertCell();if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}tr.insertCell().textContent=r.doc||'—';const b=E('button','Виж');b.className='info';b.onclick=()=>{$('details').replaceChildren(E('h2',r.marker),...['Дата: '+r.day,'Резултат: '+r.result+' '+r.unit,'Референтни стойности: '+(r.min||'—')+' – '+(r.max||'—'),'Документ: '+(r.doc||'—'), ...(visible('note')?['Бележка: '+(r.note||'—')]:[]),...(visible('source')?['Източник: '+(r.source||'—')]:[])].map(t=>E('p',t)));$('detail').showModal()};tr.insertCell().append(b);tr.insertCell().append(editRecordButton(r))}wrap.append(table);a.append(wrap);const last=g[0];if($('showRefs').checked&&(last.min||last.max)){const ref=E('div','Референтни стойности · '+(last.min||'—')+' – '+(last.max||'—')+' '+last.unit+' · '+last.day);ref.className='refs';a.append(ref)}a.append(deviation(last));return a});if(singles.length)cards.unshift(singleTable(singles));$('records').replaceChildren(...cards);if(!cards.length)$('records').append(E('p','Няма записи по избраните филтри.'));
 }
 function singleTable(groups){
  const block=E('article');block.className='recordcard combined';
@@ -233,7 +245,7 @@ function renderCharts(rs){
  if(!root.children.length)root.append(E('p','Няма резултати по избраните филтри.'));
 }
 
-const printSettings={records:'100',charts:'100',imaging:'100',other:'100',dictionary:'100',compare:'100'};
+const printSettings={records:'100',charts:'100',imaging:'100',other:'100',dictionary:'100',compare:'100',blood:'100'};
 let imagingRows=[];function renderImaging(){const root=$('imaging');root.replaceChildren();if(!imagingRows.length){root.append(E('p','Няма заредени образни изследвания. Необходим е отговор от Google Sheets с листа „Образни изследвания“.'));return;}for(const r of [...imagingRows].sort((a,b)=>dateKey(b.day)-dateKey(a.day))){const a=E('article');a.className='timeline';a.append(E('small',r.day+' · '+r.source),E('h3',r.kind),E('p',r.note));if(r.size)a.append(E('small','Дълга ос: '+r.size+' cm'));root.append(a)}}
 function parseImaging(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))return;const h=grid[0].map(x=>String(x).trim().toLowerCase());const ix=(...n)=>n.map(x=>h.indexOf(x)).find(x=>x>=0)??-1;imagingRows=grid.slice(1).map(r=>Object.fromEntries(Object.entries({day:ix('дата или период','дата'),kind:ix('изследване','вид'),note:ix('описана находка','находка'),source:ix('източник'),size:ix('дълга ос (cm)')}).map(([k,i])=>[k,String(r[i]??'')]))).filter(r=>r.day||r.kind);renderImaging()}
 
@@ -242,12 +254,13 @@ function parseOther(value){const entries=Object.entries(value.sheets||{}).filter
 let dictionaryGrid=null, dictionaryLoading=false;
 const normDict=v=>String(v??'').normalize('NFKC').toLocaleLowerCase('bg').trim().replace(/\s+/g,' ');
 function dictEntries(){return (dictionaryGrid||[]).slice(1).filter(r=>r[0]).sort((a,b)=>alpha(a[0],b[0]));}
-const dictCache=new Map();function dictMatch(r){const k=pickKey(r);if(dictCache.has(k))return dictCache.get(k);const v=findDict(r);dictCache.set(k,v);return v;}function findDict(r){const name=normDict(r.marker),mat=normDict(r.mat),kind=normDict(r.kind);const compatible=d=>(!mat||!d[3]||normDict(d[3])===mat)&&(!kind||!d[4]||normDict(d[4])===kind);const exact=dictEntries().filter(d=>compatible(d)&&normDict(d[0])===name);if(exact.length)return exact.length===1?exact[0]:null;const alias=dictEntries().filter(d=>compatible(d)&&String(d[2]||'').split(';').some(k=>normDict(k)===name));return alias.length===1?alias[0]:null;}
+const dictCache=new Map();function dictMatch(r){const k=pickKey(r)+':'+r.kind;if(dictCache.has(k))return dictCache.get(k);const v=findDict(r);dictCache.set(k,v);return v;}function findDict(r){const name=normDict(r.marker),mat=normDict(r.mat),kind=normDict(r.kind);const compatible=d=>(!mat||!d[3]||normDict(d[3])===mat)&&(!kind||!d[4]||normDict(d[4])===kind);const exact=dictEntries().filter(d=>compatible(d)&&normDict(d[0])===name);if(exact.length)return exact.length===1?exact[0]:null;const alias=dictEntries().filter(d=>compatible(d)&&[d[2],d[9]].join(';').split(';').some(k=>normDict(k)===name));return alias.length===1?alias[0]:null;}
 function dictButton(){return document.createDocumentFragment();}
 function openDictRecords(d,hash){$('q').value='';$('dictSearch').value='';for(const k of Object.keys(fields))$(k).value='';picked=new Set(data.filter(r=>dictMatch(r)===d).map(pickKey));$('groupMode').checked=true;location.hash=hash;switchView();}
-function renderDictionary(){document.querySelectorAll('.quick-filters [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===$('dictHas').value)));const root=$('dictTable');root.replaceChildren();if(!dictionaryGrid?.length)return;const q=normDict($('dictSearch').value);let count=0;for(const d of dictEntries()){const matches=data.filter(r=>dictMatch(r)===d);if(!normDict(d.join(' ')).includes(q)||[['dictMat',3],['dictKind',4],['dictCat',5]].some(([id,i])=>$(id).value&&$(id).value!==d[i])||($('dictHas').value==='yes'&&!matches.length)||($('dictHas').value==='no'&&matches.length))continue;const card=E('article');card.className='dict-card';const meta=E('div',[d[3],d[4],d[5]].filter(Boolean).join(' · '));meta.className='dict-meta';card.append(meta,E('h3',d[0]),E('p',d[1]),E('small',d[2]?'Синоними: '+d[2]:''));const actions=E('div');actions.className='dict-actions';const n=E('small',matches.length+' записа');actions.append(n);const ref=E('a','Референтни стойности ↗');ref.className='dict-action-reference';ref.href='../rechnik/?q='+encodeURIComponent(d[0]);actions.append(ref);if(matches.length)for(const [label,hash] of [['Записи','records'],['Динамика','dynamics']]){const btn=E('button',label);btn.className='dict-action-'+hash;btn.onclick=()=>openDictRecords(d,hash);actions.append(btn)}card.append(actions);root.append(card);count++}$('dictStatus').textContent=count+' / '+dictEntries().length+' показателя · '+(data.length?'съпоставка със заредените записи':'лабораторните записи още не са заредени');if(!count)root.append(E('p','Няма съвпадения.'));}
+function renderDictionary(){document.querySelectorAll('.quick-filters [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===$('dictHas').value)));const root=$('dictTable');root.replaceChildren();if(!dictionaryGrid?.length)return;const q=normDict($('dictSearch').value);let count=0;for(const d of dictEntries()){const matches=data.filter(r=>dictMatch(r)===d);if(!normDict(d.join(' ')).includes(q)||[['dictMat',3],['dictKind',4],['dictCat',5]].some(([id,i])=>$(id).value&&$(id).value!==d[i])||($('dictHas').value==='yes'&&!matches.length)||($('dictHas').value==='no'&&matches.length))continue;const card=E('article');card.className='dict-card';const meta=E('div',[d[3],d[4],d[5]].filter(Boolean).join(' · '));meta.className='dict-meta';card.append(meta,E('h3',d[0]),E('p',d[1]),E('small',[d[9],d[10]].filter(Boolean).join(' · ')));if(d[6]){const note=E('details');note.append(E('summary','За случая'),E('p',d[6]));card.append(note)}
+const actions=E('div');actions.className='dict-actions';const n=E('small',matches.length+' записа');actions.append(n);const ref=E('a','Референтни стойности ↗');ref.className='dict-action-reference';ref.href='../rechnik/?q='+encodeURIComponent(d[0]);actions.append(ref);if(matches.length)for(const [label,hash] of [['Записи','records'],['Динамика','dynamics']]){const btn=E('button',label);btn.className='dict-action-'+hash;btn.onclick=()=>openDictRecords(d,hash);actions.append(btn)}card.append(actions);root.append(card);count++}$('dictStatus').textContent=count+' / '+dictEntries().length+' показателя · '+(data.length?'съпоставка със заредените записи':'лабораторните записи още не са заредени');if(!count)root.append(E('p','Няма съвпадения.'));}
 function setupDictFilters(){for(const [id,i,label] of [['dictMat',3,'Материал'],['dictKind',4,'Вид'],['dictCat',5,'Категория']])$(id).replaceChildren(new Option(label+' · Всички',''),...[...new Set(dictEntries().map(d=>d[i]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bg')).map(v=>new Option(v,v)));}
-async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv','./rechnik.tsv']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();setupDictFilters();renderDictionary();if(['records','charts'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
+async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv?v=55','./rechnik.tsv?v=55']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();setupDictFilters();if(view==='dictionary')renderDictionary();if(['records','charts'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
 const df=E('div');df.id='dictFilters';for(const id of ['dictMat','dictKind','dictCat','dictHas']){const sel=E('select');sel.id=id;sel.setAttribute('aria-label',({'dictMat':'Материал','dictKind':'Вид','dictCat':'Категория','dictHas':'Наличие на записи'})[id]);sel.onchange=renderDictionary;df.append(sel)}$('dictSearch').after(df);$('dictHas').replaceChildren(new Option('Всички показатели',''),new Option('Със записи','yes'),new Option('Без записи','no'));$('dictSearch').oninput=()=>{$('q').value=$('dictSearch').value;picked=null;renderDictionary()};$('q').oninput=()=>{$('dictSearch').value=$('q').value;picked=null;render()};
 const quick=E('div');quick.className='quick-filters';for(const [label,val] of [['Всички',''],['Със записи','yes'],['Без записи','no']]){const b=E('button',label);b.type='button';b.dataset.filter=val;b.onclick=()=>{$('dictHas').value=val;renderDictionary()};quick.append(b)}df.after(quick);const clear=E('button','Изчисти');clear.className='clear-search';clear.onclick=()=>{$('dictSearch').value=$('q').value='';$('dictSearch').value='';picked=null;for(const id of ['dictMat','dictKind','dictCat','dictHas'])$(id).value='';renderDictionary()};quick.append(clear);
 function syncDisclosure(){
@@ -258,8 +271,77 @@ function syncDisclosure(){
  const groups=[['mcFiltersToggle',['mcFilterPanel']],['mcPickerToggle',['picker']]];
  for(const [id,panels] of groups){const btn=$(id),open=available&&btn.getAttribute('aria-expanded')==='true';for(const panel of panels)$(panel).hidden=!open;if(id==='mcPickerToggle')$('picker').open=open;}
 }
-function switchView(){view=location.hash==='#compare'?'compare':location.hash==='#dictionary'?'dictionary':location.hash==='#other'?'other':location.hash==='#imaging'?'imaging':['#charts','#dynamics'].includes(location.hash)?'charts':'records';for(const id of ['records','charts','imaging','other','dictionary','compare'])$(id).hidden=view!==id;for(const [id,v] of [['recordsBtn','records'],['chartsBtn','charts'],['imagingBtn','imaging'],['otherBtn','other'],['dictionaryBtn','dictionary'],['compareBtn','compare']])$(id).setAttribute('aria-pressed',String(view===v));$('status').hidden=!['records','charts','compare'].includes(view);$('groupLabel').hidden=view!=='records';document.querySelector('.primary-record-filters').hidden=!['records','charts'].includes(view);document.querySelector('.display-controls').hidden=!['records','charts'].includes(view);$('picker').hidden=['imaging','other','dictionary','compare'].includes(view);document.querySelector('.filters').hidden=['imaging','other','dictionary','compare'].includes(view);$('printScale').value=printSettings[view];document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100);for(const id of ['showGraph','showTable','cols','groupMode'])$(id).closest('label').hidden=view!=='charts';if(view==='imaging')renderImaging();else if(view==='other')renderOther();else if(view==='dictionary')loadDictionary();else if(view==='compare')window.renderCompare?.();else render();syncDisclosure()}
-for(const [id,hash] of [['recordsBtn','records'],['chartsBtn','dynamics'],['imagingBtn','imaging'],['otherBtn','other'],['dictionaryBtn','dictionary'],['compareBtn','compare']])$(id).onclick=()=>{location.hash=hash;switchView()};window.addEventListener('hashchange',switchView);for(const id of ['groupMode','showGraph','showTable','showRefs','cols','recordGroup'])$(id).addEventListener('change',()=>{document.documentElement.style.setProperty('--cols',$('cols').value);render()});$('printScale').onchange=()=>{printSettings[view]=$('printScale').value;document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100)};switchView();
+const bloodMarkers=[
+ ['Хемоглобин','Hb','HGB'],
+ ['Тромбоцити','PLT'],
+ ['Среден обем на тромбоцитите','MPV','Среден тромбоцитен обем'],
+ ['Еритроцити','RBC'],
+ ['Хематокрит','HCT'],
+ ['Левкоцити','WBC'],
+ ['Ретикулоцити','RET','RET%','RET#','Ретикулоцити %','Ретикулоцити #'],
+ ['Протромбиново време','PT','PT sec','PT s'],
+ ['Протромбинов индекс','PT %','Протромбин %','Протромбинова активност','Протромбинова активност %','Протромбиново време %'],
+ ['Международно нормализирано отношение','INR'],
+ ['Активирано парциално тромбопластиново време','APTT'],
+ ['APTT индекс','APTT ratio','АПТТ индекс'],
+ ['Фибриноген','FIB'],
+ ['Урея','UREA'],
+ ['Креатинин','CREA','CREAT'],
+ ['С-реактивен протеин','CRP','С реактивен протеин','C реактивен протеин'],
+ ['Албумин','ALB']
+];
+const bloodKey=x=>x.toLowerCase().replace(/[\s().–—-]/g,'');
+const bloodMap=new Map();
+bloodMarkers.forEach(([name,code,...aliases],i)=>{
+ for(const key of [name,code,...aliases,name+code,code+name,...aliases.map(x=>name+x)])bloodMap.set(bloodKey(key),i);
+});
+let bloodLoaded=false;
+function renderBlood(){
+ const groups=bloodMarkers.map(()=>[]),dates=new Set(),select=$('bloodDay'),selected=select.value;
+ for(const r of data){
+  if(/урин|urine|ликвор|плеврал/i.test(r.mat+' '+r.kind)||!mcDateText(r.day))continue;
+  let i=bloodMap.get(bloodKey(r.marker));
+  if(i===7&&r.unit?.includes('%'))i=8;
+  if(i===undefined)continue;
+  groups[i].push(r);dates.add(r.day);
+ }
+ select.replaceChildren(new Option('Последни резултати',''),...[...dates].sort((a,b)=>dateKey(b)-dateKey(a)).map(d=>new Option(d,d)));
+ if(dates.has(selected))select.value=selected;
+ const body=$('bloodRows');body.replaceChildren();
+ let count=0;
+ bloodMarkers.forEach(([name,code],i)=>{
+  const day=select.value||groups[i].map(r=>r.day).sort((a,b)=>dateKey(b)-dateKey(a))[0];
+  const matches=groups[i].filter(r=>r.day===day);
+  if(matches.length)count++;else matches.push(null);
+  matches.forEach((r,j)=>{
+   const tr=E('tr');if(!j&&(i===7||i===13))tr.className='group';
+   const range=r?.min&&r.max?r.min+' – '+r.max:r?.min?'MIN '+r.min:r?.max?'MAX '+r.max:'';
+   for(const v of [i<7?'Хематология':i<13?'Коагулация':'Биохимия',name,code,r?.day,r&&[r.result,r.unit].join(' '),range,r?.grade,r&&[r.source,r.doc].filter(Boolean).join(' · ')])tr.append(E('td',v||'—'));
+   body.append(tr);
+  });
+ });
+ $('bloodInfo').textContent=(select.value||'Последен резултат за всеки показател')+' · '+(bloodLoaded?count+' от 17 показателя с резултат':'17 показателя · Данните още не са заредени');
+ if(bloodLoaded)$('status').textContent='';
+}
+$('bloodDay').onchange=renderBlood;
+$('bloodPrint').onclick=()=>window.print();
+
+const labPhone=matchMedia('(max-width:960px)');
+const labMenu=$('labMenu'),labSection=$('labSection');
+labMenu.onclick=()=>labMenu.setAttribute('aria-expanded',String(labMenu.getAttribute('aria-expanded')!=='true'));
+for(const b of document.querySelectorAll('.views button')){
+ labSection.add(new Option(b.textContent,b.id.slice(0,-3)));
+}
+labSection.add(new Option('Речник','dictionary'));
+labSection.onchange=()=>$(labSection.value+'Btn').click();
+const labDone=E('button','Покажи резултатите');
+labDone.id='labDone';labDone.type='button';
+$('mcFilterPanel').append(labDone);
+labDone.onclick=()=>{$('mcFiltersToggle').click();$('mcFiltersToggle').focus({preventScroll:true});$('mcDisclosureBar').scrollIntoView({block:'start'})};
+function switchView(){view=location.hash==='#blood'?'blood':location.hash==='#compare'?'compare':location.hash==='#dictionary'?'dictionary':location.hash==='#other'?'other':location.hash==='#imaging'?'imaging':['#charts','#dynamics'].includes(location.hash)?'charts':'records';labSection.value=view;
+ if(labPhone.matches){labMenu.setAttribute('aria-expanded','false');for(const id of ['mcFiltersToggle','mcPickerToggle'])$(id).setAttribute('aria-expanded','false')}
+ for(const id of ['records','charts','imaging','other','dictionary','compare','blood'])$(id).hidden=view!==id;for(const [id,v] of [['recordsBtn','records'],['chartsBtn','charts'],['imagingBtn','imaging'],['otherBtn','other'],['dictionaryBtn','dictionary'],['compareBtn','compare'],['bloodBtn','blood']])$(id).setAttribute('aria-pressed',String(view===v));$('status').hidden=!['records','charts','compare','blood'].includes(view);$('groupLabel').hidden=view!=='records';document.querySelector('.primary-record-filters').hidden=!['records','charts'].includes(view);document.querySelector('.display-controls').hidden=!['records','charts'].includes(view);$('picker').hidden=['imaging','other','dictionary','compare','blood'].includes(view);document.querySelector('.filters').hidden=['imaging','other','dictionary','compare','blood'].includes(view);$('printScale').value=printSettings[view];document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100);for(const id of ['showGraph','showTable','cols','groupMode'])$(id).closest('label').hidden=view!=='charts';if(view==='imaging')renderImaging();else if(view==='other')renderOther();else if(view==='dictionary')loadDictionary();else if(view==='compare')window.renderCompare?.();else render();syncDisclosure()}
+for(const [id,hash] of [['recordsBtn','records'],['chartsBtn','dynamics'],['imagingBtn','imaging'],['otherBtn','other'],['dictionaryBtn','dictionary'],['compareBtn','compare'],['bloodBtn','blood']])$(id).onclick=()=>{location.hash=hash;switchView()};window.addEventListener('hashchange',switchView);for(const id of ['groupMode','showGraph','showTable','showRefs','cols','recordGroup'])$(id).addEventListener('change',()=>{document.documentElement.style.setProperty('--cols',$('cols').value);render()});$('printScale').onchange=()=>{printSettings[view]=$('printScale').value;document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100)};switchView();
 const BRIDGE_URL='https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec';
 const token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 let frame, peer, peerOrigin, ready=false, pending=null, nextId=1;
@@ -351,7 +433,11 @@ $('recordForm').onsubmit=async e=>{
 // Independent filter and display disclosures; the original controls retain their handlers.
 for(const id of ['mcFiltersToggle','mcPickerToggle']){
  const button=$(id);if(!button)continue;
- button.addEventListener('click',()=>{button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));syncDisclosure()});
+ button.addEventListener('click',()=>{
+ if(labPhone.matches)$(id==='mcFiltersToggle'?'mcPickerToggle':'mcFiltersToggle').setAttribute('aria-expanded','false');
+ button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));syncDisclosure()});
 }
 $('picker').addEventListener('toggle',()=>{const b=$('mcPickerToggle');if(!b||!['records','charts'].includes(view))return;const open=$('picker').open;b.setAttribute('aria-expanded',String(open));$('picker').hidden=!open;});
 syncDisclosure();
+
+if(view!=='dictionary')loadDictionary();
