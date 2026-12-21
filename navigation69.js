@@ -4,7 +4,7 @@
  const items=[
   [],
   [['Начало','main/#home'],['Следващи стъпки','main/#next-actions'],['Назначения и препоръки','main/#recommended-actions'],['Контролни прегледи','main/#visit-followups'],['Прегледи','main/hospitalizations.html#appointments'],['Консултации','main/hospitalizations.html#consultations'],['Хоспитализации','main/hospitalizations.html#hospitalizations']],
-  [['Диагнози и лечение','main/#overview'],['Медицински находки','main/#findings-list'],['Хронология','main/#clinical-timeline'],['Диализно лечение','main/dializa.html'],['Документи','main/#documents']],
+  [['Диагнози и лечение','main/#overview'],['Медицински находки','main/#findings-list'],['Хронология','main/#clinical-timeline'],['Турция · Образни изследвания','https://comnsense.github.io/MCase/old/turcia.html#imaging'],['Диализно лечение','main/dializa.html'],['Документи','main/#documents']],
   [['Лекуващ екип','main/ekip.html'],['Препоръчани специалисти','main/specialisti.html'],['Координация','main/coordinatori.html']]
  ];
  const create72=(tag,value='')=>{const el=document.createElement(tag);el.textContent=value;return el};
@@ -75,7 +75,9 @@
   button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',list.id);
   for(const [title,path] of items[i]){
    const a=document.createElement('a');a.textContent=title;
-   a.href=location.pathname.includes('/izsledvania/')&&path.startsWith('izsledvania/#')?path.slice(path.indexOf('#')):'../'+path;
+   if(path.startsWith('https://')){
+    a.href=path;a.target='_blank';a.rel='noopener noreferrer';
+   }else a.href='../'+path;
    list.append(a);
   }
   groups.push({button,list});
