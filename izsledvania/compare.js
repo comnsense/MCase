@@ -151,7 +151,7 @@
    const body=table.createTBody();
    function rowFor(k,n){
     const tr=body.insertRow(),[name,unit,mat]=JSON.parse(k),th=E('th',name);th.scope='row';
-    th.append(E('small',[recordCount(n),unit,mat].filter(Boolean).join(' · ')));tr.append(th);return tr;
+    th.append(E('small',[unit,mat].filter(Boolean).join(' · ')));tr.append(th);return tr;
    }
    function fill(cell,values=[]){
     if(!values.length){cell.textContent='—';return}

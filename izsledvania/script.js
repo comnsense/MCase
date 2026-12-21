@@ -278,13 +278,20 @@ function tile71(rows){
  tools74.before(svg,info);return card;
 }
 function renderCharts(rs){
- const area=$('charts');area.replaceChildren();
+ const area=$('charts'),picker83=$('cols').parentElement;area.replaceChildren();
  const tabs=E('div');tabs.className='layouts71';
- for(const [id,title] of [['compact','Компактен изглед'],['full','Подробен изглед']]){
+ for(const [id,title] of [['compact','Компактен изглед'],['full','Подробен изглед'],['table','Таблица']]){
   const b=E('button',title);b.setAttribute('aria-pressed',String(layout71===id));
   b.onclick=()=>{layout71=id;render()};tabs.append(b);
  }
- area.append(tabs);
+ const label=picker83;
+ label.className='chartCount83';label.firstChild.textContent='Графики на ред ';
+ label.hidden=layout71==='table';tabs.append(label);area.append(tabs);
+ area.dataset.layout=layout71;
+ if(layout71==='table'){
+  if(!rs.length){area.append(E('p','Няма резултати по избраните филтри.'));return}
+  const list=singleTable([...rs].sort(newestFirst).map(r=>[r]));list.querySelector('h2').textContent='Лабораторни резултати';area.append(list);return;
+ }
 
  const groups=new Map();
  for(const r of rs){const key=pickKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}

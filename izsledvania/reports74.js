@@ -68,21 +68,23 @@ const reports74=(()=>{
  function detail(g){
   const host=by('readings74');host.replaceChildren();
   by('title74').textContent=[g.marker,g.unit,g.mat,g.kind].filter(Boolean).join(' · ');
-  for(const x of g.rows){
-   const {r,d}=x;
-   const card=el('article',null,'reading74');
-   card.append(el('strong',r.day+' · '+x.period+' · '+r.result+' '+r.unit),el('b',pct(d),d.out?'out74':''));
-   const fields=[['Граници',ref(r)],['Оценка',r.grade],['Проверка',d.conflict?'Оценката и границите в записа се разминават.':''],['Източник',r.source||'Не е посочен'],['Документ',r.doc||'Не е посочен'],['№ в таблицата',r.serial],['Бележка',r.note]];
-   const dl=el('dl');
-   for(const [k,v] of fields)if(v){
-    const dd=el('dd',v);
-    if(k==='Документ'&&/^https:\/\/[^\s]+$/i.test(v)){
-     const a=el('a','Отвори документа');a.href=v;a.target='_blank';a.rel='noopener noreferrer';dd.replaceChildren(a);
-    }
-    dl.append(el('dt',k),dd)
-   }
-   card.append(dl);host.append(card)
+  const table=el('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+  table.setAttribute('aria-labelledby','title74');
+  const notes=g.rows.some(({r,d})=>r.note||d.conflict);
+  const titles=['Дата',g.history?'Материал / вид':'Период','Резултат','Граници','Отклонение','Оценка','Източник','Документ','№ в таблицата'];
+  if(notes)titles.push('Бележка');
+  for(const title of titles){const th=el('th',title);th.scope='col';head.append(th)}
+  for(const {r,d,period} of g.rows){
+   const tr=body.insertRow(),values=[r.day,period,[r.result,r.unit].filter(Boolean).join(' '),ref(r),pct(d),r.grade,r.source,r.doc,r.serial];
+   if(notes)values.push([d.conflict?'Оценката и границите в записа се разминават.':'',r.note].filter(Boolean).join(' '));
+   values.forEach((v,i)=>{
+    const td=tr.insertCell();
+    if(i===7&&/^https:\/\/[^\s]+$/i.test(v)){
+     const a=el('a','Отвори');a.href=v;a.target='_blank';a.rel='noopener noreferrer';td.append(a)
+    }else td.textContent=v===0?'0':v||'—';
+   });
   }
+  host.append(table);host.tabIndex=0;host.scrollTop=0;host.scrollLeft=0;
   document.body.append(by('detail74'));by('detail74').showModal();by('detail74').scrollTop=0;
  }
  function spark(g){
@@ -100,7 +102,7 @@ const reports74=(()=>{
   const b=el('button',null,'series74');b.type='button';b.onclick=()=>detail(g);
   const item=(text,sub,cls='')=>{const cell=el('span',null,cls);cell.append(el('strong',text),el('small',sub));b.append(cell);return cell};
   item(g.marker,[g.unit,g.mat,g.kind,recordCount(g.rows.length)].filter(Boolean).join(' · '),'name74');
-  b.append(spark(g));
+  if(by('trend83').checked)b.append(spark(g));
   for(const [letter,r] of [['А',g.left],['Б',g.right]])item(val(r),letter+' · '+(r?.day||'Няма запис'));
   item(g.delta===null?'—':signed(g.delta),g.change===null?'Б спрямо А':signed(g.change)+'%','diff74');
   const x=g.peak;
@@ -128,10 +130,11 @@ const reports74=(()=>{
   for(const [n,title] of summary){const cell=el('div');cell.append(el('strong',n),el('span',title));by('totals74').append(cell)}
   if(!shown.length){table.append(el('p','Няма резултати за този избор. Променете периода или филтрите.'));return}
   by('export74').disabled=false;
-  const head=el('div',null,'head74');for(const t of ['Показател','Динамика','Период А','Период Б','Промяна','Най-голямо отклонение'])head.append(el('span',t));
+  const head=el('div',null,'head74');for(const t of ['Показател','Динамика','Период А','Период Б','Промяна','Най-голямо отклонение'])if(t!=='Динамика'||by('trend83').checked)head.append(el('span',t));
   table.append(head,...shown.map(row))
  }
  function init(){
+  by('trend83').onchange=()=>draw();
   if(previous!==data){
    options('source74',data.map(r=>r.source||'Без източник'),'Всички източници');
    options('mat74',data.map(r=>r.mat),'Всички материали');
@@ -153,7 +156,7 @@ const reports74=(()=>{
   }
  }
  function history(rows){
-  const first=rows[0];detail({...first,rows:[...rows].sort(newestFirst).map(r=>({r,d:deviation(r),period:r.mat||r.kind||'Резултат'}))});
+  const first=rows[0];detail({...first,history:true,rows:[...rows].sort(newestFirst).map(r=>({r,d:deviation(r),period:r.mat||r.kind||'Резултат'}))});
  }
  return {init,reset,bind,collect,deviation,history}
 })();
