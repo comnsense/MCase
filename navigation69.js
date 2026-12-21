@@ -29,6 +29,11 @@
 
     ref.href='../rechnik/?q='+encodeURIComponent(d[0]);
     card.append(create72('small',[d[3],d[4],d[10]].filter(Boolean).join(' · ')),create72('h3',d[0]),create72('p',d[1]),ref);
+    if(d[6]?.trim()){
+     const note=create72('div');note.className='caseNote86';
+     note.append(create72('strong','За случая'),create72('p',d[6].trim()));
+     ref.before(note);
+    }
     items72.append(card);
    }
    summary72.textContent=items72.childElementCount+' от '+entries72.length+' показателя';
