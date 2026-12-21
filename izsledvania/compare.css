@@ -54,33 +54,48 @@
 }
 
 #compare{scroll-margin-top:135px}
-.period-switch{display:inline-flex;gap:4px;padding:4px;background:#edf5f7;border-radius:12px;margin:6px 0 14px}
-.period-switch a{padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:650;color:#234957}
-.period-switch a[aria-current]{background:#086e76;color:white}
-.period-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
-.period-controls label{flex:1 1 270px}
-.period-controls label,.period-dates label{display:grid;gap:5px;min-width:0;color:#31515c;font-weight:600}
-#compare .period-controls select,#compare .period-dates input{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:7px;border-radius:9px;background:white;border:1px solid #bdd5db;color:#163f50;height:44px;font-size:16px!important}
-.period-hint{margin:10px 0 16px;color:#496675}
-.period-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.period-card{background:white;border:1px solid #d5e4e9;border-radius:15px;padding:16px;min-width:0;break-inside:avoid}
-.period-card h3{margin:0 0 12px;color:#087b80}
-.period-card:nth-child(2) h3,.period-card:nth-child(2) .period-value span{color:#495ca7}
-.period-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.period-value{margin:16px 0 4px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
-.period-value span{color:#087b80;font-weight:700;overflow-wrap:anywhere}
-.period-chart svg{width:100%;height:auto;display:block}
-.period-chart svg text{font:13px system-ui!important;fill:#415b68}
-.period-chart circle{cursor:pointer}
-.period-chart circle:is(:hover,:focus){stroke:#193f50;stroke-width:2}
-.period-readings summary{cursor:pointer;padding:10px 0;color:#146073;font-weight:600}
-.period-readings>div{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;border-top:1px solid #e1eaef;padding:8px 0;overflow-wrap:anywhere}
-.period-readings small{grid-column:1/-1;color:#516875}
-.chartcard .top{flex-wrap:wrap}
-@media(max-width:860px){.period-grid{grid-template-columns:minmax(0,1fr)}.period-card{padding:10px}}
-@media(max-width:375px){.period-dates{grid-template-columns:minmax(0,1fr)}}
-@media print{.period-switch,.period-shortcut,.period-controls button{display:none!important}}
-.period-source{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-bottom:10px;font-weight:600;color:#31515c}
-#compare .period-source select{width:100%;min-width:0;box-sizing:border-box;font-size:16px!important;background:white;border:1px solid #bdd5db;border-radius:9px;color:#163f50;height:44px;padding:7px}
-#compare .period-card>button{margin-top:8px;box-shadow:none;padding:6px 12px;color:#106470}
-@media print{.period-card>button{display:none!important}}
+#dayMenu{flex:1 0 100%;min-width:0}
+body main #day[hidden]{display:none!important}
+body main details.day-choice{box-sizing:border-box;width:100%;margin:10px 0;padding:0;border:1px solid #cbdfea;border-radius:12px;background:#f4f9fc;box-shadow:none}
+body main .day-choice summary,body main .phone-readings summary,#compare .cmp-more summary{cursor:pointer;padding:12px;color:#234965;font-size:15px!important;font-weight:600;line-height:1.45}
+.day-tools,.cmp-more .compare-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 10px 12px}
+.day-tools label{display:grid;min-width:0;gap:4px}
+.day-tools input{max-width:100%;min-width:0;font-size:16px!important}
+body main .day-tools button{border:1px solid #cddfea!important;background:white!important;color:#215471!important;padding:7px 10px!important;box-shadow:none!important;font-size:14px!important;min-height:40px}
+body main .day-tools button:last-child{background:#215675!important;color:white!important}
+.day-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;background:white;border-radius:0 0 12px 12px}
+body main .day-list label{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border-top:1px solid #e1ebf1;cursor:pointer;font-variant-numeric:tabular-nums}
+body main .day-list label:has(:checked){background:#e7f3fa;color:#153e60}
+body main .day-list input[type=checkbox]{appearance:auto!important;position:static!important;opacity:1!important;display:inline-block!important;width:18px!important;height:18px!important;accent-color:#216488;margin:0}
+.day-list small{margin-left:auto;color:#49687d;font-size:13px!important}
+#compare .cmp-filter>input{flex:1;min-width:140px}
+#compare .cmp-more{margin:0;border:0;padding:0;box-shadow:none}
+#compare .cmp-more[open]{flex-basis:100%}
+#compare .compare-results{overflow:auto;max-width:100%}
+#compare .compare-table thead th{background:#e8f2f8;color:#23465f;white-space:nowrap}
+#compare .compare-table th small{line-height:1.4}
+#compare .compare-table :is(td,th){border-bottom:1px solid #dfeaf1;vertical-align:middle}
+@media screen and (max-width:760px){
+ body.mc-menu-style #top a.brand{font-size:17px!important;gap:5px!important}
+ body.mc-menu-style #top #labPrint{margin-left:auto}
+ body.mc-menu-style #top #labPrint #modulePrint{font-size:14px!important}
+ body.mc-menu-style main:has(#compare){padding:9px!important;background:#f2f8fb!important}
+ body.mc-menu-style main #charts:not([hidden]){grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ body.mc-menu-style main #charts .chartcard{background:white!important;border:1px solid #d3e2ec!important;box-shadow:none!important;border-radius:12px!important;padding:10px!important;min-width:0}
+ body main #charts .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ body main #charts .top h3{font-size:17px!important;color:#203e5c;line-height:1.35;overflow-wrap:anywhere}
+ body main #charts svg.chart-plot{width:100%;height:auto;background:#f5f9fc;border-radius:8px}
+ body main #charts .chart-plot text{font-size:13px!important}
+ body main #charts .phone-readings{border:0;box-shadow:none;margin:4px 0;padding:0}
+ body main #charts .phone-readings .mini{overflow-x:auto;max-width:100%}
+ body main #charts .phone-readings .mini table{min-width:0!important;width:100%}
+ body main #charts .phone-readings .mini :is(td,th){padding:6px 4px!important;font-size:13px!important}
+ #compare .cmp-filter>input[type=search]{flex:1 0 100%;font-size:16px!important}
+ #compare .cmp-options{width:auto;margin-right:auto}
+ #compare .compare-table tr>:first-child{min-width:95px;max-width:35vw}
+ #compare .compare-table tr>:not(:first-child){min-width:85px}
+ #compare .compare-table th small{font-size:12px!important;white-space:normal}
+ #compare .compare-table thead th{font-size:13px!important}
+ body main .day-choice summary{font-size:14px!important}
+}
+@media print{.day-choice{display:none!important}}

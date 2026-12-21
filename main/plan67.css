@@ -1,0 +1,84 @@
+#menu67{display:none!important}
+.plan67 a,.visit-heading67 a{display:inline-flex;align-items:center;gap:8px}
+@media screen{
+body.mc-main-page{--blue:#233f60;--paper:#f6fafc;--rule:#c8dce8;--wash:#e6f0f7;--link:#245b81}
+body.mc-main-page,body.mc-main-page #landing.frontmain{background:#e5eff5!important;color:var(--blue)}
+body.mc-main-page header#top:has(#nav67){background:#f1f7fb!important;border-bottom:1px solid var(--rule);padding-block:8px!important;box-shadow:none!important}
+body.mc-main-page #top #nav67{background:var(--wash)!important;border-color:var(--rule);border-radius:11px!important}
+body.mc-main-page #top #nav67 a{color:var(--blue)!important}
+body.mc-main-page #landing.frontmain{padding:18px clamp(12px,2.4vw,36px)!important;max-width:1420px!important}
+#home .plan67,#visit-followups .visit-heading67{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#home .plan67{padding:4px 2px 16px}
+#home .plan67 h1{font-size:clamp(24px,2.5vw,32px)!important;line-height:1.2;color:var(--blue)!important;margin:3px 0 0;letter-spacing:-.025em}
+#home .plan67>div>span{font-size:15px!important;color:#4c6981;font-weight:550}
+#home .plan67 a,#home #visit-followups .visit-heading67 a,#home #plan10 .links110 a,#home #plan10 .mc-page-links a{box-sizing:border-box;background:#edf5fa!important;border:1px solid #bdd4e3!important;color:var(--link)!important;border-radius:8px!important;box-shadow:none!important;text-decoration:none;padding:9px 12px!important;font-weight:600;min-height:42px;font-size:15px!important}
+#home .plan67 a:hover,#home #visit-followups .visit-heading67 a:hover,#home #plan10 .links110 a:hover{background:#daeaf5!important}
+#home #plan10 #plan-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 18px}
+#home #plan10 #plan-pair>section,#home #plan10 #next-actions,#home #plan10 .path52 section,#home #plan10>:is(details,section:not(#next-actions),aside){box-sizing:border-box;box-shadow:none!important;background:var(--paper)!important;border:1px solid var(--rule)!important;border-radius:11px!important;padding:16px;min-width:0}
+#home #plan10 #plan-pair .mc-scroll{display:block;width:100%;margin:0;padding:0;box-sizing:border-box}
+#home #plan10 #plan-pair h2,#home #plan10 #case-links,#home #plan10 #next-actions>h2{font-size:20px!important;color:var(--blue)!important;margin:0 0 14px}
+#home #plan10 #plan-pair .visit-heading67 h2{margin:0;flex:1 1 240px}
+#home #plan10 #plan-pair .visit-heading67{margin-bottom:14px}
+#home #plan10 #plan-pair .visit-heading67 a{font-size:14px!important;padding:7px 10px!important}
+#home #plan10 #plan-pair h2 svg{color:#3d6c91}
+#home #plan10 #plan-pair thead th,#home #plan10 #plan-pair .label52 th{background:#dceaf4!important;color:#2d4d69;border-radius:0;padding:9px!important}
+#home #plan10 #plan-pair .label52 th{background:var(--wash)!important}
+#home #plan10 #plan-pair td{background:transparent!important;color:#253f56;border-color:#d3e2ec;padding:10px 8px;line-height:1.45}
+#home #plan10 #plan-pair .flag10{color:#2e506b!important;background:#dfeaf2!important;border-radius:7px;padding:4px 7px!important}
+#home #plan10 #plan-pair .flag10.assigned{color:#28574f!important;background:#dcece8!important}
+#home #plan10 #case-links{margin:18px 0 10px}
+#home #plan10 .path52{margin:0;gap:12px}
+#home #plan10 .path52 section{padding:12px 15px}
+#home #plan10 .path52 h2{color:var(--blue);margin:0 0 8px;font-size:17px!important}
+#home #plan10 .path52 a{padding:9px 0;border-color:#d4e4ee;color:var(--link);font-size:15px!important}
+#home #plan10 .aux52{gap:8px 18px;margin:12px 0 20px}
+#home #plan10 .aux52 a{color:var(--link);font-size:15px!important}
+#home #plan10 #next-actions #renal-followup{background:#fafcfe;border:1px solid var(--rule);box-shadow:none;border-radius:10px;color:#213e56}
+#home #plan10 #renal-followup .renal-head{background:#e0edf7;border:none;padding:18px}
+#home #plan10 #renal-followup .renal-head span{color:#436783}
+#home #plan10 #renal-followup .renal-head h3{color:#213f61!important}
+#home #plan10 #renal-followup .renal-now{background:#eef5fa}
+#home #plan10 #next-actions .mc-priority .pulmonary-priority{border:1px solid var(--rule);background:#eff6fa}
+#home #plan10 #next-actions .pulmonary-priority .visit-note{color:var(--blue)!important;border-color:var(--rule)}
+#home #plan10 .done56{background:#edf6f6;border:1px solid #cadfe2;border-radius:9px}
+}
+@media screen and (min-width:761px){
+body #home #plan10 #plan-pair table{display:table!important;width:100%!important;border-collapse:collapse;min-width:0!important}
+body #home #plan10 #plan-pair :is(td,th){min-width:0!important}
+}
+@media screen and (max-width:1180px){
+#home #plan10 #plan-pair{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:800px){
+body.mc-main-page header#top:has(#nav67){position:sticky!important;top:0!important;z-index:101;grid-template-columns:auto 1fr auto;gap:8px!important;padding:6px 10px!important}
+body.mc-main-page #top #menu67{display:inline-flex!important;grid-column:1;grid-row:1;align-items:center;justify-content:center;min-width:42px;height:42px;font-size:22px!important;color:var(--blue);background:#e6f0f8;border:1px solid var(--rule);border-radius:9px;box-shadow:none}
+body.mc-main-page #top a.brand{grid-column:2;grid-row:1;justify-self:start;margin:0!important;font-size:17px!important}
+body.mc-main-page #top a.brand svg{display:none}
+body.mc-main-page #top a.brand:after{content:'· Медицинско досие';font-size:15px;font-weight:600;color:var(--blue)}
+body.mc-main-page #top #nav67{grid-column:1/-1;width:100%!important;border:0!important}
+body.mc-main-page #top #menu67[aria-expanded=false]+#nav67{display:none!important}
+body.mc-main-page #landing.frontmain{padding:10px!important}
+#home .plan67{padding:4px 0 12px}
+#home .plan67>div>span{display:none}
+#home .plan67 h1{font-size:21px!important}
+#home .plan67 a{font-size:14px!important;padding:7px!important}
+#home .plan67 a svg{display:none}
+#home #plan10 #plan-pair>section,#home #plan10 #next-actions,#home #plan10 .path52 section{padding:12px}
+#home #plan10 #plan-pair h2,#home #plan10 #next-actions>h2{font-size:18px!important}
+#home #plan10 .path52{grid-template-columns:1fr;gap:9px}
+#home #plan10 #plan-pair tr:not(.label52){border-bottom:1px solid #cddfea}
+#home #plan10 #plan-pair td{font-size:15px!important}
+#home #plan10 #plan-pair td:last-child{font-size:14px!important;color:#4c6880}
+#home #plan10 #renal-followup .renal-head{padding:13px}
+#home #plan10 #renal-followup .renal-head h3{font-size:18px!important}
+#home #plan10 :target{scroll-margin-top:68px}
+}
+#home #medical-management>h2{font-size:19px!important;line-height:1.35;color:#233f60;margin:0 0 12px}
+#home #treatment-stages[open] .stages10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+#home #treatment-stages .stage68{min-width:0;background:#edf4fa;border:1px solid #ccdfea;border-radius:9px;padding:14px}
+#home #treatment-stages .stage68:last-child{grid-column:1/-1}
+#home #treatment-stages .stage68 h4{margin:0 0 10px;color:#234667;font-size:17px!important;line-height:1.4}
+#home #treatment-stages .stage68 ul{margin:0;padding-left:19px}
+#home #treatment-stages .stage68 li{margin:5px 0;line-height:1.5}
+#home #treatment-stages .stage68 p{margin:8px 0 0;color:#516779}
+@media(max-width:900px){#home #treatment-stages[open] .stages10{grid-template-columns:1fr}}

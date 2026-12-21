@@ -1,4 +1,4 @@
-if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#dynamics');
+if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#reports');
 const SHEETS={laboratory:1147732343,imaging:1488035205,other:427727208};
 
 const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['#charts','#dynamics'].includes(location.hash)?'charts':'records';const fields={'day': 'Дата', 'kind': 'Вид', 'mat': 'Материал', 'marker': 'Показател', 'unit': 'Единица', 'result': 'Резултат', 'grade': 'Оценка', 'min': 'MIN', 'max': 'MAX', 'doc': 'Документ', 'source': 'Източник', 'note': 'Бележка'};const typedFilters=new Set(['result','min','max','doc','note']);let mcSnapshot=null;
@@ -17,7 +17,7 @@ function normalizeMCRow(r){
  else if(inDate)r.day=inDate;
  return r;
 }
-function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка'),keywords:ix('keywords','keywords -hidden','keywords - hidden','ключови думи')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');mcSwapped=0;data=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).map(normalizeMCRow).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){if(typedFilters.has(k))continue;let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}refreshKeywords();render()}
+function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка'),keywords:ix('keywords','keywords -hidden','keywords - hidden','ключови думи')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');mcSwapped=0;data=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).map(normalizeMCRow).filter(r=>r.marker&&r.result);for(const [k,label] of Object.entries(fields)){if(typedFilters.has(k))continue;let s=$(k),previous=s.value;s.replaceChildren(new Option(label+' · Всички',''),...[...new Set(data.map(r=>r[k]).filter(Boolean))].sort((a,b)=>k==='day'?dateKey(a)-dateKey(b):alpha(a,b)).map(v=>new Option(v,v)));if([...s.options].some(o=>o.value===previous))s.value=previous}refreshKeywords();refreshDays();render();if($('lex72').open&&!['charts','records'].includes(view))renderDictionary()}
 const initialGrade=new URLSearchParams(location.search).get('grade');
 let gradeMode=['normal','out'].includes(initialGrade)?initialGrade:'all';
 // Preserve the laboratory's explicit assessment. Use numerical limits only when
@@ -51,8 +51,13 @@ function updatePicker(rows){
  const host=$('labChoices');
  const totals=new Map();
  for(const r of rows){const k=pickKey(r);totals.set(k,(totals.get(k)||0)+1)}
- const items=[...totals].map(([k,n])=>[k,JSON.parse(k).filter(Boolean).join(' · ')+' ('+n+')']).sort((a,b)=>alpha(a[1],b[1]));
- const menu=reportList(items,picked,set=>{picked=set;render(true)});
+ const items=[...totals].map(([k,n])=>[k,JSON.parse(k).filter(Boolean).join(' · ')+' · '+recordCount(n)]).sort((a,b)=>alpha(a[1],b[1]));
+ const updateCount=()=>{
+  const n=items.filter(([k])=>picked===null||picked.has(k)).length;
+  markerHeading.textContent='Показатели · '+(n===items.length?'Всички ('+n+')':n+' от '+items.length);
+ };
+ updateCount();
+ const menu=reportList(items,picked,set=>{picked=set;updateCount();render(true)});
  host.replaceChildren(menu);
 }
 function matchesSearch(r,q){if(!q)return true;
@@ -72,9 +77,18 @@ function reportPeriod(){
    return !!day&&(isNaN(from)||day>=from)&&(isNaN(to)||day<=to);
  };
 }
-function clearPeriod(){ $('reportFrom').value=$('reportTo').value=''; }
-for(const id of ['reportFrom','reportTo'])$(id).onchange=()=>{$('day').value='';render()};
-$('reportAll').onclick=()=>{clearPeriod();$('day').value='';render()};
+let selectedDays=null;
+function refreshDays(){
+ const host=$('dayMenu'),period=reportPeriod();
+ const box=dayChoice(data.filter(period),selectedDays,next=>{selectedDays=next;render()});
+ box.querySelector('summary').after($('reportDates'));
+ box.open=!!host.querySelector('details[open]');
+ box.ontoggle=()=>date70.setAttribute('aria-expanded',String(box.open));
+ host.replaceChildren(box);
+}
+function clearPeriod(){selectedDays=null; $('reportFrom').value=$('reportTo').value=''; }
+for(const id of ['reportFrom','reportTo'])$(id).onchange=()=>{selectedDays=null;$('day').value='';refreshDays();render()};
+$('reportAll').onclick=()=>{clearPeriod();$('day').value='';refreshDays();render()};
 function filteredRows(){
  const inPeriod=reportPeriod();
  const q=$('q').value.trim().toLowerCase();
@@ -89,7 +103,7 @@ function filteredRows(){
   return r=>normDict(r[k]).includes(normDict(v));
  });
  const keyword=keywordList.value;
- const rows=data.filter(r=>(!keyword||keywordIndex.get(r)?.has(keyword))&&inPeriod(r)&&tests.every(test=>test(r))&&matchesSearch(r,q));
+ const rows=data.filter(r=>(!keyword||keywordIndex.get(r)?.has(keyword))&&inPeriod(r)&&(!selectedDays||selectedDays.has(r.day))&&tests.every(test=>test(r))&&matchesSearch(r,q));
  if(gradeMode==='all')return rows;
  // Select whole series by the latest dated result within the current filters.
  const latest=new Map();
@@ -102,8 +116,8 @@ function filteredRows(){
  for(const [key,row] of latest)if(matchesGrade(row))allowed.add(key);
  return rows.filter(row=>allowed.has(pickKey(row)));
 }
-function render(keepList=false){let rs=filteredRows();if(keepList!==true)updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));if(view==='imaging')return renderImaging();if(view==='other')return renderOther();if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа'+(mcSwapped?' · '+mcSwapped+' реда с разменени дата и материал (поправени при показване)':'');if(view==='charts')renderCharts(rs);if(view==='dictionary')renderDictionary();if(view==='compare')window.renderCompare?.()}
-for(const k of Object.keys(fields))$(k)[typedFilters.has(k)?'oninput':'onchange']=render;$('day').onchange=()=>{clearPeriod();render()};$('q').oninput=render;$('reset').onclick=()=>{if(view==='compare')return window.resetComparison();if(view==='imaging'||view==='other'){extraChoices.delete(view);return view==='other'?renderOther():renderImaging()}if(view==='dictionary')return clear.click();clearKeyword();clearPeriod();gradeMode='all';syncGradePills();$('q').value='';$('dictSearch').value='';picked=null;for(const k of Object.keys(fields))$(k).value='';render()};
+function render(keepList=false){if(view==='reports'){if(data.length)$('status').textContent=recordCount(data.length)+' в Google Sheets';reports74.init();if($('lex72').open)renderDictionary();return}let rs=filteredRows();if(keepList!==true)updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));if($('csv69')){csv69.disabled=!rs.length;chipsFor70(rs)}if(view==='imaging')return renderImaging();if(view==='other')return renderOther();if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа'+(mcSwapped?' · '+mcSwapped+' реда с разменени дата и материал (поправени при показване)':'');if(view==='charts')renderCharts(rs);if($('lex72').open)renderDictionary();if(view==='compare')window.renderCompare?.()}
+for(const k of Object.keys(fields))$(k)[typedFilters.has(k)?'oninput':'onchange']=render;$('day').onchange=()=>{clearPeriod();render()};$('q').oninput=render;$('reset').onclick=()=>{if(view==='reports')return reports74.reset();if(view==='compare')return window.resetComparison();if(view==='imaging'||view==='other'){extraChoices.delete(view);return view==='other'?renderOther():renderImaging()}if(view==='dictionary')return clear.click();clearKeyword();clearPeriod();refreshDays();gradeMode='all';syncGradePills();$('q').value='';$('dictSearch').value='';picked=null;for(const k of Object.keys(fields))$(k).value='';render()};
 
 function dateKey(s){if(/^\d{1,2}\.\d{4}$/.test(s)){const [m,y]=s.split('.');return Date.UTC(+y,+m-1,1)}const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(s)||0}
 function num(s){const t=String(s??'').trim();return /^[-+]?\d+(?:[.,]\d+)?$/.test(t)?Number(t.replace(',','.')):NaN}
@@ -143,9 +157,9 @@ function makeCard(rows,zoom=false){
  if(!zoom&&rows.length>=2){const b=E('button','Увеличи');b.className='chart-zoom';b.onclick=()=>{$('zoomContent').replaceChildren(makeCard(rows,true));$('zoomDialog').showModal()};top.append(b)}
  a.append(top);
  const last=rows.at(-1),v=E('div',last.result+' '+last.unit);v.className='latest';
- const meta=E('div',[last.mat,last.kind].filter(Boolean).join(' · '));meta.className='chart-meta';
+
  const result=E('div');result.className='chart-result';
- const stamp=E('div');stamp.className='chart-stamp';stamp.append(E('small',last.day+' '),badge(last),deviation(last));result.append(v,stamp);a.append(meta,result);
+ const stamp=E('div');stamp.className='chart-stamp';stamp.append(E('small',last.day+' '),badge(last),deviation(last));result.append(v,stamp);a.append(result);
  const pts=rows.filter(r=>Number.isFinite(num(r.result)));
  if((zoom||$('showGraph').checked) && pts.length>1){
    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
@@ -163,13 +177,13 @@ function makeCard(rows,zoom=false){
    el('stop',{offset:'0%','stop-color':'#1593a8','stop-opacity':'.18'},undefined,grad);
    el('stop',{offset:'100%','stop-color':'#1593a8','stop-opacity':'.015'},undefined,grad);
    for(let i=0;i<5;i++){const value=hi-(hi-lo)*i/4,y=Y(value);el('line',{x1:L,x2:R,y1:y,y2:y,stroke:'#e1e9ed','stroke-dasharray':'3 4','stroke-width':'.8'});el('text',{x:L-6,y:y+3,'font-size':9,fill:'#667984','text-anchor':'end'},fmt(value))}
-   const path=smoothChartPath(xy);
+   const path=labPhone.matches?'M'+xy.map(p=>p.join(' ')).join(' L'):smoothChartPath(xy);
    if(t1!==t0)el('path',{d:path+' L'+xy.at(-1)[0]+' '+B+' L'+xy[0][0]+' '+B+' Z',fill:'url(#'+id+')',stroke:'none'});
    for(const bound of bounds){const y=Y(bound);el('line',{x1:L,x2:R,y1:y,y2:y,stroke:'#6f9c86','stroke-dasharray':'4 3','stroke-width':'.9'})}
    el('path',{d:path,stroke:'#187e94','stroke-width':2,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'});
    const detail=E('div');detail.className='pointdetail';detail.hidden=true;const dots=[];
    xy.forEach((p,i)=>{
-     const r=pts[i],c=el('circle',{cx:p[0],cy:p[1],r:zoom?3.2:2.6,stroke:'#fff','stroke-width':'.9',fill:({low:'#285c91',high:'#b54462',normal:'#08735b',out:'#b54462',unknown:'#607985'})[gradeClass(r)]});
+     const r=pts[i],c=el('circle',{cx:p[0],cy:p[1],r:labPhone.matches?4:zoom?3.2:2.6,stroke:'#fff','stroke-width':'.9',fill:({low:'#285c91',high:'#b54462',normal:'#08735b',out:'#b54462',unknown:'#607985'})[gradeClass(r)]});
      const title=el('title',{},r.day+': '+r.result+' '+r.unit,c);dots.push(c);c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label',title.textContent);
      const choose=()=>{dots.forEach(d=>d.setAttribute('aria-pressed',String(d===c)));detail.hidden=false;detail.replaceChildren(E('strong',r.day+' · '+r.result+' '+r.unit),optional(r,'source'),badge(r),deviation(r),optional(r,'note'))};
      c.onclick=choose;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}};
@@ -179,7 +193,12 @@ function makeCard(rows,zoom=false){
    for(const [x,t,anchor] of ticks)el('text',{x,y:174,'font-size':10,fill:'#667984','text-anchor':anchor},showDate(t));
    a.append(svg,detail);
  }
-const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of (zoom?['Дата','Показател','Резултат','Ед.','Оценка','Източник','Бележка']:['Дата','Резултат','Ед.','Оценка','Източник','Материал','Бележка']).filter(t=>t!=='Източник'||visible('source')).filter(t=>t!=='Бележка'||visible('note')))head.append(E('th',t));const body=table.createTBody();for(const r of rows){const tr=body.insertRow();for(const k of (zoom?['day','marker','result','unit','grade','source','note']:['day','result','unit','grade','source','mat','note']).filter(visible)){const td=tr.insertCell();if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}}wrap.append(table);if(zoom||$('showTable').checked)a.append(wrap);const refs=E('div');refs.className='refs';refs.append(E('strong','Референтни стойности'));if(last.min||last.max)refs.append(E('span',' · '+(last.min||'—')+' – '+(last.max||'—')+' '+last.unit+' · '+last.day));if((zoom||$('showRefs').checked) && refs.children.length>1)a.append(refs);return a}
+const compact=!zoom&&labPhone.matches;const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of (zoom?['Дата','Показател','Резултат','Ед.','Оценка','Източник','Бележка']:compact?['Дата','Резултат','Оценка','Източник','Бележка']:['Дата','Резултат','Ед.','Оценка','Източник','Материал','Бележка']).filter(t=>t!=='Източник'||visible('source')).filter(t=>t!=='Бележка'||visible('note')))head.append(E('th',t));const body=table.createTBody();for(const r of rows){const tr=body.insertRow();for(const k of (zoom?['day','marker','result','unit','grade','source','note']:compact?['day','result','grade','source','note']:['day','result','unit','grade','source','mat','note']).filter(visible)){const td=tr.insertCell();if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}}wrap.append(table);if(zoom||$('showTable').checked){
+ if(!zoom&&labPhone.matches){
+  const readings=E('details');readings.className='phone-readings';
+  readings.append(E('summary','Резултати по дати'+(last.unit?' · '+last.unit:'')+' · '+recordCount(rows.length)),wrap);a.append(readings);
+ }else a.append(wrap);
+}const refs=E('div');refs.className='refs';refs.append(E('strong','Референтни стойности'));if(last.min||last.max)refs.append(E('span',' · '+(last.min||'—')+' – '+(last.max||'—')+' '+last.unit+' · '+last.day));if((zoom||$('showRefs').checked) && refs.children.length>1)a.append(refs);return a}
 function deviation(r){const v=num(r.result),lo=num(r.min),hi=num(r.max);let b=E('small');b.className='deviation';if(Number.isFinite(v)){if(Number.isFinite(lo)&&v<lo&&lo!==0)b.textContent=' ↓ '+((lo-v)/Math.abs(lo)*100).toLocaleString('bg-BG',{maximumFractionDigits:1})+'% под MIN';else if(Number.isFinite(hi)&&v>hi&&hi!==0)b.textContent=' ↑ '+((v-hi)/Math.abs(hi)*100).toLocaleString('bg-BG',{maximumFractionDigits:1})+'% над MAX';}return b}function groupAllowed(g){return view!=='charts'||$('groupMode').checked||g.length>=2}
 function renderRecords(rs){
  if($('recordGroup').value==='date'){const groups=new Map();for(const r of rs){if(!groups.has(r.day))groups.set(r.day,[]);groups.get(r.day).push(r)}$('records').replaceChildren(...[...groups].sort((a,b)=>dateKey(b[0])-dateKey(a[0])).map(([day,g])=>{const a=E('article');a.className='recordcard';a.append(E('h3',day));const w=E('div');w.className='mini';const t=E('table');const h=t.createTHead().insertRow();for(const k of ['Показател','Резултат','Оценка',...(visible('source')?['Източник']:[]),...(visible('note')?['Бележка']:[]),'Документ',''])h.append(E('th',k));for(const r of g.sort((a,b)=>alpha(a.marker,b.marker))){const tr=t.insertRow();tr.insertCell().append(E('span',r.marker),dictButton(r));tr.insertCell().textContent=r.result+' '+r.unit;tr.insertCell().append(badge(r),deviation(r));if(visible('source'))tr.insertCell().textContent=r.source;if(visible('note'))tr.insertCell().textContent=r.note;tr.insertCell().textContent=r.doc||'—';tr.insertCell().append(editRecordButton(r))}w.append(t);a.append(w);return a}));return;}
@@ -210,23 +229,99 @@ function singleTable(groups){
  }
  wrap.append(table);block.append(E('h2','Единични записи · '+groups.length),wrap);return block;
 }
+let layout71='compact';
+function tile71(rows){
+ const card=E('article'),title=E('button'),r=rows[0];card.className='tile71';
+ title.textContent=r.marker+(r.unit&&!(r.unit==='%'&&r.marker.endsWith('%'))?' · '+r.unit:'');
+ title.title='Увеличи графиката и виж резултатите';
+ title.onclick=()=>{$('zoomContent').replaceChildren(makeCard(rows,true));$('zoomDialog').showModal()};
+ card.append(title);
+ const last74=rows.at(-1),line74=E('div'),tools74=E('div'),history74=E('button','История'),bounds74=E('button','Граници'),limits74=E('div');
+ line74.className='value74';tools74.className='tools74';limits74.className='limits74';
+ line74.append(E('strong',last74.result+' '+last74.unit),E('small',last74.day),E('span',last74.grade||({normal:'В норма',low:'Под нормата',high:'Над нормата',out:'Извън норма'})[gradeClass(last74)]||'Без оценка'));
+ line74.dataset.grade=gradeClass(last74);
+ history74.onclick=()=>{reports74.history(rows)};
+ limits74.hidden=true;limits74.textContent=last74.min||last74.max?'За '+last74.day+' · '+(last74.min?'MIN '+last74.min+' ':'')+(last74.max?'MAX '+last74.max:'')+' '+last74.unit:'Няма посочени граници за последния резултат.';
+ bounds74.setAttribute('aria-expanded','false');
+ bounds74.onclick=()=>{limits74.hidden=!limits74.hidden;bounds74.setAttribute('aria-expanded',String(!limits74.hidden))};
+ tools74.append(history74,bounds74);card.append(line74,tools74,limits74);
+ const points=rows.filter(x=>Number.isFinite(num(x.result))&&dateKey(x.day));
+ if(points.length<2||!$('showGraph').checked){
+  return card;
+ }
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 270 94');svg.setAttribute('aria-label',title.textContent);
+ const add=(tag,attrs,text)=>{
+  const e=document.createElementNS(svg.namespaceURI,tag);
+  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+  if(text!==undefined)e.textContent=text;svg.append(e);return e
+ };
+ const vals=points.map(p=>num(p.result)),lo=Math.min(...vals),hi=Math.max(...vals);
+ const t=points.map(p=>dateKey(p.day)),start=t[0],end=t.at(-1);
+ const x=i=>start===end?148:47+202*(t[i]-start)/(end-start);
+ const y=v=>lo===hi?40:13+54*(hi-v)/(hi-lo);
+ const label=(x,y,v,anchor)=>add('text',{x,y,fill:'#38556a','font-size':11,'text-anchor':anchor},v);
+ for(const v of new Set([hi,lo])){
+  add('line',{x1:47,x2:249,y1:y(v),y2:y(v),stroke:'#d6e5ec'});
+  label(42,y(v)+4,v.toLocaleString('bg-BG',{maximumFractionDigits:4}),'end');
+ }
+ label(47,87,points[0].day.slice(0,5),'start');
+ if(start!==end)label(249,87,points.at(-1).day.slice(0,5),'end');
+ add('polyline',{pathLength:1,points:vals.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#297690','stroke-width':1.9});
+ const info=E('div');info.hidden=true;info.setAttribute('role','status');
+ points.forEach((p,i)=>{
+  const text=p.day+' · '+p.result+' '+p.unit;
+  const dot=add('circle',{cx:x(i),cy:y(vals[i]),r:3.5,fill:({normal:'#18694f',low:'#3057a0',high:'#a1364c',out:'#a1364c'})[gradeClass(p)]||'#64798c',role:'button',tabindex:0,'aria-label':text});
+  dot.onclick=()=>{info.hidden=false;info.textContent=text};
+  dot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dot.onclick()}};
+ });
+ tools74.before(svg,info);return card;
+}
 function renderCharts(rs){
+ const area=$('charts');area.replaceChildren();
+ const tabs=E('div');tabs.className='layouts71';
+ for(const [id,title] of [['compact','Компактен изглед'],['full','Подробен изглед']]){
+  const b=E('button',title);b.setAttribute('aria-pressed',String(layout71===id));
+  b.onclick=()=>{layout71=id;render()};tabs.append(b);
+ }
+ area.append(tabs);
+
  const groups=new Map();
  for(const r of rs){const key=pickKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
  const ordered=[...groups.values()].sort((a,b)=>alpha(a[0].marker,b[0].marker));
- const single=ordered.filter(g=>g.length===1&&groupAllowed(g));
+ const single=ordered.filter(g=>g.length===1&&(selectedDays!==null||groupAllowed(g)));
  const multiple=ordered.filter(g=>g.length>=2);
- const root=$('charts');root.replaceChildren();
+ const root=$('charts');
+ if(layout71==='compact' && ordered.length){
+  const section=E('section'),grid=E('div');
+  section.className='period71';grid.className='tiles71';
+  for(const g of ordered){
+   if(g.length===1&&selectedDays===null&&!groupAllowed(g))continue;
+   grid.append(tile71(g.sort((a,b)=>newestFirst(b,a))));
+  }
+  section.append(grid);
+  if($('showTable').checked||!grid.children.length){
+   const fold=E('details');fold.open=!grid.children.length;
+   fold.append(E('summary','Записи по дати ('+rs.length+')'));
+   const showRows=()=>{
+    if(!fold.open||fold.children.length>1)return;
+    const table=singleTable([...rs].sort(newestFirst).map(r=>[r]));
+    fold.append(table.querySelector('.mini'));
+   };
+   fold.ontoggle=showRows;showRows();section.append(fold);
+  }
+  root.append(section);return;
+ }
  for(const [label,items] of [['Единични записи',single],['Динамики с два или повече записа',multiple]]){
    if(!items.length)continue;
    if(items===single){root.append(singleTable(single));continue;}
    const h=E('h2',label);h.className='chart-group-heading';root.append(h);
    for(const g of items)root.append(makeCard(g.sort((a,b)=>newestFirst(b,a))));
  }
- if(!root.children.length)root.append(E('p','Няма резултати по избраните филтри.'));
+ if(!single.length&&!multiple.length)root.append(E('p','Няма резултати по избраните филтри.'));
 }
 
-const printSettings={records:'100',charts:'100',imaging:'100',other:'100',dictionary:'100',compare:'100'};
+const printSettings={reports:'100',records:'100',charts:'100',imaging:'100',other:'100',dictionary:'100',compare:'100'};
 let imagingRows=[];function renderImaging(){const root=$('imaging');root.replaceChildren();root.append(extraPanel('imaging',imagingRows.map(r=>r.kind),renderImaging));if(!imagingRows.length){root.append(E('p','Няма заредени образни изследвания. Необходим е отговор от Google Sheets с листа „Образни изследвания“.'));return;}for(const r of imagingRows.filter(r=>extraMatch("imaging",r.kind)).sort((a,b)=>dateKey(b.day)-dateKey(a.day))){const a=E('article');a.className='timeline';a.append(E('small',r.day+' · '+r.source),E('h3',r.kind),E('p',r.note));if(r.size)a.append(E('small','Дълга ос: '+r.size+' cm'));root.append(a)}}
 function parseImaging(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))return;const h=grid[0].map(x=>String(x).trim().toLowerCase());const ix=(...n)=>n.map(x=>h.indexOf(x)).find(x=>x>=0)??-1;imagingRows=grid.slice(1).map(r=>Object.fromEntries(Object.entries({day:ix('дата или период','дата'),kind:ix('изследване','вид'),note:ix('описана находка','находка'),source:ix('източник'),size:ix('дълга ос (cm)')}).map(([k,i])=>[k,String(r[i]??'')]))).filter(r=>r.day||r.kind);renderImaging()}
 
@@ -241,17 +336,99 @@ const normDict=v=>String(v??'').normalize('NFKC').toLocaleLowerCase('bg').trim()
 function dictEntries(){return (dictionaryGrid||[]).slice(1).filter(r=>r[0]).sort((a,b)=>alpha(a[0],b[0]));}
 const dictCache=new Map();function dictMatch(r){const k=pickKey(r)+':'+r.kind;if(dictCache.has(k))return dictCache.get(k);const v=findDict(r);dictCache.set(k,v);return v;}function findDict(r){const name=normDict(r.marker),mat=normDict(r.mat),kind=normDict(r.kind);const compatible=d=>(!mat||!d[3]||normDict(d[3])===mat)&&(!kind||!d[4]||normDict(d[4])===kind);const exact=dictEntries().filter(d=>compatible(d)&&normDict(d[0])===name);if(exact.length)return exact.length===1?exact[0]:null;const alias=dictEntries().filter(d=>compatible(d)&&[d[2],d[9]].join(';').split(';').some(k=>normDict(k)===name));return alias.length===1?alias[0]:null;}
 function dictButton(){return document.createDocumentFragment();}
-function openDictRecords(d,hash){clearKeyword();$('q').value='';$('dictSearch').value='';for(const k of Object.keys(fields))$(k).value='';picked=new Set(data.filter(r=>dictMatch(r)===d).map(pickKey));$('groupMode').checked=true;location.hash=hash;switchView();}
+function openDictRecords(d,hash){$('lex72').close();gradeMode='all';syncGradePills();clearPeriod();refreshDays();clearKeyword();$('q').value='';$('dictSearch').value='';for(const k of Object.keys(fields))$(k).value='';picked=new Set(data.filter(r=>dictMatch(r)===d).map(pickKey));$('groupMode').checked=true;location.hash=hash;switchView();}
 function renderDictionary(){document.querySelectorAll('.quick-filters [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===$('dictHas').value)));const root=$('dictTable');root.replaceChildren();if(!dictionaryGrid?.length)return;const q=normDict($('dictSearch').value);let count=0;for(const d of dictEntries()){const matches=data.filter(r=>dictMatch(r)===d);if(!normDict(d.join(' ')).includes(q)||[['dictMat',3],['dictKind',4],['dictCat',5]].some(([id,i])=>$(id).value&&$(id).value!==d[i])||($('dictHas').value==='yes'&&!matches.length)||($('dictHas').value==='no'&&matches.length))continue;const card=E('article');card.className='dict-card';const meta=E('div',[d[3],d[4],d[5]].filter(Boolean).join(' · '));meta.className='dict-meta';card.append(meta,E('h3',d[0]),E('p',d[1]),E('small',[d[9],d[10]].filter(Boolean).join(' · ')));if(d[6]){const note=E('details');note.append(E('summary','За случая'),E('p',d[6]));card.append(note)}
-const actions=E('div');actions.className='dict-actions';const n=E('small',matches.length+' записа');actions.append(n);const ref=E('a','Референтни стойности ↗');ref.className='dict-action-reference';ref.href='../rechnik/?q='+encodeURIComponent(d[0]);actions.append(ref);if(matches.length)for(const [label,hash] of [['Записи','records'],['Динамика','dynamics']]){const btn=E('button',label);btn.className='dict-action-'+hash;btn.onclick=()=>openDictRecords(d,hash);actions.append(btn)}card.append(actions);root.append(card);count++}$('dictStatus').textContent=count+' / '+dictEntries().length+' показателя · '+(data.length?'съпоставка със заредените записи':'лабораторните записи още не са заредени');if(!count)root.append(E('p','Няма съвпадения.'));}
+const actions=E('div');actions.className='dict-actions';const n=E('small',matches.length+' записа');actions.append(n);const ref=E('a','Референтни стойности');ref.className='dict-action-reference';ref.href='../rechnik/?q='+encodeURIComponent(d[0]);actions.append(ref);if(matches.length)for(const [label,hash] of [['Динамика','dynamics']]){const btn=E('button',label);btn.className='dict-action-'+hash;btn.onclick=()=>openDictRecords(d,hash);actions.append(btn)}card.append(actions);root.append(card);count++}$('dictStatus').textContent=count+' / '+dictEntries().length+' показателя · '+(data.length?'съпоставка със заредените записи':'лабораторните записи още не са заредени');if(!count)root.append(E('p','Няма съвпадения.'));}
 function setupDictFilters(){for(const [id,i,label] of [['dictMat',3,'Материал'],['dictKind',4,'Вид'],['dictCat',5,'Категория']])$(id).replaceChildren(new Option(label+' · Всички',''),...[...new Set(dictEntries().map(d=>d[i]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bg')).map(v=>new Option(v,v)));}
-async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv?v=55','./rechnik.tsv?v=55']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();refreshKeywords();setupDictFilters();if(view==='dictionary')renderDictionary();if(['records','charts','compare'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
-const df=E('div');df.id='dictFilters';for(const id of ['dictMat','dictKind','dictCat','dictHas']){const sel=E('select');sel.id=id;sel.setAttribute('aria-label',({'dictMat':'Материал','dictKind':'Вид','dictCat':'Категория','dictHas':'Наличие на записи'})[id]);sel.onchange=renderDictionary;df.append(sel)}$('dictSearch').after(df);$('dictHas').replaceChildren(new Option('Всички показатели',''),new Option('Със записи','yes'),new Option('Без записи','no'));$('dictSearch').oninput=()=>{$('q').value=$('dictSearch').value;picked=null;renderDictionary()};$('q').oninput=()=>{$('dictSearch').value=$('q').value;picked=null;render()};
-const quick=E('div');quick.className='quick-filters';for(const [label,val] of [['Всички',''],['Със записи','yes'],['Без записи','no']]){const b=E('button',label);b.type='button';b.dataset.filter=val;b.onclick=()=>{$('dictHas').value=val;renderDictionary()};quick.append(b)}df.after(quick);const clear=E('button','Изчисти');clear.className='clear-search';clear.onclick=()=>{$('dictSearch').value=$('q').value='';$('dictSearch').value='';picked=null;for(const id of ['dictMat','dictKind','dictCat','dictHas'])$(id).value='';renderDictionary()};quick.append(clear);
-const dictPanel=reportPanel('dictionary',$('dictSearch'),df,quick);
+async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv?v=55','./rechnik.tsv?v=55']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();refreshKeywords();setupDictFilters();if($('lex72').open)renderDictionary();if(['reports','records','charts','compare'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
+const df=E('div');df.id='dictFilters';for(const id of ['dictMat','dictKind','dictCat','dictHas']){const sel=E('select');sel.id=id;sel.setAttribute('aria-label',({'dictMat':'Материал','dictKind':'Вид','dictCat':'Категория','dictHas':'Наличие на записи'})[id]);sel.onchange=renderDictionary;df.append(sel)}$('dictSearch').after(df);$('dictHas').replaceChildren(new Option('Всички показатели',''),new Option('Със записи','yes'),new Option('Без записи','no'));$('dictSearch').oninput=renderDictionary;$('q').oninput=()=>{picked=null;render()};
+const quick=E('div');quick.className='quick-filters';for(const [label,val] of [['Всички',''],['Със записи','yes'],['Без записи','no']]){const b=E('button',label);b.type='button';b.dataset.filter=val;b.onclick=()=>{$('dictHas').value=val;renderDictionary()};quick.append(b)}df.after(quick);const clear=E('button','Изчисти');clear.className='clear-search';clear.onclick=()=>{$('dictSearch').value='';for(const id of ['dictMat','dictKind','dictCat','dictHas'])$(id).value='';renderDictionary()};quick.append(clear);
+const dictPanel=E('div');dictPanel.className='lexFilters72';
+dictPanel.append($('dictSearch'),df,quick);
+const initialLex72=location.hash==='#dictionary';
+if(initialLex72)history.replaceState(null,'','#dynamics');
+function openLex72(){
+ const dialog=$('lex72');
+ if(!dialog.open)dialog.showModal();
+ loadDictionary();$('dictSearch').focus();
+}
+$('lex72').querySelector('.lexClose72').onclick=()=>$('lex72').close();
+$('lex72').onclick=e=>{
+ if(e.target!==$('lex72'))return;
+ const r=e.target.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
+};
+$('dictionaryBtn').onclick=e=>{e.preventDefault();openLex72()};
+const marker72=new URLSearchParams(location.search).get('marker');
+if(marker72)$('q').value=marker72;
 $('dictStatus').before(dictPanel);
-const labBox=reportPanel('lab',$('mcDisclosureBar'),$('mcViewPanel'),$('mcFilterPanel'),$('labChoices'));
+const dayMenu=E('div');dayMenu.id='dayMenu';$('day').hidden=true;
+$('reportDates').after(dayMenu);
+const markerMenu=E('details'),markerHeading=E('summary','Показатели');
+markerMenu.id='markerMenu';markerMenu.className='day-choice';
+markerMenu.append(markerHeading,$('labChoices'));
+dayMenu.after(markerMenu);
+function filterFold(title,content){
+ const group=E('details');group.className='filter-fold69';
+ group.append(E('summary',title),content);return group;
+}
+const labBox=E('section'),cmd70=E('div'),chips70=E('div'),settings70=E('button','Още настройки');
+labBox.id='compact70';cmd70.className='cmd70';chips70.className='chips70';
+
+const date70=E('button','Дати'),count70=E('span');
+date70.onclick=()=>{const d=dayMenu.querySelector('details');if(d)d.open=!d.open};
+settings70.setAttribute('aria-controls','mcViewPanel');
+settings70.setAttribute('aria-expanded','false');
+$('mcViewPanel').hidden=true;
+settings70.onclick=()=>{
+ const panel=$('mcViewPanel');panel.hidden=!panel.hidden;
+ settings70.setAttribute('aria-expanded',String(!panel.hidden));
+};
+$('q').placeholder='Търси показател…';
+$('gradePills').title='Според последния резултат за избрания период';
+cmd70.append(date70,$('gradePills'),$('q'),settings70);
+const adv70=filterFold('Разширени филтри',$('mcFilterPanel'));
+const dates70=E('div');dates70.id='dates70';
+dates70.append(dayMenu);
+const links70=E('div');links70.className='foot70';
+links70.append(count70);
+labBox.append(cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),dates70,markerMenu,adv70,links70);
+$('mcDisclosureBar').hidden=true;
+function chipsFor70(rows){
+ chips70.replaceChildren();
+ const chip=(name,action)=>{
+  const b=E('button',name+' ×');b.type='button';b.setAttribute('aria-label','Премахни филтъра '+name);
+  b.onclick=()=>{action();render()};chips70.append(b);
+ };
+ const d=new Set(data.filter(reportPeriod()).map(r=>r.day).filter(x=>mcDateText(x)));
+ const n=selectedDays?[...d].filter(x=>selectedDays.has(x)).length:d.size;
+ date70.textContent='Дати · '+(selectedDays?n+' от '+d.size:'Всички ('+d.size+')');
+ count70.textContent=recordCount(rows.length);
+ if(selectedDays)chip(selectedDays.size<=2&&selectedDays.size?[...selectedDays].join(', '):n+' дати',()=>{selectedDays=null;refreshDays()});
+ if($('reportFrom').value||$('reportTo').value)chip('Период '+[$('reportFrom').value,$('reportTo').value].join(' – '),()=>{clearPeriod();refreshDays()});
+ if(gradeMode!=='all')chip(gradeMode==='normal'?'В норма':'Извън норма',()=>{gradeMode='all';syncGradePills()});
+ if($('q').value.trim())chip($('q').value,()=>{$('q').value=''});
+ if(picked)chip('Показатели · '+picked.size,()=>{picked=null});
+ for(const k of Object.keys(fields))if($(k).value)chip(fields[k]+' · '+$(k).value,()=>{$(k).value=''});
+ if(keywordList.value)chip(keywordList.selectedOptions[0].text,clearKeyword);
+}
 $('saveStatus').before(labBox);
+const csv69=E('button','Експорт на избраните записи (CSV)');
+csv69.type='button';csv69.id='csv69';csv69.disabled=!data.length;
+csv69.onclick=()=>{
+ const rows=filteredRows().filter(r=>picked===null||picked.has(pickKey(r)));
+ if(!rows.length)return;
+ const cell=value=>{
+  let t=String(value??'');
+  if(/^\s*[=+@-]/.test(t)&&!/^[-+]\d+([.,]\d+)?$/.test(t))t="'"+t;
+  return '"'+t.replaceAll('"','""')+'"';
+ };
+ const lines=[Object.values(fields),...rows.map(r=>Object.keys(fields).map(k=>r[k]))];
+ const blob=new Blob(['\uFEFF',lines.map(row=>row.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=E('a');a.download='MCase-'+rows.length+'.csv';a.href=URL.createObjectURL(blob);
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+csv69.textContent='Експорт CSV';links70.append(csv69);
 function syncDisclosure(){
  labBox.hidden=!['records','charts'].includes(view);
  $('mcGroupPanel').hidden=view!=='records';
@@ -291,33 +468,30 @@ function refreshKeywords(){
 }
 function syncKeywordLabel(){
  const selected=keywordList.selectedOptions[0];
- labBox.querySelector('summary').textContent='Филтри и показатели'+(keywordList.value&&selected?' · '+selected.text:'');
+ adv70.querySelector('summary').textContent='Разширени филтри'+(keywordList.value&&selected?' · '+selected.text:'');
 }
 function clearKeyword(){keywordList.value='';syncKeywordLabel()}
 keywordList.onchange=()=>{syncKeywordLabel();render()};
 const labPhone=matchMedia('(max-width:960px)');
-const labMenu=$('labMenu'),labSection=$('labSection');
-labMenu.onclick=()=>labMenu.setAttribute('aria-expanded',String(labMenu.getAttribute('aria-expanded')!=='true'));
+const labSection=$('labSection');
+
 for(const b of document.querySelectorAll('.views button')){
  labSection.add(new Option(b.textContent,b.id.slice(0,-3)));
 }
 labSection.add(new Option('Речник','dictionary'));
 labSection.onchange=()=>$(labSection.value+'Btn').click();
-$('compareDynamics').onclick=e=>{
- e.preventDefault();
- const keys=picked===null?[]:[...picked];
- if(view==='charts'&&keys.length===1)window.compareSeries(keys[0]);
- else location.hash='compare-graphs';
- labMenu.setAttribute('aria-expanded','false');
- window.scrollTo(0,0);
-};
+reports74.bind();
 function switchView(){
- if(location.hash==='#compare-graphs')$('compareDynamics').setAttribute('aria-current','page');
- else $('compareDynamics').removeAttribute('aria-current');
- view=['#compare','#compare-graphs'].includes(location.hash)?'compare':location.hash==='#dictionary'?'dictionary':location.hash==='#other'?'other':location.hash==='#imaging'?'imaging':['#charts','#dynamics'].includes(location.hash)?'charts':'records';labSection.value=view;
- if(labPhone.matches){labMenu.setAttribute('aria-expanded','false');labBox.open=false}
- for(const id of ['records','charts','imaging','other','dictionary','compare'])$(id).hidden=view!==id;for(const [id,v] of [['recordsBtn','records'],['chartsBtn','charts'],['imagingBtn','imaging'],['otherBtn','other'],['dictionaryBtn','dictionary'],['compareBtn','compare']])$(id).setAttribute('aria-pressed',String(view===v));$('status').hidden=!['records','charts','compare'].includes(view);$('groupLabel').hidden=view!=='records';document.querySelector('.primary-record-filters').hidden=!['records','charts'].includes(view);document.querySelector('.display-controls').hidden=!['records','charts'].includes(view);document.querySelector('.filters').hidden=['imaging','other','dictionary','compare'].includes(view);$('printScale').value=printSettings[view];document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100);for(const id of ['showGraph','showTable','cols','groupMode'])$(id).closest('label').hidden=view!=='charts';if(view==='imaging')renderImaging();else if(view==='other')renderOther();else if(view==='dictionary')loadDictionary();else if(view==='compare')window.renderCompare?.();else render();syncDisclosure()}
-for(const [id,hash] of [['recordsBtn','records'],['chartsBtn','dynamics'],['imagingBtn','imaging'],['otherBtn','other'],['dictionaryBtn','dictionary'],['compareBtn','compare']])$(id).onclick=()=>{location.hash=hash;switchView()};window.addEventListener('hashchange',switchView);for(const id of ['groupMode','showGraph','showTable','showRefs','cols','recordGroup'])$(id).addEventListener('change',()=>{document.documentElement.style.setProperty('--cols',$('cols').value);render()});$('printScale').onchange=()=>{printSettings[view]=$('printScale').value;document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100)};switchView();
+ if(location.hash==='#dictionary'){
+  history.replaceState(null,'','#'+(view==='charts'?'dynamics':view));
+  openLex72();return
+ }
+ if(location.hash==='#compare-graphs')history.replaceState(null,'','#compare');
+ view=location.hash==='#reports'?'reports':['#compare','#compare-graphs'].includes(location.hash)?'compare':location.hash==='#other'?'other':location.hash==='#imaging'?'imaging':['#charts','#dynamics'].includes(location.hash)?'charts':'records';labSection.value=view;
+ $('reset').textContent=view==='reports'?'Начален избор':'Изчисти филтрите';
+ if(labPhone.matches){$('mcViewPanel').hidden=true;settings70.setAttribute('aria-expanded','false')}
+ for(const id of ['reports','records','charts','imaging','other','compare'])$(id).hidden=view!==id;for(const [id,v] of [['reportsBtn','reports'],['chartsBtn','charts'],['imagingBtn','imaging'],['otherBtn','other'],['compareBtn','compare']])$(id).setAttribute('aria-pressed',String(view===v));$('status').hidden=!['reports','records','charts','compare'].includes(view);$('groupLabel').hidden=view!=='records';document.querySelector('.primary-record-filters').hidden=!['records','charts'].includes(view);document.querySelector('.display-controls').hidden=!['records','charts'].includes(view);document.querySelector('.filters').hidden=['imaging','other','dictionary','compare'].includes(view);$('printScale').value=printSettings[view];document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100);for(const id of ['showGraph','showTable','cols','groupMode'])$(id).closest('label').hidden=view!=='charts';if(view==='imaging')renderImaging();else if(view==='other')renderOther();else if(view==='dictionary')loadDictionary();else if(view==='compare')window.renderCompare?.();else render();syncDisclosure()}
+for(const [id,hash] of [['reportsBtn','reports'],['chartsBtn','dynamics'],['imagingBtn','imaging'],['otherBtn','other'],['compareBtn','compare']])$(id).onclick=()=>{location.hash=hash;switchView()};window.addEventListener('hashchange',switchView);for(const id of ['groupMode','showGraph','showTable','showRefs','cols','recordGroup'])$(id).addEventListener('change',()=>{document.documentElement.style.setProperty('--cols',$('cols').value);render()});$('printScale').onchange=()=>{printSettings[view]=$('printScale').value;document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100)};switchView();
 const BRIDGE_URL='https://script.google.com/macros/s/AKfycbwFtV1chz3XA_Pzfhimsfofxs6UYAXSDIG3Ntcw2n09EtwzL_S9A1ILLYWT5tUh-Hob1w/exec';
 const token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 let frame, peer, peerOrigin, ready=false, pending=null, nextId=1;
@@ -346,11 +520,11 @@ window.addEventListener('message',e=>{
 frame=document.createElement('iframe');frame.style.display="none";frame.setAttribute('aria-hidden','true');frame.src=BRIDGE_URL+'?mcbridge='+encodeURIComponent(token);document.body.append(frame);
 $('refresh').onclick=()=>{if(ready)load();else{ $('status').textContent='Повторно свързване…'; frame.src=BRIDGE_URL+'?mcbridge='+encodeURIComponent(token); }};
 $('status').textContent='Свързване с Google Sheets…';
-setTimeout(()=>{if(!ready)$('status').textContent='Няма връзка с Google. Проверете deployment.'},30000);
+setTimeout(()=>{if(!ready)$('status').textContent='Няма връзка с Google Sheets. Натисни „Обнови данните“, за да опиташ отново.'},30000);
 
 ;
 const topNav=document.getElementById('top');const syncNav=()=>document.documentElement.style.setProperty('--nav-height',topNav.getBoundingClientRect().height+'px');syncNav();if(window.ResizeObserver)new ResizeObserver(syncNav).observe(topNav);const menus=[...topNav.querySelectorAll('details')];menus.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)menus.filter(x=>x!==d).forEach(x=>x.open=false)}));document.addEventListener('click',e=>{if(!topNav.contains(e.target))menus.forEach(d=>d.open=false)});
-function syncSheetLink(){const a=document.querySelector('.google-records-link');if(!a)return;const gid=SHEETS[view]||SHEETS.laboratory;a.href='https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid='+gid+'#gid='+gid;a.textContent='Google Sheets ↗';}window.addEventListener('hashchange',syncSheetLink);syncSheetLink();
+function syncSheetLink(){const a=document.querySelector('.google-records-link');if(!a)return;const gid=SHEETS[view]||SHEETS.laboratory;a.href='https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid='+gid+'#gid='+gid;a.textContent='Google Sheets';}window.addEventListener('hashchange',syncSheetLink);syncSheetLink();
 
 for(const id of ['showSource','showNote']){try{$(id).checked=localStorage.getItem('mc-'+id)==='true'}catch{}$(id).onchange=()=>{try{localStorage.setItem('mc-'+id,String($(id).checked))}catch{}render()}}document.documentElement.style.setProperty('--cols',$('cols').value);
 
@@ -408,4 +582,11 @@ $('recordForm').onsubmit=async e=>{
 
 syncDisclosure();
 
-if(view!=='dictionary')loadDictionary();
+if(initialLex72)openLex72();else loadDictionary();
+
+function labBusy74(){
+ const status=$('status');
+ $('reports').classList.toggle('waiting74',!data.length&&/^(Свързване|Обновяване|Изчакване|Повторно)/.test(status.textContent));
+}
+new MutationObserver(labBusy74).observe($('status'),{childList:true});
+labBusy74();

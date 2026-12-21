@@ -52,3 +52,18 @@ body main button.report-go{margin-top:14px;background:#086e76!important;color:wh
  body.mc-menu-style #top #labPrint :is(#compareDynamics,#modulePrint),body.mc-menu-style #top #labMenu{font-size:12px!important;padding:5px 4px!important}
 }
 @media print{body #top #labPrint{display:none!important}}
+body main #mcDisclosureBar #markerMenu{flex:1 0 100%;min-width:0;margin:0 0 10px}
+body main #mcDisclosureBar :is(#dayMenu details,#markerMenu){border:1px solid #a9cada;border-radius:10px;overflow:hidden;background:#f7fbfe}
+body main #mcDisclosureBar :is(#dayMenu details,#markerMenu)>summary{display:list-item!important;background:#dceef8!important;color:#1c4968!important;font-size:16px!important;font-weight:650!important;padding:13px 15px;cursor:pointer}
+body main #mcDisclosureBar :is(#dayMenu details,#markerMenu)[open]>summary{background:#c9e6f4!important}
+#markerMenu #labChoices{padding:0 10px 10px}
+body.mc-menu-style main #mcViewPanel .display-controls label:has(#cols){display:inline-flex;align-items:center;gap:10px;font-size:17px!important;font-weight:600!important;color:#204764}
+body.mc-menu-style main #mcViewPanel .display-controls #cols{font-size:18px!important;font-weight:650!important;height:46px!important;min-width:70px!important;width:70px!important;padding:6px 10px!important;color:#193e59;background:#edf6fb;border:1px solid #adcbdc}
+body main .report-body #mcDisclosureBar{display:flex;flex-direction:column;align-items:stretch!important;gap:12px!important;margin:0!important}
+body main .report-body #mcDisclosureBar :is(#dayMenu,#markerMenu,#reportDates){flex:auto!important;width:100%;margin:0!important}
+body main .report-body #dayMenu .day-choice{margin:0}
+body main .report-body .filter-fold69{border:1px solid #d5e3eb;background:#f6fafc;border-radius:10px;box-shadow:none;padding:0;margin:12px 0 0}
+body main .report-body .filter-fold69>summary{cursor:pointer;padding:14px 15px;color:#294c65;font-size:16px!important;font-weight:600}
+body main .filter-fold69>:is(#mcFilterPanel,#mcViewPanel){padding:0 14px 14px}
+body.mc-menu-style main #mcViewPanel .display-controls:not([hidden]){display:flex!important;flex-wrap:wrap!important;gap:16px 22px!important;justify-content:flex-start!important}
+body.mc-menu-style main #mcViewPanel #gradePills{flex-basis:100%;flex-wrap:wrap}
