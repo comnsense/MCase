@@ -54,3 +54,8 @@ document.querySelectorAll('#primary4 details').forEach(d=>{d.addEventListener('t
 }if(route==='home'&&(!target||target.id==='home'))window.scrollTo(0,0);else if(hash==='ngs')target.scrollIntoView();else if(groups[route])timeline.scrollIntoView();else if(target)target.scrollIntoView();}window.addEventListener('hashchange',show);show();})();
 
 const delays=$('treatment-delays');if(delays){const h=delays.querySelector('h2,h3,h4');if(h){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=h.textContent;h.remove();d.append(s);while(delays.firstChild)d.append(delays.firstChild);delays.append(d)}}
+
+document.querySelector('#dialysis-resources a[href="#clinical-pathways"]')?.addEventListener('click', () => {
+  const panel = document.getElementById('clinical-pathways')?.closest('details');
+  if (panel) panel.open = true;
+});

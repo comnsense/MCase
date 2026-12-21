@@ -3,6 +3,8 @@ const reports74=(()=>{
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
  const iso=r=>/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(r.day)&&dateKey(r.day)?new Date(dateKey(r.day)).toISOString().slice(0,10):'';
  const fmt=v=>v.toLocaleString('bg-BG',{maximumFractionDigits:4});
+ const pctNumber=v=>v.toLocaleString('bg-BG',{maximumFractionDigits:2});
+ const percent=v=>Math.abs(v)<0.005?'0%':(v>0?'+':'')+pctNumber(v)+'%';
  const signed=v=>(v>0?'+':'')+fmt(v);
  const val=r=>r?r.result:'—';
  const ref=r=>r.min&&r.max?r.min+' – '+r.max:r.min?'мин. '+r.min:r.max?'макс. '+r.max:'Няма граници';
@@ -15,7 +17,7 @@ const reports74=(()=>{
   if(bound===null)return {out:flag,p:null};
   return {out:true,p:bound===0?null:100*(n-bound)/Math.abs(bound),bound};
  }
- const pct=d=>d.p==null?(d.out?'Извън норма':'—'):signed(d.p)+'%';
+ const pct=d=>d.p==null?(d.out?'Извън норма':'—'):percent(d.p);
  function collect(rows,range,source,mat,q){
   const groups=new Map();
   for(const r of rows){
@@ -95,16 +97,20 @@ const reports74=(()=>{
   const vals=points.map(r=>num(r.result)),times=points.map(r=>dateKey(r.day)),lo=Math.min(...vals),hi=Math.max(...vals);
   const xy=vals.map((v,i)=>[times.at(-1)===times[0]?62:5+114*(times[i]-times[0])/(times.at(-1)-times[0]),hi===lo?20:34-28*(v-lo)/(hi-lo)]);
   function add(tag,attrs){const n=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);svg.append(n)}
-  add('polyline',{pathLength:1,points:xy.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#297986','stroke-width':2});
-  xy.forEach(([cx,cy],i)=>add('circle',{cx,cy,r:3,fill:deviation(points[i]).out?'#b34052':'#297986'}));return svg
+  add('polyline',{pathLength:1,points:xy.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#143965','stroke-width':2.2,'stroke-linejoin':'round'});
+  xy.forEach(([cx,cy],i)=>{
+   const out=deviation(points[i]).out;
+   add('circle',{cx,cy,r:out?3.7:3.2,fill:out?'#fff':'#143965',stroke:out?'#143965':'#fff','stroke-width':out?1.9:1.2});
+   hint85(svg.lastChild,points[i]);
+  });return svg
  }
  function row(g){
   const b=el('button',null,'series74');b.type='button';b.onclick=()=>detail(g);
   const item=(text,sub,cls='')=>{const cell=el('span',null,cls);cell.append(el('strong',text),el('small',sub));b.append(cell);return cell};
   item(g.marker,[g.unit,g.mat,g.kind,recordCount(g.rows.length)].filter(Boolean).join(' · '),'name74');
   if(by('trend83').checked)b.append(spark(g));
-  for(const [letter,r] of [['А',g.left],['Б',g.right]])item(val(r),letter+' · '+(r?.day||'Няма запис'));
-  item(g.delta===null?'—':signed(g.delta),g.change===null?'Б спрямо А':signed(g.change)+'%','diff74');
+  for(const [letter,r] of [['А',g.left],['Б',g.right]]){const cell=item(val(r),letter+' · '+(r?.day||'Няма запис'));if(r){hint85(cell,r);cell.dataset.grade=gradeClass(r)}}
+  item(g.delta===null?'—':signed(g.delta),g.change===null?'Б спрямо А':percent(g.change),'diff74');
   const x=g.peak;
   item(x?pct(x.d):'—',x?[x.r.day,x.r.source||'Без източник',x.r.doc].filter(Boolean).join(' · '):g.rows.some(v=>v.d.conflict)?'Провери границите':'Виж пробите',x?'peak74 out74':'peak74');
   return b
@@ -143,6 +149,11 @@ const reports74=(()=>{
   draw()
  }
  function bind(){
+  const bar=document.querySelector('.module-bar');
+  const syncBar=()=>document.documentElement.style.setProperty('--report-bar',bar.offsetHeight+'px');
+  syncBar();
+  if(window.ResizeObserver)new ResizeObserver(syncBar).observe(bar);
+  else window.addEventListener('resize',syncBar);
   ids.forEach(id=>by(id).onchange=()=>{by('preset74').value='custom';draw()});
   by('preset74').onchange=e=>{if(e.target.value!=='custom')preset(e.target.value);draw()};
   for(const id of ['source74','mat74','mode74','sort74'])by(id).onchange=draw;
@@ -150,7 +161,7 @@ const reports74=(()=>{
   by('out74').onclick=()=>{by('mode74').value=by('mode74').value==='out'?'':'out';draw()};
   by('export74').onclick=()=>{
    const out=[['Период','Показател','Материал','Вид','Единица','Последен А','Последен Б','Разлика','Промяна %','Дата','Резултат','MIN','MAX','Отклонение %','Оценка','Източник','Документ','Бележка','От А','До А','От Б','До Б']];
-   for(const g of shown)for(const {period,r,d} of g.rows)out.push([period,r.marker,r.mat,r.kind,r.unit,g.left?.result,g.right?.result,g.delta===null?'':fmt(g.delta),g.change===null?'':fmt(g.change),r.day,r.result,r.min,r.max,d.p===null?'':fmt(d.p),r.grade,r.source,r.doc,r.note,...ids.map(id=>by(id).value)]);
+   for(const g of shown)for(const {period,r,d} of g.rows)out.push([period,r.marker,r.mat,r.kind,r.unit,g.left?.result,g.right?.result,g.delta===null?'':fmt(g.delta),g.change===null?'':pctNumber(g.change),r.day,r.result,r.min,r.max,d.p===null?'':pctNumber(d.p),r.grade,r.source,r.doc,r.note,...ids.map(id=>by(id).value)]);
    const cell=x=>{let s=String(x??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]\d+([.,]\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
    const a=el('a');a.download='MCase-periods.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF',out.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   }

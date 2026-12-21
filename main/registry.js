@@ -1,6 +1,11 @@
 const items=[...document.querySelectorAll('.episode')],search=document.querySelector('.regtools input'),toggle=document.querySelector('.regtools button')
 const visible=()=>items.filter(el=>!el.hidden)
 function sync(){
+ for(const heading of document.querySelectorAll('#hospitalizations .month87')){
+  let episode=heading.nextElementSibling;
+  while(episode?.classList.contains('episode')&&episode.hidden)episode=episode.nextElementSibling;
+  heading.hidden=!episode?.classList.contains('episode');
+ }
  const list=visible()
  toggle.disabled=!list.length
  document.getElementById('nohits').hidden=!!list.length

@@ -158,7 +158,7 @@
     if(values.length>1)cell.append(E('small',recordCount(values.length)));
     for(const r of values){
      const result=E('span',r.result);result.className='cmp-value '+gradeClass(r);
-     result.title=[r.grade,r.doc,sourceName(sourceOf(r))].filter(Boolean).join(' · ');
+     result.tabIndex=0;hint85(result,r);if(r.doc)result.setAttribute('aria-description',r.doc);
      cell.append(result);
     }
    }
