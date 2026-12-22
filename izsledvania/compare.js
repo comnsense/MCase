@@ -1,6 +1,6 @@
 (()=>{
  const root=$('compare');
- const initial=()=>({dates:undefined,markers:null,sources:null,bySource:false,query:'',common:false});
+ const initial=()=>({dates:undefined,markers:null,sources:null,bySource:false,common:false});
  let state=initial();
  const sourceOf=r=>(r.source||'').trim();
  const sourceName=v=>v||'Без посочен източник';
@@ -27,7 +27,6 @@
   const activeDates=()=>dates.filter(d=>all(state.dates,d));
   const bar=dayChoice(data,state.dates,next=>{state.dates=next;updateMarkerList?.();drawTable()},true);
   const filterBar=block('cmp-filter compare-tools');
-  const q=E('input');q.type='search';q.value=state.query;q.placeholder='Търси показател…';q.setAttribute('aria-label','Търси показател или тема');
   const common=E('input');common.type='checkbox';common.checked=state.common;
   const label=E('label','Само общите');label.prepend(common);label.title='Показатели с резултат на всяка избрана дата';
   const options=block('cmp-options compare-tools');
@@ -36,7 +35,7 @@
   const wrap=block('scroll compare-results');wrap.tabIndex=0;
   const more=block('cmp-more','details'),extra=block('compare-tools');
   extra.append(label);more.append(E('summary','Още филтри'),extra);
-  filterBar.append(q,options,more);
+  filterBar.append(options,more);
   root.append(bar,filterBar,panel,info,wrap);
   let updateMarkerList=null;
   function markerList(){
@@ -115,8 +114,7 @@
   }
   const markerBtn=button('Показатели',()=>popup('markers')),sourceBtn=button('Източници',()=>popup('sources'));
   const bySource=button('По източници',()=>{state.bySource=!state.bySource;drawTable()});
-  options.append(markerBtn);extra.append(sourceBtn,bySource);
-  q.oninput=()=>{state.query=q.value;drawTable()};
+  markerBtn.className='choose90';options.append(markerBtn);extra.append(sourceBtn,bySource);
   common.onchange=()=>{state.common=common.checked;drawTable()};
   function drawTable(){
    const selected=activeDates(),set=new Set(selected),active=origins.filter(v=>all(state.sources,v));
@@ -137,11 +135,10 @@
      days.get(r.day).push(r);
     }
     if(!days.size||(state.common&&days.size!==selected.length))continue;
-    if(state.query.trim()&&!Array.from(days.values()).flat().some(r=>matchesSearch(r,state.query)))continue;
     rows.push({k,days});
    }
    rows.sort((a,b)=>b.days.size-a.days.size);
-   info.textContent=rows.length?'Показатели: '+rows.length+' · Дати: '+selected.length+(selected.length===1?' · Изберете още една дата за сравнение.':''):'Няма съвпадащи резултати. Променете избора или натиснете „Изчисти“.';
+   info.textContent=rows.length?'Показатели: '+rows.length+' · Дати: '+selected.length+(selected.length===1?' · Изберете още една дата за сравнение.':''):'Няма резултати. Отворете „Показатели“, за да промените избора.';
    if(!rows.length)return;
    const table=block('compare-table','table');if(state.bySource)table.classList.add('by-source');
    const head=table.createTHead().insertRow();
@@ -150,8 +147,20 @@
    }
    const body=table.createTBody();
    function rowFor(k,n){
-    const tr=body.insertRow(),[name,unit,mat]=JSON.parse(k),th=E('th',name);th.scope='row';
-    th.append(E('small',[unit,mat].filter(Boolean).join(' · ')));tr.append(th);return tr;
+    const tr=body.insertRow(),[name,unit]=JSON.parse(k),th=E('th');th.scope='row';
+    const line=block('name90'),title=E('span',name);
+    if(unit)title.append(E('small',unit));
+    const hide=button('Скрий',()=>{
+     const index=tr.sectionRowIndex, left=wrap.scrollLeft, top=wrap.scrollTop;
+     if(!state.markers)state.markers=new Set(names);
+     state.markers.delete(k);
+     updateMarkerList?.();drawTable();
+     wrap.scrollLeft=left;wrap.scrollTop=top;
+     const controls=wrap.querySelectorAll('.hide90');
+     (controls[index]||controls[controls.length-1]||markerBtn).focus({preventScroll:true});
+    });
+    hide.className='hide90';hide.setAttribute('aria-label','Скрий '+markerLabel(k)+' от сравнението');
+    line.append(title,hide);th.append(line);tr.append(th);return tr;
    }
    function fill(cell,values=[]){
     if(!values.length){cell.textContent='—';return}

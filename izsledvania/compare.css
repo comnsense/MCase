@@ -99,3 +99,54 @@ body main .day-list input[type=checkbox]{appearance:auto!important;position:stat
  body main .day-choice summary{font-size:14px!important}
 }
 @media print{.day-choice{display:none!important}}
+
+@media screen{
+html body #top.labTop74 .labLinks{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+html body #top.labTop74 #modulePrint{min-height:44px;align-items:center;justify-content:center;margin:0!important;gap:6px;color:#143e60!important;cursor:pointer;white-space:nowrap;box-shadow:none!important}
+html body #top.labTop74 #modulePrint:hover{background:#d2e6f4!important}
+html body #markerMenu #labChoices .report-list{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))!important;gap:2px!important;max-height:min(32vh,260px)!important;padding:2px!important}
+html body #markerMenu #labChoices .report-list label{min-height:32px!important;height:auto!important;padding:4px 6px!important;gap:6px!important;border-radius:4px!important;margin:0!important}
+html body #markerMenu #labChoices .report-list label span{font:550 16px/1.26 system-ui!important;min-width:0;overflow-wrap:anywhere}
+html body #markerMenu #labChoices .report-list label small{font:600 15px/1.2 system-ui!important;margin-left:auto}
+html body #compare .cmp-filter .cmp-options button.choose90{background:#aa2441!important;color:#fff!important;border:1px solid #962039!important;font-weight:650!important}
+html body #compare .cmp-filter .cmp-options button.choose90:hover{background:#891832!important}
+html body #compare .cmp-panel .marker-list{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))!important;gap:5px!important;max-height:min(52vh,480px)!important}
+html body #compare .cmp-panel .marker-list label.marker-line{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;gap:3px 10px!important;min-height:64px!important;padding:9px 12px!important;height:auto!important;cursor:pointer;border-radius:6px}
+html body #compare .marker-list label.marker-line input{grid-row:1/3!important;width:21px!important;height:21px!important;margin:0!important}
+html body #compare .marker-list label.marker-line span{font:600 18px/1.3 system-ui!important;white-space:normal!important}
+html body #compare .marker-list label.marker-line small{grid-column:2!important;font:400 15px/1.3 system-ui!important;white-space:normal!important}
+html body #compare .compare-results table.compare-table tr>:first-child{min-width:155px!important;max-width:clamp(165px,36vw,340px)!important}
+#compare .name90{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#compare .name90>span{min-width:0;overflow-wrap:anywhere}
+html body #compare table.compare-table th button.hide90{flex:none!important;min-height:32px!important;height:auto!important;width:auto!important;padding:4px 7px!important;font:550 14px/1.3 system-ui!important;color:#444!important;background:white!important;border:1px solid #ccc!important;box-shadow:none!important;border-radius:5px!important}
+html body #compare table.compare-table th button.hide90:hover{background:#eee!important}
+}
+@media screen and (max-width:620px){
+html body.mc-menu-style #top.labTop74{flex-wrap:wrap!important;gap:6px!important;padding:6px 8px!important;height:auto!important}
+html body #top.labTop74 .labLinks{gap:4px!important;justify-content:center;flex:1 0 100%}
+html body #top.labTop74 .labLinks :is(a,button).go74.go74{font-size:clamp(12px,3.55vw,15px)!important;padding:7px 5px!important;min-height:37px!important}
+#modulePrint svg{display:none!important}
+#compare .name90{flex-wrap:wrap;gap:3px}
+html body #markerMenu #labChoices .report-list label{min-height:40px!important}
+}
+@media print{html body #compare .hide90,html body #top.labTop74 #modulePrint{display:none!important}}
+@media screen{#paper90{display:none!important}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ html,html body.mc-menu-style{height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;background:white!important}
+ html body.mc-menu-style:has(> #paper90)>:not(#paper90){display:none!important}
+ html body.mc-menu-style #paper90{display:block!important;width:100%!important;padding:0!important;margin:0!important;font:10pt/1.35 system-ui;color:#111}
+ html body #paper90 *{box-sizing:border-box;position:static!important;max-height:none!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;animation:none!important;box-shadow:none!important;content-visibility:visible!important;contain:none!important}
+ html body #paper90 :is(.mini,.top,article,.name90){display:block!important;width:auto!important;max-width:100%!important;min-width:0!important;height:auto!important}
+ html body #paper90 table{display:table!important;border-collapse:collapse;table-layout:fixed!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0 0 4mm}
+ html body #paper90 thead{display:table-header-group!important}
+ html body #paper90 tbody{display:table-row-group!important}
+ html body #paper90 tr{display:table-row!important}
+ html body #paper90 :is(td,th){display:table-cell!important;min-width:0!important;width:auto!important;font-size:9pt!important;border:1px solid #ccc;padding:4pt!important;text-align:left!important;vertical-align:top}
+ html body #paper90 :is(td,th):before{content:none!important}
+ html body #paper90 :is(small,.cmp-value,strong){display:block;font-size:9pt!important}
+ html body #paper90 :is(article,svg,tr,.chart-result,.top){break-inside:avoid-page;page-break-inside:avoid}
+ html body #paper90 :is(h2,h3,.top,thead){break-after:avoid-page}
+ html body #paper90 svg{max-width:100%!important;height:auto!important;max-height:70mm!important}
+ html body #paper90 article.tile71{display:inline-block!important;width:48%!important;margin:0 1% 4mm!important;vertical-align:top}
+}
