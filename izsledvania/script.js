@@ -82,7 +82,7 @@ function refreshDays(){
  const host=$('dayMenu'),period=reportPeriod();
  const box=dayChoice(data.filter(period),selectedDays,next=>{selectedDays=next;render()});
  box.querySelector('summary').after($('reportDates'));
- box.open=!!host.querySelector('details[open]');
+ box.open=host.querySelector('details')?.open??false;
  box.ontoggle=()=>date70.setAttribute('aria-expanded',String(box.open));
  host.replaceChildren(box);
 }
@@ -405,7 +405,7 @@ const dates70=E('div');dates70.id='dates70';
 dates70.append(dayMenu);
 const links70=E('div');links70.className='foot70';
 links70.append(count70);
-const kw=E('div');kw.className='keyword96';kw.append($('keywordFilter'));const pair=E('div');pair.className='pair96';pair.append(dates70,markerMenu);labBox.append(cmd70,kw,chips70,$('mcGroupPanel'),$('mcViewPanel'),pair,adv70,links70);
+const kw=E('div');kw.className='keyword96';kw.append($('keywordFilter'),$('showNote').closest('label')); const pair=E('div');pair.className='pair96';pair.append(dates70,markerMenu);labBox.append(...[cmd70,kw,chips70,$('mcGroupPanel'),$('mcViewPanel'),pair,adv70,links70].filter(Boolean));refreshDays();
 $('mcDisclosureBar').hidden=true;
 function chipsFor70(rows){
  chips70.replaceChildren();

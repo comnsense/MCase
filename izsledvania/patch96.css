@@ -1,1 +1,15 @@
  .pair96{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.pair96>*{min-width:0}.keyword96{margin:8px 0}.keyword96 select{width:100%;min-height:44px;font-weight:650;border:1px solid #7698b5}.global-note{padding:8px 0}.cmd70 button[aria-expanded=true]{min-height:44px;font-size:16px;font-weight:700}.pair96 summary{min-height:44px;cursor:pointer}.pair96 #dates70{margin:0}.pair96 #markerMenu{margin:0} @media print{html body.mc-menu-style #paper90#paper90 *{color:#000!important;background:transparent!important;box-shadow:none!important;border-color:#aaa!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}html body.mc-menu-style #paper90#paper90 :is([data-print-out="1"],.cmp-value.low,.cmp-value.high,.cmp-value.out,[data-grade=low]>strong,[data-grade=high]>strong,[data-grade=out]>strong){color:#b00016!important;font-weight:700!important}#paper90 svg{filter:grayscale(1)!important}#paper90 img{max-width:100%;max-height:160mm;object-fit:contain;break-inside:avoid}#paper90 caption{font-weight:bold;text-align:left;padding:5pt}#paper90 article:has(table){break-inside:auto!important}#paper90 tr{break-inside:avoid}#paper90 thead{display:table-header-group!important}}
+@media screen{
+html body main #compact70 .keyword96{display:flex;align-items:center;gap:14px;padding:8px 14px;margin:0;flex-wrap:wrap}
+html body main #compact70 .keyword96 #keywordFilter{flex:1 1 240px;width:auto!important;min-height:46px!important;height:46px!important;font-size:16px!important;font-weight:700!important;background:#edf8f8!important;border:1px solid #679b9e!important;color:#115767!important}
+html body main #compact70 .keyword96 label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:15px;font-weight:600}
+html body main #compact70 .pair96{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px;align-items:start}
+html body.mc-menu-style main #compact70 #dayMenu details:not([open]){height:auto!important;min-height:44px!important}
+html body.mc-menu-style main #compact70 #dayMenu details:not([open])>summary{display:flex!important}
+html body main #compact70 .pair96 summary{min-height:48px!important}
+html body main #compact70 .pair96 details>summary:after{font-size:15px!important;padding:5px 8px;border:1px solid #b5d3d5;border-radius:6px;white-space:nowrap}
+html body main #compact70 .pair96 .day-list,html body main #compact70 .pair96 .report-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))!important}
+html body main #compact70 .pair96 #reportDates{flex-wrap:wrap!important}
+html body main #compact70 .pair96 #reportDates input{max-width:100%!important}
+.global-note:empty{display:none!important}
+}
