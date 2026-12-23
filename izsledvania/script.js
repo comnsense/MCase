@@ -121,6 +121,7 @@ for(const k of Object.keys(fields))$(k)[typedFilters.has(k)?'oninput':'onchange'
 
 function dateKey(s){if(/^\d{1,2}\.\d{4}$/.test(s)){const [m,y]=s.split('.');return Date.UTC(+y,+m-1,1)}const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(s)||0}
 function num(s){const t=String(s??'').trim();return /^[-+]?\d+(?:[.,]\d+)?$/.test(t)?Number(t.replace(',','.')):NaN}
+function printResult(node,r){if(["low","high","out"].includes(gradeClass(r)))node.dataset.printOut="1";return node;}
 function badge(r){
  const c=gradeClass(r),labels={normal:'В норма',low:'Под нормата',high:'Над нормата',out:'Извън норма',unknown:'Без оценка'};
  const b=E('span',labels[c]);b.className='badge '+c;
@@ -161,7 +162,7 @@ function makeCard(rows,zoom=false){
  const top=E('div');top.className='top';top.append(E('h3',rows[0].marker),dictButton(rows[0]));
  if(!zoom&&rows.length>=2){const b=E('button','Увеличи');b.className='chart-zoom';b.onclick=()=>{$('zoomContent').replaceChildren(makeCard(rows,true));$('zoomDialog').showModal()};top.append(b)}
  a.append(top);
- const last=rows.at(-1),v=E('div',last.result+' '+last.unit);v.className='latest';
+ const last=rows.at(-1),v=E('div',last.result+' '+last.unit);v.className='latest';printResult(v,last);
 
  const result=E('div');result.className='chart-result';
  const stamp=E('div');stamp.className='chart-stamp';stamp.append(E('small',last.day+' '),badge(last),deviation(last));result.append(v,stamp);a.append(result);
@@ -198,7 +199,7 @@ function makeCard(rows,zoom=false){
    for(const [x,t,anchor] of ticks)el('text',{x,y:174,'font-size':10,fill:'#667984','text-anchor':anchor},showDate(t));
    a.append(svg,detail);
  }
-const compact=!zoom&&labPhone.matches;const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of (zoom?['Дата','Показател','Резултат','Ед.','Оценка','Източник','Бележка']:compact?['Дата','Резултат','Оценка','Източник','Бележка']:['Дата','Резултат','Ед.','Оценка','Източник','Материал','Бележка']).filter(t=>t!=='Източник'||visible('source')).filter(t=>t!=='Бележка'||visible('note')))head.append(E('th',t));const body=table.createTBody();for(const r of rows){const tr=body.insertRow();for(const k of (zoom?['day','marker','result','unit','grade','source','note']:compact?['day','result','grade','source','note']:['day','result','unit','grade','source','mat','note']).filter(visible)){const td=tr.insertCell();if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}}wrap.append(table);if(zoom||$('showTable').checked){
+const compact=!zoom&&labPhone.matches;const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of (zoom?['Дата','Показател','Резултат','Ед.','Оценка','Източник','Бележка']:compact?['Дата','Резултат','Оценка','Източник','Бележка']:['Дата','Резултат','Ед.','Оценка','Източник','Материал','Бележка']).filter(t=>t!=='Източник'||visible('source')).filter(t=>t!=='Бележка'||visible('note')))head.append(E('th',t));const body=table.createTBody();for(const r of rows){const tr=body.insertRow();for(const k of (zoom?['day','marker','result','unit','grade','source','note']:compact?['day','result','grade','source','note']:['day','result','unit','grade','source','mat','note']).filter(visible)){const td=tr.insertCell();if(k==='result')printResult(td,r);if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}}wrap.append(table);if(zoom||$('showTable').checked){
  if(!zoom&&labPhone.matches){
   const readings=E('details');readings.className='phone-readings';
   readings.append(E('summary','Резултати по дати'+(last.unit?' · '+last.unit:'')+' · '+recordCount(rows.length)),wrap);a.append(readings);
@@ -210,7 +211,7 @@ function renderRecords(rs){
 
  const groups=new Map();for(const r of rs){const key=JSON.stringify([r.marker,r.unit,r.mat]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
  const singles=[...groups.values()].filter(g=>g.length===1).sort((a,b)=>alpha(a[0].marker,b[0].marker));
- const cards=[...groups.values()].filter(g=>g.length>1).sort((a,b)=>a[0].marker.localeCompare(b[0].marker,'bg')).map(g=>{g.sort(newestFirst);const a=E('article');a.className='recordcard';const top=E('div');top.className='top';top.append(E('h3',g[0].marker),dictButton(g[0]),E('small',g.length+' записа · '+[g[0].unit,g[0].mat].filter(Boolean).join(' · ')));a.append(top);const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of ['Дата','Резултат','Оценка',...(visible('source')?['Източник']:[]),...(visible('note')?['Бележка']:[]),'Документ','Инфо',''])head.append(E('th',t));const body=table.createTBody();for(const r of g){const tr=body.insertRow();for(const k of ['day','result','grade','source','note'].filter(visible)){const td=tr.insertCell();if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}tr.insertCell().textContent=r.doc||'—';const b=E('button','Виж');b.className='info';b.onclick=()=>{$('details').replaceChildren(E('h2',r.marker),...['Дата: '+r.day,'Резултат: '+r.result+' '+r.unit,'Референтни стойности: '+(r.min||'—')+' – '+(r.max||'—'),'Документ: '+(r.doc||'—'), ...(visible('note')?['Бележка: '+(r.note||'—')]:[]),...(visible('source')?['Източник: '+(r.source||'—')]:[])].map(t=>E('p',t)));$('detail').showModal()};tr.insertCell().append(b);tr.insertCell().append(editRecordButton(r))}wrap.append(table);a.append(wrap);const last=g[0];if($('showRefs').checked&&(last.min||last.max)){const ref=E('div','Референтни стойности · '+(last.min||'—')+' – '+(last.max||'—')+' '+last.unit+' · '+last.day);ref.className='refs';a.append(ref)}a.append(deviation(last));return a});if(singles.length)cards.unshift(singleTable(singles));$('records').replaceChildren(...cards);if(!cards.length)$('records').append(E('p','Няма записи по избраните филтри.'));
+ const cards=[...groups.values()].filter(g=>g.length>1).sort((a,b)=>a[0].marker.localeCompare(b[0].marker,'bg')).map(g=>{g.sort(newestFirst);const a=E('article');a.className='recordcard';const top=E('div');top.className='top';top.append(E('h3',g[0].marker),dictButton(g[0]),E('small',g.length+' записа · '+[g[0].unit,g[0].mat].filter(Boolean).join(' · ')));a.append(top);const wrap=E('div');wrap.className='mini';const table=E('table'),head=table.createTHead().insertRow();for(const t of ['Дата','Резултат','Оценка',...(visible('source')?['Източник']:[]),...(visible('note')?['Бележка']:[]),'Документ','Инфо',''])head.append(E('th',t));const body=table.createTBody();for(const r of g){const tr=body.insertRow();for(const k of ['day','result','grade','source','note'].filter(visible)){const td=tr.insertCell();if(k==='result')printResult(td,r);if(k==='grade')td.append(badge(r));else td.textContent=r[k]||'—'}tr.insertCell().textContent=r.doc||'—';const b=E('button','Виж');b.className='info';b.onclick=()=>{$('details').replaceChildren(E('h2',r.marker),...['Дата: '+r.day,'Резултат: '+r.result+' '+r.unit,'Референтни стойности: '+(r.min||'—')+' – '+(r.max||'—'),'Документ: '+(r.doc||'—'), ...(visible('note')?['Бележка: '+(r.note||'—')]:[]),...(visible('source')?['Източник: '+(r.source||'—')]:[])].map(t=>E('p',t)));$('detail').showModal()};tr.insertCell().append(b);tr.insertCell().append(editRecordButton(r))}wrap.append(table);a.append(wrap);const last=g[0];if($('showRefs').checked&&(last.min||last.max)){const ref=E('div','Референтни стойности · '+(last.min||'—')+' – '+(last.max||'—')+' '+last.unit+' · '+last.day);ref.className='refs';a.append(ref)}a.append(deviation(last));return a});if(singles.length)cards.unshift(singleTable(singles));$('records').replaceChildren(...cards);if(!cards.length)$('records').append(E('p','Няма записи по избраните филтри.'));
 }
 function singleTable(groups){
  const block=E('article');block.className='recordcard combined';
@@ -226,7 +227,7 @@ function singleTable(groups){
   const row=body.insertRow();
   const marker=row.insertCell();marker.append(E('strong',r.marker),E('small',[r.mat,r.kind].filter(Boolean).join(' · ')));
   row.insertCell().textContent=r.day;
-  row.insertCell().textContent=[r.result,r.unit].filter(Boolean).join(' ');
+  printResult(row.insertCell(),r).textContent=[r.result,r.unit].filter(Boolean).join(' ');
   row.insertCell().append(badge(r));
   if($('showRefs').checked)row.insertCell().textContent=(r.min||r.max)?(r.min||'—')+' – '+(r.max||'—')+' '+r.unit:'—';
   for(const key of ['source','note'])if(visible(key))row.insertCell().textContent=r[key]||'—';
@@ -334,8 +335,8 @@ function renderCharts(rs){
 }
 
 const printSettings={reports:'100',records:'100',charts:'100',imaging:'100',other:'100',dictionary:'100',compare:'100'};
-let imagingRows=[];function renderImaging(){const root=$('imaging');root.replaceChildren();root.append(extraPanel('imaging',imagingRows.map(r=>r.kind),renderImaging));if(!imagingRows.length){root.append(E('p','Няма заредени образни изследвания. Необходим е отговор от Google Sheets с листа „Образни изследвания“.'));return;}for(const r of imagingRows.filter(r=>extraMatch("imaging",r.kind)).sort((a,b)=>dateKey(b.day)-dateKey(a.day))){const a=E('article');a.className='timeline';a.append(E('small',r.day+' · '+r.source),E('h3',r.kind),E('p',r.note));if(r.size)a.append(E('small','Дълга ос: '+r.size+' cm'));root.append(a)}}
-function parseImaging(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))return;const h=grid[0].map(x=>String(x).trim().toLowerCase());const ix=(...n)=>n.map(x=>h.indexOf(x)).find(x=>x>=0)??-1;imagingRows=grid.slice(1).map(r=>Object.fromEntries(Object.entries({day:ix('дата или период','дата'),kind:ix('изследване','вид'),note:ix('описана находка','находка'),source:ix('източник'),size:ix('дълга ос (cm)')}).map(([k,i])=>[k,String(r[i]??'')]))).filter(r=>r.day||r.kind);renderImaging()}
+let imagingRows=[];function renderImaging(){const root=$('imaging');root.replaceChildren();root.append(extraPanel('imaging',imagingRows.map(r=>r.kind),renderImaging));if(!imagingRows.length){root.append(E('p','Няма заредени образни изследвания. Необходим е отговор от Google Sheets с листа „Образни изследвания“.'));return;}for(const r of imagingRows.filter(r=>extraMatch("imaging",r.kind)).sort((a,b)=>dateKey(b.day)-dateKey(a.day))){const a=E('article');a.className='timeline';a.append(E('small',r.day+' · '+r.source),E('h3',r.kind),E('p',r.finding));if(visible('note')&&r.note)a.append(E('small',r.note));if(r.size)a.append(E('small','Дълга ос: '+r.size+' cm'));root.append(a)}}
+function parseImaging(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))return;const h=grid[0].map(x=>String(x).trim().toLowerCase());const ix=(...n)=>n.map(x=>h.indexOf(x)).find(x=>x>=0)??-1;imagingRows=grid.slice(1).map(r=>Object.fromEntries(Object.entries({day:ix('дата или период','дата'),kind:ix('изследване','вид'),finding:ix('описана находка','находка'),note:ix('бележка','бележки'),source:ix('източник'),size:ix('дълга ос (cm)')}).map(([k,i])=>[k,String(r[i]??'')]))).filter(r=>r.day||r.kind);renderImaging()}
 
 let otherSheets=[];function renderOther(){const root=$('other');root.replaceChildren();
  const markerIndex=g=>g[0].findIndex(x=>String(x).trim().toLowerCase()==='показател');
@@ -394,7 +395,7 @@ settings70.setAttribute('aria-expanded','false');
 $('mcViewPanel').hidden=true;
 settings70.onclick=()=>{
  const panel=$('mcViewPanel');panel.hidden=!panel.hidden;
- settings70.setAttribute('aria-expanded',String(!panel.hidden));
+ settings70.setAttribute('aria-expanded',String(!panel.hidden));settings70.textContent=panel.hidden?'Още настройки':'Свий ↑';
 };
 $('q').placeholder='Търси показател…';
 $('gradePills').title='Според последния резултат за избрания период';
@@ -404,7 +405,7 @@ const dates70=E('div');dates70.id='dates70';
 dates70.append(dayMenu);
 const links70=E('div');links70.className='foot70';
 links70.append(count70);
-labBox.append(cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),dates70,markerMenu,adv70,links70);
+const kw=E('div');kw.className='keyword96';kw.append($('keywordFilter'));const pair=E('div');pair.className='pair96';pair.append(dates70,markerMenu);labBox.append(cmd70,kw,chips70,$('mcGroupPanel'),$('mcViewPanel'),pair,adv70,links70);
 $('mcDisclosureBar').hidden=true;
 function chipsFor70(rows){
  chips70.replaceChildren();
@@ -435,7 +436,7 @@ csv69.onclick=()=>{
   if(/^\s*[=+@-]/.test(t)&&!/^[-+]\d+([.,]\d+)?$/.test(t))t="'"+t;
   return '"'+t.replaceAll('"','""')+'"';
  };
- const lines=[Object.values(fields),...rows.map(r=>Object.keys(fields).map(k=>r[k]))];
+ const keys=Object.keys(fields).filter(k=>k!=='note'||visible(k));const lines=[keys.map(k=>fields[k]),...rows.map(r=>keys.map(k=>r[k]))];
  const blob=new Blob(['\uFEFF',lines.map(row=>row.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=E('a');a.download='MCase-'+rows.length+'.csv';a.href=URL.createObjectURL(blob);
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
@@ -565,7 +566,8 @@ connect85();document.body.append(frame);
 const topNav=document.getElementById('top');const syncNav=()=>document.documentElement.style.setProperty('--nav-height',topNav.getBoundingClientRect().height+'px');syncNav();if(window.ResizeObserver)new ResizeObserver(syncNav).observe(topNav);const menus=[...topNav.querySelectorAll('details')];menus.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)menus.filter(x=>x!==d).forEach(x=>x.open=false)}));document.addEventListener('click',e=>{if(!topNav.contains(e.target))menus.forEach(d=>d.open=false)});
 function syncSheetLink(){const a=document.querySelector('.google-records-link');if(!a)return;const gid=SHEETS[view]||SHEETS.laboratory;a.href='https://docs.google.com/spreadsheets/d/1e3NcWBTOAD7Ss1rET0ZYIfrqO8aTO37-B5RNR8FcCFI/edit?gid='+gid+'#gid='+gid;a.textContent='Google Sheets';}window.addEventListener('hashchange',syncSheetLink);syncSheetLink();
 
-for(const id of ['showSource','showNote']){try{$(id).checked=localStorage.getItem('mc-'+id)==='true'}catch{}$(id).onchange=()=>{try{localStorage.setItem('mc-'+id,String($(id).checked))}catch{}render()}}document.documentElement.style.setProperty('--cols',$('cols').value);
+$('showNote').checked=false;$('showNote').onchange=()=>render();
+for(const id of ['showSource']){try{$(id).checked=localStorage.getItem('mc-'+id)==='true'}catch{}$(id).onchange=()=>{try{localStorage.setItem('mc-'+id,String($(id).checked))}catch{}render()}}document.documentElement.style.setProperty('--cols',$('cols').value);
 
 const MC13_FIELDS=['serial','mat','kind','day','marker','result','unit','grade','min','max','doc','source','note'];
 let mcEditing=null,mcWriting=false,mcRefLoading=null,mcSaveTimer=null;

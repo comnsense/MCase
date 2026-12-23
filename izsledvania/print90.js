@@ -37,7 +37,7 @@
      const cell=document.createElement(header?'th':'td');cell.append(item.cloneNode(true));tr.append(cell);
     }
    });
-   if(body.rows.length)out.append(t);
+   if(body.rows.length){const caption=t.createCaption();const range=p=>[p+'From74',p+'To74'].map(id=>document.getElementById(id).value.split('-').reverse().join('.')).join(' – ');caption.textContent='Период А: '+range('a')+' / Период Б: '+range('b');out.append(t);}
   }else if(view==='compare'){
    const t=source.querySelector('.compare-table');
    if(t)appendTable(out,t.cloneNode(true));

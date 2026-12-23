@@ -35,7 +35,6 @@ const reports74=(()=>{
    g.left=g.a.sort(newestFirst)[0];g.right=g.b.sort(newestFirst)[0];
    const start=num(g.left?.result),end=num(g.right?.result);
    g.delta=Number.isFinite(start)&&Number.isFinite(end)?end-start:null;
-   g.change=g.delta!==null&&start!==0?100*g.delta/Math.abs(start):null;
    g.peak=g.rows.filter(x=>x.d.out).sort((x,y)=>(y.d.p===null?-1:Math.abs(y.d.p))-(x.d.p===null?-1:Math.abs(x.d.p)))[0];
    g.rank=g.peak?(g.peak.d.p===null?0:Math.abs(g.peak.d.p)):-1;
    return g;
@@ -72,15 +71,15 @@ const reports74=(()=>{
   by('title74').textContent=[g.marker,g.unit,g.mat,g.kind].filter(Boolean).join(' · ');
   const table=el('table'),head=table.createTHead().insertRow(),body=table.createTBody();
   table.setAttribute('aria-labelledby','title74');
-  const notes=g.rows.some(({r,d})=>r.note||d.conflict);
+  const notes=visible('note');
   const titles=['Дата',g.history?'Материал / вид':'Период','Резултат','Граници','Отклонение','Оценка','Източник','Документ','№ в таблицата'];
   if(notes)titles.push('Бележка');
   for(const title of titles){const th=el('th',title);th.scope='col';head.append(th)}
   for(const {r,d,period} of g.rows){
    const tr=body.insertRow(),values=[r.day,period,[r.result,r.unit].filter(Boolean).join(' '),ref(r),pct(d),r.grade,r.source,r.doc,r.serial];
-   if(notes)values.push([d.conflict?'Оценката и границите в записа се разминават.':'',r.note].filter(Boolean).join(' '));
+   if(d.conflict)values[5]+=' · Провери границите';if(notes)values.push(r.note);
    values.forEach((v,i)=>{
-    const td=tr.insertCell();
+    const td=tr.insertCell();if(i===2)printResult(td,r);
     if(i===7&&/^https:\/\/[^\s]+$/i.test(v)){
      const a=el('a','Отвори');a.href=v;a.target='_blank';a.rel='noopener noreferrer';td.append(a)
     }else td.textContent=v===0?'0':v||'—';
@@ -110,7 +109,7 @@ const reports74=(()=>{
   item(g.marker,[g.unit,g.mat,g.kind,recordCount(g.rows.length)].filter(Boolean).join(' · '),'name74');
   if(by('trend83').checked)b.append(spark(g));
   for(const [letter,r] of [['А',g.left],['Б',g.right]]){const cell=item(val(r),letter+' · '+(r?.day||'Няма запис'));if(r){hint85(cell,r);cell.dataset.grade=gradeClass(r)}}
-  item(g.delta===null?'—':signed(g.delta),g.change===null?'Б спрямо А':percent(g.change),'diff74');
+  item(g.delta===null?'—':signed(g.delta),g.delta===null?'':g.unit,'diff74');
   const x=g.peak;
   item(x?pct(x.d):'—',x?[x.r.day,x.r.source||'Без източник',x.r.doc].filter(Boolean).join(' · '):g.rows.some(v=>v.d.conflict)?'Провери границите':'Виж пробите',x?'peak74 out74':'peak74');
   return b
@@ -129,14 +128,14 @@ const reports74=(()=>{
   msg.textContent=[range[0]<=range[3]&&range[2]>=range[1]?'Периодите се застъпват. Общите записи участват и в двата периода.':'',missing?recordCount(missing)+' без точна дата са извън справката.':''].filter(Boolean).join(' ');
   const mode=by('mode74').value,order=by('sort74').value;
   shown=collect(data,range,by('source74').value,by('mat74').value,by('query74').value.trim()).filter(g=>mode==='out'?g.peak:mode==='paired'?g.left&&g.right:mode==='up'?g.delta>0:mode==='down'?g.delta<0:true);
-  const score=g=>order==='change'?(g.change===null?-1:Math.abs(g.change)):order==='name'?0:g.rank;
+  const score=g=>order==='delta'?(g.delta===null?-1:Math.abs(g.delta)):order==='name'?0:g.rank;
   shown.sort((a,b)=>score(b)-score(a)||alpha(a.marker,b.marker));
   const entries=shown.flatMap(g=>g.rows);
   const summary=[[shown.length,'Показатели'],[entries.length,'Записи'],[shown.filter(g=>g.peak).length,'С отклонение'],[shown.filter(g=>g.left&&g.right).length,'В двата периода']];
   for(const [n,title] of summary){const cell=el('div');cell.append(el('strong',n),el('span',title));by('totals74').append(cell)}
   if(!shown.length){table.append(el('p','Няма резултати за този избор. Променете периода или филтрите.'));return}
   by('export74').disabled=false;
-  const head=el('div',null,'head74');for(const t of ['Показател','Динамика','Период А','Период Б','Промяна','Най-голямо отклонение'])if(t!=='Динамика'||by('trend83').checked)head.append(el('span',t));
+  const head=el('div',null,'head74');for(const t of ['Показател','Динамика','Период А','Период Б','Разлика (Б − А)','Най-голямо отклонение'])if(t!=='Динамика'||by('trend83').checked)head.append(el('span',t));
   table.append(head,...shown.map(row))
  }
  function init(){
@@ -160,8 +159,8 @@ const reports74=(()=>{
   by('query74').oninput=draw;
   by('out74').onclick=()=>{by('mode74').value=by('mode74').value==='out'?'':'out';draw()};
   by('export74').onclick=()=>{
-   const out=[['Период','Показател','Материал','Вид','Единица','Последен А','Последен Б','Разлика','Промяна %','Дата','Резултат','MIN','MAX','Отклонение %','Оценка','Източник','Документ','Бележка','От А','До А','От Б','До Б']];
-   for(const g of shown)for(const {period,r,d} of g.rows)out.push([period,r.marker,r.mat,r.kind,r.unit,g.left?.result,g.right?.result,g.delta===null?'':fmt(g.delta),g.change===null?'':pctNumber(g.change),r.day,r.result,r.min,r.max,d.p===null?'':pctNumber(d.p),r.grade,r.source,r.doc,r.note,...ids.map(id=>by(id).value)]);
+   const out=[['Период','Показател','Материал','Вид','Единица','Последен А','Последен Б','Разлика','Дата','Резултат','MIN','MAX','Отклонение %','Оценка','Източник','Документ',...(visible('note')?['Бележка']:[]),'От А','До А','От Б','До Б']];
+   for(const g of shown)for(const {period,r,d} of g.rows)out.push([period,r.marker,r.mat,r.kind,r.unit,g.left?.result,g.right?.result,g.delta===null?'':fmt(g.delta),r.day,r.result,r.min,r.max,d.p===null?'':pctNumber(d.p),r.grade,r.source,r.doc,...(visible('note')?[r.note]:[]),...ids.map(id=>by(id).value)]);
    const cell=x=>{let s=String(x??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]\d+([.,]\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
    const a=el('a');a.download='MCase-periods.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF',out.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   }

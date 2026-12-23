@@ -83,7 +83,7 @@ body :is(section,article,details)[id]{scroll-margin-top:94px}
  .series74 .name74{grid-column:span 2}
  .series74 .peak74{grid-column:1/-1}
  .series74 .peak74 strong:before{content:'Отклонение · ';font-size:13px}
- .series74 .diff74 strong:before{content:'Промяна';display:block;font:12px system-ui;color:#526c81}
+ .series74 .diff74 strong:before{content:'Разлика (Б − А)';display:block;font:12px system-ui;color:#526c81}
  body #reports fieldset{padding:9px;gap:6px}
  body #reports :is(input,select){font-size:16px!important;padding:6px!important}
  body #reports .filters74{grid-template-columns:1fr}

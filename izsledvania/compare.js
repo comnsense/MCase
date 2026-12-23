@@ -168,7 +168,7 @@
     for(const r of values){
      const result=E('span',r.result);result.className='cmp-value '+gradeClass(r);
      result.tabIndex=0;hint85(result,r);if(r.doc)result.setAttribute('aria-description',r.doc);
-     cell.append(result);
+     cell.append(printResult(result,r));if(visible("note")&&r.note)cell.append(E("small",r.note));
     }
    }
    for(const {k,days} of rows){
