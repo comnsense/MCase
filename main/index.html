@@ -61,6 +61,26 @@ html body.mc-main-page #front #top #menu67[aria-expanded=true]+#nav67{max-height
 .mc-footer #dialysis-resources{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 @media(max-width:900px){#treatment-stages .stages10{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){#treatment-stages .stages10{grid-template-columns:1fr!important}}
+</style><style id="findings101-style">
+#front #findings-list{box-sizing:border-box;width:100%;max-width:1200px;margin:24px auto;padding:0 12px;scroll-margin-top:100px}
+#front #findings-list .key101{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;padding:18px!important;background:#fff;border:1px solid #dce7ef;border-radius:12px;box-shadow:none}
+#front #findings-list h2{margin:0 0 8px;font-size:clamp(18px,2vw,24px);color:#173b56;line-height:1.35}
+#front #findings-list details{display:block!important;min-width:0;width:100%;box-sizing:border-box;margin:0!important;padding:0!important;border:1px solid #dbe5ed;border-radius:8px;background:#fff;box-shadow:none;overflow:hidden}
+#front #findings-list details>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:48px;box-sizing:border-box;padding:12px 16px!important;margin:0!important;cursor:pointer;background:#edf4f8;color:#23445d;font-weight:650;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#front #findings-list summary::-webkit-details-marker{display:none}
+#front #findings-list details>summary::after{content:'+'!important;position:static!important;flex:none;font-size:22px;line-height:1;color:inherit;transform:none!important}
+#front #findings-list details[open]>summary::after{content:'−'!important}
+#front #findings-list details>p,#front #findings-list details>ul{margin:12px 16px!important;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+#front #findings-list details>ul{padding-left:22px}#front #findings-list li+li{margin-top:7px}
+#front #findings-list #vascular-update96{border-left:3px solid #b00020!important;scroll-margin-top:100px}
+#front #findings-list #vascular-update96>summary{color:#b00020!important;background:#fff5f5}
+#front #findings-list .vascular96{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 16px}
+#front #findings-list .vascular96 figure{min-width:0;margin:0;border:1px solid #dce5eb;border-radius:8px;padding:8px;background:#fff}
+#front #findings-list .vascular96 img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain}
+#front #findings-list .vascular96 figcaption{padding:8px 0 0;color:#40566a;font-size:13px}
+#front #findings-list details>button{margin:0 16px 16px}
+@media(max-width:600px){#front #findings-list{padding:0 6px}#front #findings-list .key101{padding:10px!important}#front #findings-list .vascular96{grid-template-columns:1fr}#front #findings-list details>summary{padding:12px!important}}
+@media print{#front #findings-list .key101,#front #findings-list details,#front #findings-list details>summary{background:#fff!important;box-shadow:none!important;color:#000!important}#front #findings-list .vascular96 figure{break-inside:avoid}#front #findings-list .vascular96 img{max-height:100mm}#front #findings-list details>button{display:none!important}}
 </style></head>
 <body class="mc52 mc-menu-style mc-main-page"><div id="front"><header id="top"><a class="brand" href="#home">MCase</a>
 <button aria-controls="nav67" aria-expanded="false" aria-label="Основно меню" id="menu67" type="button">Меню</button><nav aria-label="Основно меню" class="mc-top56" id="nav67"><a class="open-lab" href="../izsledvania/#dynamics">Изследвания</a><a href="index.html#home">Медицинско досие</a><a href="ekip.html">Лекуващ екип</a></nav></header><script>
