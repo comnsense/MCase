@@ -403,7 +403,8 @@ settings70.onclick=()=>{
 $('q').placeholder='Търси показател…';
 $('gradePills').title='Според последния резултат за избрания период';
 cmd70.append($('gradePills'),$('q'),settings70);
-const adv70=filterFold('Разширени филтри',$('mcFilterPanel'));
+const keywordList=$('keywordFilter'), filterPanel104=$('mcFilterPanel');
+const adv70=filterFold('Разширени филтри',filterPanel104);
 const dates70=E('div');dates70.id='dates70';
 dates70.append(dayMenu);
 const links70=E('div');links70.className='foot70';
@@ -411,12 +412,12 @@ links70.append(count70);
 const kw=E('div');kw.className='keyword96';
 const note103=$('showNote');let noteLabel103=note103.closest('label');
 if(!noteLabel103){noteLabel103=E('label');noteLabel103.append(note103,document.createTextNode(' Бележки'));}
-kw.append($('keywordFilter'),noteLabel103);
+kw.append(keywordList,noteLabel103);
 const resetStack103=E('div');resetStack103.className='reset-stack103';$('reset').before(resetStack103);resetStack103.append($('reset'),kw);
 const pair=E('div');pair.className='pair96';pair.append(dates70,markerMenu);
 markerMenu.open=true;markerMenu.classList.add('fixed103');markerHeading.addEventListener('click',e=>e.preventDefault());markerHeading.tabIndex=-1;
-adv70.insertBefore(pair,$('mcFilterPanel'));adv70.open=true;
-labBox.append(...[cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),adv70,links70].filter(Boolean));refreshDays();
+adv70.insertBefore(pair,filterPanel104);adv70.open=true;
+labBox.append(...[cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),adv70,links70].filter(Boolean));$('saveStatus').before(labBox);refreshDays();
 $('mcDisclosureBar').hidden=true;
 function chipsFor70(rows){
  chips70.replaceChildren();
@@ -436,7 +437,6 @@ function chipsFor70(rows){
  for(const k of Object.keys(fields))if($(k).value)chip(fields[k]+' · '+$(k).value,()=>{$(k).value=''});
  if(keywordList.value)chip(keywordList.selectedOptions[0].text,clearKeyword);
 }
-$('saveStatus').before(labBox);
 const csv69=E('button','Експорт на избраните записи (CSV)');
 csv69.type='button';csv69.id='csv69';csv69.disabled=!data.length;
 csv69.onclick=()=>{
@@ -459,7 +459,6 @@ function syncDisclosure(){
  $('mcGroupPanel').hidden=view!=='records';
  $('mcFilterPanel').hidden=false;
 }
-const keywordList=$('keywordFilter');
 const keywordIndex=new WeakMap();
 function refreshKeywords(){
  const previous=keywordList.value;
