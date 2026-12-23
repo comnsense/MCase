@@ -13,3 +13,21 @@ html body main #compact70 .pair96 #reportDates{flex-wrap:wrap!important}
 html body main #compact70 .pair96 #reportDates input{max-width:100%!important}
 .global-note:empty{display:none!important}
 }
+@media screen{
+html body main .reset-stack103{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0}
+html body main .reset-stack103 .keyword96{display:flex;align-items:center;gap:10px;margin:0;flex-wrap:wrap}
+html body main .reset-stack103 .keyword96[hidden]{display:none!important}
+html body main .reset-stack103 #keywordFilter{min-height:44px!important;max-width:100%;font-size:15px!important;font-weight:700!important;background:#edf8f8!important;border:1px solid #679b9e!important;color:#115767!important;box-shadow:0 2px 5px #163a5522}
+html body main .reset-stack103 label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+html body main #compact70 .filter-fold69>summary{cursor:pointer;min-height:48px!important;padding:12px!important;border:1px solid #a9c5d5;border-radius:8px;box-shadow:0 3px 8px #173a5529;background:#e4f0f6!important;transition:box-shadow .18s,transform .18s,background .18s;font-weight:700;font-size:16px}
+html body main #compact70 .filter-fold69>summary:hover{background:#d6e8f3!important;box-shadow:0 5px 12px #173a5538;transform:translateY(-1px)}
+html body main #compact70 .filter-fold69>summary:active{transform:translateY(1px)}
+html body main #compact70 .filter-fold69[open]>.pair96{animation:appear103 .2s ease-out}
+html body main #compact70 .pair96 .fixed103>summary{cursor:default!important;pointer-events:none}
+html body main #compact70 .pair96 .fixed103>summary::after,html body main #compact70 .pair96 .fixed103>summary::before{display:none!important;content:none!important}
+html body main #compact70 .pair96{margin-top:10px;align-items:start}
+@keyframes appear103{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html body main #compact70 .filter-fold69>summary{transition:none}html body main #compact70 .filter-fold69[open]>.pair96{animation:none}}
+@media(max-width:600px){html body main #compact70 .pair96{grid-template-columns:1fr!important}}
+}
+@media print{.reset-stack103{display:none!important}}

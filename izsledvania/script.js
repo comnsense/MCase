@@ -82,8 +82,11 @@ function refreshDays(){
  const host=$('dayMenu'),period=reportPeriod();
  const box=dayChoice(data.filter(period),selectedDays,next=>{selectedDays=next;render()});
  box.querySelector('summary').after($('reportDates'));
- box.open=host.querySelector('details')?.open??false;
- box.ontoggle=()=>date70.setAttribute('aria-expanded',String(box.open));
+ box.open=true;
+ box.classList.add('fixed103');
+ box.querySelector('summary').addEventListener('click',e=>e.preventDefault());
+ box.querySelector('summary').tabIndex=-1;
+ box.querySelectorAll('.day-tools button').forEach(b=>{if(b.textContent==='Готово')b.remove()});
  host.replaceChildren(box);
 }
 function clearPeriod(){selectedDays=null; $('reportFrom').value=$('reportTo').value=''; }
@@ -399,13 +402,21 @@ settings70.onclick=()=>{
 };
 $('q').placeholder='Търси показател…';
 $('gradePills').title='Според последния резултат за избрания период';
-cmd70.append(date70,$('gradePills'),$('q'),settings70);
+cmd70.append($('gradePills'),$('q'),settings70);
 const adv70=filterFold('Разширени филтри',$('mcFilterPanel'));
 const dates70=E('div');dates70.id='dates70';
 dates70.append(dayMenu);
 const links70=E('div');links70.className='foot70';
 links70.append(count70);
-const kw=E('div');kw.className='keyword96';kw.append($('keywordFilter'),$('showNote').closest('label')); const pair=E('div');pair.className='pair96';pair.append(dates70,markerMenu);labBox.append(...[cmd70,kw,chips70,$('mcGroupPanel'),$('mcViewPanel'),pair,adv70,links70].filter(Boolean));refreshDays();
+const kw=E('div');kw.className='keyword96';
+const note103=$('showNote');let noteLabel103=note103.closest('label');
+if(!noteLabel103){noteLabel103=E('label');noteLabel103.append(note103,document.createTextNode(' Бележки'));}
+kw.append($('keywordFilter'),noteLabel103);
+const resetStack103=E('div');resetStack103.className='reset-stack103';$('reset').before(resetStack103);resetStack103.append($('reset'),kw);
+const pair=E('div');pair.className='pair96';pair.append(dates70,markerMenu);
+markerMenu.open=true;markerMenu.classList.add('fixed103');markerHeading.addEventListener('click',e=>e.preventDefault());markerHeading.tabIndex=-1;
+adv70.insertBefore(pair,$('mcFilterPanel'));adv70.open=true;
+labBox.append(...[cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),adv70,links70].filter(Boolean));refreshDays();
 $('mcDisclosureBar').hidden=true;
 function chipsFor70(rows){
  chips70.replaceChildren();
@@ -444,6 +455,7 @@ csv69.onclick=()=>{
 csv69.textContent='Експорт CSV';links70.append(csv69);
 function syncDisclosure(){
  labBox.hidden=!['records','charts'].includes(view);
+ kw.hidden=labBox.hidden;
  $('mcGroupPanel').hidden=view!=='records';
  $('mcFilterPanel').hidden=false;
 }
