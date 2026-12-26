@@ -1,0 +1,33 @@
+#recordForm #fields [hidden]{display:none!important}
+#recordForm #fields label{min-width:0}
+#recordForm #fields select,#keyword74,#compareKeyword{box-sizing:border-box;font:inherit;min-width:0;max-width:100%;padding:8px;border:1px solid #aac5d6;border-radius:6px;color:#183d59;background:white}
+#recordForm #fields select{width:100%;min-height:42px}
+#entryHint:empty{display:none}
+#entryHint:not(:empty){padding:9px 12px;color:#174662;background:#edf6fb;border-left:3px solid #467e9f;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#more74 .filters74{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
+#compareKeyword{width:min(100%,300px)}
+@media screen{
+html body.mc-menu-style main #compact70 #dates70{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:8px 12px;align-items:start}
+html body.mc-menu-style main #compact70 #dates70 :is(#dayMenu,#markerMenu,details){min-width:0!important;height:auto!important;max-width:100%!important}
+html body.mc-menu-style main #compact70 #dates70 :is(#dayMenu details,#markerMenu)>summary{display:flex!important;align-items:center;justify-content:space-between;cursor:pointer;min-height:42px!important;padding:8px!important;color:#163e61!important;background:#f0f6fa!important;border-radius:5px!important}
+html body.mc-menu-style main #compact70 #dates70 summary:after{content:"Покажи"!important}
+html body.mc-menu-style main #compact70 #dates70 details[open]>summary:after{content:"Свий"!important}
+html body.mc-menu-style main #compact70 #dates70 :is(.day-tools,.report-tools,#reportDates){display:flex;flex-wrap:wrap;min-width:0;gap:6px!important;padding:8px 0!important}
+html body #compact70 #dates70 :is(input,button,label){min-width:0!important;max-width:100%;box-sizing:border-box}
+html body.mc-menu-style main #compact70 #dates70 :is(.day-list,.report-list),html body.mc-menu-style main #compare :is(.day-list,.marker-list){display:block!important;max-height:min(38vh,330px)!important;overflow:auto!important;padding:0!important;border:0!important;border-radius:0!important}
+html body.mc-menu-style main #compact70 #dates70 :is(.day-list,.report-list) label,html body.mc-menu-style main #compare :is(.day-list,.marker-list) label{display:flex!important;align-items:center!important;gap:10px!important;min-height:39px!important;padding:6px 8px!important;border:0!important;border-bottom:1px solid #dfeaf1!important;border-radius:0!important;background:white!important;font:500 16px/1.35 system-ui!important;cursor:pointer}
+html body.mc-menu-style main :is(#compact70 #dates70,#compare) :is(.day-list,.marker-list,.report-list) label:is(:hover,:focus-within){background:#edf6fc!important}
+html body.mc-menu-style main :is(#compact70 #dates70,#compare) :is(.day-list,.marker-list,.report-list) label input[type=checkbox]{appearance:auto!important;display:inline-block!important;position:static!important;opacity:1!important;flex:0 0 19px!important;width:19px!important;height:19px!important;margin:0!important;accent-color:#17567d}
+html body.mc-menu-style main :is(#compact70 #dates70,#compare) :is(.day-list,.marker-list,.report-list) label small{margin-left:auto!important;color:#465e70!important;font-size:14px!important}
+html body #compact70 #dates70 .report-list span{overflow-wrap:anywhere}
+}
+@media screen and (max-width:850px){
+html body.mc-menu-style main #compact70 #dates70{grid-template-columns:minmax(0,1fr);gap:6px;padding:5px}
+html body.mc-menu-style main #compare .marker-list label.marker-line{display:grid!important;grid-template-columns:22px minmax(0,1fr)!important}
+html body.mc-menu-style main #compare .marker-list label.marker-line small{margin-left:0!important}
+}
+.report-body>select{width:100%;max-width:100%;min-height:40px;font:inherit;color:#174662;background:white;border:1px solid #aac5d6;border-radius:6px}
+#cutoff92{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;margin:4px 0 8px}
+#cutoff92 label{display:inline-flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;font:550 16px/1.35 system-ui;color:#183d59}
+html body #cutoff92 input[type=checkbox]{appearance:auto!important;display:inline-block!important;position:static!important;opacity:1!important;accent-color:#17567d;width:20px!important;height:20px!important;margin:0!important;cursor:pointer}
+@media print{#cutoff92{display:none!important}}

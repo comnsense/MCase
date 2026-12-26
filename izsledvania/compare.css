@@ -150,3 +150,34 @@ html body #markerMenu #labChoices .report-list label{min-height:40px!important}
  html body #paper90 svg{max-width:100%!important;height:auto!important;max-height:70mm!important}
  html body #paper90 article.tile71{display:inline-block!important;width:48%!important;margin:0 1% 4mm!important;vertical-align:top}
 }
+@media print{
+ html body #paper90 table.period94{font-variant-numeric:tabular-nums;line-height:1.26;break-inside:auto!important}
+ html body #paper90 table.period94 thead{break-inside:avoid}
+ html body #paper90 table.period94 :is(td,th){padding:2.8pt 4pt!important;vertical-align:middle!important;color:#111!important;background:white!important;border:0!important;border-bottom:.5pt solid #bbb!important}
+ html body #paper90 table.period94 th{font-weight:700!important;border-bottom:1pt solid #555!important}
+ html body #paper90 table.period94 th.ranges94{font-size:11pt!important;padding:0 0 5pt!important;white-space:pre-wrap!important}
+ html body #paper90 table.period94 :is(td,th):nth-last-child(-n+4):not(.ranges94){text-align:right!important}
+ html body #paper90 table.period94 td strong{font-size:10pt!important;font-weight:650!important}
+ html body #paper90 table.period94 td small{font-size:8.5pt!important;color:#333!important}
+ html body #paper90 table.period94 svg{display:block;width:100%!important;max-height:10mm!important}
+ html body #paper90 svg polyline{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+ html body #paper90 article:has(table){break-inside:auto!important;page-break-inside:auto!important}
+ html body #paper90 .compare-table tr>:first-child{width:24%!important}
+ html body #paper90 :is(.name90,.chart-result,td,th){color:#111!important}
+}
+
+/* Only the printed copy receives this palette. */
+@media print{
+ html body.mc-menu-style #paper90#paper90,
+ html body.mc-menu-style #paper90#paper90 *{
+  color:#000!important;-webkit-text-fill-color:currentColor!important;
+  background:transparent!important;border-color:#aaa!important;
+  box-shadow:none!important;text-shadow:none!important;filter:none!important;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact
+ }
+ html body.mc-menu-style #paper90#paper90 svg{filter:grayscale(1)!important}
+ html body.mc-menu-style #paper90#paper90 :is([data-outside95],.cmp-value:is(.low,.high,.out)),
+ html body.mc-menu-style #paper90#paper90 :is([data-grade=low],[data-grade=high],[data-grade=out])>strong{
+  color:#b00016!important;font-weight:700!important
+ }
+}

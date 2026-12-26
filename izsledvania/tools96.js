@@ -1,0 +1,304 @@
+function saveTSV96(lines,name){
+ const field=v=>{
+  const s=String(v??'').replace(/[\r\n\t]+/g,' ');
+  return /^\s*[=+@-]/.test(s)&&!/^[-+]\d+([.,]\d+)?$/.test(s)?"'"+s:s
+ };
+ const file=new Blob(['\uFEFF',lines.map(row=>row.map(field).join('\t')).join('\r\n')],{type:'text/tab-separated-values;charset=utf-8'});
+ const a=E('a');a.download=name+'.tsv';a.href=URL.createObjectURL(file);
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+(()=>{
+ const area=E('section');area.id='tools96';document.querySelector('.module-bar').after(area);
+ area.innerHTML=`<div class="row96"><div class="lookup96"><input id="find96" type="search" autocomplete="off" placeholder="Търси показател, дата, документ, източник…" aria-label="Търсене в лабораторните записи" aria-controls="hits96" aria-expanded="false" role="combobox"><div id="hits96" role="listbox" hidden></div></div>
+ <div class="menu96"><button id="open96" aria-haspopup="menu" aria-expanded="false" aria-controls="actions96">Действия ▾</button><div id="actions96" role="menu" hidden></div></div></div>
+ <div class="row96" id="picks96"><details><summary>Дати</summary></details><details><summary>Показатели</summary></details></div>
+ <div class="row96"><span id="stamp96" role="status">Изчаква се Google Sheets</span><button hidden id="undo96">Изчисти избора ×</button></div>`;
+ const search=$('find96'),hits=$('hits96'),menu=$('actions96'),open=$('open96'),stamp=$('stamp96');
+ const picks=[...$('picks96').children], selected=[null,null],keys=['day','marker'];
+ const scoped=()=>allRows92.filter(r=>inScope92(r.day));
+ const labels={marker:'Показател',day:'Дата',keywords:'Ключови думи',source:'Източник',doc:'Документ',note:'Бележка'};
+ let exact=null,active=-1;
+ const terms=(r,k)=>k==='keywords'?[r.keywords,dictMatch(r)?.[7],dictMatch(r)?.[2]].filter(Boolean).join('; ').split(/[;,|]/).map(s=>s.trim()):[r[k]];
+ const columns=()=>Object.keys(labels).filter(k=>k!=='note'||visible(k));
+ function pickLists(){
+  const rows=scoped();
+  picks.forEach((box,i)=>{
+   const list=E('div'),tools=E('div'),filter=E('input'),summary=box.querySelector('summary');
+   tools.className='row96';list.className='list96';filter.type='search';filter.placeholder=i?'Търси показател':'Търси дата';filter.setAttribute('aria-label',filter.placeholder);
+   const values=[...new Set(rows.map(r=>r[keys[i]]).filter(Boolean))].sort(i?alpha:(a,b)=>dateKey(b)-dateKey(a));
+   const sync=()=>{
+    summary.textContent=(i?'Показатели':'Дати')+' · '+(selected[i]===null?'Всички':values.filter(v=>selected[i].has(v)).length);
+    for(const input of list.querySelectorAll('input'))input.checked=selected[i]===null||selected[i].has(input.value)
+   };
+   for(const name of ['Всички','Изчисти','Свий']){
+    const b=E('button',name);b.onclick=()=>{if(name==='Свий'){box.open=false;return}selected[i]=name==='Всички'?null:new Set();sync();apply()};tools.append(b)
+   }
+   for(const v of values){
+    const l=E('label',v),c=E('input');c.type='checkbox';c.value=v;l.prepend(c);list.append(l);
+    c.onchange=()=>{selected[i]??=new Set(values);if(c.checked)selected[i].add(v);else selected[i].delete(v);sync();apply()}
+   }
+   filter.oninput=()=>{for(const l of list.children)l.hidden=!normDict(l.textContent).includes(normDict(filter.value))};
+   const content=E('div');content.className='options101';content.append(tools,filter,list);box.replaceChildren(summary,content);sync()
+  })
+ }
+ window.excludeMarker107=name=>{
+   selected[1]??=new Set(scoped().map(r=>r.marker));
+   selected[1].delete(name);
+   pickLists();apply();
+ };
+ window.filter96=()=>{
+  const words=normDict(search.value).split(/\s+/).filter(Boolean);
+  if(!visible('note')&&exact?.[0]==='note'){search.value='';exact=null;words.length=0}
+  $('undo96').hidden=!words.length&&selected.every(s=>s===null);
+  if(!words.length&&$('undo96').hidden)return;
+  data=data.filter(r=>{
+   if(view!=='overview'&&!keys.every((k,i)=>!selected[i]||selected[i].has(r[k])))return false;
+   if(exact)return terms(r,exact[0]).includes(exact[1]);
+   const text=normDict(columns().flatMap(k=>terms(r,k)).join(' '));
+   return words.every(w=>text.includes(w))
+  })
+ };
+ function apply(){
+  if(view==='compare')window.autoDates96=true;
+  if(!allRows92.length&&!mcSnapshot){if(view==='imaging')renderImaging();if(view==='other')renderOther();return}
+  applyCutoff92();if(!data.length)$('status').textContent='Няма съвпадения.';
+ }
+ const closeHits=()=>{hits.hidden=true;active=-1;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant')};
+ function suggest(){
+  closeHits();hits.replaceChildren();if(['imaging','other'].includes(view))return;const q=normDict(search.value);if(!q)return;
+  const seen=new Set();
+  for(const k of columns())for(const r of data)for(const value of terms(r,k)){
+   if(!value||!normDict(value).includes(q)||seen.has(k+value))continue;
+   seen.add(k+value);
+   const b=E('button',labels[k]+' · '+value);b.id='hit96-'+seen.size;b.setAttribute('role','option');b.tabIndex=-1;
+   b.onclick=()=>{search.value=value;exact=[k,value];closeHits();apply();search.focus()};
+   hits.append(b);hits.hidden=false;search.setAttribute('aria-expanded','true');if(seen.size===8)return
+  }
+ }
+ search.oninput=()=>{exact=null;apply();suggest()};
+ search.onkeydown=e=>{
+  if(hits.hidden)return;
+  if(e.key==='Enter'){e.preventDefault();hits.children[active]?.click();closeHits();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();
+  active=(active+(e.key==='ArrowDown'?1:-1)+hits.children.length)%hits.children.length;
+  for(const b of hits.children)b.setAttribute('aria-selected',String(b===hits.children[active]));
+  search.setAttribute('aria-activedescendant',hits.children[active].id);hits.children[active].scrollIntoView({block:'nearest'})
+ };
+ function reset(){$('keyword74').value='';search.value='';exact=null;selected.fill(null);closeHits();pickLists();apply()}
+ $('undo96').onclick=reset;$('reset').addEventListener('click',reset,true);
+ cutoff92.addEventListener('change',pickLists);$('showNote').addEventListener('change',()=>{closeHits();apply()});
+ function syncView(){area.hidden=['imaging','other'].includes(view);$('picks96').hidden=!['reports','charts','records','compare'].includes(view);search.parentElement.hidden=false;if(area.hidden)closeHits()}
+ addEventListener('hashchange',()=>{syncView();apply()});syncView();
+ $('picks96').prepend($('keyword74'));cmd70.after(keywordList);
+ $('query74').hidden=true;
+ $('keyword74').addEventListener('change',()=>{
+   if(view!=='reports')render()
+ });
+ if($('keywordFilter'))$('keywordFilter').hidden=true;
+ $('reset').addEventListener('click',reset);
+ const modal=E('dialog');modal.id='records96';modal.setAttribute('aria-labelledby','caption96');
+ modal.innerHTML=`<div class="row96"><h2 id="caption96"></h2><button aria-label="Затвори" id="exit96">×</button></div>
+ <div class="row96"><select id="group96"></select><button id="download96">Експорт TSV</button><button id="print96">Печат / PDF</button></div>
+ <details id="settings96"><summary>Настройки на колони</summary><div id="cols96"></div><label><input id="cache96" type="checkbox"> Запази лабораторните данни на това устройство за повторно отваряне. Само за личен компютър.</label></details>
+ <div id="recordFilters96" class="row96"></div><p id="total96"></p><div class="grid96"></div>`;document.body.append(modal);
+ $('exit96').onclick=()=>modal.close();$('print96').onclick=()=>print();
+ for(const d of [modal,$('detail74')])d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()});
+ const group=$('group96'),cache=$('cache96'),storage='mcase:lab96';
+ let latest=null,added=[],base=[],mode=2,previous=null;
+ const signature=r=>JSON.stringify(MC13_FIELDS.map(k=>r[k]));
+ function store(){
+  try{if(cache.checked&&latest)localStorage.setItem(storage,JSON.stringify(latest));else localStorage.removeItem(storage)}
+  catch{cache.checked=false;stamp.textContent='Локалното съхранение е недостъпно.'}
+ }
+ cache.onchange=store;
+ window.synced96=grid=>{
+  const counts=new Map();
+  for(const k of previous||[])counts.set(k,(counts.get(k)||0)+1);
+  added=previous?allRows92.filter(r=>{const k=signature(r);if(!counts.get(k))return true;counts.set(k,counts.get(k)-1);return false}):[];
+  previous=allRows92.map(signature);latest={grid,time:new Date().toLocaleString('bg-BG',{dateStyle:'short',timeStyle:'short'})};
+  stamp.textContent='Обновено · '+latest.time+(added.length?' · Нови или променени: '+added.length:'');pickLists();store();recent();window.draw97?.();
+  if(modal.open)show(mode)
+ };
+ function controls(host,rows,profile,update){
+  host.replaceChildren();
+  const flags={},excluded={day:new Set(),marker:new Set()};
+  function toggleField(key,text,on){
+   const label=E('label',text),c=E('input');c.type='checkbox';c.checked=on;flags[key]=c;
+   c.onchange=()=>{if(key==='early')lists();run()};label.prepend(c);host.append(label)
+  }
+  const eligible=()=>rows.filter(r=>!flags.early.checked||!dateKey(r.day)||dateKey(r.day)>=Date.UTC(2026,3,1));
+  function run(){
+   const subset=eligible().filter(r=>!excluded.day.has(r.day)&&!excluded.marker.has(r.marker));
+   update(subset,flags.notes.checked,flags.extra?.checked,flags.graph.checked)
+  }
+  toggleField('early','Скрий преди 01.04.2026',true);
+  toggleField('notes','Бележки',false);
+  toggleField('graph','Динамика',profile);
+  if(profile)toggleField('extra','Допълнителна информация',false);
+  function lists(){
+   host.querySelectorAll('details').forEach(n=>n.remove());
+   for(const k of profile?[]:['day','marker']){
+    const box=E('details'),head=E('summary'),list=E('div'),values=[...new Set(eligible().map(r=>r[k]))].sort(k==='day'?(a,b)=>dateKey(b)-dateKey(a):alpha);
+    list.className='list96';
+    const sync=()=>head.textContent=(k==='day'?'Дати':'Показатели')+' · '+values.filter(v=>!excluded[k].has(v)).length+' от '+values.length;
+    box.append(head);
+    for(const text of ['Всички','Изчисти','Свий']){
+     const b=E('button',text);b.onclick=()=>{if(text==='Свий'){box.open=false;return}
+      excluded[k]=new Set(text==='Всички'?[]:values);list.querySelectorAll('input').forEach(c=>c.checked=text==='Всички');sync();run()};box.append(b)
+    }
+    for(const value of values){
+     const label=E('label',value||'Без дата'),c=E('input');c.type='checkbox';c.checked=!excluded[k].has(value);
+     c.onchange=()=>{if(c.checked)excluded[k].delete(value);else excluded[k].add(value);sync();run()};
+     label.prepend(c);list.append(label)
+    }
+    sync();box.append(list);host.append(box)
+   }
+  }
+  lists();run()
+ }
+ window.profileControls96=(rows,update)=>controls($('profileFilters96'),rows,true,update);
+ const lastBtn=E('button','Последни лабораторни листове');area.prepend(stamp.parentElement);lastBtn.id='latest96';lastBtn.hidden=true;stamp.before(lastBtn);
+ let latestRows=[],filtered=[],notes=false,graph=false;
+ const docKey=r=>JSON.stringify([r.day,r.doc,r.source]);
+ function recent(){
+  const newest=allRows92.filter(r=>mcDateText(r.day)).sort(newestFirst)[0];
+  const candidates=added.length?added:allRows92.filter(r=>r.day===newest?.day);
+  const documents=new Set(candidates.map(docKey));
+  latestRows=allRows92.filter(r=>documents.has(docKey(r))).sort(newestFirst);
+  lastBtn.hidden=!latestRows.length;
+  lastBtn.textContent=(added.length?'Нови и променени · '+added.length:'Последна дата · '+(newest?.day||'—'))+' · '+documents.size+' '+(documents.size===1?'лист':'листа')+' →';
+  lastBtn.onclick=()=>show(8);lastBtn.title='Виж всички резултати от тези документи';$('actions96').children[4].textContent=added.length?'Нови и променени записи ('+added.length+')':'Последни лабораторни листове'
+ }
+ const names=['Записи по номер на документ','Записи по дата','Всички записи','Само с отклонения','Нови записи','Експорт TSV','Печат / PDF','Настройки на колони'];
+ const shownCols=new Set(MC13_FIELDS.filter(k=>!['mat','kind','keywords'].includes(k)));
+ const cols=()=>MC13_FIELDS.filter(k=>k==='note'?notes:shownCols.has(k));
+ const records=()=>filtered;
+ const matrix=rows=>[cols().map(k=>MC13_HEADER[MC13_FIELDS.indexOf(k)]),...rows.map(r=>cols().map(k=>r[k]))];
+ function draw(){
+  const rows=records(),container=modal.querySelector('.grid96');container.replaceChildren();
+  const sets=new Map();
+  for(const r of rows){
+   const key=mode===8||mode<2?docKey(r):'all';
+   if(!sets.has(key))sets.set(key,[]);
+   sets.get(key).push(r)
+  }
+  const histories=new Map();
+  if(graph)for(const r of allRows92){
+   if($('recordFilters96').querySelector('input').checked&&dateKey(r.day)<Date.UTC(2026,3,1))continue;
+   const key=pickKey(r);if(!histories.has(key))histories.set(key,[]);histories.get(key).push(r)
+  }
+  for(const [key,items] of sets){
+   if(key!=='all')container.append(E('h3',[items[0].day,items[0].doc?'№ '+items[0].doc:'Без номер',items[0].source].filter(Boolean).join(' · ')));
+   const table=E('table'),h=table.createTHead().insertRow(),body=table.createTBody();
+   for(const name of matrix([])[0])h.append(E('th',name));
+   if(graph)h.append(E('th','Динамика'));
+   for(const r of items){
+    const tr=body.insertRow(),openCard=e=>{e.preventDefault();reports74.history([r])};
+    for(const k of cols()){const cell=tr.insertCell();if(k==='marker'){const b=E('a',r.marker);b.href='#';b.onclick=openCard;cell.append(b)}else cell.textContent=r[k]||'—';if(k==='result')printResult95(cell,r)}
+    if(graph){
+     const a=E('a');a.href='#';a.setAttribute('aria-label','Динамика · '+r.marker);a.onclick=openCard;
+     a.append(reports74.spark({rows:(histories.get(pickKey(r))||[]).slice().sort(newestFirst).map(r=>({r}))}));tr.insertCell().append(a)
+    }
+   }
+   container.append(table)
+  }
+  $('total96').textContent=rows.length?recordCount(rows.length):'Няма записи за този избор.';
+  $('download96').disabled=$('print96').disabled=!rows.length;modal.querySelector('.grid96').scrollTop=0
+ }
+ function updateControls(){
+  const rows=base.filter(r=>mode>1||r[mode?'day':'doc']===group.value);
+  controls($('recordFilters96'),rows,false,(rs,n,extra,g)=>{filtered=rs;notes=n;graph=g;draw()})
+ }
+ group.onchange=updateControls;
+$('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
+ function show(i){
+  mode=i;$('caption96').textContent=i===8?(added.length?'Листове с нови или променени записи':'Последни лабораторни листове'):names[i===7?2:i];
+  base=[...(i===8?latestRows:i===2||i===7?allRows92:i===4?added:i===3?data.filter(r=>['low','high','out'].includes(gradeClass(r))):data)].sort(newestFirst);
+  group.hidden=i>1;group.setAttribute('aria-label',names[i]);group.replaceChildren();
+  if(i<2){const field=i?'day':'doc';base=base.filter(r=>r[field]);for(const v of new Set(base.map(r=>r[field])))group.add(new Option(v,v))}
+  $('settings96').open=i===7;$('cols96').replaceChildren();
+  MC13_FIELDS.forEach((k,j)=>{
+   if(k==='note')return;const l=E('label',MC13_HEADER[j]),c=E('input');c.type='checkbox';c.checked=shownCols.has(k);c.disabled=['marker','day','result'].includes(k);
+   c.onchange=()=>{if(c.checked)shownCols.add(k);else shownCols.delete(k);draw()};l.prepend(c);$('cols96').append(l)
+  });
+  updateControls();if(!modal.open)modal.showModal()
+ }
+ const toggle=on=>{menu.hidden=!on;open.setAttribute('aria-expanded',String(on));if(on)menu.firstChild.focus()};
+ names.forEach((name,i)=>{
+  const b=E('button',name);b.setAttribute('role','menuitem');b.tabIndex=-1;
+  b.onclick=()=>{toggle(false);open.focus();if(i===4&&!added.length)return show(8);if(i===6)return print();if(i===5){
+   if(view==='reports')return $('export74').click();
+   if(view==='compare')return saveTSV96(exportRecords96(window.compareRows96||[],visible('note')),'MCase-dates');
+   return csv69.click()
+  }show(i)};menu.append(b)
+ });
+ open.onclick=()=>toggle(menu.hidden);open.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();toggle(true)}};
+ menu.onkeydown=e=>{
+  const n=menu.children.length,i=[...menu.children].indexOf(document.activeElement);
+  const target={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];
+  if(target!=null){e.preventDefault();menu.children[target].focus()}
+  if(e.key==='Tab')toggle(false)
+ };
+ document.addEventListener('click',e=>{if(!e.target.closest('.menu96'))toggle(false);if(!e.target.closest('.lookup96'))closeHits()});
+ document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||area.hidden)return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();search.select()}
+  if(e.key==='Escape'){if(!menu.hidden){toggle(false);open.focus()}else if(search.value){e.preventDefault();search.value='';search.oninput()}}
+ });
+ window.profile96=(rows,ref,pct,graph)=>{
+  const last=rows[0],root=$('summary96'),grid=E('div'),values=rows.filter(r=>Number.isFinite(num(r.result))).sort((a,b)=>num(a.result)-num(b.result));
+  $('title74').textContent=last.marker+' · '+last.day;
+  const describe=(title,r)=>{const box=E('section');box.append(E('small',title),E('strong',r.result+' '+r.unit),E('span',r.day+' · '+(r.doc||'Без № на документ')));grid.append(box)};
+  describe('Последен резултат',last);if(values.length){describe('MIN',values[0]);describe('MAX',values.at(-1))}
+  const info=E('p',[last.grade||({normal:'В норма',low:'Под нормата',high:'Над нормата',out:'Извън норма'})[gradeClass(last)]||'Без оценка','Референтни стойности: '+ref(last),Number.isFinite(reports74.deviation(last).p)?'Отклонение: '+pct(reports74.deviation(last)):''].filter(Boolean).join(' · '));
+  const card=makeCard([...rows].reverse(),true,true),plot=card.querySelector('svg.chart-plot'),explanation=E('p'),link=E('button','Отвори в речника →');
+  link.onclick=()=>{for(const id of ['dictCat','dictHas'])$(id).value='';$('dictSearch').value=dictMatch(last)?.[0]||last.marker;openLex72();renderDictionary()};
+  root.replaceChildren(grid,info);if(plot&&graph)root.append(plot,card.querySelector('.pointdetail'));root.append(explanation,link,E('h3','Хронология · '+recordCount(rows.length)));
+  explanation.hidden=true;const meaning=E('button','Значение');meaning.onclick=()=>explanation.hidden=!explanation.hidden;explanation.before(meaning);const explain=()=>{explanation.textContent=dictMatch(last)?.[1]||'Няма еднозначно съвпадение в речника.'};
+  if(dictionaryGrid)explain();else loadDictionary().then(explain)
+ };
+ try{
+  const saved=JSON.parse(localStorage.getItem(storage));
+  if(saved?.grid&&!mcSnapshot){cache.checked=true;latest=saved;parse(saved.grid);previous=allRows92.map(signature);recent();stamp.textContent='Локално копие · '+saved.time;pickLists()}
+ }catch{stamp.textContent='Локалното копие е недостъпно.'}
+ if(mcSnapshot)window.synced96(mcSnapshot.grid);else pickLists();
+})();
+(()=>{
+ const bar=document.querySelector('.module-bar'),heading=document.querySelector('.module-heading');
+ const dock=E('div');dock.id='dock101';heading.before(dock);
+ dock.append(heading,bar,$('picks96'));
+ heading.querySelector('.app-tools56').before($('find96').parentElement);
+ const closeLists=except=>{for(const panel of dock.querySelectorAll('details[open]'))if(panel!==except)panel.open=false};
+ for(const panel of dock.querySelectorAll('details')){
+  panel.addEventListener('toggle',()=>{if(panel.open)closeLists(panel)});
+ }
+ document.addEventListener('click',e=>{if(!e.target.closest('#picks96 details'))closeLists()});
+ dock.addEventListener('keydown',e=>{if(e.key==='Escape')closeLists()});
+ const measure=()=>document.documentElement.style.setProperty('--report-bar',dock.offsetHeight+'px');
+ if(window.ResizeObserver)new ResizeObserver(measure).observe(dock);measure();
+ const src=$('transfusion'),record=E('div');record.id='bloodRecords101';src.before(record);src.hidden=true;
+ const items=[record,$('blood101')];
+ for(const group of items){
+  group.className='blood101';group.setAttribute('role','group');group.setAttribute('aria-label','Кръвопреливане');
+  group.append(E('strong','Кръвопреливане'));
+  for(const val of ['Да','Не','Без данни']){
+   const b=E('button',val);b.type='button';b.dataset.choice=val;
+   b.onclick=()=>{
+    if(group===record){src.value=src.value===val?'':val;src.dispatchEvent(new Event('change'))}
+    else{group.dataset.value=group.dataset.value===val?'':val;group.dispatchEvent(new Event('change'))}
+    window.syncBlood101()
+   };
+   group.append(b)
+  }
+ }
+ window.syncBlood101=()=>{
+  for(const g of items){
+   const value=g===record?src.value:g.dataset.value;
+   for(const b of g.querySelectorAll('button')){
+    b.disabled=src.disabled||![...src.options].some(o=>o.value===b.dataset.choice);
+    b.setAttribute('aria-pressed',String(value===b.dataset.choice));
+   }
+  }
+ };
+ window.syncBlood101();
+})();

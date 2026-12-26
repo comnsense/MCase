@@ -19,17 +19,46 @@
    host.append(part);
   }
  }
+ function formatReport(table){
+  const columns=table.tHead.rows[0].cells.length;
+  const widths=columns===6?[24,14,14,14,11,23]:[27,16,16,13,28];
+  const group=document.createElement('colgroup');
+  for(const width of widths){
+   const col=document.createElement('col');col.style.width=width+'%';group.append(col);
+  }
+  table.prepend(group);table.className='period94';
+  const date=id=>document.getElementById(id).value.split('-').reverse().join('.');
+  const range=prefix=>[...new Set([date(prefix+'From74'),date(prefix+'To74')])].join(' – ');
+  const row=table.tHead.insertRow(0),title=document.createElement('th');
+  title.colSpan=columns;title.className='ranges94';
+  title.textContent='Период А   '+range('a')+'     /     Период Б   '+range('b');
+  row.append(title);
+ }
  function prepare(){
   clean();
   const out=document.createElement('section');out.id='paper90';
   const copy=node=>{if(node)out.append(node.cloneNode(true))};
   const source=document.getElementById(view);
   if(!source)return;
-  if(document.querySelector('#detail74[open]')){
-   copy(document.getElementById('title74'));copy(document.querySelector('#readings74 table'));
+  if(document.querySelector('#records96[open]')&&!document.querySelector('#detail74[open]')){copy(document.querySelector('#records96 h2'));document.querySelectorAll('#records96 .grid96 h3,#records96 .grid96 table').forEach(copy)}else if(document.querySelector('#detail74[open]')){
+   out.className='profilePrint99';
+   const intro=document.createElement('div');intro.className='intro99';
+   intro.append(document.getElementById('title74').cloneNode(true));
+   const summary=document.getElementById('summary96').cloneNode(true);
+   summary.querySelectorAll('button,.pointdetail,[hidden]').forEach(n=>n.remove());
+   intro.append(summary);out.append(intro);
+   const measurements=document.querySelector('#readings74 table');
+   if(measurements){
+    const t=measurements.cloneNode(true);
+    if(t.tHead.rows[0].cells.length>5)out.classList.add('wide99');
+    if(t.tBodies[0].rows.length<=28)out.classList.add('short99');
+    out.append(t)
+   }else copy(document.getElementById('readings74'));
   }else if(document.querySelector('#zoomDialog[open]')){
    copy(document.querySelector('#zoomContent article'));
-  }else if(view==='reports'){
+  }else if(document.querySelector('#detail[open]')){
+   copy(document.getElementById('details'));
+  }else if(view==='overview'){source.querySelectorAll('h2,h3,table').forEach(copy);out.querySelectorAll('button').forEach(b=>b.replaceWith(b.textContent))}else if(view==='reports'){
    const t=document.createElement('table'),head=t.createTHead(),body=t.createTBody();
    source.querySelectorAll('#series74 .head74,#series74 .series74').forEach(row=>{
     const header=row.classList.contains('head74'),tr=(header?head:body).insertRow();
@@ -37,7 +66,7 @@
      const cell=document.createElement(header?'th':'td');cell.append(item.cloneNode(true));tr.append(cell);
     }
    });
-   if(body.rows.length){const caption=t.createCaption();const range=p=>[p+'From74',p+'To74'].map(id=>document.getElementById(id).value.split('-').reverse().join('.')).join(' – ');caption.textContent='Период А: '+range('a')+' / Период Б: '+range('b');out.append(t);}
+   if(body.rows.length){formatReport(t);out.append(t)}
   }else if(view==='compare'){
    const t=source.querySelector('.compare-table');
    if(t)appendTable(out,t.cloneNode(true));
@@ -48,6 +77,7 @@
    const title=document.createElement('h3');title.textContent=btn.textContent;btn.replaceWith(title);
   });
   out.querySelectorAll('.phone-readings').forEach(el=>el.replaceWith(el.querySelector('.mini')));
+  out.querySelectorAll('button.sort98').forEach(b=>b.replaceWith(b.textContent));
   out.querySelectorAll('button,select,input,.tools74,dialog,[hidden],.mc-edit-record').forEach(el=>el.remove());
   out.querySelectorAll('table').forEach(t=>{
    const headers=[...(t.tHead?.rows[0]?.cells||[])];

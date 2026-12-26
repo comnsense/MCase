@@ -3,9 +3,9 @@
  if(!nav)return;
  const items=[
   [],
-  [['Начало','main/#home'],['Следващи стъпки','main/#next-actions'],['Назначения и препоръки','main/#recommended-actions'],['Контролни прегледи','main/#visit-followups'],['Прегледи','main/hospitalizations.html#appointments'],['Консултации','main/hospitalizations.html#consultations'],['Хоспитализации','main/hospitalizations.html#hospitalizations']],
-  [['Диагнози и лечение','main/#overview'],['Медицински находки','main/#findings-list'],['Хронология','main/#clinical-timeline'],['Турция · Образни изследвания','https://comnsense.github.io/MCase/old/turcia.html#imaging'],['Диализно лечение','main/dializa.html'],['Документи','main/#documents']],
-  [['Лекуващ екип','main/ekip.html'],['Препоръчани специалисти','main/specialisti.html'],['Координация','main/coordinatori.html']]
+  [['Начало','main/#home'],['Назначения и препоръки','main/#recommended-actions'],['Контролни прегледи','main/#visit-followups'],['Прегледи','main/hospitalizations.html#appointments'],['Консултации','main/hospitalizations.html#consultations'],['Хоспитализации','main/hospitalizations.html#hospitalizations']],
+  [['Диагнози и лечение','main/#overview'],['Медицински находки','main/#findings-list'],['Хронология','main/#clinical-timeline'],['Турция · Образни изследвания','https://comnsense.github.io/MCase/old/turcia.html#imaging'],['Диализно лечение','main/dializa.html']],
+  [['Лекуващ екип','main/ekip.html'],['Препоръчани специалисти','main/specialisti.html']]
  ];
  const create72=(tag,value='')=>{const el=document.createElement(tag);el.textContent=value;return el};
  const local72=false;
@@ -28,7 +28,7 @@
     const card=create72('article'),ref=create72('a','Референтни стойности');
 
     ref.href='../rechnik/?q='+encodeURIComponent(d[0]);
-    card.append(create72('small',[d[3],d[4],d[10]].filter(Boolean).join(' · ')),create72('h3',d[0]),create72('p',d[1]),ref);
+    card.append(create72('small',[d[3],d[4],d[10],d[11]].filter(Boolean).join(' · ')),create72('h3',d[0]),create72('p',d[1]),ref);
     if(d[6]?.trim()){
      const note=create72('div');note.className='caseNote86';
      note.append(create72('strong','За случая'),create72('p',d[6].trim()));
@@ -51,7 +51,7 @@
   if(entries72)return;
   summary72.textContent='Зареждане…';
   try{
-   const response=await fetch('../rechnik/rechnik.tsv?v=55');
+   const response=await fetch('../rechnik/rechnik.tsv?v=91');
    const text=await response.text();
    if(!response.ok||!text.includes('\t')||/^\s*</.test(text))throw Error();
    entries72=text.split(/\r?\n/).slice(1).filter(Boolean).map(row=>row.split('\t')).sort((a,b)=>a[0].localeCompare(b[0],'bg'));
@@ -65,7 +65,7 @@
  nav.append(create72('a','Екип'));
  for(const [i,link] of [...nav.children].entries()){
   if(i===0){
-   link.classList.add('app70');link.href='../izsledvania/#reports';
+   link.classList.add('app70');link.href='../izsledvania/#dynamics';
    link.textContent='Изследвания';
    const phone=link.cloneNode(true);phone.className='phoneApp70';
    nav.parentElement.firstElementChild.after(phone);

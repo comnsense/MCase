@@ -44,12 +44,29 @@ function reportList(items,selection,apply,single=false,placeholder='Търси �
  }
  tools.append(count);search.oninput=only.onchange=draw;wrap.append(tools,list);draw();return wrap;
 }
+const extraKeywords=new Map(),extraMatches=new Map();
 function extraPanel(id,values,redraw){
  const items=[...new Set(values)].sort(alpha).map(v=>[v,v||'Без наименование']);
- const menu=reportList(items,extraChoices.get(id)??null,set=>{extraChoices.set(id,set);redraw()});
- return reportPanel(id,menu);
+ const terms=new Map(),entries=dictEntries();
+ for(const [key] of items){
+  for(const d of Entry91.find(entries,key))for(const raw of d[7].split(';')){
+   const term=raw.trim();if(!term)continue;
+   if(!terms.has(term))terms.set(term,new Set());
+   terms.get(term).add(key);
+  }
+ }
+ const select=E('select');select.setAttribute('aria-label','Ключови думи');
+ select.append(new Option('Ключови думи · Всички',''),...[...terms.keys()].sort(alpha).map(t=>new Option(t,t)));
+ select.value=terms.has(extraKeywords.get(id))?extraKeywords.get(id):'';
+ select.onchange=()=>{extraKeywords.set(id,select.value);redraw()};
+ extraMatches.set(id,terms.get(select.value));
+ const menu=reportList(items.filter(([k])=>!select.value||terms.get(select.value).has(k)),extraChoices.get(id)??null,set=>{extraChoices.set(id,set);redraw()});
+ return terms.size?reportPanel(id,select,menu):reportPanel(id,menu);
 }
-function extraMatch(id,name){const set=extraChoices.get(id);return !set||set.has(name)}
+function extraMatch(id,name){
+ const set=extraChoices.get(id),matches=extraMatches.get(id);
+ return (!matches||matches.has(name))&&(!set||set.has(name));
+}
 
 function recordCount(n){return n+' '+(n===1?'запис':'записа')}
 function dayChoice(rows,selected,change,compare=false){
