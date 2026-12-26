@@ -1,0 +1,2654 @@
+{
+  "schemaVersion": 3,
+  "rules": [
+    {
+      "id": "R1",
+      "name": "Дихателни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Два или повече отклонени дихателни показателя; не установява причина за задух.",
+      "source": "hypoxia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "pO₂",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "pCO₂",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "pH",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "any",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Задух – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Анемия, възпаление, сърдечно натоварване и тромбоза са различни възможни контексти. Съвпадението не доказва нито един от тях.",
+      "source": "dyspnea",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "NT-proBNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "BNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Оток на крайник – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Лабораторните отклонения не различават венозна компресия, тромбоза и други причини за оток; необходимо е образно изследване.",
+      "source": "dimer",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "Коагулационни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Показателите разглеждат различни аспекти на съсирването. Антикоагуланти и диализа влияят на оценката.",
+      "source": "coag",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "INR",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "PT",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "aPTT",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "PLT",
+          "direction": "any",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "Диализно лечение – лабораторна динамика",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Не оценява адекватността на диализата. Нужни са час, контекст преди/след диализа и диализен протокол.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Креатинин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Урея",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Калий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Фосфор",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "any",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "name": "Бъбречна функция – азотни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "При диализа и нестабилен креатинин eGFR не е надеждна самостоятелна оценка на остатъчната функция.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Креатинин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Урея",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "eGFR",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "name": "Електролитни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Резултатите се оценяват спрямо конкретната проба и времето спрямо диализа.",
+      "source": "electrolytes",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Калий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Натрий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Калций",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Магнезий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Фосфор",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Хлориди",
+          "direction": "any",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "name": "Възпалителни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Подкрепя наличие на възпалителна лабораторна динамика, но не определя източника.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "NEU#",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "СУЕ",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "name": "Сърдечни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съпътстващи сърдечни биомаркери; при бъбречна недостатъчност интерпретацията изисква динамика, ЕКГ и клинична оценка.",
+      "source": "cardiac",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "NT-proBNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "BNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Тропонин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "CK-MB",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "Анемия – кръвна картина",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниският Hb е основен критерий за анемия; HCT и RBC подкрепят находката. RDW и MCV помагат за уточняване, но не доказват причина.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "RBC",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "HCT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "MCV",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "RDW",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "Железен обмен – отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместното разглеждане на желязо, феритин и TSAT е необходимо за оценка на железния обмен.",
+      "source": "iron",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "TIBC",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "UIBC",
+          "direction": "any",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "Железен обмен при възпаление",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниско желязо при възпалителни отклонения може да отразява ограничена достъпност на желязото. Не доказва функционален дефицит без допълнителна оценка.",
+      "source": "ckd",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "Възможни хемолитични отклонения",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съпътстващи находки, които могат да се наблюдават при хемолиза; нужни са специфични показатели и клиничен контекст.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "LDH",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Хаптоглобин",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Индиректен билирубин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "name": "Костномозъчна активност – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски ретикулоцити с анемия насочват към недостатъчен еритропоетичен отговор, без да установяват причината.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "PLT",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "name": "Витаминен статус и анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Витаминните дефицити са възможна причина; MCV самостоятелно не доказва дефицит.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Витамин B12",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Фолиева киселина",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "Инфекция / пневмония – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Възпалителни и дихателни отклонения не са достатъчни за установяване на пневмония, причинител или локализация.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "NEU#",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Прокалцитонин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "name": "Онкологично проследяване – неспецифични показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Тези показатели са неспецифични. Не измерват размер, активност или прогресия на тумора; необходима е образна оценка.",
+      "source": "tumor",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "LDH",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "ALP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "name": "Анемия, възпаление и белтъчен статус",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Нисък хемоглобин, нисък албумин или възпалителни показатели могат да се срещат заедно. Това не показва конкретна причина.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "PLT",
+          "direction": "any",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "name": "Белтъчен статус и отоци",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниският албумин може да допринася за оток; може да отразява възпаление, загуба или други процеси.",
+      "source": "albumin",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "name": "Чернодробни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Различните ензими и билирубинът не доказват лекарствена токсичност или туморно засягане.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "ASAT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "ALAT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "GGT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "ALP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Билирубин",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "name": "Оксигенация – ниска сатурация и pO₂",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски стойности на двата показателя; pO₂ зависи от вида проба и кислородната поддръжка.",
+      "source": "hypoxia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "pO₂",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "name": "Киселинно-алкален профил – метаболитна ацидоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с метаболитна компонента; pCO₂ и компенсацията трябва да се оценят.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "name": "Киселинно-алкален профил – респираторна ацидоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с респираторна компонента; оценяват се компенсация и вид проба.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "pCO₂",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "name": "Киселинно-алкален профил – метаболитна алкалоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с метаболитна компонента; оценява се компенсацията.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "name": "Киселинно-алкален профил – респираторна алкалоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с респираторна компонента; оценява се компенсацията.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "pCO₂",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "name": "D-димер и ниска сатурация",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Неспецифична комбинация; не доказва белодробна емболия и не замества клинична оценка.",
+      "source": "dimer",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "name": "Калий и бикарбонат",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Две лабораторни отклонения при електролитен и киселинно-алкален баланс.",
+      "source": "electrolytes",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Калий",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "name": "Минерално-костен обмен при бъбречно заболяване",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Интерпретацията изисква серийни стойности, тип калций и бъбречен контекст.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Фосфор",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Калций",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "PTH",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Витамин D",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R29",
+      "name": "Микроцитна анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Микроцитният профил е съвместим с различни причини, включително железен дефицит.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCH",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "RDW",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R30",
+      "name": "Нормоцитна анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "MCV е в референтния диапазон при нисък Hb; не определя причината.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "normal",
+          "required": true
+        },
+        {
+          "marker": "HCT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "RBC",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R31",
+      "name": "Макроцитна анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Макроцитозата може да има няколко причини; витаминните резултати помагат за уточняване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Витамин B12",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Фолиева киселина",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R32",
+      "name": "Профил на ниски железни запаси",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски стойности на желязо, феритин и TSAT подкрепят недостатъчни железни запаси; не е терапевтичен праг.",
+      "source": "iron",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Феритин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TIBC",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R33",
+      "name": "Профил на ограничена достъпност на желязо",
+      "min": 4,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Може да съответства на ограничена достъпност на желязо при възпаление; диализните терапевтични цели са различни от референтните граници.",
+      "source": "ckd",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R34",
+      "name": "Анемия и бъбречни отклонения",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместно наличие на анемия и бъбречни отклонения; не доказва бъбречен произход на анемията.",
+      "source": "ckd",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Креатинин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Урея",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R35",
+      "name": "Анемия и възпалителни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Анемия при възпалителен контекст; причината остава за уточняване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "СУЕ",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R36",
+      "name": "Анемия с повишени ретикулоцити",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Повишен ретикулоцитен резултат може да съпътства възстановяване, кръвозагуба или хемолиза; необходимо е коригирано тълкуване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R37",
+      "name": "Панцитопеничен лабораторен профил",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Едновременно ниски три клетъчни линии; не доказва костномозъчно заболяване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "PLT",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R38",
+      "name": "Хемолитичен биохимичен профил",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Три специфични биохимични отклонения подкрепят необходимостта от оценка за хемолиза, но не са окончателна диагноза.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "LDH",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Хаптоглобин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Индиректен билирубин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R39",
+      "name": "Директен Coombs и анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Положителен директен Coombs с анемия не доказва активна хемолиза; нужни са хемолизни показатели.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Директен Coombs",
+          "direction": "positive",
+          "required": true
+        },
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R40",
+      "name": "Възпаление и ниска оксигенация",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместни находки при различни респираторни и системни състояния; не доказват инфекция.",
+      "source": "hypoxia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Прокалцитонин",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R41",
+      "name": "Възпаление с лимфопения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски абсолютни лимфоцити при възпаление са неспецифични; не измерват имунна функция.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "LYM#",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "NEU#",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R42",
+      "name": "Чернодробен – трансаминазен профил",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Повишени трансаминази; ASAT може да има и извънчернодробен произход.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "ASAT",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "ALAT",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R43",
+      "name": "Чернодробен – холестатични показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съпътстващи холестатични показатели; не определят причина за отклоненията.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "ALP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "GGT",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Директен билирубин",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R44",
+      "name": "Албумин и INR",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Може да съпътства нарушен синтез, но има и други причини, включително антикоагуланти и възпаление.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "INR",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "R45",
+      "name": "Белтъчни загуби – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Лабораторни отклонения, които не определят количеството на загубите без подходящо измерване.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Белтък в урината",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R46",
+      "name": "Тромбоцити и удължени коагулационни времена",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвпадението не определя риск от кървене или причина; проверяват се антикоагуланти и клиничен контекст.",
+      "source": "coag",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "PLT",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "INR",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "aPTT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "PT",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R47",
+      "name": "Възпаление и коагулационни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Възпалението и коагулационните отклонения могат да съпътстват много състояния; не доказват тромбоза.",
+      "source": "dimer",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "high",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "R48",
+      "name": "Тропонин и CK-MB",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Показатели за оценка на миокардно увреждане; не доказват инфаркт без динамика и клинични данни.",
+      "source": "cardiac",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Тропонин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "CK-MB",
+          "direction": "high",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "kind": "advanced",
+      "name": "Анемия с възпаление и ограничено желязо",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Желязо",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "TSAT",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "status",
+                "marker": "Феритин",
+                "direction": "normal"
+              },
+              {
+                "op": "status",
+                "marker": "Феритин",
+                "direction": "high"
+              }
+            ]
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "TIBC",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Има анемия и лабораторни данни за ограничена достъпност на желязо при възпаление.",
+      "confirmation": "Уточняване на причината и индивидуалните цели при диализа.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M2",
+      "kind": "advanced",
+      "name": "Анемия, възпаление и бъбречни отклонения",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Креатинин",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Урея",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Едновременно присъстват три процеса. Това не доказва, че бъбреците причиняват анемията.",
+      "confirmation": "Оценка на железен обмен, ретикулоцити и диализен контекст.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M3",
+      "kind": "advanced",
+      "name": "Анемия с различни възможни механизми",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "RDW",
+            "direction": "high"
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "status",
+                "marker": "Желязо",
+                "direction": "low"
+              },
+              {
+                "op": "status",
+                "marker": "TSAT",
+                "direction": "low"
+              },
+              {
+                "op": "status",
+                "marker": "Феритин",
+                "direction": "low"
+              }
+            ]
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "MCV",
+          "direction": "any"
+        },
+        {
+          "op": "status",
+          "marker": "Витамин B12",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Фолиева киселина",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 1,
+      "interpretation": "Има повече от един вид лабораторно отклонение, но причините може да се припокриват.",
+      "confirmation": "Хематологична оценка.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M4",
+      "kind": "advanced",
+      "name": "Анемия и ниски ретикулоцити",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Ретикулоцити",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "TSAT",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "CRP",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 1,
+      "interpretation": "Ниските ретикулоцити означават, че измереният брой млади червени клетки е нисък.",
+      "confirmation": "Абсолютен/коригиран ретикулоцитен брой и контекст.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M5",
+      "kind": "advanced",
+      "name": "CRP намалява, анемията остава",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "persistence",
+            "marker": "Hb",
+            "direction": "low",
+            "count": 2
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Възпалителният показател намалява, но хемоглобинът остава под нормата на последователни дати.",
+      "confirmation": "Не установява причината за продължаващата анемия.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M6",
+      "kind": "advanced",
+      "name": "Анемия с хемолизни показатели и Coombs",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "LDH",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Хаптоглобин",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Директен Coombs",
+            "direction": "positive"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Индиректен билирубин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Наблюдава се комбинация, която може да се срещне при разрушаване на червени клетки.",
+      "confirmation": "Положителният Coombs не доказва активна хемолиза; оценяват се трансфузии и други причини.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M7",
+      "kind": "advanced",
+      "name": "Хемолизни показатели и ниски ретикулоцити",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "LDH",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Хаптоглобин",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Ретикулоцити",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Креатинин",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Съвместно има хемолизни показатели и нисък отчетен брой млади червени клетки.",
+      "confirmation": "Изисква клинична оценка.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M8",
+      "kind": "advanced",
+      "name": "Хемоглобин намалява след документирана трансфузия",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "transfusion",
+            "relation": "after",
+            "maxDays": 14
+          },
+          {
+            "op": "trend",
+            "marker": "Hb",
+            "direction": "down"
+          },
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "LDH",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Индиректен билирубин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Хемоглобинът намалява между сравними дати след въведена трансфузия. Не доказва нетраен ефект или хемолиза.",
+      "confirmation": "Проверка за кървене, обемни изменения и трансфузионни реакции.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M9",
+      "kind": "advanced",
+      "name": "Три клетъчни линии под норма",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "WBC",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "PLT",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Ниски червени, бели кръвни клетки и тромбоцити.",
+      "confirmation": "Причината не се определя от тази комбинация.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M10",
+      "kind": "advanced",
+      "name": "Анемия и намалена оксигенация",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "status",
+                "marker": "SpO₂",
+                "direction": "low"
+              },
+              {
+                "op": "status",
+                "marker": "pO₂",
+                "direction": "low",
+                "material": "артериална"
+              }
+            ]
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Лактат",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Нисък хемоглобин и ниска отчетена оксигенация.",
+      "confirmation": "Вид проба, кислородна поддръжка и клинично състояние.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M11",
+      "kind": "advanced",
+      "name": "CRP над норма и ниска сатурация",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "SpO₂",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Прокалцитонин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "NEU#",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Има възпалителен показател и ниска сатурация.",
+      "confirmation": "Пневмонията не се доказва от лаборатории.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M12",
+      "kind": "advanced",
+      "name": "CRP намалява, D-димер нараства",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "trend",
+            "marker": "D-димер",
+            "direction": "up"
+          },
+          {
+            "op": "status",
+            "marker": "D-димер",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Фибриноген",
+          "direction": "any"
+        },
+        {
+          "op": "status",
+          "marker": "PLT",
+          "direction": "any"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Двата показателя се движат в различни посоки; не доказва тромбоза.",
+      "confirmation": "Симптоми и подходящо съдово/образно изследване.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M13",
+      "kind": "advanced",
+      "name": "D-димер над норма и тромбоцити намаляват",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "D-димер",
+            "direction": "high"
+          },
+          {
+            "op": "trend",
+            "marker": "PLT",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "PT",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "INR",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Фибриноген",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Променят се показатели, свързани със съсирването.",
+      "confirmation": "Не определя риск от кървене или тромбоза.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M14",
+      "kind": "advanced",
+      "name": "Бъбречно-метаболитни отклонения",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "HCO₃",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Урея",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "pH",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Калий",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Нисък бикарбонат и висока урея.",
+      "confirmation": "Кръвни газове и време спрямо диализа.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M15",
+      "kind": "advanced",
+      "name": "Възпаление и ниски белтъци",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Албумин",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Общ белтък",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 1,
+      "interpretation": "Висок CRP и нисък албумин; съпътстващите отклонения дават контекст.",
+      "confirmation": "Не доказва хранителен дефицит или белтъчни загуби.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M16",
+      "kind": "advanced",
+      "name": "Фосфор над норма и отклонен калций",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Фосфор",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Калций",
+            "direction": "any"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "PTH",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Витамин D",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Отклонения в минералния обмен.",
+      "confirmation": "Вид калций, серийни резултати и диализен контекст.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M17",
+      "kind": "advanced",
+      "name": "CRP намалява, хемоглобин намалява",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "trend",
+            "marker": "Hb",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Два различни процеса се движат надолу; намаляващ CRP не означава, че анемията се подобрява.",
+      "confirmation": "Проверка на лечение, кръвопреливане и обемен статус.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M18",
+      "kind": "advanced",
+      "name": "Феритин расте, TSAT намалява",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "Феритин",
+            "direction": "up"
+          },
+          {
+            "op": "trend",
+            "marker": "TSAT",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Показателите за железен обмен се променят в различни посоки.",
+      "confirmation": "Не доказва функционален железен дефицит.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M19",
+      "kind": "advanced",
+      "name": "CRP намалява, албумин намалява",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "trend",
+            "marker": "Албумин",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Албумин",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Общ белтък",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Намаляващ CRP и намаляващ албумин; общото състояние не може да се заключи само от тях.",
+      "confirmation": "Оценка на течности, загуби, възпаление и хранене.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M20",
+      "kind": "advanced",
+      "name": "CRP намалява, сатурацията остава ниска",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "persistence",
+            "marker": "SpO₂",
+            "direction": "low",
+            "count": 2
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Възпалителният показател намалява, но измерената сатурация остава ниска.",
+      "confirmation": "Съпоставка с кислородна поддръжка и клинично състояние.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M21",
+      "kind": "advanced",
+      "name": "Нормална сатурация и трайно нисък Hb",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "SpO₂",
+            "direction": "normal"
+          },
+          {
+            "op": "persistence",
+            "marker": "Hb",
+            "direction": "low",
+            "count": 2
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Нормална сатурация не показва количеството хемоглобин.",
+      "confirmation": "Не установява причината за задух.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M22",
+      "kind": "advanced",
+      "name": "LDH и ASAT над норма",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "LDH",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "ASAT",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Билирубин",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Два неспецифични показателя са повишени.",
+      "confirmation": "Не доказват туморна активност или чернодробно увреждане.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M23",
+      "kind": "advanced",
+      "name": "Отклонения в две органни системи след лечение",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "treatment",
+            "relation": "after",
+            "maxDays": 14
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "all",
+                "items": [
+                  {
+                    "op": "status",
+                    "marker": "Креатинин",
+                    "direction": "high"
+                  },
+                  {
+                    "op": "status",
+                    "marker": "ALAT",
+                    "direction": "high"
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "items": [
+                  {
+                    "op": "status",
+                    "marker": "Креатинин",
+                    "direction": "high"
+                  },
+                  {
+                    "op": "status",
+                    "marker": "PLT",
+                    "direction": "low"
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "items": [
+                  {
+                    "op": "status",
+                    "marker": "ALAT",
+                    "direction": "high"
+                  },
+                  {
+                    "op": "status",
+                    "marker": "PLT",
+                    "direction": "low"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Налице са отклонения след въведена дата на лечение, но времевата връзка не доказва токсичност.",
+      "confirmation": "Оценка на други причини и точен вид лечение.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M24",
+      "kind": "advanced",
+      "name": "Урея преди документирана диализа",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "dialysis",
+            "relation": "before",
+            "maxDays": 3
+          },
+          {
+            "op": "status",
+            "marker": "Урея",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Креатинин",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Изследванията са на дати преди въведената процедура.",
+      "confirmation": "Не определя Kt/V или ефективност.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M25",
+      "kind": "advanced",
+      "name": "Промяна на урея след документирана диализа",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "dialysis",
+            "relation": "after",
+            "maxDays": 7
+          },
+          {
+            "op": "trend",
+            "marker": "Урея",
+            "direction": "down"
+          },
+          {
+            "op": "status",
+            "marker": "Креатинин",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Уреята намалява между сравними дати след въведената процедура.",
+      "confirmation": "Не е измерване на адекватността на една диализа.",
+      "exclusions": [],
+      "conflicts": []
+    },
+    {
+      "id": "M26",
+      "kind": "advanced",
+      "name": "Нисък Hb и CRP над норма на последователни дати",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "persistence",
+            "marker": "Hb",
+            "direction": "low",
+            "count": 2
+          },
+          {
+            "op": "persistence",
+            "marker": "CRP",
+            "direction": "high",
+            "count": 2
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Албумин",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Анемията и повишеният CRP се повтарят в периода.",
+      "confirmation": "Не означава, че единият процес причинява другия.",
+      "exclusions": [],
+      "conflicts": []
+    }
+  ]
+}

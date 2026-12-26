@@ -70,3 +70,62 @@ html body.mc-menu-style dialog#analysis108 .an-match-count{color:#b91c1c!importa
 html body.mc-menu-style dialog#analysis108 .an-condition-item.is-match small,html body.mc-menu-style dialog#analysis108 .an-result .an-flag{color:#b91c1c!important}
 #analysis108 .an-result>summary::before,#analysis108 .an-rule-select>summary::before{content:'';display:inline-block;width:7px;height:7px;border-right:2px solid #6b8195;border-bottom:2px solid #6b8195;transform:rotate(-45deg);margin:0 10px 2px 1px}
 #analysis108 .an-result[open]>summary::before,#analysis108 .an-rule-select[open]>summary::before{transform:rotate(45deg);margin-bottom:4px}
+
+/* Match MCase's system typography and make longer result lists easier to scan. */
+html body.mc-menu-style dialog#analysis108,html body.mc-menu-style dialog#analysis108 *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Inter,sans-serif!important}
+html body.mc-menu-style dialog#analysis108 .an-head h2{font-size:22px!important;font-weight:700!important;line-height:1.3!important}
+html body.mc-menu-style dialog#analysis108 .an-result-title{font-size:15px!important;line-height:1.4!important}
+html body.mc-menu-style dialog#analysis108 .an-result-label strong{font-size:16px!important;font-weight:700!important}
+html body.mc-menu-style dialog#analysis108 .an-result-meta small{font-size:13px!important;font-weight:500!important}
+html body.mc-menu-style dialog#analysis108 .an-match-count{font-size:17px!important;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+html body.mc-menu-style dialog#analysis108 .an-badge{font-size:13px!important}
+#analysis108 .an-result{margin:8px 0}
+#analysis108 .an-result>summary{padding:10px 14px}
+#analysis108 .an-definition{background:#f8fafc;margin:12px 14px;padding:12px}
+#analysis108 .an-definition>strong{display:block;margin-bottom:8px}
+#analysis108 .an-conditions-list{gap:6px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+html body.mc-menu-style dialog#analysis108 .an-condition-item{font-size:14px!important;padding:8px}
+html body.mc-menu-style dialog#analysis108 .an-condition-item small{font-size:13px!important}
+#analysis108 .an-explanation{border-radius:8px;background:#eef7f7;border:1px solid #d3e8e5;border-left:3px solid #087f72;margin:12px 14px;padding:12px 14px}
+#analysis108 .an-explanation>strong{color:#145d58;font-size:16px!important}
+#analysis108 .an-explanation p{font-size:15px!important;line-height:1.55!important;color:#243f52;margin:7px 0}
+#analysis108 .an-source-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:13px!important;color:#526b82}
+#analysis108 .an-source-links a{font-size:13px!important;color:#176f70!important;text-decoration:underline;text-underline-offset:2px}
+#analysis108 .an-personal-note{border-top:1px solid #d3e8e5;margin-top:10px;padding-top:8px}
+html body.mc-menu-style dialog#analysis108 .an-result :is(td,th){font-size:14px!important;line-height:1.4!important;padding:8px 10px!important}
+html body.mc-menu-style dialog#analysis108 :is(button,input,select,textarea):focus-visible{outline:2px solid #087f72;outline-offset:2px}
+@media(max-width:550px){#analysis108 .an-explanation{margin:10px;padding:10px}#analysis108 .an-conditions-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v112: rule coverage and required conditions */
+#analysis108 .an-condition{grid-template-columns:minmax(120px,1.3fr) minmax(100px,1fr) auto auto;align-items:center}
+#analysis108 .an-condition label{display:flex;align-items:center;gap:4px;font-size:.85em}
+#analysis108 .an-condition-item.is-missing{background:#f1f3f5;border-color:#dbe2e7}
+#analysis108 .an-condition-item.is-unknown{background:#fff8df;border-color:#e8d18c}
+#analysis108 .an-repeat{font-weight:600;color:#216b71;margin:8px 0}
+#analysis108 .an-partial{border-left:4px solid #c18b25}
+#analysis108 .an-partial-item{border-top:1px solid #dde5e8;padding:9px 0}
+#analysis108 .an-partial-item summary{font-weight:600;color:#805914;cursor:pointer}
+#analysis108 .an-partial-item p{margin:8px 0}
+@media(max-width:600px){#analysis108 .an-condition{grid-template-columns:1fr 1fr}#analysis108 .an-condition label{justify-content:flex-start}}
+/* v113 — поля и справки в стила на бутоните на MCase */
+#analysis108 :is(input:not([type=checkbox]):not([type=file]),select,textarea){border:1px solid #c9dde3!important;border-radius:10px!important;background:#f3f8fa!important;color:#163d50!important;padding:9px 12px!important;font:inherit;box-shadow:0 1px 2px #1a48550b;max-width:100%;box-sizing:border-box}
+#analysis108 .an-result>summary,#analysis108 .an-partial-item>summary{background:#edf5f7;border:1px solid #cbdfe5;border-radius:10px;transition:background .15s,border-color .15s}
+#analysis108 .an-result>summary:hover,#analysis108 .an-partial-item>summary:hover{background:#e2f0f3;border-color:#96c1cb}
+#analysis108 .an-result[open]>summary{background:#dfefef;border-color:#8fbcbf}
+#analysis108 .an-result.an-card{border:0;background:transparent;box-shadow:none;padding:0}
+#analysis108 .an-condition-item{border-radius:10px;box-shadow:0 1px 2px #1b536015;background:#f3f8fa;border:1px solid #c9dde3;padding:10px;overflow-wrap:anywhere}
+#analysis108 .an-condition-item.is-match{background:#eaf6ef;border-color:#abd5bc;color:#205d40}
+#analysis108 .an-condition-item.is-match small{color:#205d40!important}
+#analysis108 .an-condition-item.is-conflict{background:#fff1f1;border-color:#eaa3a3}
+#analysis108 .an-condition-item.is-different{background:#f8f2e9;border-color:#e5d6bd}
+#analysis108 .an-condition-item .an-conditions-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+#analysis108 .an-amber{color:#825716!important;background:#fff0d4!important;border-color:#e0bb70!important}
+#analysis108 .an-events{margin-top:8px}
+#analysis108 .an-events summary{cursor:pointer;font-weight:600}
+#analysis108 .an-advanced-result .an-definition>strong:not(:first-child){margin-top:14px}
+#analysis108 .an-editor textarea{width:100%;font-family:monospace!important}
+#analysis108 #anRuleSearch{width:100%;margin-bottom:10px}
+#analysis108 .an-result-meta{flex-wrap:wrap}
+#analysis108 .an-select label{border-radius:10px;background:#f3f8fa;border-color:#c9dde3;cursor:pointer;font-weight:600;transition:background .15s}
+#analysis108 .an-select label:has(input:checked){background:#e2f0ef;border-color:#9fc6c3}
+#analysis108 .an-select label:hover{background:#e5f1f3}
+#analysis108 .an-result-meta .an-match-count{white-space:nowrap}
