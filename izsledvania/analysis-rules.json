@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "rules": [
     {
       "id": "R1",
@@ -37,7 +37,8 @@
           "direction": "any",
           "required": false
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R2",
@@ -75,7 +76,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R3",
@@ -108,7 +110,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Коагулация и съдове"
     },
     {
       "id": "R4",
@@ -151,7 +154,8 @@
           "direction": "any",
           "required": false
         }
-      ]
+      ],
+      "category": "Коагулация и съдове"
     },
     {
       "id": "R5",
@@ -189,7 +193,8 @@
           "direction": "any",
           "required": false
         }
-      ]
+      ],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "R6",
@@ -217,7 +222,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "R7",
@@ -260,7 +266,8 @@
           "direction": "any",
           "required": false
         }
-      ]
+      ],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "R8",
@@ -303,7 +310,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Възпаление и инфекция"
     },
     {
       "id": "R9",
@@ -336,7 +344,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R10",
@@ -374,7 +383,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R11",
@@ -412,7 +422,8 @@
           "direction": "any",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R12",
@@ -450,7 +461,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R13",
@@ -488,7 +500,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R14",
@@ -521,7 +534,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R15",
@@ -554,7 +568,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R16",
@@ -592,7 +607,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Възпаление и инфекция"
     },
     {
       "id": "R17",
@@ -625,7 +641,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Онкология и системно отражение"
     },
     {
       "id": "R18",
@@ -658,7 +675,8 @@
           "direction": "any",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R19",
@@ -686,7 +704,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Белтъци и чернодробни показатели"
     },
     {
       "id": "R20",
@@ -724,7 +743,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Белтъци и чернодробни показатели"
     },
     {
       "id": "R21",
@@ -747,7 +767,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R22",
@@ -770,7 +791,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R23",
@@ -793,7 +815,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R24",
@@ -816,7 +839,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R25",
@@ -839,7 +863,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "R26",
@@ -862,7 +887,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Коагулация и съдове"
     },
     {
       "id": "R27",
@@ -885,7 +911,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "R28",
@@ -918,7 +945,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "R29",
@@ -951,7 +979,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R30",
@@ -984,7 +1013,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R31",
@@ -1017,7 +1047,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R32",
@@ -1050,7 +1081,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R33",
@@ -1088,7 +1120,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R34",
@@ -1116,7 +1149,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R35",
@@ -1149,7 +1183,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R36",
@@ -1172,7 +1207,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R37",
@@ -1200,7 +1236,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R38",
@@ -1233,7 +1270,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R39",
@@ -1256,7 +1294,8 @@
           "direction": "low",
           "required": true
         }
-      ]
+      ],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "R40",
@@ -1289,7 +1328,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Възпаление и инфекция"
     },
     {
       "id": "R41",
@@ -1317,7 +1357,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Възпаление и инфекция"
     },
     {
       "id": "R42",
@@ -1340,7 +1381,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Белтъци и чернодробни показатели"
     },
     {
       "id": "R43",
@@ -1368,7 +1410,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Белтъци и чернодробни показатели"
     },
     {
       "id": "R44",
@@ -1391,7 +1434,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Белтъци и чернодробни показатели"
     },
     {
       "id": "R45",
@@ -1419,7 +1463,8 @@
           "direction": "low",
           "required": false
         }
-      ]
+      ],
+      "category": "Белтъци и чернодробни показатели"
     },
     {
       "id": "R46",
@@ -1452,7 +1497,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Коагулация и съдове"
     },
     {
       "id": "R47",
@@ -1480,7 +1526,8 @@
           "direction": "high",
           "required": false
         }
-      ]
+      ],
+      "category": "Коагулация и съдове"
     },
     {
       "id": "R48",
@@ -1503,7 +1550,8 @@
           "direction": "high",
           "required": true
         }
-      ]
+      ],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "M1",
@@ -1567,7 +1615,8 @@
       "interpretation": "Има анемия и лабораторни данни за ограничена достъпност на желязо при възпаление.",
       "confirmation": "Уточняване на причината и индивидуалните цели при диализа.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M2",
@@ -1621,7 +1670,8 @@
       "interpretation": "Едновременно присъстват три процеса. Това не доказва, че бъбреците причиняват анемията.",
       "confirmation": "Оценка на железен обмен, ретикулоцити и диализен контекст.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M3",
@@ -1685,7 +1735,8 @@
       "interpretation": "Има повече от един вид лабораторно отклонение, но причините може да се припокриват.",
       "confirmation": "Хематологична оценка.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M4",
@@ -1729,7 +1780,8 @@
       "interpretation": "Ниските ретикулоцити означават, че измереният брой млади червени клетки е нисък.",
       "confirmation": "Абсолютен/коригиран ретикулоцитен брой и контекст.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M5",
@@ -1769,7 +1821,8 @@
       "interpretation": "Възпалителният показател намалява, но хемоглобинът остава под нормата на последователни дати.",
       "confirmation": "Не установява причината за продължаващата анемия.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
     },
     {
       "id": "M6",
@@ -1818,7 +1871,8 @@
       "interpretation": "Наблюдава се комбинация, която може да се срещне при разрушаване на червени клетки.",
       "confirmation": "Положителният Coombs не доказва активна хемолиза; оценяват се трансфузии и други причини.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M7",
@@ -1867,7 +1921,8 @@
       "interpretation": "Съвместно има хемолизни показатели и нисък отчетен брой млади червени клетки.",
       "confirmation": "Изисква клинична оценка.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M8",
@@ -1917,7 +1972,8 @@
       "interpretation": "Хемоглобинът намалява между сравними дати след въведена трансфузия. Не доказва нетраен ефект или хемолиза.",
       "confirmation": "Проверка за кървене, обемни изменения и трансфузионни реакции.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
     },
     {
       "id": "M9",
@@ -1956,7 +2012,8 @@
       "interpretation": "Ниски червени, бели кръвни клетки и тромбоцити.",
       "confirmation": "Причината не се определя от тази комбинация.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M10",
@@ -2001,7 +2058,8 @@
       "interpretation": "Нисък хемоглобин и ниска отчетена оксигенация.",
       "confirmation": "Вид проба, кислородна поддръжка и клинично състояние.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "M11",
@@ -2040,7 +2098,8 @@
       "interpretation": "Има възпалителен показател и ниска сатурация.",
       "confirmation": "Пневмонията не се доказва от лаборатории.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Дишане и сърдечна функция"
     },
     {
       "id": "M12",
@@ -2084,7 +2143,8 @@
       "interpretation": "Двата показателя се движат в различни посоки; не доказва тромбоза.",
       "confirmation": "Симптоми и подходящо съдово/образно изследване.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
     },
     {
       "id": "M13",
@@ -2128,7 +2188,8 @@
       "interpretation": "Променят се показатели, свързани със съсирването.",
       "confirmation": "Не определя риск от кървене или тромбоза.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Коагулация и съдове"
     },
     {
       "id": "M14",
@@ -2167,7 +2228,8 @@
       "interpretation": "Нисък бикарбонат и висока урея.",
       "confirmation": "Кръвни газове и време спрямо диализа.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "M15",
@@ -2211,7 +2273,8 @@
       "interpretation": "Висок CRP и нисък албумин; съпътстващите отклонения дават контекст.",
       "confirmation": "Не доказва хранителен дефицит или белтъчни загуби.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Белтъци и чернодробни показатели"
     },
     {
       "id": "M16",
@@ -2250,7 +2313,8 @@
       "interpretation": "Отклонения в минералния обмен.",
       "confirmation": "Вид калций, серийни резултати и диализен контекст.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "M17",
@@ -2289,7 +2353,8 @@
       "interpretation": "Два различни процеса се движат надолу; намаляващ CRP не означава, че анемията се подобрява.",
       "confirmation": "Проверка на лечение, кръвопреливане и обемен статус.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
     },
     {
       "id": "M18",
@@ -2328,7 +2393,8 @@
       "interpretation": "Показателите за железен обмен се променят в различни посоки.",
       "confirmation": "Не доказва функционален железен дефицит.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
     },
     {
       "id": "M19",
@@ -2367,7 +2433,8 @@
       "interpretation": "Намаляващ CRP и намаляващ албумин; общото състояние не може да се заключи само от тях.",
       "confirmation": "Оценка на течности, загуби, възпаление и хранене.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
     },
     {
       "id": "M20",
@@ -2402,7 +2469,8 @@
       "interpretation": "Възпалителният показател намалява, но измерената сатурация остава ниска.",
       "confirmation": "Съпоставка с кислородна поддръжка и клинично състояние.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
     },
     {
       "id": "M21",
@@ -2431,7 +2499,8 @@
       "interpretation": "Нормална сатурация не показва количеството хемоглобин.",
       "confirmation": "Не установява причината за задух.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Анемия и железен обмен"
     },
     {
       "id": "M22",
@@ -2465,7 +2534,8 @@
       "interpretation": "Два неспецифични показателя са повишени.",
       "confirmation": "Не доказват туморна активност или чернодробно увреждане.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Онкология и системно отражение"
     },
     {
       "id": "M23",
@@ -2539,7 +2609,8 @@
       "interpretation": "Налице са отклонения след въведена дата на лечение, но времевата връзка не доказва токсичност.",
       "confirmation": "Оценка на други причини и точен вид лечение.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Онкология и системно отражение"
     },
     {
       "id": "M24",
@@ -2573,7 +2644,8 @@
       "interpretation": "Изследванията са на дати преди въведената процедура.",
       "confirmation": "Не определя Kt/V или ефективност.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "M25",
@@ -2607,7 +2679,8 @@
       "interpretation": "Уреята намалява между сравними дати след въведената процедура.",
       "confirmation": "Не е измерване на адекватността на една диализа.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Бъбреци и диализа"
     },
     {
       "id": "M26",
@@ -2648,7 +2721,531 @@
       "interpretation": "Анемията и повишеният CRP се повтарят в периода.",
       "confirmation": "Не означава, че единият процес причинява другия.",
       "exclusions": [],
-      "conflicts": []
+      "conflicts": [],
+      "category": "Динамика"
+    },
+    {
+      "id": "G12",
+      "name": "Железен обмен при възпаление – изисква ниска TSAT",
+      "category": "Анемия и железен обмен",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low"
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low"
+        },
+        {
+          "marker": "Трансферин",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "TSAT"
+        ],
+        [
+          "Феритин"
+        ],
+        [
+          "CRP"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "При възпаление запасите могат да изглеждат високи, а желязото да е трудно достъпно за кръвотворенето. Комбинацията не е диагноза и не определя лечение.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G25",
+      "name": "Анемия със слаб измерен ретикулоцитен отговор",
+      "category": "Анемия и железен обмен",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        },
+        {
+          "marker": "Ret-He",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "Креатинин",
+          "direction": "high"
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Hb"
+        ],
+        [
+          "Ретикулоцити"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Ниският брой новообразувани червени клетки при анемия може да сочи недостатъчно производство. Нормален брой ретикулоцити не изключва слаб отговор.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G29",
+      "name": "Коагулационни отклонения с ниски тромбоцити",
+      "category": "Коагулация и съдове",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high"
+        },
+        {
+          "marker": "PLT",
+          "direction": "low"
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "low"
+        },
+        {
+          "marker": "INR",
+          "direction": "high"
+        },
+        {
+          "marker": "aPTT",
+          "direction": "high"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "D-димер"
+        ],
+        [
+          "PLT"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Показател за разграждане на съсиреци е повишен, а тромбоцитите са намалени. Причината може да е различна и изисква оценка.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G30",
+      "name": "Сърдечно-бъбречни съпътстващи показатели",
+      "category": "Дишане и сърдечна функция",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "NT-proBNP",
+          "direction": "high"
+        },
+        {
+          "marker": "BNP",
+          "direction": "high"
+        },
+        {
+          "marker": "Креатинин",
+          "direction": "high"
+        },
+        {
+          "marker": "Урея",
+          "direction": "high"
+        },
+        {
+          "marker": "Натрий",
+          "direction": "any"
+        },
+        {
+          "marker": "Калий",
+          "direction": "any"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "NT-proBNP",
+          "BNP"
+        ],
+        [
+          "Креатинин",
+          "Урея"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Заедно са изменени бъбречни и сърдечни показатели. За обемно претоварване са нужни допълнителни данни за тегло, диализа и застой.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G34",
+      "name": "Бъбречни и минерални отклонения",
+      "category": "Бъбреци и диализа",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Креатинин",
+          "direction": "high"
+        },
+        {
+          "marker": "Урея",
+          "direction": "high"
+        },
+        {
+          "marker": "Фосфор",
+          "direction": "high"
+        },
+        {
+          "marker": "Калций",
+          "direction": "any"
+        },
+        {
+          "marker": "PTH",
+          "direction": "high"
+        },
+        {
+          "marker": "Витамин D",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Креатинин",
+          "Урея"
+        ],
+        [
+          "Фосфор",
+          "Калций",
+          "PTH"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Бъбречно заболяване и промени в минералния баланс може да се наслагват. За костно-минерална оценка са важни и PTH и калций.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G35",
+      "name": "Промени в чернодробни клетки и жлъчни показатели",
+      "category": "Белтъци и чернодробни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "ALAT",
+          "direction": "high"
+        },
+        {
+          "marker": "ASAT",
+          "direction": "high"
+        },
+        {
+          "marker": "ALP",
+          "direction": "high"
+        },
+        {
+          "marker": "GGT",
+          "direction": "high"
+        },
+        {
+          "marker": "Директен билирубин",
+          "direction": "high"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "ALAT",
+          "ASAT"
+        ],
+        [
+          "ALP",
+          "GGT",
+          "Директен билирубин"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Едновременно са изменени показатели, свързани с клетките на черния дроб и с жлъчката. Нужна е оценка на причината.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G36",
+      "name": "Ниски албумин и общ белтък при възпаление",
+      "category": "Белтъци и чернодробни показатели",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Албумин",
+          "direction": "low"
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Албумин"
+        ],
+        [
+          "Общ белтък"
+        ],
+        [
+          "CRP"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Понижени белтъци и възпаление могат да съществуват едновременно и да съпътстват отоци.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G42",
+      "name": "Намаляваща SpO₂ и намаляващ Hb",
+      "category": "Разнопосочна динамика",
+      "min": 2,
+      "days": 7,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "SpO₂",
+          "direction": "falling"
+        },
+        {
+          "marker": "Hb",
+          "direction": "falling"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "SpO₂"
+        ],
+        [
+          "Hb"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Сатурацията и хемоглобинът намаляват на сравними дати. Малка промяна може да е измервателна вариация; остър задух изисква незабавна медицинска оценка.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G43",
+      "name": "Ниско желязо при висок феритин и възпаление",
+      "category": "Анемия и железен обмен",
+      "min": 4,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low"
+        },
+        {
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Желязо"
+        ],
+        [
+          "Феритин"
+        ],
+        [
+          "CRP"
+        ],
+        [
+          "TIBC",
+          "Hb"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Серумното желязо е ниско, въпреки висок феритин и възпаление. Това е описателно съвпадение, не диагноза. TSAT и останалите показатели трябва да се оценят отделно.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G44",
+      "name": "Анемия, възпаление и коагулационни отклонения",
+      "category": "Коагулация и съдове",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "D-димер",
+          "direction": "high"
+        },
+        {
+          "marker": "PLT",
+          "direction": "any"
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "any"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Hb"
+        ],
+        [
+          "CRP"
+        ],
+        [
+          "D-димер"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Едновременно присъстват отклонения в хемоглобина, възпалението и съсирването. Това не установява един общ механизъм или тромбоза.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G45",
+      "name": "Нисък Hb с нормален MCV и висок RDW",
+      "category": "Анемия и железен обмен",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "marker": "MCV",
+          "direction": "normal"
+        },
+        {
+          "marker": "RDW",
+          "direction": "high"
+        },
+        {
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "marker": "Ret-He",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Hb"
+        ],
+        [
+          "MCV"
+        ],
+        [
+          "RDW"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Средният размер на червените клетки е нормален, но размерите им са разнородни. Анемията може да има повече от една причина.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
+    },
+    {
+      "id": "G47",
+      "name": "Съпътстващи положителни имунологични тестове",
+      "category": "Анемия и железен обмен",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Директен Coombs",
+          "direction": "positive"
+        },
+        {
+          "marker": "Алоантитела – ензимен тест",
+          "direction": "positive"
+        },
+        {
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Директен Coombs"
+        ],
+        [
+          "Алоантитела – ензимен тест"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "И двата имунологични теста са отчетени като положителни. Това е важно за имунохематологична оценка и съвместимостта при кръвопреливане, но не доказва активна хемолиза.",
+      "confirmation": "Лабораторно съвпадение, не диагноза."
     }
   ]
 }

@@ -129,3 +129,32 @@ html body.mc-menu-style dialog#analysis108 :is(button,input,select,textarea):foc
 #analysis108 .an-select label:has(input:checked){background:#e2f0ef;border-color:#9fc6c3}
 #analysis108 .an-select label:hover{background:#e5f1f3}
 #analysis108 .an-result-meta .an-match-count{white-space:nowrap}
+
+/* Compact and consistent analysis summaries and filter controls. */
+#analysis108 #anScan .an-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#analysis108 .an-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#analysis108 .an-presets button{min-width:132px;text-align:center}
+html body.mc-menu-style dialog#analysis108 .an-result-title{display:inline-grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;font-size:13px!important;line-height:1.35!important;gap:8px 14px}
+html body.mc-menu-style dialog#analysis108 .an-result-label{flex-wrap:nowrap;min-width:0}
+html body.mc-menu-style dialog#analysis108 .an-result-label strong{font-size:13px!important;line-height:1.35!important;overflow-wrap:anywhere}
+html body.mc-menu-style dialog#analysis108 .an-result-meta{display:grid;grid-template-columns:minmax(105px,auto) minmax(90px,auto) minmax(85px,auto);align-items:center;gap:7px;text-align:center}
+html body.mc-menu-style dialog#analysis108 .an-result-meta small{font-size:12px!important;line-height:1.3!important}
+html body.mc-menu-style dialog#analysis108 .an-match-count{font-size:13px!important;line-height:1.3!important;min-width:0;padding:4px 7px}
+html body.mc-menu-style dialog#analysis108 .an-badge{font-size:11px!important;padding:4px 6px}
+#analysis108 .an-result>summary{padding:9px 12px}
+@media(max-width:720px){
+ #analysis108 #anScan .an-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.mc-menu-style dialog#analysis108 .an-result-title{grid-template-columns:minmax(0,1fr);gap:7px}
+ html body.mc-menu-style dialog#analysis108 .an-result-meta{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;text-align:left}
+ html body.mc-menu-style dialog#analysis108 .an-match-count{text-align:center}
+}
+@media(max-width:380px){#analysis108 .an-presets{width:100%}#analysis108 .an-presets button{min-width:0;font-size:12px}}
+/* Keep the investigations workspace controls and list typography aligned. */
+@media screen{
+ html body.mc-menu-style main{font-size:14px;line-height:1.45}
+ html body.mc-menu-style main :is(input,select,label,button,td,th,#status,.marker-pill){font-size:14px!important;line-height:1.4!important}
+ html body.mc-menu-style main :is(#compact70,#compare,#picker) :is(summary,.day-list label,.report-list label,.marker-list label,.marker-pill){font-size:14px!important;line-height:1.4!important}
+ html body.mc-menu-style main :is(.recordcard,.chartcard,.timeline) h3{font-size:16px!important;line-height:1.4!important}
+ html body.mc-menu-style main :is(small,.badge,.chart-meta,.refs,.deviation,.chart-zoom,.mc-edit-record){font-size:12px!important;line-height:1.4!important}
+ html body.mc-menu-style main :is(#compact70,#compare,#picker) :is(.day-list,.report-list,.marker-list) label small{font-size:12px!important}
+}

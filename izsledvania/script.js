@@ -270,7 +270,7 @@ function singleTable(groups){
  }
  wrap.append(table);block.append(E('h2','Единични записи · '+groups.length),wrap);return block;
 }
-let layout71='table';
+let layout71='compact';
 function tile71(rows){
  const card=E('article'),title=E('button'),r=rows[0];card.className='tile71';
  title.textContent=r.marker+(r.unit&&!(r.unit==='%'&&r.marker.endsWith('%'))?' · '+r.unit:'');
@@ -487,7 +487,7 @@ const dates70=E('div');dates70.id='dates70';
 dates70.append(dayMenu,markerMenu);
 const links70=E('div');links70.className='foot70';
 links70.append(count70);
-labBox.append(cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),dates70,adv70,links70);
+labBox.append(adv70,cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),dates70,links70);
 $('mcDisclosureBar').hidden=true;
 function chipsFor70(rows){
  chips70.replaceChildren();

@@ -25,6 +25,7 @@ function validate(rules){
   if(r.kind==='advanced'){checkNode(r.required);if(r.required.op!=='all')throw Error('Основната група трябва да е AND (all).');
    for(const k of ['support','exclusions','conflicts']){if(!Array.isArray(r[k])||r[k].length>40)throw Error('Невалиден списък '+k);r[k].forEach(n=>checkNode(n))}
    if(!Number.isInteger(r.minSupport)||r.minSupport<0||r.minSupport>r.support.length)throw Error('Невалиден минимум на подкрепящите условия.');
+  }else if(r.kind==='grouped'||Array.isArray(r.requiredGroups)){const g=root.MCaseGrouped.compileRule(r);if(g.min<2||g.conditions.size>40)throw Error('Минимум 2 различни показателя: '+r.name);r.kind='grouped';
   }else if(!Array.isArray(r.conditions)||r.conditions.length<2||r.conditions.length>40||r.conditions.some(c=>!c||typeof c.marker!=='string'||!c.marker.trim()||!dirs.includes(c.direction))||new Set(r.conditions.map(c=>A.canonical(c.marker))).size!==r.conditions.length||!Number.isInteger(r.min)||r.min<2||r.min>r.conditions.length||r.min<r.conditions.filter(c=>c.required).length)throw Error('Невалидни показатели или минимум: '+r.name);
  }
  return rules;

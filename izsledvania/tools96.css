@@ -4,14 +4,14 @@
 .row96{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
 .lookup96{flex:1;min-width:120px}
 .lookup96,.menu96{position:relative}
-html body :is(#tools96,#records96,#summary96) :is(button,input:not([type=checkbox]),select,summary){background:#f4f9fc;color:#153e60;padding:8px 12px;border:1px solid #c5dbe8;border-radius:6px;font:600 15px/1.4 system-ui;cursor:pointer;min-height:40px;box-sizing:border-box;box-shadow:none}
+html body :is(#tools96,#records96,#summary96,#dock101 .menu96) :is(button,input:not([type=checkbox]),select,summary){background:#f4f9fc;color:#153e60;padding:8px 12px;border:1px solid #c5dbe8;border-radius:6px;font:600 15px/1.4 system-ui;cursor:pointer;min-height:40px;box-sizing:border-box;box-shadow:none}
 html body #tools96 input[type=search]{width:100%;background:white;cursor:text;font-weight:400}
 html body #tools96 #find96{font-size:17px;min-height:46px;padding:10px 15px}
-html body #tools96 #open96{background:#175c70;color:white;min-height:46px;font-size:16px;padding-inline:20px}
+html body :is(#tools96,#dock101) #open96{background:#175c70;color:white;min-height:46px;font-size:16px;padding-inline:20px}
 #actions96,#hits96{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:240;border:1px solid #bad2e2;border-radius:8px;background:white;max-height:48vh;overflow:auto;box-shadow:0 6px 18px #17385318;padding:4px}
 #actions96{left:auto;width:min(320px,88vw)}
-html body #tools96 :is(#actions96,#hits96) button{width:100%;display:block;background:white;text-align:left;border:none;white-space:normal;overflow-wrap:anywhere}
-html body #tools96 :is(#actions96,#hits96) button:is(:hover,:focus,[aria-selected=true]),#tools96 .list96 label:hover{background:#e6f1fa}
+html body :is(#tools96,#dock101) :is(#actions96,#hits96) button{width:100%;display:block;background:white;text-align:left;border:none;white-space:normal;overflow-wrap:anywhere}
+html body :is(#tools96,#dock101) :is(#actions96,#hits96) button:is(:hover,:focus,[aria-selected=true]),#tools96 .list96 label:hover{background:#e6f1fa}
 #picks96{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr))}
 #picks96>*,html body main #compact70 #keywordFilter{width:100%!important;min-width:0;max-width:100%;margin:0}
 #tools96 details[open]{border:1px solid #d3e5ef;padding:5px;border-radius:7px}
@@ -49,7 +49,7 @@ html body.mc-menu-style main #compare .compare-results thead th:first-child{z-in
 #picks96 select{grid-column:1/-1}
 #picks96 details[open]{grid-column:1/-1}
 #hits96{width:calc(100vw - 54px)}
-html body #tools96 #open96{padding-inline:10px}
+html body :is(#tools96,#dock101) #open96{padding-inline:10px}
 #summary96>div:first-child{grid-template-columns:1fr 1fr}
 #summary96 section:first-child{grid-column:1/-1}
 }
@@ -182,7 +182,7 @@ html body.mc-menu-style main #dock101 [hidden],html body #dictionary #dictHas,ht
  #dock101 .options101 label:hover{background:#edf6fc}
  #dock101 input[type=checkbox]{width:19px;height:19px;accent-color:#175c70}
  html body #tools96:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0}
- html body #tools96 .menu96 #open96{min-height:38px;font-size:15px}
+ html body :is(#tools96,#dock101) .menu96 #open96{min-height:38px;font-size:15px}
  html body #reports .quick74 :is(#period101,#hospital101){flex:1 1 195px;width:auto;min-width:0;max-width:100%;height:42px}
  .blood101{display:flex;align-items:center;flex-wrap:wrap;gap:5px;grid-column:1/-1}
  .blood101 strong{font:600 15px system-ui;color:#173853;margin-right:5px}

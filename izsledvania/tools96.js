@@ -157,7 +157,7 @@ function saveTSV96(lines,name){
   lists();run()
  }
  window.profileControls96=(rows,update)=>controls($('profileFilters96'),rows,true,update);
- const lastBtn=E('button','Последни лабораторни листове');area.prepend(stamp.parentElement);lastBtn.id='latest96';lastBtn.hidden=true;stamp.before(lastBtn);
+ const lastBtn=E('button','Последни лабораторни листове');area.prepend(stamp.parentElement);lastBtn.id='latest96';lastBtn.hidden=true;stamp.before(lastBtn);const resetButton=$('reset');const placeholder=document.createComment('reset position');resetButton.before(placeholder);lastBtn.before(resetButton);placeholder.replaceWith(lastBtn);
  let latestRows=[],filtered=[],notes=false,graph=false;
  const docKey=r=>JSON.stringify([r.day,r.doc,r.source]);
  function recent(){
@@ -268,6 +268,10 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
  const dock=E('div');dock.id='dock101';heading.before(dock);
  dock.append(heading,bar,$('picks96'));
  heading.querySelector('.app-tools56').before($('find96').parentElement);
+ // Swap the complete controls, retaining their IDs, handlers and menu structure.
+ const recordSlot=$('labPrint'),actionSlot=$('open96').closest('.menu96');
+ const slot=E('span');recordSlot.replaceWith(slot);actionSlot.replaceWith(recordSlot);slot.replaceWith(actionSlot);
+
  const closeLists=except=>{for(const panel of dock.querySelectorAll('details[open]'))if(panel!==except)panel.open=false};
  for(const panel of dock.querySelectorAll('details')){
   panel.addEventListener('toggle',()=>{if(panel.open)closeLists(panel)});

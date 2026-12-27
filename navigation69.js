@@ -1,10 +1,11 @@
 (()=>{
  const nav=document.querySelector('nav.mc-top56');
  if(!nav)return;
+ const brand=document.querySelector("a.brand");if(brand)brand.href="../main/#home";
  const items=[
   [],
-  [['Начало','main/#home'],['Назначения и препоръки','main/#recommended-actions'],['Контролни прегледи','main/#visit-followups'],['Прегледи','main/hospitalizations.html#appointments'],['Консултации','main/hospitalizations.html#consultations'],['Хоспитализации','main/hospitalizations.html#hospitalizations']],
-  [['Диагнози и лечение','main/#overview'],['Медицински находки','main/#findings-list'],['Хронология','main/#clinical-timeline'],['Турция · Образни изследвания','https://comnsense.github.io/MCase/old/turcia.html#imaging'],['Диализно лечение','main/dializa.html']],
+  [['Хронология','main/#clinical-timeline'],['Турция · Образни изследвания','https://comnsense.github.io/MCase/old/turcia.html#imaging'],['Находки','main/#findings-list']],
+  [['Прегледи и консултации','main/hospitalizations.html#visits-consultations'],['Диагнози и лечение','main/#overview'],['Хоспитализации','main/hospitalizations.html#hospitalizations'],['Диализно лечение','main/dializa.html']],
   [['Лекуващ екип','main/ekip.html'],['Препоръчани специалисти','main/specialisti.html']]
  ];
  const create72=(tag,value='')=>{const el=document.createElement(tag);el.textContent=value;return el};
@@ -75,7 +76,7 @@
    continue;
   }
   const button=document.createElement('button'),list=document.createElement('div'),name=link.textContent.trim();
-  button.type='button';button.textContent=['','Проследяване','Досие','Екип'][i];button.className='branch69';
+  button.type='button';button.textContent=['','Досие','Проследяване','Екип'][i];button.className='branch69';
   list.id='submenu69-'+i;list.className='links69';list.hidden=true;
   button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',list.id);
   for(const [title,path] of items[i]){
