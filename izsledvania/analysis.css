@@ -183,3 +183,25 @@ html body.mc-menu-style dialog#analysis108 .an-result-meta{grid-template-columns
 @media(max-width:720px){html body.mc-menu-style dialog#analysis108 .an-result-label{flex-wrap:wrap}html body.mc-menu-style dialog#analysis108 .an-result-meta{grid-template-columns:minmax(85px,auto) minmax(0,1fr);justify-content:start}html body.mc-menu-style dialog#analysis108 .an-date-badge{max-width:none}}
 #analysis108 .an-results-controls>label:nth-child(2){min-width:132px}
 #analysis108 .an-date-badge{background:#e5eff5!important;color:#224c63!important;border-radius:6px}
+
+#analysis108 .an-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+#analysis108 .an-reference-field{min-width:0}
+#analysis108 .an-reference-field strong{color:#145d58;font-size:14px}
+#analysis108 .an-reference-field p{white-space:pre-line;overflow-wrap:anywhere}
+#analysis108 .an-reference>small{grid-column:1/-1}
+#analysis108 .an-rule-reference>summary{cursor:pointer;color:#145d58;font-weight:600}
+@media(max-width:680px){#analysis108 .an-reference{grid-template-columns:1fr}}
+
+/* Compact result presentation with optional full traceability. */
+#analysis108 .an-reference{display:block;background:transparent;border:0;border-left:0;margin:8px 14px;padding:0}
+#analysis108 .an-reference-field{display:grid;grid-template-columns:145px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid #e6eeee;align-items:start}
+#analysis108 .an-reference-field p{margin:0;font-size:14px!important;line-height:1.45!important}
+#analysis108 .an-reference>small{display:block;margin:7px 0;font-size:12px}
+#analysis108 .an-extra-detail{margin:10px 14px;border:1px solid #dfe9e9;border-radius:6px;padding:8px}
+#analysis108 .an-extra-detail>summary{cursor:pointer;font-weight:600;color:#145d58;font-size:14px}
+#analysis108 .an-compact-rows{margin:10px 14px}
+#analysis108 .an-compact-rows table{min-width:0;width:100%}
+#analysis108 .an-demo-events{margin-top:12px;padding:10px;background:#f6f8f8;border:1px dashed #c3d5d5;border-radius:6px}
+#analysis108 .an-demo-events small{display:block;color:#567278;margin:4px 0}
+#analysis108 .an-demo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #e1e9e9}
+@media(max-width:680px){#analysis108 .an-reference-field{grid-template-columns:1fr;gap:3px}#analysis108 .an-compact-rows table{min-width:440px}}

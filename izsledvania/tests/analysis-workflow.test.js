@@ -13,6 +13,7 @@ const base=[
  row('05.12.2026','Hb',92,120,160),row('05.12.2026','CRP',17,0,5,'mg/L'),
 ];
 test('All 86 rules validate, IDs unique and versions deterministic',()=>{assert.equal(X.validate(rules).length,86);const v=W.versionRules(rules);assert.equal(new Set(v.map(x=>x.id)).size,86);assert.deepEqual(v,W.versionRules(v));assert.notEqual(W.version({...v[0],days:v[0].days+1}),v[0].version)});
+test('All 86 rules include four supplied reference fields',()=>{for(const r of rules)for(const k of ['breakdown','explanation','causes','relatedMarkers'])assert.ok((Array.isArray(r.reference?.[k])?r.reference[k].length>0&&r.reference[k].every(x=>typeof x==='string'&&x.trim()):typeof r.reference?.[k]==='string'&&r.reference[k].trim()),r.id+' '+k)});
 test('Dates and decimal display',()=>{assert.equal(W.displayDate('2026-12-01'),'01.12.2026');assert.equal(W.displayNumber('0.00'),'0,00');assert.equal(W.displayNumber(0),'0');assert.equal(W.displayNumber('положителен'),'положителен')});
 test('Equivalent count notation, no conversion of unrelated units',()=>{for(const u of ['10*9/L','10^9/L','10⁹/L','x10^9/l','×10^9/L'])assert.equal(W.unit(u),'10*9/L');assert.equal(W.unit('mg/dL'),'mg/dL');assert.equal(W.unit('%'),'%')});
 test('Documented identical aliases deduplicated; differing reference/context retained',()=>{const x=base[0];let out=W.normalizeRows([x,{...x,marker:'Hb'},{...x,result:'91'},{...x,phase:'преди диализа'},{...x,phase:'след диализа'},{...x,max:'170'}, {...x,doc:''},{...x,doc:''}]);assert.equal(out.duplicates,1);assert.equal(out.rows.length,7)});
