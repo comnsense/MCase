@@ -1,0 +1,3853 @@
+{
+  "schemaVersion": 5,
+  "rules": [
+    {
+      "id": "R1",
+      "name": "Дихателни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Два или повече отклонени дихателни показателя; не установява причина за задух.",
+      "source": "hypoxia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "pO₂",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "pCO₂",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "pH",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "any",
+          "required": false
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-124a062a",
+      "reference": {
+        "breakdown": "Ниска сатурация (SpO₂) или парциално налягане на кислорода (pO₂) и/или отклонения в pCO₂, pH и HCO₃.",
+        "explanation": "Нарушен газообмен или киселинно-алкален баланс, свързан с дишането.",
+        "causes": "Пневмония, ХОББ, астма, белодробна емболия, сърдечна недостатъчност, хиповентилация.",
+        "relatedMarkers": "Лактат, CRP, Hb, NT-proBNP, D-димер."
+      }
+    },
+    {
+      "id": "R2",
+      "name": "Задух – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Анемия, възпаление, сърдечно натоварване и тромбоза са различни възможни контексти. Съвпадението не доказва нито един от тях.",
+      "source": "dyspnea",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "NT-proBNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "BNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-bee2740c",
+      "reference": {
+        "breakdown": "Два или повече отклонени маркера сред нисък Hb, висок NT-proBNP/BNP, висок CRP и висок D-димер.",
+        "explanation": "Комбинация от показатели, които покриват четирите основни лабораторни направления при задух (анемия, сърце, инфекция, тромбоза).",
+        "causes": "Сърдечна недостатъчност, белодробна инфекция, белодробна емболия, тежка анемия (често комбинирани).",
+        "relatedMarkers": "SpO₂, Тропонин, WBC, Креатинин."
+      }
+    },
+    {
+      "id": "R3",
+      "name": "Оток на крайник – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Лабораторните отклонения не различават венозна компресия, тромбоза и други причини за оток; необходимо е образно изследване.",
+      "source": "dimer",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Коагулация и съдове",
+      "version": "1-46dde10f",
+      "reference": {
+        "breakdown": "Два или повече отклонени показателя сред висок D-димер, висок CRP, нисък албумин и нисък общ белтък.",
+        "explanation": "Лабораторен контекст при оток, който обхваща както тромбоза/възпаление, така и ниско онкотично налягане (ниски белтъци).",
+        "causes": "Дълбока венозна тромбоза, целулит/инфекция на крайника, хипоалбуминемия (чернодробна, бъбречна или хранителна).",
+        "relatedMarkers": "PLT, Фибриноген, Креатинин, Белтък в урината."
+      }
+    },
+    {
+      "id": "R4",
+      "name": "Коагулационни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Показателите разглеждат различни аспекти на съсирването. Антикоагуланти и диализа влияят на оценката.",
+      "source": "coag",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "INR",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "PT",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "aPTT",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "PLT",
+          "direction": "any",
+          "required": false
+        }
+      ],
+      "category": "Коагулация и съдове",
+      "version": "1-90ed042d",
+      "reference": {
+        "breakdown": "Два или повече отклонени показателя от системата на кръвосъсирването (D-димер, Фибриноген, INR, PT, aPTT, PLT).",
+        "explanation": "Нарушен баланс между съсирването и разграждането на съсиреци.",
+        "causes": "Прием на антикоагуланти, чернодробно заболяване, инфекция/сепсис, тромбоза, дефицит на витамин К, коагулопатия.",
+        "relatedMarkers": "CRP, Албумин, ASAT, ALAT, Билирубин."
+      }
+    },
+    {
+      "id": "R5",
+      "name": "Диализно лечение – лабораторна динамика",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Не оценява адекватността на диализата. Нужни са час, контекст преди/след диализа и диализен протокол.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Креатинин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Урея",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Калий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Фосфор",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "any",
+          "required": false
+        }
+      ],
+      "category": "Бъбреци и диализа",
+      "version": "1-66df60ef",
+      "reference": {
+        "breakdown": "Висока урея в комбинация с отклонения в креатинин, калий, фосфор или бикарбонати (HCO₃).",
+        "explanation": "Отразява натрупването на азотни отпадъци и електролитно-киселинни промени при диализни пациенти.",
+        "causes": "Междудиализен интервал (проба преди диализа), промени в диетата, корекция на диализната рецепта или остатъчната бъбречна функция.",
+        "relatedMarkers": "Натрий, Калций, PTH, Албумин, Hb."
+      }
+    },
+    {
+      "id": "R6",
+      "name": "Бъбречна функция – азотни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "При диализа и нестабилен креатинин eGFR не е надеждна самостоятелна оценка на остатъчната функция.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Креатинин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Урея",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "eGFR",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Бъбреци и диализа",
+      "version": "1-9a878943",
+      "reference": {
+        "breakdown": "Едновременно повишени креатинин и урея (често с нисък eGFR).",
+        "explanation": "Намалена филтрационна способност на бъбреците да изчистват азотните отпадни продукти.",
+        "causes": "Остро бъбречно увреждане, хронично бъбречно заболяване, тежка дехидратация, запушване на пикочните пътища.",
+        "relatedMarkers": "Калий, Натрий, Фосфор, Белтък в урината, Hb."
+      }
+    },
+    {
+      "id": "R7",
+      "name": "Електролитни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Резултатите се оценяват спрямо конкретната проба и времето спрямо диализа.",
+      "source": "electrolytes",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Калий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Натрий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Калций",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Магнезий",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Фосфор",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "Хлориди",
+          "direction": "any",
+          "required": false
+        }
+      ],
+      "category": "Бъбреци и диализа",
+      "version": "1-80f48bf9",
+      "reference": {
+        "breakdown": "Два или повече отклонени електролита (калий, натрий, калций, магнезий, фосфор, хлориди).",
+        "explanation": "Нарушен водно-солеви и минерален баланс на организма.",
+        "causes": "Бъбречна дисфункция, дехидратация, повръщане/диария, прием на диуретици или лекарства за кръвно налягане, ендокринни нарушения.",
+        "relatedMarkers": "Креатинин, Урея, pH, HCO₃, Глюкоза."
+      }
+    },
+    {
+      "id": "R8",
+      "name": "Възпалителни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Подкрепя наличие на възпалителна лабораторна динамика, но не определя източника.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "NEU#",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "СУЕ",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Възпаление и инфекция",
+      "version": "1-d100036f",
+      "reference": {
+        "breakdown": "Висок CRP в комбинация с високи левкоцити (WBC), неутрофили (NEU#), СУЕ, фибриноген или феритин.",
+        "explanation": "Ясен лабораторен синдром на остро или хронично възпаление.",
+        "causes": "Бактериални или вирусни инфекции, автоимунни заболявания, тъканно увреждане, травми, следоперативни състояния.",
+        "relatedMarkers": "Прокалцитонин, LYM#, Албумин, Hb."
+      }
+    },
+    {
+      "id": "R9",
+      "name": "Сърдечни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съпътстващи сърдечни биомаркери; при бъбречна недостатъчност интерпретацията изисква динамика, ЕКГ и клинична оценка.",
+      "source": "cardiac",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "NT-proBNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "BNP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Тропонин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "CK-MB",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-bb3d143d",
+      "reference": {
+        "breakdown": "Висок тропонин в комбинация с висок CK-MB, NT-proBNP или BNP.",
+        "explanation": "Лабораторни данни за миокардно увреждане и сърдечно обемно/тензионно натоварване.",
+        "causes": "Остър коронарен синдром (инфаркт), миокардит, декомпенсирана сърдечна недостатъчност, белодробна емболия, тежка бъбречна недостатъчност.",
+        "relatedMarkers": "ASAT, LDH, D-димер, Креатинин, Калий."
+      }
+    },
+    {
+      "id": "R10",
+      "name": "Анемия – кръвна картина",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниският Hb е основен критерий за анемия; HCT и RBC подкрепят находката. RDW и MCV помагат за уточняване, но не доказват причина.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "RBC",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "HCT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "MCV",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "RDW",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-67827b15",
+      "reference": {
+        "breakdown": "Нисък Hb (основен белег за анемия), подкрепен от ниски RBC/HCT и евентуална промяна в обема (MCV) или разнородността (RDW) на клетките.",
+        "explanation": "Базов лабораторен профил, потвърждаващ наличие на анемичен синдром в пълната кръвна картина.",
+        "causes": "Дефицит на желязо, витамин B12 или фолиева киселина, остра или хронична кръвозагуба, хронично възпаление, бъбречно заболяване.",
+        "relatedMarkers": "Ретикулоцити, Желязо, Феритин, TSAT, Витамин B12, Фолиева киселина."
+      }
+    },
+    {
+      "id": "R11",
+      "name": "Железен обмен – отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместното разглеждане на желязо, феритин и TSAT е необходимо за оценка на железния обмен.",
+      "source": "iron",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "TIBC",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "UIBC",
+          "direction": "any",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-4c2eaad6",
+      "reference": {
+        "breakdown": "Ниско серумно желязо в комбинация с отклонения в наситеността (TSAT), запасите (Феритин) или капацитета за пренос (TIBC/UIBC).",
+        "explanation": "Нарушен баланс в усвояването, транспорта или съхранението на желязо в организма.",
+        "causes": "Железен дефицит (недостатъчен прием, нарушена резорбция), хронична кръвозагуба, възпалително блокиране на желязото.",
+        "relatedMarkers": "Hb, MCV, RDW, CRP, Ретикулоцити."
+      }
+    },
+    {
+      "id": "R12",
+      "name": "Железен обмен при възпаление",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниско желязо при възпалителни отклонения може да отразява ограничена достъпност на желязото. Не доказва функционален дефицит без допълнителна оценка.",
+      "source": "ckd",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-4df62820",
+      "reference": {
+        "breakdown": "Ниско желязо и ниска TSAT на фона на повишен възпалителен маркер (CRP), висок феритин и нисък TIBC.",
+        "explanation": "При възпаление организмът задържа желязото в депата (висок феритин) и ограничава достъпа му за кръвотворене.",
+        "causes": "Остри или хронични инфекции, автоимунни заболявания, хронично бъбречно заболяване, системно възпаление.",
+        "relatedMarkers": "Hb, СУЕ, Фибриноген, Трансферин, Ретикулоцити."
+      }
+    },
+    {
+      "id": "R13",
+      "name": "Възможни хемолитични отклонения",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съпътстващи находки, които могат да се наблюдават при хемолиза; нужни са специфични показатели и клиничен контекст.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "LDH",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Хаптоглобин",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Индиректен билирубин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-0866e528",
+      "reference": {
+        "breakdown": "Нисък Hb в съчетание с повишени LDH и индиректен билирубин, нисък хаптоглобин и/или високи ретикулоцити.",
+        "explanation": "Лабораторна картина, насочваща към преждевременно разрушаване на червените кръвни клетки (хемолиза).",
+        "causes": "Автоимунна хемолитична анемия, вродени дефекти на еритроцитите, лекарствени реакции, механично увреждане (напр. клапни протези).",
+        "relatedMarkers": "Директен Coombs, Общ и директен билирубин, Алоантитела, Морфология на еритроцити."
+      }
+    },
+    {
+      "id": "R14",
+      "name": "Костномозъчна активност – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски ретикулоцити с анемия насочват към недостатъчен еритропоетичен отговор, без да установяват причината.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "PLT",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-01f07ad9",
+      "reference": {
+        "breakdown": "Нисък Hb и ниски ретикулоцити, понякога придружени от ниски левкоцити (WBC) и тромбоцити (PLT).",
+        "explanation": "Костният мозък не произвежда достатъчно млади червени кръвни клетки в отговор на анемията.",
+        "causes": "Недостиг на суровини (желязо, B12, фолат), бъбречна недостатъчност (дефицит на еритропоетин), потискане на костния мозък от лекарства или заболяване.",
+        "relatedMarkers": "Ret-He, Желязо, Феритин, Витамин B12, Креатинин, CRP."
+      }
+    },
+    {
+      "id": "R15",
+      "name": "Витаминен статус и анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Витаминните дефицити са възможна причина; MCV самостоятелно не доказва дефицит.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Витамин B12",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Фолиева киселина",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-28bcaa43",
+      "reference": {
+        "breakdown": "Нисък Hb в комбинация с понижен витамин B12, понижена фолиева киселина и/или увеличен обем на еритроцитите (висок MCV).",
+        "explanation": "Анемия, свързана с дефицит на ключови витамини за деленето и узряването на кръвните клетки.",
+        "causes": "Недостатъчен хранителен прием, стомашно-чревни заболявания (гастрит, цьолиакия, резекции), прием на метформин или инхибитори на протонната помпа.",
+        "relatedMarkers": "Хомоцистеин, Метилмалонова киселина, Ретикулоцити, LDH, Билирубин."
+      }
+    },
+    {
+      "id": "R16",
+      "name": "Инфекция / пневмония – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Възпалителни и дихателни отклонения не са достатъчни за установяване на пневмония, причинител или локализация.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "NEU#",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Прокалцитонин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Възпаление и инфекция",
+      "version": "1-c4162f46",
+      "reference": {
+        "breakdown": "Висок CRP в комбинация с високи WBC, неутрофили, прокалцитонин и/или ниска сатурация (SpO₂).",
+        "explanation": "Възпалителен профил с маркери за бактериална инфекция и/или засягане на дишането.",
+        "causes": "Бактериална пневмония, тежка инфекция на дихателните пътища, системен бактериален сепсис.",
+        "relatedMarkers": "pO₂, D-димер, Лактат, LYM#."
+      }
+    },
+    {
+      "id": "R17",
+      "name": "Онкологично проследяване – неспецифични показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Тези показатели са неспецифични. Не измерват размер, активност или прогресия на тумора; необходима е образна оценка.",
+      "source": "tumor",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "LDH",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "ALP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Онкология и системно отражение",
+      "version": "1-ee9cbc8c",
+      "reference": {
+        "breakdown": "Два или повече повишени неспецифични показателя сред LDH, ALP, CRP и феритин.",
+        "explanation": "Комбинация от маркери за клетъчен разпад/обмен (LDH, ALP) и системно възпаление (CRP, феритин).",
+        "causes": "Системно възпаление, инфекции, чернодробно или костно засягане, хематологични или онкологични процеси (изисква образна диагностика).",
+        "relatedMarkers": "ASAT, ALAT, GGT, Билирубин, Hb, WBC."
+      }
+    },
+    {
+      "id": "R18",
+      "name": "Анемия, възпаление и белтъчен статус",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Нисък хемоглобин, нисък албумин или възпалителни показатели могат да се срещат заедно.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "PLT",
+          "direction": "any",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-9240a62d",
+      "reference": {
+        "breakdown": "Съвместно наличие на нисък Hb, нисък албумин, висок CRP и промени в тромбоцитите (PLT).",
+        "explanation": "Системна комбинация, отразяваща едновременно възпалителен процес, анемия и понижен белтъчен резерв.",
+        "causes": "Хронични възпалителни или инфекциозни състояния, тежки системни заболявания, недохранване, бъбречни или чернодробни нарушения.",
+        "relatedMarkers": "Общ белтък, Феритин, Желязо, СУЕ, Креатинин."
+      }
+    },
+    {
+      "id": "R19",
+      "name": "Белтъчен статус и отоци",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниският албумин може да допринася за оток; може да отразява възпаление, загуба или други процеси.",
+      "source": "albumin",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Белтъци и чернодробни показатели",
+      "version": "1-21d3b3ed",
+      "reference": {
+        "breakdown": "Нисък албумин в комбинация с нисък общ белтък и/или висок CRP.",
+        "explanation": "Понижен белтъчен резерв в кръвта (хипопротеинемия/хипоалбуминемия), който намалява задържането на течности в съдовете.",
+        "causes": "Хронично възпаление (албуминът пада като негативен острофазов белтък), недохранване, чернодробна цироза, загуба на белтък през бъбреците или червата.",
+        "relatedMarkers": "Белтък в урината, ASAT, ALAT, INR, Креатинин."
+      }
+    },
+    {
+      "id": "R20",
+      "name": "Чернодробни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Различните ензими и билирубинът не доказват лекарствена токсичност или туморно засягане.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "ASAT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "ALAT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "GGT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "ALP",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Билирубин",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Белтъци и чернодробни показатели",
+      "version": "1-cf20cd9b",
+      "reference": {
+        "breakdown": "Два или повече повишени показателя от чернодробния панел (ASAT, ALAT, GGT, ALP, Билирубин).",
+        "explanation": "Лабораторни данни за дразнене или увреждане на чернодробните клетки и/или жлъчните пътища.",
+        "causes": "Стеатоза (омазняване), вирусни или токсични хепатити, медикаментозно натоварване, алкохол, жлъчнокаменна болест.",
+        "relatedMarkers": "Директен билирубин, Албумин, INR, LDH."
+      }
+    },
+    {
+      "id": "R21",
+      "name": "Оксигенация – ниска сатурация и pO₂",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски стойности на двата показателя; pO₂ зависи от вида проба и кислородната поддръжка.",
+      "source": "hypoxia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "pO₂",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-687847f7",
+      "reference": {
+        "breakdown": "Едновременно ниски SpO₂ и артериално pO₂.",
+        "explanation": "Потвърдена хипоксемия – недостатъчно насищане на кръвта с кислород.",
+        "causes": "Остра или хронична дихателна недостатъчност, пневмония, белодробен оток, белодробна емболия.",
+        "relatedMarkers": "pCO₂, pH, HCO₃, Лактат, Hb."
+      }
+    },
+    {
+      "id": "R22",
+      "name": "Киселинно-алкален профил – метаболитна ацидоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с метаболитна компонента; pCO₂ и компенсацията трябва да се оценят.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-fd4c883b",
+      "reference": {
+        "breakdown": "Ниско pH (повишена киселинност) и нисък бикарбонат (HCO₃).",
+        "explanation": "Натрупване на киселини в организма или загуба на бикарбонати.",
+        "causes": "Бъбречна недостатъчност, диабетна кетоацидоза, лактатна ацидоза (при шок, сепсис, хипоксия), тежка диария.",
+        "relatedMarkers": "pCO₂ (за оценка на дихателната компенсация), Лактат, Калий, Креатинин, Урея, Глюкоза."
+      }
+    },
+    {
+      "id": "R23",
+      "name": "Киселинно-алкален профил – респираторна ацидоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с респираторна компонента; оценяват се компенсация и вид проба.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "pCO₂",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-9565d3bf",
+      "reference": {
+        "breakdown": "Ниско pH и висок въглероден диоксид (pCO₂).",
+        "explanation": "Задръжка на въглероден диоксид поради недостатъчна белодробна вентилация.",
+        "causes": "Обостряне на ХОББ, тежка астма, пневмония, потискане на дихателния център (медикаменти), невромускулна слабост.",
+        "relatedMarkers": "HCO₃ (за оценка на бъбречната компенсация), SpO₂, pO₂."
+      }
+    },
+    {
+      "id": "R24",
+      "name": "Киселинно-алкален профил – метаболитна алкалоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с метаболитна компонента; оценява се компенсацията.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-3f2f4296",
+      "reference": {
+        "breakdown": "Високо pH и висок бикарбонат (HCO₃).",
+        "explanation": "Излишък на основи (бикарбонати) или загуба на киселини от организма.",
+        "causes": "Продължително повръщане, употреба на бримкови или тиазидни диуретици, обезводняване, хипералдостеронизъм.",
+        "relatedMarkers": "pCO₂, Калий, Хлориди, Натрий."
+      }
+    },
+    {
+      "id": "R25",
+      "name": "Киселинно-алкален профил – респираторна алкалоза",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместими с респираторна компонента; оценява се компенсацията.",
+      "source": "acid",
+      "sameDoc": true,
+      "conditions": [
+        {
+          "marker": "pH",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "pCO₂",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-b723edb7",
+      "reference": {
+        "breakdown": "Високо pH и нисък въглероден диоксид (pCO₂).",
+        "explanation": "Ускорено и дълбоко дишане (хипервентилация), което изхвърля твърде много CO₂.",
+        "causes": "Тревожност/паника, болка, висока температура, ранна фаза на белодробна емболия или пневмония, хипоксия.",
+        "relatedMarkers": "HCO₃, SpO₂, pO₂, Лактат."
+      }
+    },
+    {
+      "id": "R26",
+      "name": "D-димер и ниска сатурация",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Неспецифична комбинация; не доказва белодробна емболия и не замества клинична оценка.",
+      "source": "dimer",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Коагулация и съдове",
+      "version": "1-05f59aca",
+      "reference": {
+        "breakdown": "Едновременно висок D-димер и ниска SpO₂.",
+        "explanation": "Комбинация от повишено разграждане на фибрин и спад в кислородната сатурация.",
+        "causes": "Белодробна емболия, тежка пневмония, сепсис, декомпенсирана сърдечна недостатъчност.",
+        "relatedMarkers": "CRP, Тропонин, NT-proBNP, pO₂, PLT."
+      }
+    },
+    {
+      "id": "R27",
+      "name": "Калий и бикарбонат",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Две лабораторни отклонения при електролитен и киселинно-алкален баланс.",
+      "source": "electrolytes",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Калий",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "HCO₃",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Бъбреци и диализа",
+      "version": "1-6f57eadb",
+      "reference": {
+        "breakdown": "Висок калий (хиперкалиемия) и нисък бикарбонат (нисък HCO₃).",
+        "explanation": "Метаболитна ацидоза, придружена от повишен калий (киселинността изтласква калия от клетките в кръвта и/или бъбреците не ги отделят).",
+        "causes": "Остра или хронична бъбречна недостатъчност, диабетна кетоацидоза, лекарства (ACE-инхибитори, спиронолактон), клетъчен разпад.",
+        "relatedMarkers": "pH, Креатинин, Урея, Натрий, Хлориди."
+      }
+    },
+    {
+      "id": "R28",
+      "name": "Минерално-костен обмен при бъбречно заболяване",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Интерпретацията изисква серийни стойности, тип калций и бъбречен контекст.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Фосфор",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Калций",
+          "direction": "any",
+          "required": false
+        },
+        {
+          "marker": "PTH",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Витамин D",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Бъбреци и диализа",
+      "version": "1-e9a32043",
+      "reference": {
+        "breakdown": "Отклонения във фосфор, калций, висок паратхормон (PTH) и/или нисък витамин D.",
+        "explanation": "Нарушена регулация на костния и минералния метаболизъм (често при бъбречни заболявания).",
+        "causes": "Хронично бъбречно заболяване (вторичен хиперпаратиреоидизъм), дефицит на витамин D, заболявания на околощитовидните жлези.",
+        "relatedMarkers": "Креатинин, Урея, ALP, Албумин."
+      }
+    },
+    {
+      "id": "R29",
+      "name": "Микроцитна анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Микроцитният профил е съвместим с различни причини, включително железен дефицит.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCH",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "RDW",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-90ae8c19",
+      "reference": {
+        "breakdown": "Нисък Hb с малък среден обем на клетките (нисък MCV), често с ниско съдържание на хемоглобин в клетка (MCH) и висок RDW.",
+        "explanation": "Червените кръвни клетки са по-малки от нормалното поради нарушен синтез на хемоглобин.",
+        "causes": "Желязодефицитна анемия, таласемия, анемия при хронично възпаление (в напреднал стадий), сидеробластна анемия.",
+        "relatedMarkers": "Феритин, Желязо, TSAT, TIBC, Електрофореза на хемоглобин."
+      }
+    },
+    {
+      "id": "R30",
+      "name": "Нормоцитна анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "MCV е в референтния диапазон при нисък Hb; не определя причината.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "normal",
+          "required": true
+        },
+        {
+          "marker": "HCT",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "RBC",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-6f710d05",
+      "reference": {
+        "breakdown": "Нисък Hb, RBC и HCT при запазен нормален среден размер на червените кръвни клетки (MCV в норма).",
+        "explanation": "Налице е анемия, без промяна в средния обем на еритроцитите.",
+        "causes": "Анемия при хронично заболяване/възпаление, ранна фаза на железен или витаминен дефицит, скорошна кръвозагуба, бъбречни или ендокринни нарушения.",
+        "relatedMarkers": "Ретикулоцити, CRP, Феритин, Желязо, Креатинин, TSH."
+      }
+    },
+    {
+      "id": "R31",
+      "name": "Макроцитна анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Макроцитозата може да има няколко причини; витаминните резултати помагат за уточняване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "MCV",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Витамин B12",
+          "direction": "low",
+          "required": false
+        },
+        {
+          "marker": "Фолиева киселина",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-a7369cdd",
+      "reference": {
+        "breakdown": "Нисък Hb с уголемен среден обем на червените кръвни клетки (висок MCV), често при ниски нива на B12 или фолиева киселина.",
+        "explanation": "Еритроцитите са по-големи от нормалното поради забавено узряване на ядрото или промени в клетъчната мембрана.",
+        "causes": "Дефицит на витамин B12 или фолиева киселина, чернодробни заболявания, алкохолна употреба, хипотиреоидизъм, миелодисплазия.",
+        "relatedMarkers": "Витамин B12, Фолиева киселина, Ретикулоцити, ASAT, ALAT, GGT, TSH."
+      }
+    },
+    {
+      "id": "R32",
+      "name": "Профил на ниски железни запаси",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски стойности на желязо, феритин и TSAT подкрепят недостатъчни железни запаси; не е терапевтичен праг.",
+      "source": "iron",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Феритин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TIBC",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-662bd5d9",
+      "reference": {
+        "breakdown": "Едновременно ниски серумно желязо, феритин и сатурация на трансферина (TSAT), често при висок TIBC.",
+        "explanation": "Ясен лабораторен профил за изчерпани депа на желязо в организма.",
+        "causes": "Обилна менструация, скрито кървене от стомашно-чревния тракт, недостатъчен хранителен прием, повишени нужди (бременност, растеж).",
+        "relatedMarkers": "Hb, MCV, MCH, RDW, UIBC, Окултни кръвоизливи."
+      }
+    },
+    {
+      "id": "R33",
+      "name": "Профил на ограничена достъпност на желязо",
+      "min": 4,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Може да съответства на ограничена достъпност на желязо при възпаление; диализните терапевтични цели са различни от референтните граници.",
+      "source": "ckd",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-31db87f0",
+      "reference": {
+        "breakdown": "Ниско желязо и ниска TSAT, но при висок феритин и висок CRP (и нисък TIBC).",
+        "explanation": "Функционален железен дефицит – запасите в тялото са пълни или повишени, но възпалението блокира освобождаването на желязо към кръвта.",
+        "causes": "Хронично възпаление, хронично бъбречно заболяване (вкл. на диализа), тежки инфекции, автоимунни процеси.",
+        "relatedMarkers": "Hb, Ретикулоцити, Ret-He, СУЕ, Креатинин."
+      }
+    },
+    {
+      "id": "R34",
+      "name": "Анемия и бъбречни отклонения",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместно наличие на анемия и бъбречни отклонения; не доказва бъбречен произход на анемията.",
+      "source": "ckd",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Креатинин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Урея",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-3d3bbd80",
+      "reference": {
+        "breakdown": "Нисък Hb в съчетание с повишени креатинин и урея.",
+        "explanation": "Едновременно наличие на анемичен синдром и нарушена бъбречна функция.",
+        "causes": "Бъбречна анемия (намалено производство на еритропоетин от бъбреците), уремично потискане на костния мозък, съпътстващ железен дефицит.",
+        "relatedMarkers": "eGFR, Желязо, Феритин, TSAT, Ретикулоцити, PTH."
+      }
+    },
+    {
+      "id": "R35",
+      "name": "Анемия и възпалителни отклонения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Анемия при възпалителен контекст; причината остава за уточняване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "СУЕ",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-ee365595",
+      "reference": {
+        "breakdown": "Нисък Hb при повишен CRP (и често високи феритин и СУЕ).",
+        "explanation": "Анемия, протичаща на фона на активен възпалителен отговор.",
+        "causes": "Анемия на хроничното възпаление, остри или хронични бактериални/вирусни инфекции, ревматологични заболявания.",
+        "relatedMarkers": "WBC, NEU#, Фибриноген, Желязо, TSAT, Албумин."
+      }
+    },
+    {
+      "id": "R36",
+      "name": "Анемия с повишени ретикулоцити",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Повишен ретикулоцитен резултат може да съпътства възстановяване, кръвозагуба или хемолиза; необходимо е коригирано тълкуване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-115aa586",
+      "reference": {
+        "breakdown": "Нисък Hb при повишен брой млади червени кръвни клетки (ретикулоцити).",
+        "explanation": "Костният мозък реагира активно на анемията и произвежда ускорено нови еритроцити (регенераторна анемия).",
+        "causes": "Остра кръвозагуба, хемолиза (разрушаване на клетки), ранен отговор след започнато лечение с желязо или витамин B12.",
+        "relatedMarkers": "LDH, Хаптоглобин, Индиректен билирубин, Директен Coombs."
+      }
+    },
+    {
+      "id": "R37",
+      "name": "Панцитопеничен лабораторен профил",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Едновременно ниски три клетъчни линии; не доказва костномозъчно заболяване.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "PLT",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-94deae0e",
+      "reference": {
+        "breakdown": "Едновременно понижение на трите основни кръвни линии – ниски Hb, левкоцити (WBC) и тромбоцити (PLT).",
+        "explanation": "Потискане на производството или повишено разрушаване на всички видове кръвни клетки.",
+        "causes": "Вирусни инфекции, автоимунни заболявания, тежък дефицит на B12/фолат, лекарствена токсичност, костномозъчни заболявания, хиперспленизъм.",
+        "relatedMarkers": "Ретикулоцити, Витамин B12, Фолиева киселина, LDH, Морфология на периферна кръв."
+      }
+    },
+    {
+      "id": "R38",
+      "name": "Хемолитичен биохимичен профил",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Три специфични биохимични отклонения подкрепят необходимостта от оценка за хемолиза, но не са окончателна диагноза.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "LDH",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Хаптоглобин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Индиректен билирубин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-1622495c",
+      "reference": {
+        "breakdown": "Висок LDH, нисък хаптоглобин и висок индиректен билирубин (често с високи ретикулоцити).",
+        "explanation": "Биохимична триада, характерна за разпад на червени кръвни клетки в кръвообращението.",
+        "causes": "Имунна или неимунна хемолитична анемия, дефекти на еритроцитната мембрана/ензими, лекарствени реакции, микроангиопатии.",
+        "relatedMarkers": "Hb, Директен Coombs, Алоантитела, ASAT."
+      }
+    },
+    {
+      "id": "R39",
+      "name": "Директен Coombs и анемия",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Положителен директен Coombs с анемия не доказва активна хемолиза; нужни са хемолизни показатели.",
+      "source": "anemia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Директен Coombs",
+          "direction": "positive",
+          "required": true
+        },
+        {
+          "marker": "Hb",
+          "direction": "low",
+          "required": true
+        }
+      ],
+      "category": "Анемия и железен обмен",
+      "version": "1-6c768b8b",
+      "reference": {
+        "breakdown": "Положителен директен антиглобулинов тест (Coombs) при нисък Hb.",
+        "explanation": "Наличие на антитела или комплемент, прикрепени към повърхността на червените кръвни клетки, при пациент с анемия.",
+        "causes": "Автоимунна хемолитична анемия, реакция след кръвопреливане, лекарствено-индуцирани антитела, автоимунни заболявания.",
+        "relatedMarkers": "LDH, Хаптоглобин, Индиректен билирубин, Ретикулоцити, Алоантитела."
+      }
+    },
+    {
+      "id": "R40",
+      "name": "Възпаление и ниска оксигенация",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвместни находки при различни респираторни и системни състояния; не доказват инфекция.",
+      "source": "hypoxia",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "SpO₂",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "WBC",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "Прокалцитонин",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Възпаление и инфекция",
+      "version": "1-8dddff40",
+      "reference": {
+        "breakdown": "Едновременно висок CRP и ниска SpO₂ (често с високи WBC и прокалцитонин).",
+        "explanation": "Възпалителен процес, който нарушава газообмена в белите дробове или системната оксигенация.",
+        "causes": "Пневмония, остър респираторен дистрес, обостряне на ХОББ с инфекция, сепсис.",
+        "relatedMarkers": "pO₂, pCO₂, pH, D-димер, NT-proBNP."
+      }
+    },
+    {
+      "id": "R41",
+      "name": "Възпаление с лимфопения",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Ниски абсолютни лимфоцити при възпаление са неспецифични; не измерват имунна функция.",
+      "source": "inflammation",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "LYM#",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "NEU#",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Възпаление и инфекция",
+      "version": "1-f97fb621",
+      "reference": {
+        "breakdown": "Висок CRP и ниски абсолютни лимфоцити (LYM#), често при високи неутрофили (NEU#).",
+        "explanation": "Характерно преразпределение на белите кръвни клетки при остър стрес или инфекция (повишено съотношение неутрофили/лимфоцити).",
+        "causes": "Вирусни инфекции (вкл. COVID-19, грип), тежки бактериални инфекции, сепсис, прием на кортикостероиди, физиологичен стрес.",
+        "relatedMarkers": "WBC, Прокалцитонин, Феритин, D-димер."
+      }
+    },
+    {
+      "id": "R42",
+      "name": "Чернодробен – трансаминазен профил",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Повишени трансаминази; ASAT може да има и извънчернодробен произход.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "ASAT",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "ALAT",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Белтъци и чернодробни показатели",
+      "version": "1-23c4a0b1",
+      "reference": {
+        "breakdown": "Едновременно повишени чернодробни ензими ASAT и ALAT.",
+        "explanation": "Цитолитичен профил – увреждане на целостта на чернодробните клетки (хепатоцити).",
+        "causes": "Остър или хроничен хепатит, лекарствена или алкохолна токсичност, неалкохолна стеатозна болест, исхемия на черния дроб.",
+        "relatedMarkers": "GGT, ALP, Билирубин, INR, Албумин."
+      }
+    },
+    {
+      "id": "R43",
+      "name": "Чернодробен – холестатични показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съпътстващи холестатични показатели; не определят причина за отклоненията.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "ALP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "GGT",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Директен билирубин",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Белтъци и чернодробни показатели",
+      "version": "1-c793fc73",
+      "reference": {
+        "breakdown": "Едновременно повишени ALP и GGT (често с висок директен билирубин).",
+        "explanation": "Холестатичен профил – затруднено оттичане на жлъчката по жлъчните пътища.",
+        "causes": "Камъни в жлъчните пътища, възпаление на жлъчния мехур/пътища, притискане на жлъчни канали, медикаментозна холестаза.",
+        "relatedMarkers": "Общ билирубин, ASAT, ALAT, CRP, WBC."
+      }
+    },
+    {
+      "id": "R44",
+      "name": "Албумин и INR",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Може да съпътства нарушен синтез, но има и други причини, включително антикоагуланти и възпаление.",
+      "source": "liver",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "INR",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Белтъци и чернодробни показатели",
+      "version": "1-31d892e4",
+      "reference": {
+        "breakdown": "Едновременно нисък албумин и повишен INR (удължено протромбиново време).",
+        "explanation": "Показатели за синтетичната функция на черния дроб (той произвежда както албумина, така и факторите на съсирването).",
+        "causes": "Напреднало чернодробно увреждане/цироза, но също и комбинация от възпаление/недохранване с прием на антикоагуланти или дефицит на витамин К.",
+        "relatedMarkers": "Общ белтък, Билирубин, ASAT, ALAT, PT, PLT."
+      }
+    },
+    {
+      "id": "R45",
+      "name": "Белтъчни загуби – съпътстващи показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Лабораторни отклонения, които не определят количеството на загубите без подходящо измерване.",
+      "source": "kidney",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Белтък в урината",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Албумин",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low",
+          "required": false
+        }
+      ],
+      "category": "Белтъци и чернодробни показатели",
+      "version": "1-3b32fc93",
+      "reference": {
+        "breakdown": "Висок белтък в урината (протеинурия) и нисък албумин в кръвта (често с нисък общ белтък).",
+        "explanation": "Загуба на белтък през увредените бъбречни филтри, водеща до спад на белтъците в кръвта.",
+        "causes": "Нефротичен синдром, диабетна нефропатия, гломерулонефрит, хипертонично бъбречно увреждане.",
+        "relatedMarkers": "Креатинин, Урея, eGFR, Холестерол, Триглицериди."
+      }
+    },
+    {
+      "id": "R46",
+      "name": "Тромбоцити и удължени коагулационни времена",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Съвпадението не определя риск от кървене или причина; проверяват се антикоагуланти и клиничен контекст.",
+      "source": "coag",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "PLT",
+          "direction": "low",
+          "required": true
+        },
+        {
+          "marker": "INR",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "aPTT",
+          "direction": "high",
+          "required": false
+        },
+        {
+          "marker": "PT",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Коагулация и съдове",
+      "version": "1-13bedf92",
+      "reference": {
+        "breakdown": "Ниски тромбоцити (PLT) в комбинация с удължени INR, PT или aPTT.",
+        "explanation": "Засягане както на клетъчния (тромбоцити), така и на плазмения (фактори на съсирването) механизъм на кръвосъсирване.",
+        "causes": "Тежко чернодробно увреждане, дисеминирана интравазална коагулация (ДИК), сепсис, масивна кръвозагуба/трансфузии, медикаменти.",
+        "relatedMarkers": "Фибриноген, D-димер, Албумин, ASAT, ALAT, Билирубин."
+      }
+    },
+    {
+      "id": "R47",
+      "name": "Възпаление и коагулационни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Възпалението и коагулационните отклонения могат да съпътстват много състояния; не доказват тромбоза.",
+      "source": "dimer",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "CRP",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "D-димер",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "high",
+          "required": false
+        }
+      ],
+      "category": "Коагулация и съдове",
+      "version": "1-a2031996",
+      "reference": {
+        "breakdown": "Едновременно високи CRP и D-димер (често с висок фибриноген).",
+        "explanation": "Възпалителният процес активира системата на кръвосъсирването (възпалителна коагулопатия).",
+        "causes": "Остри бактериални или вирусни инфекции, сепсис, автоимунни обостряния, следоперативен период, тромбофлебит.",
+        "relatedMarkers": "WBC, NEU#, Прокалцитонин, PLT."
+      }
+    },
+    {
+      "id": "R48",
+      "name": "Тропонин и CK-MB",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "interpretation": "Показатели за оценка на миокардно увреждане; не доказват инфаркт без динамика и клинични данни.",
+      "source": "cardiac",
+      "sameDoc": false,
+      "conditions": [
+        {
+          "marker": "Тропонин",
+          "direction": "high",
+          "required": true
+        },
+        {
+          "marker": "CK-MB",
+          "direction": "high",
+          "required": true
+        }
+      ],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-228ed33d",
+      "reference": {
+        "breakdown": "Едновременно повишени тропонин и сърдечна фракция на креатинкиназата (CK-MB).",
+        "explanation": "Комбинация от два маркера за увреждане на клетките на сърдечния мускул.",
+        "causes": "Остър миокарден инфаркт, миокардит, тежка сърдечна травма или исхемия.",
+        "relatedMarkers": "NT-proBNP, BNP, ASAT, LDH, Креатинин."
+      }
+    },
+    {
+      "id": "M1",
+      "kind": "advanced",
+      "name": "Анемия с възпаление и ограничено желязо",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Желязо",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "TSAT",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "status",
+                "marker": "Феритин",
+                "direction": "normal"
+              },
+              {
+                "op": "status",
+                "marker": "Феритин",
+                "direction": "high"
+              }
+            ]
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "TIBC",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Има анемия и лабораторни данни за ограничена достъпност на желязо при възпаление.",
+      "confirmation": "Уточняване на причината и индивидуалните цели при диализа.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-cf3b0829",
+      "reference": {
+        "breakdown": "Нисък Hb, ниско желязо, ниска TSAT, висок CRP и нормален/висок феритин.",
+        "explanation": "Комбиниран профил на възпалителна анемия с функционално блокиране на желязото.",
+        "causes": "Хронично възпаление, инфекция, автоимунно заболяване, бъбречна недостатъчност.",
+        "relatedMarkers": "TIBC, Ретикулоцити, СУЕ, Албумин."
+      }
+    },
+    {
+      "id": "M2",
+      "kind": "advanced",
+      "name": "Анемия, възпаление и бъбречни отклонения",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Креатинин",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Урея",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Едновременно присъстват три процеса. Това не доказва, че бъбреците причиняват анемията.",
+      "confirmation": "Оценка на железен обмен, ретикулоцити и диализен контекст.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-78208dff",
+      "reference": {
+        "breakdown": "Нисък Hb, висок CRP и високи креатинин и урея.",
+        "explanation": "Наслагване на три взаимосвързани патологични процеса – анемия, възпаление и бъбречна дисфункция.",
+        "causes": "Хронично бъбречно заболяване с придружаваща инфекция или системно възпаление, кардиоренален/възпалителен синдром.",
+        "relatedMarkers": "Желязо, Феритин, Ретикулоцити, eGFR, Албумин."
+      }
+    },
+    {
+      "id": "M3",
+      "kind": "advanced",
+      "name": "Анемия с различни възможни механизми",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "RDW",
+            "direction": "high"
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "status",
+                "marker": "Желязо",
+                "direction": "low"
+              },
+              {
+                "op": "status",
+                "marker": "TSAT",
+                "direction": "low"
+              },
+              {
+                "op": "status",
+                "marker": "Феритин",
+                "direction": "low"
+              }
+            ]
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "MCV",
+          "direction": "any"
+        },
+        {
+          "op": "status",
+          "marker": "Витамин B12",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Фолиева киселина",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 1,
+      "interpretation": "Има повече от един вид лабораторно отклонение, но причините може да се припокриват.",
+      "confirmation": "Хематологична оценка.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-be38bfe4",
+      "reference": {
+        "breakdown": "Нисък Hb, висок RDW (разнородни по размер клетки) и признаци на железен или витаминен дефицит.",
+        "explanation": "Комбинирана (диморфна) анемия, при която едновременно действат два различни дефицита или фактора.",
+        "causes": "Едновременен недостиг на желязо и витамин B12/фолат, или започнало възстановяване след дефицит/кръвопреливане.",
+        "relatedMarkers": "MCV, Желязо, Феритин, Витамин B12, Фолиева киселина, Ретикулоцити."
+      }
+    },
+    {
+      "id": "M4",
+      "kind": "advanced",
+      "name": "Анемия и ниски ретикулоцити",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Ретикулоцити",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "TSAT",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "CRP",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 1,
+      "interpretation": "Ниските ретикулоцити означават, че измереният брой млади червени клетки е нисък.",
+      "confirmation": "Абсолютен/коригиран ретикулоцитен брой и контекст.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-3baf17c1",
+      "reference": {
+        "breakdown": "Нисък Hb и ниски ретикулоцити, подкрепени от ниско желязо/TSAT или висок CRP.",
+        "explanation": "Хипопролиферативна анемия – костният мозък не успява да компенсира ниския хемоглобин поради липса на желязо или възпалително потискане.",
+        "causes": "Железен дефицит, анемия при хронично възпаление, бъбречно заболяване, костномозъчно потискане.",
+        "relatedMarkers": "Феритин, Ret-He, Витамин B12, Креатинин."
+      }
+    },
+    {
+      "id": "M5",
+      "kind": "advanced",
+      "name": "CRP намалява, анемията остава",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "persistence",
+            "marker": "Hb",
+            "direction": "low",
+            "count": 2
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Възпалителният показател намалява, но хемоглобинът остава под нормата на последователни дати.",
+      "confirmation": "Не установява причината за продължаващата анемия.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-8d0459ae",
+      "reference": {
+        "breakdown": "Спадащ тренд на CRP, но Hb остава трайно под нормата на поне две последователни дати в рамките на 14 дни.",
+        "explanation": "Възпалението отзвучава, но възстановяването на хемоглобина изостава (или анемията има друга, невъзпалителна причина).",
+        "causes": "Физиологично по-бавно възстановяване на еритроцитите след инфекция, съпътстващ железен или витаминен дефицит, скрита кръвозагуба.",
+        "relatedMarkers": "Желязо, Феритин, Ретикулоцити, Витамин B12."
+      }
+    },
+    {
+      "id": "M6",
+      "kind": "advanced",
+      "name": "Анемия с хемолизни показатели и Coombs",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "LDH",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Хаптоглобин",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Директен Coombs",
+            "direction": "positive"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Индиректен билирубин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Наблюдава се комбинация, която може да се срещне при разрушаване на червени клетки.",
+      "confirmation": "Положителният Coombs не доказва активна хемолиза; оценяват се трансфузии и други причини.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-a1a3c1f6",
+      "reference": {
+        "breakdown": "Нисък Hb, висок LDH, нисък хаптоглобин и положителен директен Coombs тест.",
+        "explanation": "Силен лабораторен профил за имуномедиирано разрушаване на червени кръвни клетки.",
+        "causes": "Автоимунна хемолитична анемия (топлинни или студови антитела), хемолитична трансфузионна реакция, лекарствена хемолиза.",
+        "relatedMarkers": "Индиректен билирубин, Ретикулоцити, Алоантитела."
+      }
+    },
+    {
+      "id": "M7",
+      "kind": "advanced",
+      "name": "Хемолизни показатели и ниски ретикулоцити",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "LDH",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Хаптоглобин",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Ретикулоцити",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Креатинин",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Съвместно има хемолизни показатели и нисък отчетен брой млади червени клетки.",
+      "confirmation": "Изисква клинична оценка.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-e22fe324",
+      "reference": {
+        "breakdown": "Нисък Hb, висок LDH и нисък хаптоглобин, но при парадоксално ниски ретикулоцити.",
+        "explanation": "Разрушаване на еритроцити, съчетано с неадекватен (потиснат) отговор от костния мозък.",
+        "causes": "Хемолиза на фона на инфекция, възпаление, бъбречна недостатъчност, дефицит на B12/фолат или костномозъчно засягане.",
+        "relatedMarkers": "CRP, Креатинин, Витамин B12, Фолиева киселина, Индиректен билирубин."
+      }
+    },
+    {
+      "id": "M8",
+      "kind": "advanced",
+      "name": "Хемоглобин намалява след документирана трансфузия",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "transfusion",
+            "relation": "after",
+            "maxDays": 14
+          },
+          {
+            "op": "trend",
+            "marker": "Hb",
+            "direction": "down"
+          },
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "LDH",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Индиректен билирубин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Хемоглобинът намалява между сравними дати след въведена трансфузия. Не доказва нетраен ефект или хемолиза.",
+      "confirmation": "Проверка за кървене, обемни изменения и трансфузионни реакции.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-0a68101d",
+      "reference": {
+        "breakdown": "Нисък и продължаващ да спада Hb в рамките на 14 дни след въведено кръвопреливане.",
+        "explanation": "Ефектът от прелятата кръв не се задържа или хемоглобинът пада въпреки трансфузията.",
+        "causes": "Продължаващо активно или скрито кървене, хемолиза (вкл. забавена трансфузионна реакция), разреждане на кръвта от вливания.",
+        "relatedMarkers": "LDH, Индиректен билирубин, Хаптоглобин, Ретикулоцити, Директен Coombs."
+      }
+    },
+    {
+      "id": "M9",
+      "kind": "advanced",
+      "name": "Три клетъчни линии под норма",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "WBC",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "PLT",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Ниски червени, бели кръвни клетки и тромбоцити.",
+      "confirmation": "Причината не се определя от тази комбинация.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-c7a96e74",
+      "reference": {
+        "breakdown": "Едновременно понижени Hb, WBC и PLT.",
+        "explanation": "Лабораторна панцитопения, изискваща изясняване на централна (костномозъчна) или периферна причина.",
+        "causes": "Хематологични заболявания, тежки вирусни инфекции, медикаментозно потискане, тежък мегалобластен дефицит, автоимунни състояния.",
+        "relatedMarkers": "Ретикулоцити, Витамин B12, Фолиева киселина, LDH, CRP."
+      }
+    },
+    {
+      "id": "M10",
+      "kind": "advanced",
+      "name": "Анемия и намалена оксигенация",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Hb",
+            "direction": "low"
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "status",
+                "marker": "SpO₂",
+                "direction": "low"
+              },
+              {
+                "op": "status",
+                "marker": "pO₂",
+                "direction": "low",
+                "material": "артериална"
+              }
+            ]
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Лактат",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Нисък хемоглобин и ниска отчетена оксигенация.",
+      "confirmation": "Вид проба, кислородна поддръжка и клинично състояние.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-328e0909",
+      "reference": {
+        "breakdown": "Нисък Hb в комбинация с ниска SpO₂ или ниско артериално pO₂ (понякога с висок лактат).",
+        "explanation": "Двоен удар върху кислородната доставка – хем има по-малко преносители (Hb), хем те са слабо наситени с кислород.",
+        "causes": "Съчетание на анемия с белодробно или сърдечно заболяване, кървене при дихателна недостатъчност, сепсис.",
+        "relatedMarkers": "pH, HCO₃, NT-proBNP, CRP."
+      }
+    },
+    {
+      "id": "M11",
+      "kind": "advanced",
+      "name": "CRP над норма и ниска сатурация",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "SpO₂",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Прокалцитонин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "NEU#",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Има възпалителен показател и ниска сатурация.",
+      "confirmation": "Пневмонията не се доказва от лаборатории.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Дишане и сърдечна функция",
+      "version": "1-049e4a09",
+      "reference": {
+        "breakdown": "Висок CRP и ниска SpO₂ (често с високи прокалцитонин и неутрофили).",
+        "explanation": "Системно възпаление, придружено от нарушен кислороден обмен.",
+        "causes": "Пневмония, тежък бронхит, COVID-19/вирусни пневмонити, сепсис, белодробна емболия с инфаркт.",
+        "relatedMarkers": "WBC, pO₂, D-димер, Лактат."
+      }
+    },
+    {
+      "id": "M12",
+      "kind": "advanced",
+      "name": "CRP намалява, D-димер нараства",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "trend",
+            "marker": "D-димер",
+            "direction": "up"
+          },
+          {
+            "op": "status",
+            "marker": "D-димер",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Фибриноген",
+          "direction": "any"
+        },
+        {
+          "op": "status",
+          "marker": "PLT",
+          "direction": "any"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Двата показателя се движат в различни посоки; не доказва тромбоза.",
+      "confirmation": "Симптоми и подходящо съдово/образно изследване.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-3019c05f",
+      "reference": {
+        "breakdown": "Възпалителният маркер CRP намалява, но D-димерът се покачва и остава над нормата в рамките на 14 дни.",
+        "explanation": "Разнопосочна динамика – докато общото възпаление стихва, активността на разграждане на съсиреци се увеличава.",
+        "causes": "Развитие на венозна тромбоза (напр. след залежаване при инфекция/операция), образуване или резорбция на хематом.",
+        "relatedMarkers": "Фибриноген, PLT, PT, INR, SpO₂."
+      }
+    },
+    {
+      "id": "M13",
+      "kind": "advanced",
+      "name": "D-димер над норма и тромбоцити намаляват",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "D-димер",
+            "direction": "high"
+          },
+          {
+            "op": "trend",
+            "marker": "PLT",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "PT",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "INR",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Фибриноген",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Променят се показатели, свързани със съсирването.",
+      "confirmation": "Не определя риск от кървене или тромбоза.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Коагулация и съдове",
+      "version": "1-5d8be329",
+      "reference": {
+        "breakdown": "Висок D-димер на фона на спадащ тренд на тромбоцитите (PLT) в рамките на 14 дни.",
+        "explanation": "Повишено образуване и разграждане на микросъсиреци, при което се консумират тромбоцити.",
+        "causes": "Коагулопатия при инфекция/сепсис, тромбоемболизъм, хепарин-индуцирана тромбоцитопения (ХИТ), следоперативни усложнения.",
+        "relatedMarkers": "Фибриноген, PT, INR, aPTT, CRP."
+      }
+    },
+    {
+      "id": "M14",
+      "kind": "advanced",
+      "name": "Бъбречно-метаболитни отклонения",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "HCO₃",
+            "direction": "low"
+          },
+          {
+            "op": "status",
+            "marker": "Урея",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "pH",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Калий",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Нисък бикарбонат и висока урея.",
+      "confirmation": "Кръвни газове и време спрямо диализа.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Бъбреци и диализа",
+      "version": "1-d2881451",
+      "reference": {
+        "breakdown": "Нисък бикарбонат (HCO₃) и висока урея (често с ниско pH и висок калий).",
+        "explanation": "Натрупване на кисели метаболити и азотни продукти поради намалена бъбречна екскреция.",
+        "causes": "Напреднала бъбречна недостатъчност, остро бъбречно увреждане, тежка дехидратация.",
+        "relatedMarkers": "Креатинин, pCO₂, Хлориди, Натрий."
+      }
+    },
+    {
+      "id": "M15",
+      "kind": "advanced",
+      "name": "Възпаление и ниски белтъци",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "CRP",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Албумин",
+            "direction": "low"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Общ белтък",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 1,
+      "interpretation": "Висок CRP и нисък албумин; съпътстващите отклонения дават контекст.",
+      "confirmation": "Не доказва хранителен дефицит или белтъчни загуби.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Белтъци и чернодробни показатели",
+      "version": "1-23c93816",
+      "reference": {
+        "breakdown": "Висок CRP и нисък албумин, придружени от висок феритин, нисък Hb или нисък общ белтък.",
+        "explanation": "Системен възпалителен отговор, при който черният дроб пренасочва синтеза си към острофазови белтъци (CRP, феритин) за сметка на албумина.",
+        "causes": "Тежки или хронични инфекции, автоимунни заболявания, следоперативен стрес, системни възпалителни процеси.",
+        "relatedMarkers": "СУЕ, Фибриноген, WBC."
+      }
+    },
+    {
+      "id": "M16",
+      "kind": "advanced",
+      "name": "Фосфор над норма и отклонен калций",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "Фосфор",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Калций",
+            "direction": "any"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "PTH",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Витамин D",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Отклонения в минералния обмен.",
+      "confirmation": "Вид калций, серийни резултати и диализен контекст.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Бъбреци и диализа",
+      "version": "1-1f398c39",
+      "reference": {
+        "breakdown": "Повишен фосфор в комбинация с нисък или висок калций (често при висок PTH и нисък витамин D).",
+        "explanation": "Дисбаланс между калция и фосфора, който крие риск от калцификация на съдовете или костни промени.",
+        "causes": "Хронично бъбречно заболяване, хипопаратиреоидизъм, прекомерен прием на фосфати или витамин D.",
+        "relatedMarkers": "Креатинин, Урея, Албумин, ALP."
+      }
+    },
+    {
+      "id": "M17",
+      "kind": "advanced",
+      "name": "CRP намалява, хемоглобин намалява",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "trend",
+            "marker": "Hb",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Два различни процеса се движат надолу; намаляващ CRP не означава, че анемията се подобрява.",
+      "confirmation": "Проверка на лечение, кръвопреливане и обемен статус.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-51c32238",
+      "reference": {
+        "breakdown": "Едновременно намаляване на CRP и спад на хемоглобина (Hb) в рамките на 14 дни.",
+        "explanation": "Възпалението се подобрява, но анемията се задълбочава.",
+        "causes": "Кръвозагуба, потиснато кръвотворене след тежко възпаление, медикаментозен ефект или хемодилуция (вливане на течности).",
+        "relatedMarkers": "Желязо, Ретикулоцити, LDH, Билирубин."
+      }
+    },
+    {
+      "id": "M18",
+      "kind": "advanced",
+      "name": "Феритин расте, TSAT намалява",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "Феритин",
+            "direction": "up"
+          },
+          {
+            "op": "trend",
+            "marker": "TSAT",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Желязо",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Показателите за железен обмен се променят в различни посоки.",
+      "confirmation": "Не доказва функционален железен дефицит.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-b3f129d0",
+      "reference": {
+        "breakdown": "Покачващ се феритин при едновременно спадаща сатурация на трансферина (TSAT) в рамките на 14 дни.",
+        "explanation": "Динамично задълбочаване на възпалителното блокиране на желязото – запасите (феритин) се пълнят/реагират острофазово, а циркулиращото желязо за клетките (TSAT) пада.",
+        "causes": "Развитие или обостряне на инфекция, системно възпаление, чернодробно дразнене.",
+        "relatedMarkers": "CRP, Желязо, TIBC, Hb."
+      }
+    },
+    {
+      "id": "M19",
+      "kind": "advanced",
+      "name": "CRP намалява, албумин намалява",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "trend",
+            "marker": "Албумин",
+            "direction": "down"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Албумин",
+          "direction": "low"
+        },
+        {
+          "op": "status",
+          "marker": "Общ белтък",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Намаляващ CRP и намаляващ албумин; общото състояние не може да се заключи само от тях.",
+      "confirmation": "Оценка на течности, загуби, възпаление и хранене.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-1d608429",
+      "reference": {
+        "breakdown": "Намаляващ CRP, но продължаващ спад на албумина в рамките на 14 дни.",
+        "explanation": "Възпалението отшумява, но белтъчният статус продължава да се влошава.",
+        "causes": "Недостатъчен белтъчен прием/недохранване, продължаваща загуба на белтък (през бъбреците или червата), задръжка на течности (разреждане) или чернодробна слабост.",
+        "relatedMarkers": "Общ белтък, Белтък в урината, ASAT, ALAT, Креатинин."
+      }
+    },
+    {
+      "id": "M20",
+      "kind": "advanced",
+      "name": "CRP намалява, сатурацията остава ниска",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "trend",
+            "marker": "CRP",
+            "direction": "down"
+          },
+          {
+            "op": "persistence",
+            "marker": "SpO₂",
+            "direction": "low",
+            "count": 2
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Възпалителният показател намалява, но измерената сатурация остава ниска.",
+      "confirmation": "Съпоставка с кислородна поддръжка и клинично състояние.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-42b4bf75",
+      "reference": {
+        "breakdown": "Намаляващ CRP, но трайно ниска сатурация (SpO₂) на последователни дати в рамките на 14 дни.",
+        "explanation": "Възпалителните маркери в кръвта спадат, но дихателната функция все още не се е възстановила напълно.",
+        "causes": "Бавно разнасяне на белодробни промени след пневмония, подлежащо хронично белодробно или сърдечно заболяване, анемия.",
+        "relatedMarkers": "Hb, pO₂, pCO₂, NT-proBNP, D-димер."
+      }
+    },
+    {
+      "id": "M21",
+      "kind": "advanced",
+      "name": "Нормална сатурация и трайно нисък Hb",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "SpO₂",
+            "direction": "normal"
+          },
+          {
+            "op": "persistence",
+            "marker": "Hb",
+            "direction": "low",
+            "count": 2
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Нормална сатурация не показва количеството хемоглобин.",
+      "confirmation": "Не установява причината за задух.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Анемия и железен обмен",
+      "version": "1-5f67420c",
+      "reference": {
+        "breakdown": "Нормална кислородна сатурация (SpO₂) при трайно нисък хемоглобин на две или повече дати.",
+        "explanation": "Белите дробове насищат наличния хемоглобин с кислород нормално, но общият капацитет за пренос на кислород остава нисък заради хроничната анемия.",
+        "causes": "Хронична анемия (желязодефицитна, бъбречна, възпалителна), при която задухът и умората идват от ниския Hb, а не от белодробен проблем.",
+        "relatedMarkers": "RBC, HCT, Желязо, Феритин, NT-proBNP."
+      }
+    },
+    {
+      "id": "M22",
+      "kind": "advanced",
+      "name": "LDH и ASAT над норма",
+      "enabled": true,
+      "days": 1,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "status",
+            "marker": "LDH",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "ASAT",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Билирубин",
+          "direction": "high"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Два неспецифични показателя са повишени.",
+      "confirmation": "Не доказват туморна активност или чернодробно увреждане.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Онкология и системно отражение",
+      "version": "1-b7bf49ad",
+      "reference": {
+        "breakdown": "Едновременно високи LDH и ASAT (понякога придружени от висок билирубин).",
+        "explanation": "Неспецифичен белег за повишен клетъчен разпад или тъканно увреждане (тъй като и двата ензима се намират в черния дроб, мускулите, сърцето и еритроцитите).",
+        "causes": "Чернодробно увреждане, хемолиза (разпад на еритроцити), мускулно увреждане/натоварване, миокардна исхемия, системни заболявания.",
+        "relatedMarkers": "ALAT, CK, CK-MB, Хаптоглобин, Индиректен билирубин, Ретикулоцити."
+      }
+    },
+    {
+      "id": "M23",
+      "kind": "advanced",
+      "name": "Отклонения в две органни системи след лечение",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "treatment",
+            "relation": "after",
+            "maxDays": 14
+          },
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "all",
+                "items": [
+                  {
+                    "op": "status",
+                    "marker": "Креатинин",
+                    "direction": "high"
+                  },
+                  {
+                    "op": "status",
+                    "marker": "ALAT",
+                    "direction": "high"
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "items": [
+                  {
+                    "op": "status",
+                    "marker": "Креатинин",
+                    "direction": "high"
+                  },
+                  {
+                    "op": "status",
+                    "marker": "PLT",
+                    "direction": "low"
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "items": [
+                  {
+                    "op": "status",
+                    "marker": "ALAT",
+                    "direction": "high"
+                  },
+                  {
+                    "op": "status",
+                    "marker": "PLT",
+                    "direction": "low"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Налице са отклонения след въведена дата на лечение, но времевата връзка не доказва токсичност.",
+      "confirmation": "Оценка на други причини и точен вид лечение.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Онкология и системно отражение",
+      "version": "1-b26958f3",
+      "reference": {
+        "breakdown": "Комбинация от две отклонения сред висок креатинин (бъбреци), висок ALAT (черен дроб) и ниски PLT (костен мозък/кръв) в рамките на 14 дни след документирано лечение.",
+        "explanation": "Едновременно засягане на две системи (бъбречна, чернодробна или хематологична) във времева връзка след терапия.",
+        "causes": "Страничен ефект или токсичност от системно лечение (химиотерапия, антибиотици, имунотерапия), дехидратация или прогресия на основното заболяване.",
+        "relatedMarkers": "Урея, ASAT, Билирубин, WBC, Hb, CRP."
+      }
+    },
+    {
+      "id": "M24",
+      "kind": "advanced",
+      "name": "Урея преди документирана диализа",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "dialysis",
+            "relation": "before",
+            "maxDays": 3
+          },
+          {
+            "op": "status",
+            "marker": "Урея",
+            "direction": "high"
+          },
+          {
+            "op": "status",
+            "marker": "Креатинин",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Изследванията са на дати преди въведената процедура.",
+      "confirmation": "Не определя Kt/V или ефективност.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Бъбреци и диализа",
+      "version": "1-5b440f0f",
+      "reference": {
+        "breakdown": "Високи урея и креатинин, измерени в рамките на 3 дни преди диализна процедура.",
+        "explanation": "Отразява изходното ниво на уремични токсини преди пречистване на кръвта.",
+        "causes": "Очаквана преддиализна находка; силно завишени стойности могат да сочат висок белтъчен прием или пропусната/недостатъчна предходна диализа.",
+        "relatedMarkers": "Калий, Фосфор, HCO₃, Натрий."
+      }
+    },
+    {
+      "id": "M25",
+      "kind": "advanced",
+      "name": "Промяна на урея след документирана диализа",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "event",
+            "type": "dialysis",
+            "relation": "after",
+            "maxDays": 7
+          },
+          {
+            "op": "trend",
+            "marker": "Урея",
+            "direction": "down"
+          },
+          {
+            "op": "status",
+            "marker": "Креатинин",
+            "direction": "high"
+          }
+        ]
+      },
+      "support": [],
+      "minSupport": 0,
+      "interpretation": "Уреята намалява между сравними дати след въведената процедура.",
+      "confirmation": "Не е измерване на адекватността на една диализа.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Бъбреци и диализа",
+      "version": "1-dc576009",
+      "reference": {
+        "breakdown": "Понижение на уреята след проведена диализна процедура (при запазен висок креатинин).",
+        "explanation": "Потвърждава лабораторно отстраняване на урея в периода след диализа.",
+        "causes": "Очакван ефект от диализното лечение.",
+        "relatedMarkers": "Калий, Фосфор, HCO₃."
+      }
+    },
+    {
+      "id": "M26",
+      "kind": "advanced",
+      "name": "Нисък Hb и CRP над норма на последователни дати",
+      "enabled": true,
+      "days": 14,
+      "required": {
+        "op": "all",
+        "items": [
+          {
+            "op": "persistence",
+            "marker": "Hb",
+            "direction": "low",
+            "count": 2
+          },
+          {
+            "op": "persistence",
+            "marker": "CRP",
+            "direction": "high",
+            "count": 2
+          }
+        ]
+      },
+      "support": [
+        {
+          "op": "status",
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "op": "status",
+          "marker": "Албумин",
+          "direction": "low"
+        }
+      ],
+      "minSupport": 0,
+      "interpretation": "Анемията и повишеният CRP се повтарят в периода.",
+      "confirmation": "Не означава, че единият процес причинява другия.",
+      "exclusions": [],
+      "conflicts": [],
+      "category": "Динамика",
+      "version": "1-49f0d82f",
+      "reference": {
+        "breakdown": "Персистиращо нисък Hb и трайно висок CRP на поне две дати в рамките на 14 дни.",
+        "explanation": "Продължително съчетание на активен възпалителен процес и анемия без бърза тенденция към нормализиране.",
+        "causes": "Хронично или трудно овладяемо възпаление/инфекция, водещо до анемия на хроничното заболяване.",
+        "relatedMarkers": "Феритин, Албумин, Желязо, TSAT, СУЕ."
+      }
+    },
+    {
+      "id": "G12",
+      "name": "Железен обмен при възпаление – изисква ниска TSAT",
+      "category": "Анемия и железен обмен",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low"
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low"
+        },
+        {
+          "marker": "Трансферин",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "TSAT"
+        ],
+        [
+          "Феритин"
+        ],
+        [
+          "CRP"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "При възпаление запасите могат да изглеждат високи, а желязото да е трудно достъпно за кръвотворенето. Комбинацията не е диагноза и не определя лечение.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-5dd8549a",
+      "reference": {
+        "breakdown": "Ниска сатурация на трансферина (TSAT), висок феритин и висок CRP (често с ниско желязо, нисък TIBC и нисък Hb).",
+        "explanation": "Потвърждава ограничена наличност на желязо за еритропоеза поради възпалително задържане в депата.",
+        "causes": "Възпалителни процеси, инфекции, хронично бъбречно заболяване.",
+        "relatedMarkers": "Трансферин, Ret-He, Ретикулоцити."
+      }
+    },
+    {
+      "id": "G25",
+      "name": "Анемия със слаб измерен ретикулоцитен отговор",
+      "category": "Анемия и железен обмен",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "marker": "Ретикулоцити",
+          "direction": "low"
+        },
+        {
+          "marker": "Ret-He",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "Креатинин",
+          "direction": "high"
+        },
+        {
+          "marker": "TSAT",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Hb"
+        ],
+        [
+          "Ретикулоцити"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Ниският брой новообразувани червени клетки при анемия може да сочи недостатъчно производство. Нормален брой ретикулоцити не изключва слаб отговор.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-1f0062d6",
+      "reference": {
+        "breakdown": "Нисък Hb и ниски ретикулоцити, придружени от нисък Ret-He, висок CRP, висок креатинин или ниска TSAT.",
+        "explanation": "Недостатъчно производство на нови еритроцити поради липса на достъпно желязо, възпаление или бъбречна дисфункция.",
+        "causes": "Бъбречна анемия, анемия при хронично възпаление, железен дефицит.",
+        "relatedMarkers": "Желязо, Феритин, Урея, eGFR."
+      }
+    },
+    {
+      "id": "G29",
+      "name": "Коагулационни отклонения с ниски тромбоцити",
+      "category": "Коагулация и съдове",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "D-димер",
+          "direction": "high"
+        },
+        {
+          "marker": "PLT",
+          "direction": "low"
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "low"
+        },
+        {
+          "marker": "INR",
+          "direction": "high"
+        },
+        {
+          "marker": "aPTT",
+          "direction": "high"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "D-димер"
+        ],
+        [
+          "PLT"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Показател за разграждане на съсиреци е повишен, а тромбоцитите са намалени. Причината може да е различна и изисква оценка.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-e9b3522d",
+      "reference": {
+        "breakdown": "Висок D-димер и ниски тромбоцити (PLT), придружени от нисък фибриноген или високи INR/aPTT.",
+        "explanation": "Консумативна коагулопатия – изчерпване на фактори на съсирването и тромбоцити при активно разграждане на фибрин.",
+        "causes": "ДИК синдром, тежък сепсис, напреднала чернодробна цироза, тежки травми или усложнения.",
+        "relatedMarkers": "PT, CRP, Прокалцитонин, Албумин."
+      }
+    },
+    {
+      "id": "G30",
+      "name": "Сърдечно-бъбречни съпътстващи показатели",
+      "category": "Дишане и сърдечна функция",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "NT-proBNP",
+          "direction": "high"
+        },
+        {
+          "marker": "BNP",
+          "direction": "high"
+        },
+        {
+          "marker": "Креатинин",
+          "direction": "high"
+        },
+        {
+          "marker": "Урея",
+          "direction": "high"
+        },
+        {
+          "marker": "Натрий",
+          "direction": "any"
+        },
+        {
+          "marker": "Калий",
+          "direction": "any"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "NT-proBNP",
+          "BNP"
+        ],
+        [
+          "Креатинин",
+          "Урея"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Заедно са изменени бъбречни и сърдечни показатели. За обемно претоварване са нужни допълнителни данни за тегло, диализа и застой.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-7c3689f2",
+      "reference": {
+        "breakdown": "Висок NT-proBNP или BNP в комбинация с високи креатинин или урея (често с електролитни промени).",
+        "explanation": "Кардиоренален профил – сърдечното натоварване и бъбречната дисфункция си влияят взаимно (и бъбречната недостатъчност забавя изчистването на BNP).",
+        "causes": "Сърдечна недостатъчност с бъбречно засягане, хронично бъбречно заболяване със задръжка на течности/хиперволемия.",
+        "relatedMarkers": "Натрий, Калий, Албумин, Hb."
+      }
+    },
+    {
+      "id": "G34",
+      "name": "Бъбречни и минерални отклонения",
+      "category": "Бъбреци и диализа",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Креатинин",
+          "direction": "high"
+        },
+        {
+          "marker": "Урея",
+          "direction": "high"
+        },
+        {
+          "marker": "Фосфор",
+          "direction": "high"
+        },
+        {
+          "marker": "Калций",
+          "direction": "any"
+        },
+        {
+          "marker": "PTH",
+          "direction": "high"
+        },
+        {
+          "marker": "Витамин D",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Креатинин",
+          "Урея"
+        ],
+        [
+          "Фосфор",
+          "Калций",
+          "PTH"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Бъбречно заболяване и промени в минералния баланс може да се наслагват. За костно-минерална оценка са важни и PTH и калций.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-baf69748",
+      "reference": {
+        "breakdown": "Високи креатинин/урея в комбинация с отклонения във фосфор, калций, PTH или витамин D.",
+        "explanation": "Хронично бъбречно-минерално и костно нарушение (CKD-MBD).",
+        "causes": "Намалена бъбречна функция, водеща до задръжка на фосфор, намалено активиране на витамин D и вторично повишение на PTH.",
+        "relatedMarkers": "eGFR, ALP, Албумин, HCO₃."
+      }
+    },
+    {
+      "id": "G35",
+      "name": "Промени в чернодробни клетки и жлъчни показатели",
+      "category": "Белтъци и чернодробни показатели",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "ALAT",
+          "direction": "high"
+        },
+        {
+          "marker": "ASAT",
+          "direction": "high"
+        },
+        {
+          "marker": "ALP",
+          "direction": "high"
+        },
+        {
+          "marker": "GGT",
+          "direction": "high"
+        },
+        {
+          "marker": "Директен билирубин",
+          "direction": "high"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "ALAT",
+          "ASAT"
+        ],
+        [
+          "ALP",
+          "GGT",
+          "Директен билирубин"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Едновременно са изменени показатели, свързани с клетките на черния дроб и с жлъчката. Нужна е оценка на причината.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-547f173a",
+      "reference": {
+        "breakdown": "Смесен профил – повишени трансаминази (ALAT/ASAT) заедно с повишени холестатични маркери (ALP/GGT/директен билирубин).",
+        "explanation": "Смесено хепатоцелуларно и холестатично засягане на черния дроб и жлъчната система.",
+        "causes": "Холангит, медикаментозно чернодробно увреждане, остър хепатит с холестатична компонента, жлъчна обструкция.",
+        "relatedMarkers": "Албумин, INR, CRP, WBC."
+      }
+    },
+    {
+      "id": "G36",
+      "name": "Ниски албумин и общ белтък при възпаление",
+      "category": "Белтъци и чернодробни показатели",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Албумин",
+          "direction": "low"
+        },
+        {
+          "marker": "Общ белтък",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Албумин"
+        ],
+        [
+          "Общ белтък"
+        ],
+        [
+          "CRP"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Понижени белтъци и възпаление могат да съществуват едновременно и да съпътстват отоци.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-2caf6bf1",
+      "reference": {
+        "breakdown": "Едновременно ниски албумин и общ белтък на фона на висок CRP.",
+        "explanation": "Изразена хипопротеинемия, съпътствана от активен възпалителен процес.",
+        "causes": "Хронично възпаление с белтъчно изчерпване, тежки инфекции, нефротичен синдром или чернодробно заболяване с придружаваща инфекция.",
+        "relatedMarkers": "Белтък в урината, Креатинин, ASAT, ALAT, Hb."
+      }
+    },
+    {
+      "id": "G42",
+      "name": "Намаляваща SpO₂ и намаляващ Hb",
+      "category": "Разнопосочна динамика",
+      "min": 2,
+      "days": 7,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "SpO₂",
+          "direction": "falling"
+        },
+        {
+          "marker": "Hb",
+          "direction": "falling"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "SpO₂"
+        ],
+        [
+          "Hb"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Сатурацията и хемоглобинът намаляват на сравними дати. Малка промяна може да е измервателна вариация; остър задух изисква незабавна медицинска оценка.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-ac0d3093",
+      "reference": {
+        "breakdown": "Едновременен спад в стойностите на SpO₂ и Hb в рамките на 7 дни.",
+        "explanation": "Паралелно влошаване както на кислородното насищане, така и на нивото на хемоглобина.",
+        "causes": "Остро усложнение (напр. кръвозагуба при белодробен/сърдечен проблем, сепсис, тежка инфекция) или задръжка на течности с белодробен застой и разреждане на кръвта.",
+        "relatedMarkers": "pO₂, Лактат, CRP, NT-proBNP, D-димер."
+      }
+    },
+    {
+      "id": "G43",
+      "name": "Ниско желязо при висок феритин и възпаление",
+      "category": "Анемия и железен обмен",
+      "min": 4,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "marker": "Феритин",
+          "direction": "high"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "TIBC",
+          "direction": "low"
+        },
+        {
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Желязо"
+        ],
+        [
+          "Феритин"
+        ],
+        [
+          "CRP"
+        ],
+        [
+          "TIBC",
+          "Hb"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Серумното желязо е ниско, въпреки висок феритин и възпаление. Това е описателно съвпадение, не диагноза. TSAT и останалите показатели трябва да се оценят отделно.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-a4d83bfe",
+      "reference": {
+        "breakdown": "Ниско серумно желязо, висок феритин и висок CRP в комбинация с нисък TIBC или нисък Hb.",
+        "explanation": "Класически профил на преразпределение на желязото при остро или хронично възпаление.",
+        "causes": "Инфекции, системни възпалителни заболявания, бъбречни или онкологични състояния.",
+        "relatedMarkers": "TSAT, Трансферин, СУЕ."
+      }
+    },
+    {
+      "id": "G44",
+      "name": "Анемия, възпаление и коагулационни отклонения",
+      "category": "Коагулация и съдове",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "marker": "CRP",
+          "direction": "high"
+        },
+        {
+          "marker": "D-димер",
+          "direction": "high"
+        },
+        {
+          "marker": "PLT",
+          "direction": "any"
+        },
+        {
+          "marker": "Фибриноген",
+          "direction": "any"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Hb"
+        ],
+        [
+          "CRP"
+        ],
+        [
+          "D-димер"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Едновременно присъстват отклонения в хемоглобина, възпалението и съсирването. Това не установява един общ механизъм или тромбоза.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-244694a5",
+      "reference": {
+        "breakdown": "Едновременно нисък Hb, висок CRP и висок D-димер (с възможни промени в PLT и фибриноген).",
+        "explanation": "Системно съчетание на анемия, възпалителен отговор и активация на съсирването.",
+        "causes": "Тежки инфекции, хронични възпалителни заболявания, онкологични процеси, следоперативни състояния.",
+        "relatedMarkers": "WBC, Феритин, Албумин, Креатинин."
+      }
+    },
+    {
+      "id": "G45",
+      "name": "Нисък Hb с нормален MCV и висок RDW",
+      "category": "Анемия и железен обмен",
+      "min": 3,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Hb",
+          "direction": "low"
+        },
+        {
+          "marker": "MCV",
+          "direction": "normal"
+        },
+        {
+          "marker": "RDW",
+          "direction": "high"
+        },
+        {
+          "marker": "Желязо",
+          "direction": "low"
+        },
+        {
+          "marker": "Ret-He",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Hb"
+        ],
+        [
+          "MCV"
+        ],
+        [
+          "RDW"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "Средният размер на червените клетки е нормален, но размерите им са разнородни. Анемията може да има повече от една причина.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-b7cf7a4f",
+      "reference": {
+        "breakdown": "Нисък Hb, нормален среден обем на клетките (MCV), но повишена разнородност на обема им (висок RDW).",
+        "explanation": "Анизоцитоза при нормоцитна анемия – в кръвта циркулират едновременно малки и големи клетки, които се усредняват.",
+        "causes": "Ранен етап на железен или витаминен дефицит, смесен дефицит (желязо + B12/фолат), състояние след кръвопреливане.",
+        "relatedMarkers": "Желязо, Феритин, Ret-He, Витамин B12, Фолиева киселина."
+      }
+    },
+    {
+      "id": "G47",
+      "name": "Съпътстващи положителни имунологични тестове",
+      "category": "Анемия и железен обмен",
+      "min": 2,
+      "days": 1,
+      "enabled": true,
+      "note": "",
+      "conditions": [
+        {
+          "marker": "Директен Coombs",
+          "direction": "positive"
+        },
+        {
+          "marker": "Алоантитела – ензимен тест",
+          "direction": "positive"
+        },
+        {
+          "marker": "Hb",
+          "direction": "low"
+        }
+      ],
+      "requiredGroups": [
+        [
+          "Директен Coombs"
+        ],
+        [
+          "Алоантитела – ензимен тест"
+        ]
+      ],
+      "kind": "grouped",
+      "interpretation": "И двата имунологични теста са отчетени като положителни. Това е важно за имунохематологична оценка и съвместимостта при кръвопреливане, но не доказва активна хемолиза.",
+      "confirmation": "Лабораторно съвпадение, не диагноза.",
+      "version": "1-5ce26e35",
+      "reference": {
+        "breakdown": "Положителен директен Coombs и положителен ензимен тест за алоантитела (често с нисък Hb).",
+        "explanation": "Наличие както на автоантитела/комплемент върху собствените еритроцити, така и на алоантитела (срещу чужди кръвногрупови антигени).",
+        "causes": "Предходни кръвопреливания, бременност, автоимунни хемолитични процеси.",
+        "relatedMarkers": "LDH, Хаптоглобин, Индиректен билирубин, Ретикулоцити."
+      }
+    }
+  ]
+}
