@@ -158,3 +158,28 @@ html body.mc-menu-style dialog#analysis108 .an-badge{font-size:11px!important;pa
  html body.mc-menu-style main :is(small,.badge,.chart-meta,.refs,.deviation,.chart-zoom,.mc-edit-record){font-size:12px!important;line-height:1.4!important}
  html body.mc-menu-style main :is(#compact70,#compare,#picker) :is(.day-list,.report-list,.marker-list) label small{font-size:12px!important}
 }
+
+/* Analysis v130: compact period controls, contextual filters and lazy episode detail. */
+#analysis108 .an-presets{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;max-width:620px}
+#analysis108 .an-presets button{min-width:0;padding:6px 9px}
+#analysis108 .an-context{margin:8px 0}
+#analysis108 .an-context>summary{color:#264c64}
+#analysis108 .an-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#analysis108 .an-context-grid select{width:100%;min-width:0}
+#analysis108 .an-results-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border:1px solid #d5e0eb;border-radius:8px;background:#fff}
+#analysis108 .an-results-controls>label:first-child{flex:1;min-width:180px}
+#analysis108 .an-results-controls .an-check{flex-direction:row;align-items:center;min-height:42px}
+#analysis108 .an-result-toolbar .an-actions{margin:0;flex-shrink:0}
+#analysis108 .an-episode-body{padding:10px 12px;background:#fff;border:1px solid #dce5ee;border-top:0;border-radius:0 0 8px 8px}
+#analysis108 .an-episode-body>.an-result{margin:6px 0}
+#analysis108 .an-structured{display:grid;gap:5px}
+#analysis108 .an-struct-line{display:grid;grid-template-columns:minmax(105px,155px) minmax(0,1fr);gap:10px;border-bottom:1px solid #e4edf0;padding:6px 0;font-size:13px;overflow-wrap:anywhere}
+#analysis108 .an-struct-line:last-child{border-bottom:0}
+#analysis108 .an-data-coverage{padding:10px 0}
+@media(max-width:700px){#analysis108 .an-presets{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;flex-basis:100%}#analysis108 .an-context-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#analysis108 .an-result-toolbar{flex-wrap:wrap}#analysis108 .an-struct-line{grid-template-columns:minmax(90px,115px) minmax(0,1fr);gap:6px}}
+/* V131: date replaces the generic match badge; the coverage remains separate. */
+html body.mc-menu-style dialog#analysis108 .an-date-badge{background:#e5eff5;color:#224c63;font-size:12px!important;font-variant-numeric:tabular-nums;white-space:normal;flex:0 0 auto;max-width:185px;line-height:1.35!important}
+html body.mc-menu-style dialog#analysis108 .an-result-meta{grid-template-columns:minmax(88px,auto) minmax(85px,auto)}
+@media(max-width:720px){html body.mc-menu-style dialog#analysis108 .an-result-label{flex-wrap:wrap}html body.mc-menu-style dialog#analysis108 .an-result-meta{grid-template-columns:minmax(85px,auto) minmax(0,1fr);justify-content:start}html body.mc-menu-style dialog#analysis108 .an-date-badge{max-width:none}}
+#analysis108 .an-results-controls>label:nth-child(2){min-width:132px}
+#analysis108 .an-date-badge{background:#e5eff5!important;color:#224c63!important;border-radius:6px}

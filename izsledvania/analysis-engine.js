@@ -101,7 +101,8 @@ function migrate(saved){
   return prior;
  }),...saved.filter(r=>!fresh.some(n=>n.id===r.id))];
 }
-const canonical=s=>{const n=normalize(s);return Object.keys(aliases).find(k=>aliases[k].split(';').some(a=>normalize(a)===n))||n};
+const aliasLookup=new Map();for(const [key,names] of Object.entries(aliases))for(const alias of names.split(';')){const n=normalize(alias);if(!aliasLookup.has(n))aliasLookup.set(n,key)}
+const canonical=s=>{const n=normalize(s);return aliasLookup.get(n)||n};
 const number=s=>/^[-+]?\d+(?:[.,]\d+)?$/.test(String(s??'').trim())?Number(String(s).replace(',','.')):NaN;
 function date(s){const m=String(s??'').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/),i=String(s??'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m&&!i)return NaN;const [y,mo,d]=m?[+m[3],+m[2],+m[1]]:[+i[1],+i[2],+i[3]];const ms=Date.UTC(y,mo-1,d);return new Date(ms).toISOString().slice(0,10)===`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`?ms:NaN}
 const iso=ms=>new Date(ms).toISOString().slice(0,10);
@@ -129,9 +130,9 @@ function run(rows,rules,from,to){
   const required=[...conditions].filter(([k,c])=>c.required).map(([k])=>k);
   const hits=relevant.filter(r=>isMatch(r,conditions.get(r.key)));
   const dates=[...new Set(hits.map(r=>r.ts))],seen=new Set(),full=[];
-  let best=null;
+  let best=null,left=0,right=0;
   for(const anchor of dates){
-   const window=relevant.filter(r=>r.ts>=anchor&&r.ts<=anchor+(rule.days-1)*86400000);
+   while(left<relevant.length&&relevant[left].ts<anchor)left++;right=Math.max(left,right);const limit=anchor+(rule.days-1)*86400000;while(right<relevant.length&&relevant[right].ts<=limit)right++;const window=relevant.slice(left,right);
    const sets=rule.sameDoc?[...new Set(window.filter(r=>r.doc&&r.mat).map(sampleKey))].map(k=>window.filter(r=>sampleKey(r)===k)):[window];
    for(const group of sets){
     const evidence=group.filter(r=>isMatch(r,conditions.get(r.key)));

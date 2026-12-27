@@ -198,7 +198,7 @@ function defaults(){
 const directions=new Set(['low','high','any','normal','positive','negative','rising','falling','persistentLow','persistentHigh']);
 const trendDirections=new Set(['rising','falling','persistentLow','persistentHigh']);
 const unitKey=s=>normalize(s).replace(/[µμ]/g,'u').replace(/\s+/g,'').replace(/мкмол/g,'umol').replace(/л$/g,'l');
-const phaseKey=r=>normalize(r.phase??r.dialysisPhase??r.context??[r.period??'',r.transfusion??'',r.hospital??''].filter(Boolean).join('|'));
+const phaseKey=r=>normalize(r.phase||r.dialysisPhase||r.context||[r.period??'',r.transfusion??'',r.hospital??''].filter(Boolean).join('|'));
 const specimenKey=r=>normalize(r.material??r.mat??r.specimen??'');
 const sourceKey=r=>normalize(r.source??r.lab??'');
 const specimenConflict=r=>{

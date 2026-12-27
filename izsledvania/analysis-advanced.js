@@ -1,8 +1,8 @@
 (function(root){
 'use strict';
 const A=root.MCaseAnalysis, DAY=86400000;
-const dirs=['low','high','normal','any','positive','negative'], eventTypes=['transfusion','dialysis','treatment','imaging','other'];
-const eventLabels={transfusion:'Кръвопреливане',dialysis:'Диализа',treatment:'Лечение',imaging:'Образно изследване',other:'Друго'};
+const dirs=['low','high','normal','any','positive','negative'], eventTypes=['transfusion','dialysis','crrt','hospitalization','treatment','imaging','other'];
+const eventLabels={transfusion:'Кръвопреливане',dialysis:'Диализа',crrt:'CRRT',hospitalization:'Хоспитализация',treatment:'Лечение',imaging:'Образно изследване',other:'Друго'};
 const dirLabels={low:'под норма ↓',high:'над норма ↑',normal:'в норма',any:'извън норма ↕',positive:'положителен',negative:'отрицателен',up:'нараства ↑',down:'намалява ↓',equal:'без промяна'};
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
 const uniq=rs=>[...new Map(rs.map(r=>[r._pos??JSON.stringify([r.day,r.marker,r.result,r.unit,r.doc,r.source,r.mat]),r])).values()];
@@ -38,7 +38,7 @@ function comparable(rows){
  const groups=new Map();
  for(const r of rows){
   if(!r.unit||!r.mat||!r.source||!Number.isFinite(A.number(r.result)))continue;
-  const key=JSON.stringify([norm(r.unit).replace(/[µμ]/g,'u'),norm(r.mat),norm(r.source),norm(r.period),norm(r.transfusion),norm(r.hospital)]);
+  const key=JSON.stringify([norm(r.unit).replace(/[µμ]/g,'u'),norm(r.mat),norm(r.source),norm(r.period),norm(r.transfusion),norm(r.hospital),norm(r.phase||r.dialysisPhase||r.context)]);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);
  }
  const series=[];
@@ -74,15 +74,15 @@ function evaluate(n,rows,anchor,events){
  const yes=n.op==='trend'?({up:delta>0,down:delta<0,equal:delta===0})[n.direction]:n.op==='delta'?compare(delta,n.operator,n.value):pct===null?null:compare(pct,n.operator,n.value);
  return {...o,status:yes===null?'unknown':yes?'match':'different',evidence:[a,b],detail:a.day+' '+a.result+' → '+b.day+' '+b.result+' '+b.unit+' · Δ '+Number(delta.toFixed(5))+(pct===null?'':' · '+pct.toFixed(1)+'%')+' (сравнение на първа и последна дата, не клиничен праг)'};
 }
-function scan(rows,rules,from,to,events=[]){
+function scan(rows,rules,from,to,events=[],options={}){
  const start=A.date(from),end=A.date(to);
  if(!Number.isFinite(start)||!Number.isFinite(end)||start>end)throw Error('Невалиден период.');
  const scoped=rows.map(r=>({...r,ts:A.date(r.day),key:A.canonical(r.marker),direction:A.assessment(r)})).filter(r=>r.ts>=start&&r.ts<=end).sort((a,b)=>a.ts-b.ts);
  const anchors=[...new Set(scoped.map(r=>r.ts))],results=[],partials=[];
  for(const rule of rules){
-  let best=null,full=null;
+  let best=null,full=null;const matches=[];let left=0,right=0;
   for(const anchor of anchors){
-   let window=scoped.filter(r=>r.ts>=anchor-(rule.days-1)*DAY&&r.ts<=anchor);
+   while(left<scoped.length&&scoped[left].ts<anchor-(rule.days-1)*DAY)left++;right=Math.max(left,right);while(right<scoped.length&&scoped[right].ts<=anchor)right++;let window=scoped.slice(left,right);
    // Direct required event restricts every measurement to the same side of one explicit event.
    const eventChecks=rule.required.items.filter(n=>n.op==='event');
    for(const n of eventChecks){const matches=events.filter(e=>e.type===n.type&&Number.isFinite(A.date(e.day))).map(e=>A.date(e.day)).filter(ts=>n.relation==='after'?anchor>ts&&anchor-ts<=n.maxDays*DAY:anchor<ts&&ts-anchor<=n.maxDays*DAY).sort((a,b)=>Math.abs(a-anchor)-Math.abs(b-anchor));if(matches.length)window=window.filter(r=>n.relation==='after'?r.ts>matches[0]:r.ts<matches[0]);}
@@ -92,10 +92,10 @@ function scan(rows,rules,from,to,events=[]){
    const blocked=exclusions.some(x=>x.status!=='different'),conflict=conflicts.some(x=>x.status==='match')||required.some(x=>x.status==='conflict');
    const entry={advanced:true,id:rule.id,rule:rule.name,from:A.iso(window[0]?.ts??anchor),to:A.iso(anchor),count:matched+sm,total:all.length,min:required.length+rule.minSupport,days:rule.days,mainCount:matched,mainTotal:required.length,supportCount:sm,supportTotal:support.length,minSupport:rule.minSupport,required,support,exclusions,conflicts,blocked,conflict,evidence,unmet:required.filter(x=>x.status!=='match').map(x=>x.label),interpretation:rule.interpretation||'',confirmation:rule.confirmation||'',note:rule.note||''};
    const score=x=>x.mainCount/x.mainTotal*1000+x.supportCount;
-   if(matched===required.length&&sm>=rule.minSupport&&!blocked&&!conflict&&evidence.length&&evidence.some(r=>r.ts===anchor)){if(!full||score(entry)>=score(full))full=entry}
+   if(matched===required.length&&sm>=rule.minSupport&&!blocked&&!conflict&&evidence.length&&evidence.some(r=>r.ts===anchor)){if(!full||score(entry)>=score(full))full=entry;matches.push(entry)}
    else if(!best||score(entry)>=score(best))best=entry;
   }
-  if(full)results.push(full);else if(best&&(best.count||best.conflict||best.blocked))partials.push(best);
+  if(full)results.push(...(options.allMatches?matches:[full]));else if(best&&(best.count||best.conflict||best.blocked))partials.push(best);
  }
  return {results,partials};
 }
