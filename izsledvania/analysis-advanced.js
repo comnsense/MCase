@@ -6,12 +6,14 @@ const eventLabels={transfusion:'Кръвопреливане',dialysis:'Диал
 const dirLabels={low:'под норма ↓',high:'над норма ↑',normal:'в норма',any:'извън норма ↕',positive:'положителен',negative:'отрицателен',up:'нараства ↑',down:'намалява ↓',equal:'без промяна'};
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
 const uniq=rs=>[...new Map(rs.map(r=>[r._pos??JSON.stringify([r.day,r.marker,r.result,r.unit,r.doc,r.source,r.mat]),r])).values()];
-function label(n){if(n.op==='all'||n.op==='any'||n.op==='min')return '('+n.items.map(label).join(n.op==='all'?' И ':' ИЛИ ')+')'+(n.op==='min'?' минимум '+n.count:'');if(n.op==='event')return eventLabels[n.type]+' · '+(n.relation==='after'?'след':'преди')+' · '+n.maxDays+' дни';if(n.op==='delta'||n.op==='deltaPercent')return n.marker+' · промяна '+n.operator+' '+n.value+(n.op==='deltaPercent'?'%':'');return n.marker+' · '+(dirLabels[n.direction]||n.direction)+(n.op==='persistence'?' · '+n.count+' поредни дати':'');}
+function label(n){if(n.op==='all'||n.op==='any'||n.op==='min')return '('+n.items.map(label).join(n.op==='all'?' И ':' ИЛИ ')+')'+(n.op==='min'?' минимум '+n.count:'');if(n.op==='event')return eventLabels[n.type]+' · '+(n.relation==='after'?'след':'преди')+' · '+n.maxDays+' дни';if(n.op==='recorded')return n.marker+' · налична числова стойност';if(n.op==='dialysisPair')return n.marker+' · преди/след една диализа';if(n.op==='eventTrend'||n.op==='eventStatus')return n.marker+' · '+eventLabels[n.type]+' · '+(n.op==='eventTrend'?'промяна преди/след':'след събитието');if(n.op==='delta'||n.op==='deltaPercent')return n.marker+' · промяна '+n.operator+' '+n.value+(n.op==='deltaPercent'?'%':'');return n.marker+' · '+(dirLabels[n.direction]||n.direction)+(n.op==='persistence'?' · '+n.count+' поредни дати':'');}
 function checkNode(n,depth=0){
  if(!n||typeof n!=='object'||depth>6)throw Error('Невалидно условие или вложеност.');
  if(['all','any','min'].includes(n.op)){if(!Array.isArray(n.items)||!n.items.length||n.items.length>30)throw Error('Липсват условия в логическата група.');if(n.op==='min'&&(!Number.isInteger(n.count)||n.count<1||n.count>n.items.length))throw Error('Невалиден минимум в групата.');n.items.forEach(x=>checkNode(x,depth+1));return}
  if(n.op==='event'){if(!eventTypes.includes(n.type)||!['before','after'].includes(n.relation)||!Number.isInteger(n.maxDays)||n.maxDays<1||n.maxDays>365)throw Error('Невалидно събитие.');return}
  if(typeof n.marker!=='string'||!n.marker.trim())throw Error('Липсва показател.');
+ if(['recorded','dialysisPair'].includes(n.op))return;
+ if(['eventTrend','eventStatus'].includes(n.op)){if(!eventTypes.includes(n.type)||!Number.isInteger(n.maxDays)||n.maxDays<1||n.maxDays>365||!(n.op==='eventTrend'?['up','down','equal'].includes(n.direction):dirs.includes(n.direction)||n.direction==='recorded'))throw Error('Невалидно условие около събитие.');return}
  if(['status','persistence'].includes(n.op)){if(!dirs.includes(n.direction))throw Error('Невалидна посока.');if(n.op==='persistence'&&(!Number.isInteger(n.count)||n.count<2||n.count>30))throw Error('Повторяемост: 2–30 дати.');return}
  if(n.op==='trend'&&['up','down','equal'].includes(n.direction))return;
  if(['delta','deltaPercent'].includes(n.op)&&['>=','<=','>','<','=='].includes(n.operator)&&Number.isFinite(n.value))return;
@@ -49,6 +51,34 @@ function comparable(rows){
  }
  return series;
 }
+function clinicalPairKey(r){return r.unit&&r.mat&&r.source&&Number.isFinite(A.number(r.result))?JSON.stringify([norm(r.unit).replace(/[µμ]/g,'u'),norm(r.mat),norm(r.source),norm(r.period),norm(r.hospital),norm(r.phase||r.dialysisPhase||r.context)]):null}
+function uniqueValue(rows){if(!rows.length||new Set(rows.map(r=>A.number(r.result))).size!==1)return null;return rows[0]}
+function dialysisSide(r){const p=norm(r.phase||r.dialysisPhase||r.context);return /^(преди диализа|преддиализна|преддиализно|pre[- ]?dialysis)$/.test(p)?'before':/^(след диализа|следдиализна|следдиализно|post[- ]?dialysis)$/.test(p)?'after':''}
+function recorded(rows){const evidence=rows.filter(r=>Number.isFinite(A.number(r.result))&&r.unit);return {status:evidence.length?'match':rows.length?'unknown':'missing',evidence}}
+function pairedDialysis(o,rs){
+ const pairs=[];const sessions=new Set(rs.map(r=>r.dialysisId).filter(Boolean));
+ for(const sid of sessions){const a=rs.filter(r=>r.dialysisId===sid&&dialysisSide(r)==='before'),b=rs.filter(r=>r.dialysisId===sid&&dialysisSide(r)==='after');
+  const before=uniqueValue(a),after=uniqueValue(b);if(!before||!after||!before.unit||!before.mat||!before.source||!Number.isFinite(A.number(before.result))||!Number.isFinite(A.number(after.result)))continue;
+  if(norm(before.unit)!==norm(after.unit)||norm(before.mat)!==norm(after.mat)||norm(before.source)!==norm(after.source)||before.ts>after.ts||after.ts-before.ts>DAY)continue;
+  pairs.push([before,after]);
+ }
+ return {...o,status:pairs.length===1?'match':pairs.length>1?'conflict':'missing',evidence:pairs.length===1?pairs[0]:[],detail:pairs.length===1?'Документирана процедура: '+pairs[0][0].dialysisId:'Нужен е еднакъв идентификатор на диализната процедура и явна фаза преди/след.'};
+}
+function eventEvidence(n,o,rs,anchor,events){
+ const candidates=events.filter(e=>e.type===n.type&&Number.isFinite(A.date(e.day))).map(e=>A.date(e.day)).filter(t=>t<anchor&&anchor-t<=n.maxDays*DAY);
+ const dates=[...new Set(candidates)];if(dates.length!==1)return {...o,detail:'Нужна е еднозначна документирана дата на събитието.'};
+ const t=dates[0],after=rs.filter(r=>r.ts>t&&r.ts<=anchor&&r.ts-t<=n.maxDays*DAY);
+ if(n.op==='eventStatus'){
+  if(!after.length)return o;const last=Math.max(...after.map(r=>r.ts)),window=after.filter(r=>r.ts===last);return {...o,...(n.direction==='recorded'?recorded(window):status(window,n))};
+ }
+ const before=rs.filter(r=>r.ts<t&&t-r.ts<=7*DAY),pairs=[];
+ const keys=new Set(before.map(clinicalPairKey).filter(Boolean));
+ for(const key of keys){const a=before.filter(r=>clinicalPairKey(r)===key),b=after.filter(r=>clinicalPairKey(r)===key);if(!a.length||!b.length)continue;
+  const x=uniqueValue(a.filter(r=>r.ts===Math.max(...a.map(v=>v.ts)))),y=uniqueValue(b.filter(r=>r.ts===Math.max(...b.map(v=>v.ts))));if(x&&y)pairs.push([x,y])}
+ if(pairs.length!==1)return {...o,status:pairs.length>1?'conflict':'missing'};
+ const [a,b]=pairs[0],delta=A.number(b.result)-A.number(a.result),match={up:delta>0,down:delta<0,equal:delta===0}[n.direction];
+ return {...o,status:match?'match':'different',evidence:[a,b],detail:'Документирано събитие '+A.iso(t)+'; '+a.day+' → '+b.day};
+}
 function evaluate(n,rows,anchor,events){
  let o={label:label(n),status:'missing',evidence:[]};
  if(['all','any','min'].includes(n.op)){
@@ -61,6 +91,9 @@ function evaluate(n,rows,anchor,events){
  }
  const rs=rows.filter(r=>r.key===A.canonical(n.marker)&&(!n.material||norm(r.mat).includes(norm(n.material))));
  if(!rs.length)return o;
+ if(n.op==='recorded')return {...o,...recorded(rs.filter(r=>r.ts===Math.max(...rs.map(v=>v.ts))))};
+ if(n.op==='dialysisPair')return pairedDialysis(o,rs);
+ if(n.op==='eventTrend'||n.op==='eventStatus')return eventEvidence(n,o,rs,anchor,events);
  if(n.op==='status'){const last=Math.max(...rs.map(r=>r.ts));return {...o,...status(rs.filter(r=>r.ts===last),n)}}
  // Only compare compatible measurements from the latest date where this marker exists.
  const last=Math.max(...rs.map(r=>r.ts)),series=comparable(rs).filter(x=>x.at(-1).ts===last);
@@ -86,6 +119,13 @@ function scan(rows,rules,from,to,events=[],options={}){
    // Direct required event restricts every measurement to the same side of one explicit event.
    const eventChecks=rule.required.items.filter(n=>n.op==='event');
    for(const n of eventChecks){const matches=events.filter(e=>e.type===n.type&&Number.isFinite(A.date(e.day))).map(e=>A.date(e.day)).filter(ts=>n.relation==='after'?anchor>ts&&anchor-ts<=n.maxDays*DAY:anchor<ts&&ts-anchor<=n.maxDays*DAY).sort((a,b)=>Math.abs(a-anchor)-Math.abs(b-anchor));if(matches.length)window=window.filter(r=>n.relation==='after'?r.ts>matches[0]:r.ts<matches[0]);}
+   if(Array.isArray(rule.sameSampleMarkers)&&rule.sameSampleMarkers.length){
+    const keys=new Set(rule.sameSampleMarkers.map(A.canonical)),groups=new Map();
+    for(const r of window){if(!keys.has(r.key)||!r.mat||!r.source||!(r.sampleId||r.doc))continue;
+     const key=JSON.stringify([r.ts,r.sampleId||r.doc,norm(r.mat),norm(r.source),norm(r.time)]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+    const candidates=[...groups.values()].filter(rs=>new Set(rs.map(r=>r.key)).size===keys.size);
+    const valid=candidates.length===1?new Set(candidates[0]):new Set();window=window.filter(r=>!keys.has(r.key)||valid.has(r));
+   }
    const required=rule.required.items.map(n=>evaluate(n,window,anchor,events)),support=rule.support.map(n=>evaluate(n,window,anchor,events)),exclusions=rule.exclusions.map(n=>evaluate(n,window,anchor,events)),conflicts=rule.conflicts.map(n=>evaluate(n,window,anchor,events));
    const matched=required.filter(x=>x.status==='match').length,sm=support.filter(x=>x.status==='match').length,all=[...required,...support],evidence=uniq(all.flatMap(x=>x.evidence));
    if(!matched&&!sm&&!evidence.length)continue;

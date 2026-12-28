@@ -17,7 +17,7 @@ const phase=r=>clean(r.phase||r.dialysisPhase||r.context);
 const contextFields={phase:'Фаза / контекст',period:'Период',hospital:'Хоспитализация',transfusion:'Кръвопреливане',mat:'Материал'};
 function ctx(r,k){return k==='phase'?phase(r):clean(k==='mat'?(r.mat||r.material||r.specimen):r[k])}
 const contextKey=r=>stable(Object.keys(contextFields).map(k=>ctx(r,k)));
-const provenance=r=>stable([A.date(r.day),A.canonical(r.marker),displayNumber(r.result),unit(r.unit),displayNumber(r.min),displayNumber(r.max),clean(r.doc),clean(r.source),contextKey(r),clean(r.sampleId),clean(r.time),clean(r.kind)]);
+const provenance=r=>stable([A.date(r.day),A.canonical(r.marker),displayNumber(r.result),unit(r.unit),displayNumber(r.min),displayNumber(r.max),clean(r.doc),clean(r.source),contextKey(r),clean(r.sampleId),clean(r.dialysisId),clean(r.time),clean(r.kind)]);
 function normalizeRows(rows){
  const seen=new Set(),output=[];let duplicates=0;
  for(const raw of rows){
@@ -72,7 +72,10 @@ function scanPhases(rows,rules,from,to,events){
  const groups=new Map();for(const r of rows){const k=phase(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
  if(!groups.size)groups.set('',[]);
  const out={from,to,total:0,undated:0,results:[],partials:[],coverage:[],derived:[]};
- for(const [ph,rs] of groups){const a=A.run(rs,rules.filter(r=>r.kind!=='advanced'&&r.kind!=='grouped'),from,to),x=root.MCaseAdvanced.scan(rs,rules.filter(r=>r.kind==='advanced'),from,to,events,{allMatches:true});out.total+=a.total;out.undated+=a.undated;out.results.push(...[...a.results,...x.results].map(r=>({...r,phase:ph})));out.partials.push(...[...a.partials,...x.partials].map(r=>({...r,phase:ph})));out.coverage.push(...a.coverage);out.derived.push(...a.derived);}
+ for(const [ph,rs] of groups){const a=A.run(rs,rules.filter(r=>r.kind!=='advanced'&&r.kind!=='grouped'),from,to),x=root.MCaseAdvanced.scan(rs,rules.filter(r=>r.kind==='advanced'&&!r.crossPhase),from,to,events,{allMatches:true});out.total+=a.total;out.undated+=a.undated;out.results.push(...[...a.results,...x.results].map(r=>({...r,phase:ph})));out.partials.push(...[...a.partials,...x.partials].map(r=>({...r,phase:ph})));out.coverage.push(...a.coverage);out.derived.push(...a.derived);}
+ const scoped=rules.filter(r=>r.kind==='advanced'&&r.crossPhase);
+ if(scoped.length){const sessions=new Map();for(const r of rows){const id=clean(r.dialysisId);if(!id)continue;if(!sessions.has(id))sessions.set(id,[]);sessions.get(id).push(r)}
+ for(const rs of sessions.values()){const x=root.MCaseAdvanced.scan(rs,scoped,from,to,events,{allMatches:true});out.results.push(...x.results);out.partials.push(...x.partials)}}
  return out;
 }
 function availability(rows,rules,from,to){

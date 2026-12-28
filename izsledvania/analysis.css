@@ -205,3 +205,10 @@ html body.mc-menu-style dialog#analysis108 .an-result-meta{grid-template-columns
 #analysis108 .an-demo-events small{display:block;color:#567278;margin:4px 0}
 #analysis108 .an-demo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #e1e9e9}
 @media(max-width:680px){#analysis108 .an-reference-field{grid-template-columns:1fr;gap:3px}#analysis108 .an-compact-rows table{min-width:440px}}
+
+#analysis108 .an-positive{border-left:4px solid #197455;border-color:#bdd9cc;background:#f8fcfa}#analysis108 .an-positive h3,#analysis108 .an-positive-label{color:#176247}#analysis108 .an-positive h3{margin:0 0 8px}#analysis108 .an-positive-fold{margin:8px 0;padding:7px 0;border-top:1px solid #d5e7db}#analysis108 .an-positive table{white-space:normal}#analysis108 .an-positive td{vertical-align:top}#analysis108 .an-positive small{display:block;overflow-wrap:anywhere}
+
+#analysis108 .an-positive>summary{color:#176247;font-weight:700;cursor:pointer}
+#analysis108 #anScan .an-controls .an-check{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:8px;min-height:36px}
+#analysis108 .an-carry td small{display:block;color:#56717d}
+#analysis108 .an-carry-old td{background:#f4f8fa}

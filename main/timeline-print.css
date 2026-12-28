@@ -1,0 +1,44 @@
+.timeline-print-choice{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.timeline-print-choice label{font-size:14px;font-weight:600}
+.timeline-print-choice select{font:inherit;font-size:14px;background:#fff;border:1px solid #cbdde5;border-radius:8px;padding:8px;color:#23495e;min-height:36px}
+#timeline-print-sheet{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body.mc-print-timeline > :not(#timeline-print-sheet){display:none!important}
+ html:has(body.mc-print-timeline),body.mc-print-timeline{background:white!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+ body.mc-print-timeline #timeline-print-sheet{display:block!important;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;font:12pt/1.26 Arial,sans-serif!important;color:#234355!important;background:white!important}
+ #timeline-print-sheet *,#timeline-print-sheet *:before,#timeline-print-sheet *:after{box-shadow:none!important;text-shadow:none!important}
+ #timeline-print-sheet :is(section,article,div,details){max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
+ #timeline-print-sheet :is(section,article,div,p,span,small,li,td,th,a,h3,h4,h5,strong){font-size:12pt!important;line-height:1.26!important;overflow-wrap:anywhere}
+ #timeline-print-sheet h1{font-size:16pt!important;margin:0 0 3mm!important;line-height:1.2!important}
+ #timeline-print-sheet h2{font-size:14pt!important;margin:3mm 0 1.5mm!important}
+ #timeline-print-sheet .print-count{margin:0 0 3mm!important}
+ #timeline-print-sheet .timeline-event{position:static!important;padding:0 0 2mm!important;margin:0 0 2mm!important;border:1px solid #dce8ee!important;border-radius:6px!important;background:white!important}
+ #timeline-print-sheet .timeline-event:before,#timeline-print-sheet .timeline-event:after{display:none!important}
+ #timeline-print-sheet .print-event-title{display:flex!important;align-items:baseline;gap:2mm 4mm;flex-wrap:wrap;padding:2mm 3mm!important;break-inside:avoid!important;break-after:avoid-page;background:#edf8fa!important;color:#163f54!important;border-radius:5px 5px 0 0!important}
+ #timeline-print-sheet .print-event-title:only-child{break-after:auto}
+ #timeline-print-sheet .print-event-title .timeline-date{color:#28566d!important;font-weight:600;margin:0!important;flex:0 0 46mm}
+ #timeline-print-sheet .print-event-title h3{margin:0!important;color:#163f54!important;flex:1 1 50%;font-weight:700}
+ #timeline-print-sheet .event-body{padding:1mm 3mm 2mm!important;margin:0!important}
+ #timeline-print-sheet .print-detail{margin:1.5mm 0!important;padding:0!important;background:transparent!important;border:0!important}
+ #timeline-print-sheet .print-detail-title{font-weight:700;break-after:avoid-page;margin:1mm 0}
+ #timeline-print-sheet :is(h1,h2,h3,h4,h5){break-after:avoid-page;page-break-after:avoid}
+ #timeline-print-sheet p{margin:1.2mm 0!important;widows:2;orphans:2}
+ #timeline-print-sheet :is(ul,ol){margin:1mm 0 2mm!important;padding-left:6mm!important}
+ #timeline-print-sheet li{margin:0 0 1mm!important;widows:2;orphans:2}
+ #timeline-print-sheet table{width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:collapse!important;table-layout:auto!important;break-inside:auto!important;margin:2mm 0!important}
+ #timeline-print-sheet thead{display:table-header-group!important}
+ #timeline-print-sheet tr{break-inside:avoid-page!important;page-break-inside:avoid!important}
+ #timeline-print-sheet :is(td,th){border:1px solid #dce8ee!important;padding:1mm 1.5mm!important;white-space:normal!important;color:#234355!important;position:static!important;background:white!important}
+ #timeline-print-sheet th{background:#e8f1f7!important;color:#23495e!important}
+ #timeline-print-sheet .critical>.print-event-fold>.print-event-title .timeline-date{color:#9e2949!important}
+ #timeline-print-sheet .clinical-note{padding:2mm 3mm!important;background:#f4f9fa!important;border-left:2px solid #88b8c5!important;border-radius:4px!important;margin:2mm 0!important}
+ #timeline-print-sheet .print-event-title:only-child{border-radius:5px!important}
+ #timeline-print-sheet .print-detail-title{color:#24576b!important}
+ #timeline-print-sheet .clinical-source{display:none!important}
+ #timeline-print-sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #timeline-print-sheet img{max-width:100%!important;height:auto!important;max-height:210mm!important;object-fit:contain;break-inside:avoid}
+ #timeline-print-sheet a{color:inherit!important;text-decoration:none!important}
+ #timeline-print-sheet a[href]:after{content:none!important}
+ #timeline-print-sheet :is(footer,.mc-footer,.hospital-team-links,.docs74,button,select,input){display:none!important}
+}

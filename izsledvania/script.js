@@ -33,7 +33,7 @@ function normalizeMCRow(r){
  else if(inDate)r.day=inDate;
  return r;
 }
-function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={phase:ix('фаза','фаза на диализа','диализна фаза','контекст на пробата'),sampleId:ix('проба id','id на проба','sampleid'),time:ix('час','час на пробовземане'),transfusion:ix('кръвопреливане'),period:ix('период'),hospital:ix('хоспитализация'),serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка'),keywords:ix('keywords','keywords -hidden','keywords - hidden','ключови думи')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');mcSwapped=0;allRows92=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).map(normalizeMCRow).filter(r=>r.marker&&r.result&&!(normDict(r.marker)==='показател'&&normDict(r.day)==='дата'));for(const k of Object.keys(contextFields)){
+function parse(grid){if(!Array.isArray(grid)||!Array.isArray(grid[0]))throw Error('Празна таблица');let h=grid[0].map(x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase());let ix=(...names)=>names.map(n=>h.indexOf(n)).find(i=>i>=0)??-1;let map={phase:ix('фаза','фаза на диализа','диализна фаза','контекст на пробата'),dialysisId:ix('id на диализа','диализа id','идентификатор на диализна процедура','dialysisid','dialysis session id'),sampleId:ix('проба id','id на проба','sampleid'),time:ix('час','час на пробовземане'),transfusion:ix('кръвопреливане'),period:ix('период'),hospital:ix('хоспитализация'),serial:ix('№','номер','no'),doc:ix('документ','№ резултат','номер на резултат','№ на резултат'),day:ix('дата'),mat:ix('материал'),kind:ix('вид'),marker:ix('показател'),result:ix('резултат'),unit:ix('единица'),grade:ix('оценка'),source:ix('източник'),min:ix('min','референтни стойности min'),max:ix('max','референтни стойности max'),note:ix('бележка'),keywords:ix('keywords','keywords -hidden','keywords - hidden','ключови думи')};if(map.marker<0||map.result<0||map.day<0)throw Error('Липсват заглавия Показател и Резултат');mcSwapped=0;allRows92=grid.slice(1).map((r,i)=>({...Object.fromEntries(Object.entries(map).map(([k,j])=>[k,String(r[j]??'').trim()])),_pos:i+1})).map(normalizeMCRow).filter(r=>r.marker&&r.result&&!(normDict(r.marker)==='показател'&&normDict(r.day)==='дата'));for(const k of Object.keys(contextFields)){
  const el=$(k);
  el.disabled=map[k]<0;
  el.title=el.disabled?'Липсва колона „'+contextFields[k]+'“ в Google Sheets':contextFields[k];
@@ -87,7 +87,7 @@ function updatePicker(rows){
  host.replaceChildren(menu);
 }
 function matchesSearch(r,q){if(!q)return true;
- const words=normDict([...Object.keys(fields).map(k=>r[k]),r.keywords,...(dictMatch(r)||[])].join(' '));
+ const words=normDict([...Object.keys(fields).map(k=>r[k]),...MCaseCategories.classify(r),...(dictMatch(r)||[])].join(' '));
  return normDict(q).split(' ').every(word=>words.includes(word));}
 function newestFirst(a,b){
  return dateKey(b.day)-dateKey(a.day)||(b._pos||0)-(a._pos||0);
@@ -378,8 +378,14 @@ let otherSheets=[];function renderOther(){const root=$('other');root.replaceChil
   const note=grid[0].findIndex(x=>String(x).trim().toLowerCase()==='бележка');
   return [name,[grid[0],...grid.slice(1).filter(row=>(col<0||inScope92(row[col]))&&match107(name+' '+row.filter((_,i)=>i!==note||visible('note')).join(' ')))]];
  });
- root.append(extraPanel('other',scoped.flatMap(([n,g])=>g.slice(1).map(r=>otherKey(n,r,markerIndex(g)))),renderOther));
- if(!otherSheets.length){root.append(E('p','Няма заредени други изследвания.'));return}const cols=['Дата','Показател','Резултат','Единица','Оценка','MIN','MAX','Източник','Бележка','Локация','№ Резултат'];const aliases={'Дата':['дата или период'],'MIN':['референтни стойности min'],'MAX':['референтни стойности max'],'№ Резултат':['номер на резултат','№ резултат','№ на резултат']};const norm=x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/\s+/g,' ');for(const [name,grid] of scoped){const a=E('article');a.className='extra-table';a.append(E('h3',name));const headers=grid[0].map(norm);const indices=cols.map(c=>[c,...(aliases[c]||[])].map(x=>headers.indexOf(norm(x))).find(i=>i>=0)??-1);const t=E('table'),h=t.createTHead().insertRow();for(const c of cols.filter(c=>c!=='Източник'||visible('source')).filter(c=>c!=='Бележка'||visible('note')))h.append(E('th',c));const body=t.createTBody();for(const r of grid.slice(1).filter(r=>extraMatch('other',otherKey(name,r,indices[1]))).sort((a,b)=>alpha(a[indices[1]],b[indices[1]])||dateKey(String(a[indices[0]]))-dateKey(String(b[indices[0]])))){if(!r.some(c=>String(c??'').trim()))continue;const tr=body.insertRow();for(const [j,i] of indices.entries()){if(cols[j]==='Източник'&&!visible('source')||cols[j]==='Бележка'&&!visible('note'))continue;const cell=tr.insertCell();cell.textContent=i<0?'':r[i]??'';if(j===2)printResult95(cell,{result:r[i],grade:r[indices[4]],min:r[indices[5]],max:r[indices[6]]})}}if(!body.children.length)continue;const w=E('div');w.className='mcase-table-scroll';w.append(t);a.append(w);root.append(a)}}
+ const catMap=new Map();
+ for(const [name,g] of scoped)for(const r of g.slice(1)){
+  const key=otherKey(name,r,markerIndex(g));
+  if(!catMap.has(key))catMap.set(key,new Set());
+  for(const cat of MCaseCategories.classify(MCaseCategories.rawRow(g[0],r,name)))catMap.get(key).add(cat);
+ }
+ root.append(extraPanel('other',[...catMap.keys()],renderOther,catMap));
+ if(!otherSheets.length){root.append(E('p','Няма заредени други изследвания.'));return}const cols=['Дата','Показател','Резултат','Единица','Оценка','MIN','MAX','Източник','Бележка','Локация','№ Резултат'];const aliases={'Дата':['дата или период'],'MIN':['референтни стойности min'],'MAX':['референтни стойности max'],'№ Резултат':['номер на резултат','№ резултат','№ на резултат']};const norm=x=>String(x??'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/\s+/g,' ');for(const [name,grid] of scoped){const a=E('article');a.className='extra-table';a.append(E('h3',name));const headers=grid[0].map(norm);const indices=cols.map(c=>[c,...(aliases[c]||[])].map(x=>headers.indexOf(norm(x))).find(i=>i>=0)??-1);const t=E('table'),h=t.createTHead().insertRow();for(const c of cols.filter(c=>c!=='Източник'||visible('source')).filter(c=>c!=='Бележка'||visible('note')))h.append(E('th',c));const body=t.createTBody();for(const r of grid.slice(1).filter(r=>extraMatch('other',otherKey(name,r,indices[1]))&&(!extraKeywords.get('other')||MCaseCategories.classify(MCaseCategories.rawRow(grid[0],r,name)).includes(extraKeywords.get('other')))).sort((a,b)=>alpha(a[indices[1]],b[indices[1]])||dateKey(String(a[indices[0]]))-dateKey(String(b[indices[0]])))){if(!r.some(c=>String(c??'').trim()))continue;const tr=body.insertRow();for(const [j,i] of indices.entries()){if(cols[j]==='Източник'&&!visible('source')||cols[j]==='Бележка'&&!visible('note'))continue;const cell=tr.insertCell();cell.textContent=i<0?'':r[i]??'';if(j===2)printResult95(cell,{result:r[i],grade:r[indices[4]],min:r[indices[5]],max:r[indices[6]]})}}if(!body.children.length)continue;const w=E('div');w.className='mcase-table-scroll';w.append(t);a.append(w);root.append(a)}}
 function parseOther(value){const entries=Object.entries(value.sheets||{}).filter(([n])=>/други|микробиолог|хистолог|генетич|молекуляр/i.test(n));if(value.other)entries.push(['Други',value.other]);if(value.microbiology)entries.push(['Микробиология',value.microbiology]);otherSheets=entries.map(([n,v])=>[n,v?.grid||v]).filter(([n,g])=>Array.isArray(g)&&Array.isArray(g[0]));renderOther()}
 let dictionaryGrid=null, dictionaryLoading=false;
 const normDict=v=>String(v??'').normalize('NFKC').toLocaleLowerCase('bg').trim().replace(/\s+/g,' ');
@@ -404,7 +410,7 @@ function auditDictionary101(mode,root,q){
   if(!groups.has(key))groups.set(key,{name,units:new Map(),rows:[],terms:new Set()});
   const group=groups.get(key);
   group.rows.push(row);
-  for(const term of [row.marker,row.keywords,d?.[7],d?.[2]])if(term)group.terms.add(term);
+  for(const term of [row.marker,...MCaseCategories.classify(row),d?.[2]])if(term)group.terms.add(term);
   const unit=row.unit.trim();
   if(!unit&&mode==='multi')continue;
   const k=unit.normalize('NFKC').replaceAll('10*','10^').replace(/^u(?=mol\/)/,'μ').replace(/\s/g,'');
@@ -415,7 +421,7 @@ function auditDictionary101(mode,root,q){
  }
  const matches=(text,terms)=>normDict(text).includes(q)&&(!$('dictCat').value||terms.split(/[;,|]/).some(v=>normDict(v)===normDict($('dictCat').value)));
  const entries=[...groups.values()].filter(g=>(mode!=='multi'||g.units.size>1)&&matches([g.name,...g.terms].join(' '),[...g.terms].join(';'))).sort((a,b)=>alpha(a.name,b.name));
- const unused=mode==='missing'?dictEntries().filter(d=>!used.has(d)&&matches(d.join(' '),d[7]||'')):[];
+ const unused=mode==='missing'?dictEntries().filter(d=>!used.has(d)&&matches(d.join(' '),MCaseCategories.classify({marker:d[0],mat:d[3],kind:d[4]}).join(';'))):[];
  if(entries.length)root.append(E('h3',mode==='multi'?'Различни единици в лабораторните записи':'Без еднозначно съвпадение в речника'));
  for(const group of entries){
   const card=E('article');card.className='dict-card';card.append(E('h3',group.name));
@@ -433,11 +439,14 @@ function auditDictionary101(mode,root,q){
  $('dictStatus').textContent=mode==='multi'?'С няколко единици · '+entries.length:'Без съвпадение · '+entries.length+' / Без измервания · '+unused.length;
  if(!entries.length&&!unused.length)root.append(E('p','Няма съвпадения.'))
 }
-function renderDictionary(){document.querySelectorAll('.quick-filters [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===$('dictHas').value)));const root=$('dictTable');root.replaceChildren();if(!dictionaryGrid?.length)return;const q=normDict($('dictSearch').value);if($('dictHas').value)return auditDictionary101($('dictHas').value,root,q);let count=0;for(const d of dictEntries()){const matches=data.filter(r=>dictMatch(r)===d);if(($('dictCat').value&&!d[7].split(';').some(v=>v.trim()===$('dictCat').value))||!normDict(d.join(' ')).includes(q))continue;const card=E('article');card.className='dict-card';const meta=E('div',[d[3],d[4],d[5]].filter(Boolean).join(' · '));meta.className='dict-meta';card.append(meta,E('h3',d[0]),E('p',d[1]),E('small',[d[10],d[11]].filter(Boolean).join(' · ')));if(d[6]?.trim()){const note=E('div');note.className='caseNote86';note.append(E('strong','За случая'),E('p',d[6].trim()));card.append(note)}
+function renderDictionary(){document.querySelectorAll('.quick-filters [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===$('dictHas').value)));const root=$('dictTable');root.replaceChildren();if(!dictionaryGrid?.length)return;const q=normDict($('dictSearch').value);if($('dictHas').value)return auditDictionary101($('dictHas').value,root,q);let count=0;for(const d of dictEntries()){const matches=data.filter(r=>dictMatch(r)===d);if(($('dictCat').value&&!MCaseCategories.classify({marker:d[0],mat:d[3],kind:d[4]}).includes($('dictCat').value))||!normDict(d.join(' ')).includes(q))continue;const card=E('article');card.className='dict-card';const meta=E('div',[d[3],d[4],d[5]].filter(Boolean).join(' · '));meta.className='dict-meta';card.append(meta,E('h3',d[0]),E('p',d[1]),E('small',[d[10],d[11]].filter(Boolean).join(' · ')));if(d[6]?.trim()){const note=E('div');note.className='caseNote86';note.append(E('strong','За случая'),E('p',d[6].trim()));card.append(note)}
 const actions=E('div');actions.className='dict-actions';const n=E('small',matches.length+' записа');actions.append(n);const ref=E('a','Референтни стойности');ref.className='dict-action-reference';ref.href='../rechnik/?q='+encodeURIComponent(d[0]);actions.append(ref);if(matches.length)for(const [label,hash] of [['Динамика','dynamics']]){const btn=E('button',label);btn.className='dict-action-'+hash;btn.onclick=()=>openDictRecords(d,hash);actions.append(btn)}card.append(actions);root.append(card);count++}$('dictStatus').textContent=count+' / '+dictEntries().length+' показателя · '+(data.length?'съпоставка със заредените записи':'лабораторните записи още не са заредени');if(!count)root.append(E('p','Няма съвпадения.'));}
-function setupDictFilters(){for(const [id,i,label] of [['dictCat',7,'Ключови думи']])$(id).replaceChildren(new Option(label+' · Всички',''),...[...new Set(dictEntries().flatMap(d=>i===7?d[i].split(';').map(v=>v.trim()):[d[i]]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bg')).map(v=>new Option(v,v)));}
-async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv?v=91','./rechnik.tsv?v=91']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();refreshKeywords();setupDictFilters();if($('recordDialog').open&&!mcEditing)initRecord91(false);if($('lex72').open)renderDictionary();if(['reports','records','charts','compare','other','imaging'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
-const df=E('div');df.id='dictFilters';for(const id of ['dictCat','dictHas']){const sel=E('select');sel.id=id;sel.setAttribute('aria-label',({'dictMat':'Материал','dictKind':'Вид','dictCat':'Ключови думи','dictHas':'Наличие на записи'})[id]);sel.onchange=renderDictionary;sel.hidden=id==='dictHas';df.append(sel)}$('dictSearch').after(df);$('dictHas').replaceChildren(new Option('Всички показатели',''),new Option('Липсващи','missing'),new Option('Показатели с няколко единици','multi'));$('dictSearch').oninput=renderDictionary;$('q').oninput=()=>{picked=null;render()};
+function setupDictFilters(){
+ const labels=[...new Set(dictEntries().flatMap(d=>MCaseCategories.classify({marker:d[0],mat:d[3],kind:d[4]})))].sort(alpha);
+ $('dictCat').replaceChildren(new Option('Категории · Всички',''),...labels.map(v=>new Option(v,v)));
+}
+async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv?v=147','./rechnik.tsv?v=147']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();refreshKeywords();setupDictFilters();if($('recordDialog').open&&!mcEditing)initRecord91(false);if($('lex72').open)renderDictionary();if(['reports','records','charts','compare','other','imaging'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
+const df=E('div');df.id='dictFilters';for(const id of ['dictCat','dictHas']){const sel=E('select');sel.id=id;sel.setAttribute('aria-label',({'dictMat':'Материал','dictKind':'Вид','dictCat':'Категории','dictHas':'Наличие на записи'})[id]);sel.onchange=renderDictionary;sel.hidden=id==='dictHas';df.append(sel)}$('dictSearch').after(df);$('dictHas').replaceChildren(new Option('Всички показатели',''),new Option('Липсващи','missing'),new Option('Показатели с няколко единици','multi'));$('dictSearch').oninput=renderDictionary;$('q').oninput=()=>{picked=null;render()};
 const quick=E('div');quick.className='quick-filters';for(const [label,val] of [['Липсващи','missing'],['Показатели с няколко единици','multi']]){const b=E('button',label);b.type='button';b.dataset.filter=val;b.onclick=()=>{$('dictHas').value=$('dictHas').value===val?'':val;renderDictionary()};quick.append(b)}df.after(quick);const clear=E('button','Изчисти');clear.className='clear-search';clear.onclick=()=>{$('dictSearch').value='';for(const id of ['dictCat','dictHas'])$(id).value='';renderDictionary()};
 const dictPanel=E('div');dictPanel.className='lexFilters72';
 dictPanel.append($('dictSearch'),df,quick);
@@ -522,27 +531,20 @@ function syncDisclosure(){
 const keywordList=$('keywordFilter');
 const keywordIndex=new WeakMap();
 function refreshKeywords(){
- const previous=keywordList.value;
- const terms=new Map();
+ const previous=keywordList.value, terms=new Map();
  for(const row of data){
-  const keys=new Set();
-  for(const term of (row.keywords||'').split(/[;,|\n]+/)){
-   const label=term.trim(),key=normDict(label);
-   if(!key||['—','-','keywords','ключови думи'].includes(key))continue;
-   keys.add(key);
-   if(!terms.has(key))terms.set(key,label);
-  }
+  const labels=MCaseCategories.classify(row),keys=new Set(labels.map(normDict));
+  for(const label of labels)terms.set(normDict(label),label);
   keywordIndex.set(row,keys);
  }
+ // Always offer the review status; it can have zero entries.
+ terms.set(normDict(MCaseCategories.review),MCaseCategories.review);
  const seen=new Set(terms.keys());
- keywordList.replaceChildren(new Option('Ключови думи · Всички',''),
-  ...[...terms].sort((a,b)=>alpha(a[1],b[1])).map(([k,v])=>new Option(v,k)));
+ keywordList.replaceChildren(new Option('Категории · Всички',''),...[...terms].sort((a,b)=>alpha(a[1],b[1])).map(([k,v])=>new Option(v,k)));
  const extra=$('keyword74'),old=extra.value;
  extra.replaceChildren(...Array.from(keywordList.children,n=>n.cloneNode(true)));
  extra.value=seen.has(old)?old:'';
- keywordList.disabled=!seen.size;
- keywordList.value=seen.has(previous)?previous:'';
- syncKeywordLabel();
+ keywordList.disabled=!data.length;keywordList.value=seen.has(previous)?previous:'';syncKeywordLabel();
 }
 function syncKeywordLabel(){
  const selected=keywordList.selectedOptions[0];
@@ -668,9 +670,9 @@ function openRecord(r=null){
  const terms=new Set(allRows92.flatMap(x=>String(x.keywords||'').split(/[;,|\n]/).map(t=>t.trim()).filter(Boolean)));
  $('recordKeywords').replaceChildren(...[...terms].sort(alpha).map(v=>new Option(v,v)));
  const canWriteKeywords=mcSnapshot.writeProtocol==='mc13-v3'&&mcSnapshot.grid[0].some(x=>['keywords','keywords -hidden','keywords - hidden','ключови думи'].includes(normDict(x)));
- formField('keywords').readOnly=!canWriteKeywords;
+ formField('keywords').readOnly=true;
  formField('keywords').defaultValue=r?.keywords||'';
- $('keywordHelp96').textContent=canWriteKeywords?'Отделете имената с точка и запетая.':mcSnapshot.writeProtocol==='mc13-v3'?'Добавете колона Keywords в листа.':'Само за четене до обновяване на Google Apps Script.';
+ $('keywordHelp96').textContent='Архивни Keywords. Категориите се определят автоматично от показателя.';
  $('recordTitle').textContent=r?'Редактиране на запис':'Нов запис';$('recordRef').hidden=!!r;
  for(const [id,k] of [['recordMarkers','marker'],['recordMaterials','mat'],['recordTypes','kind'],['recordUnits','unit'],['recordSources','source']]){
  const list=$(id);list.replaceChildren(...[...new Set(allRows92.map(x=>x[k]).filter(Boolean))].sort(alpha).map(v=>new Option(v,v)))}
@@ -688,7 +690,7 @@ function writeRecord(values,edit){
 function lazyRef(){
  if(window.MCaseReferenceIntegration&&window.MCaseReference?.exactCode)return Promise.resolve();
  if(!mcRefLoading){const script=src=>new Promise((resolve,reject)=>{const t=document.createElement('script');t.src=src;t.onload=resolve;t.onerror=()=>reject(Error('Речникът не е зареден.'));document.head.append(t)});
- mcRefLoading=script('../rechnik/data.js').then(()=>script('../rechnik/module.js?v=42')).then(()=>script('../rechnik/integration.js?v=42')).catch(e=>{mcRefLoading=null;throw e})}
+ mcRefLoading=script('../rechnik/data.js?v=147').then(()=>script('../rechnik/module.js?v=42')).then(()=>script('../rechnik/integration.js?v=42')).catch(e=>{mcRefLoading=null;throw e})}
  return mcRefLoading
 }
 $('recordRef').onclick=async()=>{const btn=$('recordRef');btn.disabled=true;try{await lazyRef();if($('recordDialog').open&&!mcEditing){window.MCaseReferenceIntegration.mount($('recordForm'),{editing:false});const panel=$('mc-reference-panel');if(panel)panel.open=true;btn.hidden=true}}catch(e){$('recordError').textContent=e.message}finally{btn.disabled=false}};

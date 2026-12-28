@@ -107,7 +107,7 @@ const number=s=>/^[-+]?\d+(?:[.,]\d+)?$/.test(String(s??'').trim())?Number(Strin
 function date(s){const m=String(s??'').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/),i=String(s??'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m&&!i)return NaN;const [y,mo,d]=m?[+m[3],+m[2],+m[1]]:[+i[1],+i[2],+i[3]];const ms=Date.UTC(y,mo-1,d);return new Date(ms).toISOString().slice(0,10)===`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`?ms:NaN}
 const iso=ms=>new Date(ms).toISOString().slice(0,10);
 function assessment(r){
- if(canonical(r.marker)==='Директен Coombs'){const x=normalize(r.result);if(/^(?:положителен|положителна|positive|pos|\+{1,4})(?:\s|$)/.test(x))return 'positive';if(/^(?:отрицателен|отрицателна|negative|neg|-)(?:\s|$)/.test(x))return 'negative';}
+ if(['Директен Coombs','индиректен coombs','алоантитела – ензимен тест'].includes(canonical(r.marker))){const x=normalize(r.result);if(/^(?:положителен|положителна|positive|pos|\+{1,4})(?:\s|$)/.test(x))return 'positive';if(/^(?:отрицателен|отрицателна|negative|neg|-)(?:\s|$)/.test(x))return 'negative';}
  const v=number(r.result),lo=number(r.min),hi=number(r.max);
  if(Number.isFinite(lo)&&Number.isFinite(hi)&&lo>hi)return 'unknown';
  if(Number.isFinite(v)){

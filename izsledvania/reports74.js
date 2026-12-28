@@ -68,7 +68,7 @@ const reports74=(()=>{
   node.value=values.includes(val)?val:'';
  }
  function detail(g){
-  const full=allRows92.filter(r=>pickKey(r)===pickKey(g.rows[0].r)&&(g.history||r.kind===g.kind)).sort(newestFirst);g={...g,history:true,rows:full.map(r=>({r,d:deviation(r),period:[r.mat,r.kind].filter(Boolean).join(' · ')}))};
+  const full=(g.selectedOnly?g.rows.map(x=>x.r):allRows92.filter(r=>pickKey(r)===pickKey(g.rows[0].r)&&(g.history||r.kind===g.kind))).sort(newestFirst);g={...g,history:true,rows:full.map(r=>({r,d:deviation(r),period:[r.mat,r.kind].filter(Boolean).join(' · ')}))};
   window.profileControls96(full,(filtered,notes,extra,graph)=>{
   const host=by('readings74');host.replaceChildren();
   if(!filtered.length){by('title74').textContent=g.marker;by('summary96').replaceChildren();host.textContent='Няма измервания за този избор.';return}
@@ -91,11 +91,11 @@ const reports74=(()=>{
    });
   }
   host.append(table);window.profile96(filtered,ref,pct,graph);host.tabIndex=0;host.scrollTop=0;host.scrollLeft=0;
-  });document.body.append(by('detail74'));by('detail74').showModal();by('detail74').scrollTop=0;
+  },!g.selectedOnly);document.body.append(by('detail74'));by('detail74').showModal();by('detail74').scrollTop=0;
  }
  function spark(g){
   const points=g.rows.map(x=>x.r).reverse().filter(r=>Number.isFinite(num(r.result)));
-  if(points.length<2)return el('small',points.length?'Един резултат':'Без графика');
+  if(points.length<2&&!(g.allowSingle&&points.length))return el('small',points.length?'Един резултат':'Без графика');
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 124 40');svg.setAttribute('aria-hidden','true');
   const vals=points.map(r=>num(r.result)),times=points.map(r=>dateKey(r.day)),lo=Math.min(...vals),hi=Math.max(...vals);
@@ -177,8 +177,8 @@ const reports74=(()=>{
    saveTSV96(out,'MCase-periods');
   }
  }
- function history(rows){
-  const first=rows[0];detail({...first,history:true,rows:[...rows].sort(newestFirst).map(r=>({r,d:deviation(r),period:r.mat||r.kind||'Резултат'}))});
+ function history(rows,selectedOnly=false){
+  const first=rows[0];detail({...first,history:true,selectedOnly,rows:[...rows].sort(newestFirst).map(r=>({r,d:deviation(r),period:r.mat||r.kind||'Резултат'}))});
  }
  return {init,reset,bind,collect,deviation,history,spark}
 })();

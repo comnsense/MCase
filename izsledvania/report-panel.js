@@ -45,19 +45,19 @@ function reportList(items,selection,apply,single=false,placeholder='Търси �
  tools.append(count);search.oninput=only.onchange=draw;wrap.append(tools,list);draw();return wrap;
 }
 const extraKeywords=new Map(),extraMatches=new Map();
-function extraPanel(id,values,redraw){
+function extraPanel(id,values,redraw,rowCategories){
  const items=[...new Set(values)].sort(alpha).map(v=>[v,v||'Без наименование']);
  const terms=new Map(),entries=dictEntries();
  for(const [key] of items){
-  for(const d of Entry91.find(entries,key))for(const raw of d[7].split(';')){
+  for(const raw of rowCategories?[...(rowCategories.get(key)||[])]:Entry91.find(entries,key).flatMap(d=>d[7].split(';'))){
    const term=raw.trim();if(!term)continue;
    if(!terms.has(term))terms.set(term,new Set());
    terms.get(term).add(key);
   }
  }
- const select=E('select');select.setAttribute('aria-label','Ключови думи');
- select.append(new Option('Ключови думи · Всички',''),...[...terms.keys()].sort(alpha).map(t=>new Option(t,t)));
- select.value=terms.has(extraKeywords.get(id))?extraKeywords.get(id):'';
+ const select=E('select');select.setAttribute('aria-label',rowCategories?'Категории':'Ключови думи');
+ select.append(new Option(rowCategories?'Категории · Всички':'Ключови думи · Всички',''),...[...terms.keys()].sort(alpha).map(t=>new Option(t,t)));
+ select.value=terms.has(extraKeywords.get(id))?extraKeywords.get(id):'';extraKeywords.set(id,select.value);
  select.onchange=()=>{extraKeywords.set(id,select.value);redraw()};
  extraMatches.set(id,terms.get(select.value));
  const menu=reportList(items.filter(([k])=>!select.value||terms.get(select.value).has(k)),extraChoices.get(id)??null,set=>{extraChoices.set(id,set);redraw()});

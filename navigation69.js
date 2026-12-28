@@ -52,7 +52,7 @@
   if(entries72)return;
   summary72.textContent='Зареждане…';
   try{
-   const response=await fetch('../rechnik/rechnik.tsv?v=91');
+   const response=await fetch('../rechnik/rechnik.tsv?v=147');
    const text=await response.text();
    if(!response.ok||!text.includes('\t')||/^\s*</.test(text))throw Error();
    entries72=text.split(/\r?\n/).slice(1).filter(Boolean).map(row=>row.split('\t')).sort((a,b)=>a[0].localeCompare(b[0],'bg'));

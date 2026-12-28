@@ -16,9 +16,9 @@ function saveTSV96(lines,name){
  const search=$('find96'),hits=$('hits96'),menu=$('actions96'),open=$('open96'),stamp=$('stamp96');
  const picks=[...$('picks96').children], selected=[null,null],keys=['day','marker'];
  const scoped=()=>allRows92.filter(r=>inScope92(r.day));
- const labels={marker:'Показател',day:'Дата',keywords:'Ключови думи',source:'Източник',doc:'Документ',note:'Бележка'};
+ const labels={marker:'Показател',day:'Дата',keywords:'Категории',source:'Източник',doc:'Документ',note:'Бележка'};
  let exact=null,active=-1;
- const terms=(r,k)=>k==='keywords'?[r.keywords,dictMatch(r)?.[7],dictMatch(r)?.[2]].filter(Boolean).join('; ').split(/[;,|]/).map(s=>s.trim()):[r[k]];
+ const terms=(r,k)=>k==='keywords'?MCaseCategories.classify(r):[r[k]];
  const columns=()=>Object.keys(labels).filter(k=>k!=='note'||visible(k));
  function pickLists(){
   const rows=scoped();
@@ -119,7 +119,7 @@ function saveTSV96(lines,name){
   stamp.textContent='Обновено · '+latest.time+(added.length?' · Нови или променени: '+added.length:'');pickLists();store();recent();window.draw97?.();
   if(modal.open)show(mode)
  };
- function controls(host,rows,profile,update){
+ function controls(host,rows,profile,update,defaultEarly=true){
   host.replaceChildren();
   const flags={},excluded={day:new Set(),marker:new Set()};
   function toggleField(key,text,on){
@@ -131,7 +131,7 @@ function saveTSV96(lines,name){
    const subset=eligible().filter(r=>!excluded.day.has(r.day)&&!excluded.marker.has(r.marker));
    update(subset,flags.notes.checked,flags.extra?.checked,flags.graph.checked)
   }
-  toggleField('early','Скрий преди 01.04.2026',true);
+  toggleField('early','Скрий преди 01.04.2026',defaultEarly);
   toggleField('notes','Бележки',false);
   toggleField('graph','Динамика',profile);
   if(profile)toggleField('extra','Допълнителна информация',false);
@@ -156,7 +156,7 @@ function saveTSV96(lines,name){
   }
   lists();run()
  }
- window.profileControls96=(rows,update)=>controls($('profileFilters96'),rows,true,update);
+ window.profileControls96=(rows,update,defaultEarly=true)=>controls($('profileFilters96'),rows,true,update,defaultEarly);
  const lastBtn=E('button','Последни лабораторни листове');area.prepend(stamp.parentElement);lastBtn.id='latest96';lastBtn.hidden=true;stamp.before(lastBtn);const resetButton=$('reset');const placeholder=document.createComment('reset position');resetButton.before(placeholder);lastBtn.before(resetButton);placeholder.replaceWith(lastBtn);
  let latestRows=[],filtered=[],notes=false,graph=false;
  const docKey=r=>JSON.stringify([r.day,r.doc,r.source]);
@@ -306,3 +306,8 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
  };
  window.syncBlood101();
 })();
+
+if(new URLSearchParams(location.search).get('actions')==='1'){const open=()=>{const b=document.getElementById('open96');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',open,{once:true});else open();}
+
+// Dossier shortcut: invoke the same existing action, only after the data is available.
+(()=>{const params=new URLSearchParams(location.search),value=params.get('action');if(value===null||!/^([0-7])$/.test(value))return;let done=false;const invoke=()=>{if(done||!allRows92.length)return;const item=document.getElementById('actions96')?.children[Number(value)];if(!item)return;done=true;params.delete('action');history.replaceState(null,'',location.pathname+(params.size?'?'+params.toString():'')+location.hash);item.click()};const sync=window.synced96;window.synced96=(...args)=>{sync?.(...args);invoke()};if(allRows92.length)invoke();else document.getElementById('open96')?.click()})();

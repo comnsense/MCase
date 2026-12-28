@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+require('../analysis-engine.js');require('../analysis-workflow.js');require('../analysis-carry.js');
+const {snapshot}=global.MCaseCarry;
+const rule={id:'R',name:'Test',conditions:[{marker:'Hb'},{marker:'Феритин'}]};
+const row=(day,marker,result,extras={})=>({day,marker,result:String(result),unit:'g/L',min:'100',max:'180',mat:'Кръв',doc:'test',...extras});
+const snap=(rows,asOf='2026-12-28')=>snapshot(rows,[rule],asOf);
+assert.equal(snap([row('28.11.2026','Hb',70)]).rows[0].age,30);
+assert.equal(snap([row('27.11.2026','Hb',70)]).rows.length,0);
+assert.deepEqual(snap([row('14.12.2026','Hb',63),row('20.12.2026','HGB',75),row('30.12.2026','Hb',90)]).rows.map(r=>[r.result,r.day,r.age]),[['75','20.12.2026',8]]);
+assert.equal(snap([row('28.12.2026','Hb',70)]).rows[0].carried,false);
+assert.equal(snap([row('14.12.2026','Hb',63),row('26.12.2026','Hb','—')]).rows[0].direction,'unknown');
+assert.ok(snap([row('26.12.2026','Hb',72),row('26.12.2026','Hb',80)]).rows.every(r=>r.ambiguous&&r.direction==='unknown'));
+assert.equal(snap([row('26.12.2026','Hb',72),row('26.12.2026','Hb',72)]).rows.length,1);
+assert.equal(snap([row('26.12.2026','CRP',72)]).rows.length,0);
+assert.equal(snap([row('26.12.2026','Hb',72)]).rules[0].id,'R');
+console.log('9 carry-forward checks passed');
