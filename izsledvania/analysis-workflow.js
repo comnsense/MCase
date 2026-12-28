@@ -62,6 +62,19 @@ function select(run,mode='100',group=true,latest=false,gapDays=1){
  const list=mode==='100'?full.filter(exact):mode==='partial'?partial:mode==='all'?[...full,...partial]:full;
  return episodeGroup(list,group,latest,gapDays);
 }
+// Display grouping only: do not merge laboratory evidence or recalculate conditions.
+function groupByRule(entries){
+ const groups=new Map();
+ for(const e of entries)for(const r of e.windows){
+  const key=stable([r.id,r.ruleVersion??'',r.rule]);
+  if(!groups.has(key))groups.set(key,{id:r.id,rule:r.rule,ruleVersion:r.ruleVersion??null,windows:[]});
+  groups.get(key).windows.push(r);
+ }
+ return [...groups.values()].map(g=>{
+  g.windows.sort((a,b)=>A.date(b.to)-A.date(a.to)||A.date(b.from)-A.date(a.from)||rank(a,b));
+  return {...g,from:g.windows.reduce((v,r)=>A.date(r.from)<A.date(v)?r.from:v,g.windows[0].from),to:g.windows[0].to,latest:g.windows[0],windowCount:g.windows.length};
+ });
+}
 function fact(r){return coverage(r)+' · '+(r.advanced?'логически условия':'различни показатели')+'; '+displayDate(r.from)+(r.from!==r.to?' – '+displayDate(r.to):'')}
 function directionRows(r){const rows=r.evidence||[],m=new Map();for(const e of rows){const key=A.canonical(e.marker);if(!m.has(key))m.set(key,new Set());m.get(key).add(e.direction||'unknown')}return [...m].map(([k,v])=>k+' '+[...v].map(x=>({low:'↓',high:'↑',normal:'↔',positive:'+',negative:'−',unknown:'?'}[x]||x)).join('/')).join(' · ')||'Няма оценими записи.'}
 function gaps(r){const missing=new Set(r.missing||[]),conflict=new Set(r.conflicts?.filter?.(x=>typeof x==='string'||x.status==='match').map(x=>typeof x==='string'?x:x.label)||[]),unmet=r.unmet||[];for(const c of r.conditions||[])if(c.status==='missing'||c.status==='unknown')missing.add(c.marker);const visit=c=>{if(['missing','unknown'].includes(c.status))missing.add(c.label);if(c.status==='conflict')conflict.add(c.label);for(const n of c.children||[])visit(n)};for(const c of [...(r.required||[]),...(r.support||[])])visit(c);return {missing:[...missing],conflict:[...conflict],unmet}}
@@ -83,5 +96,5 @@ function availability(rows,rules,from,to){
  const visit=(n,items)=>{if(n?.marker)items.add(A.canonical(n.marker));for(const c of n?.items||[])visit(c,items)};
  return rules.map(r=>{const markers=new Set((r.conditions||[]).map(c=>A.canonical(c.marker)));visit(r.required,markers);for(const n of [...(r.support||[]),...(r.exclusions||[]),...(r.conflicts||[])])visit(n,markers);return {id:r.id,name:r.name,missing:[...markers].filter(k=>!by.has(k)),available:[...markers].filter(k=>by.has(k))}});
 }
-root.MCaseWorkflow={scanPhases,availability,versionRules,version,displayDate,displayNumber,unit,normalizeRows,contextFields,contextSummary,options,filterRows,result,exact,percent,coverage,select,episodeGroup,fact,directionRows,gaps,dynamics,contextKey};
+root.MCaseWorkflow={scanPhases,availability,versionRules,version,displayDate,displayNumber,unit,normalizeRows,contextFields,contextSummary,options,filterRows,result,exact,percent,coverage,select,episodeGroup,groupByRule,fact,directionRows,gaps,dynamics,contextKey};
 })(typeof window==='undefined'?globalThis:window);

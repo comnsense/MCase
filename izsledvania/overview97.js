@@ -1,7 +1,5 @@
 (()=>{
  const digest=$('digest97'),sheets=$('sheets97'),find=$('find96');
- let threePoints=false;
- try{threePoints=localStorage.getItem('mcase.overview.threePoints')==='1'}catch{}
  const grades={high:'Над норма',low:'Под норма',out:'Извън норма',normal:'В норма',unknown:'Без оценка'};
  const abnormal=r=>['high','low','out'].includes(gradeClass(r));
  const id=r=>JSON.stringify([r.doc,r.source]);
@@ -23,11 +21,10 @@
   cell('Разлика',Number.isFinite(diff)?(diff>0?'+':'')+diff.toLocaleString('bg-BG',{maximumFractionDigits:6}):'—');
   const chart=cell('Динамика','');
   const eligible=series.filter(x=>dateKey(x.day)<=dateKey(r.day)&&Number.isFinite(num(x.result)));
-  const samples=threePoints?MCaseExtrema.select(eligible,x=>num(x.result),newestFirst):eligible.slice(0,10);
-  if(samples.length>(threePoints?0:1)){
-   const b=E('button');b.setAttribute('aria-label','Динамика · '+r.marker);b.onclick=threePoints?()=>reports74.history(samples,true):link.onclick;
-   if(threePoints)b.title=samples.map(x=>x.day+' · '+reading(x)).join('\n');
-   b.append(reports74.spark({rows:samples.map(r=>({r})),allowSingle:threePoints}));chart.append(b)
+  const samples=eligible;
+  if(samples.length>1){
+   const b=E('button');b.setAttribute('aria-label','Динамика · '+r.marker);b.onclick=link.onclick;
+   b.append(reports74.spark({rows:samples.map(r=>({r}))}));chart.append(b)
   }else chart.textContent='—';
  }
  function draw(){
@@ -46,10 +43,7 @@
   for(const r of all){const k=prevKey(r);if(!history.has(k))history.set(k,[]);history.get(k).push(r)}
   const heading=E('div'),title=E('h2',(search?'Последни съвпадения':'Лабораторни резултати')+' · '+day);
   const titleRow=E('div');titleRow.className='overview-extrema-heading';titleRow.append(title);
-  const control=E('button','3 точки · MIN / MAX / последна');control.type='button';control.className='overview-extrema-toggle';control.setAttribute('aria-pressed',String(threePoints));
-  control.title='Превключва между обичайната графика и най-ниска, най-висока и последна измерена стойност без дублиране.';
-  control.onclick=()=>{threePoints=!threePoints;try{localStorage.setItem('mcase.overview.threePoints',threePoints?'1':'0')}catch{}draw();digest.querySelector('.overview-extrema-toggle')?.focus()};
-  titleRow.append(control);heading.append(titleRow);
+  heading.append(titleRow);
   if(!mcSnapshot)heading.append(E('small','Локално копие · '+$('stamp96').textContent.replace('Локално копие · ','')));
   if(search)heading.append(E('small','Общо съвпадения за всички включени дати: '+matching.length));
   const stats=E('div');stats.className='stats97';

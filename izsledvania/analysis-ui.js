@@ -38,6 +38,8 @@ document.body.append(dlg);
 const q=id=>dlg.querySelector('#'+id);
 const DF=W.displayDate,NF=W.displayNumber;
 const spanDate=r=>DF(r.from)+(r.from!==r.to?' – '+DF(r.to):'');
+const compactSpanDate=r=>{const a=DF(r.from),b=DF(r.to);if(a===b)return a;return (/^\d{2}\.\d{2}\.\d{4}$/.test(a)&&/^\d{2}\.\d{2}\.\d{4}$/.test(b)&&a.slice(-4)===b.slice(-4)?a.slice(0,5):a)+'–'+b};
+
 const contextSelects={};
 for(const [k,name] of Object.entries(W.contextFields)){const l=h('label',name),select=h('select');select.setAttribute('aria-label',name);l.append(select);q('anContext').append(l);contextSelects[k]=select;}
 function refreshContext(){for(const [k,select] of Object.entries(contextSelects)){const prev=select.value;select.replaceChildren(new Option('Всички',''),new Option('Не е отбелязано','__missing__'),...W.options(analysisInput().rows,k).map(v=>new Option(v,v)));if([...select.options].some(o=>o.value===prev))select.value=prev;}}
@@ -163,34 +165,43 @@ function resultReference(r){
  const info=window.MCaseAnalysisComment(r);
  return referenceBlock((def||fallback)?.reference||{},r.interpretation||info.text,r);
 }
-function advancedCard(r,partial=false){
- const card=h('details',null,'an-card an-result an-advanced-result'),sum=h('summary'),title=h('span',null,'an-result-title'),label=h('span',null,'an-result-label'),meta=h('span',null,'an-result-meta');
- label.append(h('span',spanDate(r),'an-badge an-date-badge'+(partial?' an-amber':'')),h('strong',r.rule));meta.append(h('span',W.coverage(r),'an-match-count'),h('small',partial?'Частично':''));title.append(label,meta);sum.append(title);card.append(sum);
- card.append(compactRows(r.evidence),resultReference(r));const graph=h('details',null,'an-chart-detail');graph.append(h('summary','Графики на сравнените записи'),charts(r.evidence));card.append(graph);return card;
+function matchExplanation(r){
+ const explanation=resultReference(r);
+ if(!r.advanced&&r.note){const note=h('div',null,'an-personal-note');note.append(h('strong','Бележка към правилото'),h('p',r.note));explanation.append(note)}
+ return explanation;
 }
-function renderMatch(r){
- if(r.advanced)return advancedCard(r,r.displayStatus==='partial');
-  const card=h('details',null,'an-card an-result'),sum=h('summary'),title=h('span',null,'an-result-title'),meta=h('span',null,'an-result-meta');
-  const label=h('span',null,'an-result-label');label.append(h('span',spanDate(r),'an-badge an-date-badge'+(r.displayStatus==='partial'?' an-amber':'')),h('strong',r.rule));
-  const count=h('span',W.coverage(r),'an-match-count');count.setAttribute('aria-label',r.count+' от '+r.total+' различни показатели');
-  meta.append(count,h('small',r.displayStatus==='partial'?'Частично':''));
-  title.append(label,meta);sum.append(title);
-  const explanation=resultReference(r);
-  if(r.note){const note=h('div',null,'an-personal-note');note.append(h('strong','Бележка към правилото'),h('p',r.note));explanation.append(note)}
-  card.append(sum,compactRows(r.evidence),explanation);
- const g=h('details',null,'an-chart-detail');g.append(h('summary','Графики на съвпадащите записи (по показател и единица)'),charts(r.evidence));card.append(g);return card;
+function renderMatch(r,{periodOnly=false,explanation=null,showExplanation=true}={}){
+ const partial=r.displayStatus==='partial',card=h('details',null,'an-card an-result'+(r.advanced?' an-advanced-result':'')+(periodOnly?' an-rule-period':''));
+ const sum=h('summary'),title=h('span',null,'an-result-title'),label=h('span',null,'an-result-label'),meta=h('span',null,'an-result-meta');
+ label.append(h('span',periodOnly?compactSpanDate(r):spanDate(r),'an-badge an-date-badge'+(partial?' an-amber':'')));
+ if(!periodOnly)label.append(h('strong',r.rule));
+ const count=h('span',periodOnly?W.percent(r)+'%':W.coverage(r),'an-match-count');count.setAttribute('aria-label',r.count+' от '+r.total+' условия');
+ meta.append(count,h('small',partial?'Частично':''));title.append(label,meta);sum.append(title);card.append(sum);
+ function fill(){
+  card.append(compactRows(r.evidence));
+  if(showExplanation)card.append(explanation||matchExplanation(r));
+  const graph=h('details',null,'an-chart-detail');graph.append(h('summary',r.advanced?'Графики на сравнените записи':'Графики на съвпадащите записи (по показател и единица)'),charts(r.evidence));card.append(graph);
+ }
+ if(periodOnly)card.addEventListener('toggle',()=>{if(card.open&&card.children.length===1)fill()});else fill();
+ return card;
 }
-function episodeCard(e){
- const card=h('details',null,'an-card an-result an-episode'),sum=h('summary'),title=h('span',null,'an-result-title'),label=h('span',null,'an-result-label'),meta=h('span',null,'an-result-meta');
- label.append(h('span',spanDate(e),'an-badge an-date-badge'+(e.status==='partial'?' an-amber':'')),h('strong',e.rule));
- meta.append(h('span',W.coverage(e.best),'an-match-count'),h('small',(e.status==='partial'?'Частично · ':'')+e.windowCount+' '+(e.windowCount===1?'съвпадение':'съвпадения')));
+function ruleCard(g){
+ if(g.windowCount===1)return renderMatch(g.latest);
+ const card=h('details',null,'an-card an-result an-rule-group'),sum=h('summary'),title=h('span',null,'an-result-title'),label=h('span',null,'an-result-label'),meta=h('span',null,'an-result-meta');
+ const r=g.latest,partial=r.displayStatus==='partial';
+ label.append(h('span',spanDate(g),'an-badge an-date-badge'),h('strong',g.rule));
+ const coverage=h('span',W.coverage(r),'an-match-count');coverage.title='Покритие на най-актуалния период';
+ meta.append(coverage,h('small',g.windowCount+' периода'+(partial?' · последният частичен':'')));
  title.append(label,meta);sum.append(title);card.append(sum);
  const content=h('div',null,'an-episode-body');card.append(content);
- // Render detail only on demand; keep every underlying result rather than pool the conditions.
- card.addEventListener('toggle',()=>{if(!card.open||content.childNodes.length)return;
-  content.append(h('h3','Показатели по дати','an-subhead'),rowsTable(e.evidence));
-  const d=W.dynamics(e.evidence);if(d.length){const b=h('div',null,'an-definition');b.append(h('strong','Съпоставима динамика в епизода'));for(const t of d)b.append(h('p',t.marker+' · '+t.from+' '+t.first+' '+t.direction+' '+t.to+' '+t.last+' '+t.unit));content.append(b)}
-  for(const w of [...e.windows].sort((a,b)=>A.date(b.to)-A.date(a.to)))content.append(renderMatch(w));
+ card.addEventListener('toggle',()=>{
+  if(!card.open||content.childNodes.length)return;
+  content.append(h('p','Последно съвпадение: '+compactSpanDate(r),'an-rule-latest'));
+  const refs=g.windows.map(matchExplanation);
+  const shared=refs.every(ref=>ref.textContent===refs[0].textContent);
+  const periods=h('div',null,'an-rule-periods');
+  for(let i=0;i<g.windows.length;i++)periods.append(renderMatch(g.windows[i],{periodOnly:true,showExplanation:!shared,explanation:shared?null:refs[i]}));
+  content.append(periods);if(shared)content.append(refs[0]);
  });
  return card;
 }
@@ -237,10 +248,10 @@ function carryPanel(c){
 function renderResult(run){
  current=run;const out=q('anResults');out.replaceChildren();const mode=q('anPositiveMode').value,episodes=mode==='positive'?[]:displayed(run);const positive=mode!=='deviations'?positivePanel(run):null;if(positive)out.append(positive);if(mode!=='positive'&&run.carry)out.append(carryPanel(run.carry));
  q('anExport').disabled=q('anExportJSON').disabled=!episodes.length&&!run.derived?.length&&!(mode!=='positive'&&run.carry?.rows.length)&&!(positive&&(run.positive?.improved.length||run.positive?.stable.length));
- const exact=run.results.filter(W.exact).length;
- q('anStatus').textContent=run.total+' записа'+(run.otherCount?' (Други: '+run.otherCount+')':'')+(mode!=='deviations'&&run.positive?' · '+run.positive.improved.length+' с положителна динамика':'')+' · '+episodes.length+' показани '+'резултата'+' · '+exact+' резултата на 100% · '+run.results.length+' изпълнени · '+(run.partials?.length||0)+' частични · '+(run.duplicates||0)+' идентични записа изключени · '+run.undated+' без точна дата';
+ const exact=run.results.filter(W.exact).length, groups=W.groupByRule(episodes);
+ q('anStatus').textContent=run.total+' записа'+(run.otherCount?' (Други: '+run.otherCount+')':'')+(mode!=='deviations'&&run.positive?' · '+run.positive.improved.length+' с положителна динамика':'')+' · '+groups.length+' справки · '+episodes.length+' съвпадения'+' · '+exact+' резултата на 100% · '+run.results.length+' изпълнени · '+(run.partials?.length||0)+' частични · '+(run.duplicates||0)+' идентични записа изключени · '+run.undated+' без точна дата';
  if(mode!=='positive'&&!episodes.length)out.append(h('p','Няма резултати при избрания филтър. Избери „Всички изпълнени правила“ или „Частични съвпадения“.','an-card'));
- for(const e of episodes)out.append(renderMatch(e.windows[0]));
+ for(const g of groups)out.append(ruleCard(g));
  if(mode!=='positive'&&run.derived?.length){const box=h('details',null,'an-card');box.append(h('summary','Изчислена TSAT · '+run.derived.length),h('p','TSAT = желязо / TIBC × 100. Изчислява се само от съвместими единици и еднакъв документ, дата и материал; не участва в сигналите без предоставени референтни стойности.'));for(const d of run.derived)box.append(h('p',DF(d.day)+' · '+d.value.toLocaleString('bg-BG')+'% · '+d.iron+' / '+d.tibc+' · '+d.doc));out.append(box)}
  if(mode!=='positive'&&run.availability?.length){const box=h('details',null,'an-card');box.append(h('summary','Покритие на данните по правила · '+run.availability.length));const list=h('div',null,'an-data-coverage');for(const r of run.availability){const line=h('div',null,'an-struct-line');line.append(h('strong',r.id+' · '+r.name),h('span',r.missing.length?'Липсват: '+r.missing.join(' · '):'Налични записи за всички показатели'));list.append(line)}box.append(list);out.append(box)}
 

@@ -17,7 +17,8 @@ function saveTSV96(lines,name){
  const picks=[...$('picks96').children], selected=[null,null],keys=['day','marker'];
  const scoped=()=>allRows92.filter(r=>inScope92(r.day));
  const labels={marker:'Показател',day:'Дата',keywords:'Категории',source:'Източник',doc:'Документ',note:'Бележка'};
- let exact=null,active=-1;
+ let exact=null,active=-1,dateTouched=false;
+ window.compareDatesDefault96=()=>!dateTouched&&selected[0]===null;
  const terms=(r,k)=>k==='keywords'?MCaseCategories.classify(r):[r[k]];
  const columns=()=>Object.keys(labels).filter(k=>k!=='note'||visible(k));
  function pickLists(){
@@ -26,16 +27,18 @@ function saveTSV96(lines,name){
    const list=E('div'),tools=E('div'),filter=E('input'),summary=box.querySelector('summary');
    tools.className='row96';list.className='list96';filter.type='search';filter.placeholder=i?'Търси показател':'Търси дата';filter.setAttribute('aria-label',filter.placeholder);
    const values=[...new Set(rows.map(r=>r[keys[i]]).filter(Boolean))].sort(i?alpha:(a,b)=>dateKey(b)-dateKey(a));
+   const defaultDates=()=>i===0&&view==='compare'&&window.compareDatesDefault96()?new Set(values.filter(mcDateText).slice(0,5)):null;
    const sync=()=>{
-    summary.textContent=(i?'Показатели':'Дати')+' · '+(selected[i]===null?'Всички':values.filter(v=>selected[i].has(v)).length);
-    for(const input of list.querySelectorAll('input'))input.checked=selected[i]===null||selected[i].has(input.value)
+    const effective=selected[i]||defaultDates();
+    summary.textContent=(i?'Показатели':'Дати')+' · '+(effective===null?'Всички':values.filter(v=>effective.has(v)).length);
+    for(const input of list.querySelectorAll('input'))input.checked=effective===null||effective.has(input.value)
    };
    for(const name of ['Всички','Изчисти','Свий']){
-    const b=E('button',name);b.onclick=()=>{if(name==='Свий'){box.open=false;return}selected[i]=name==='Всички'?null:new Set();sync();apply()};tools.append(b)
+    const b=E('button',name);b.onclick=()=>{if(name==='Свий'){box.open=false;return}if(i===0)dateTouched=true;selected[i]=name==='Всички'?null:new Set();sync();apply()};tools.append(b)
    }
    for(const v of values){
     const l=E('label',v),c=E('input');c.type='checkbox';c.value=v;l.prepend(c);list.append(l);
-    c.onchange=()=>{selected[i]??=new Set(values);if(c.checked)selected[i].add(v);else selected[i].delete(v);sync();apply()}
+    c.onchange=()=>{selected[i]??=defaultDates()||new Set(values);if(i===0)dateTouched=true;if(c.checked)selected[i].add(v);else selected[i].delete(v);sync();apply()}
    }
    filter.oninput=()=>{for(const l of list.children)l.hidden=!normDict(l.textContent).includes(normDict(filter.value))};
    const content=E('div');content.className='options101';content.append(tools,filter,list);box.replaceChildren(summary,content);sync()
@@ -84,11 +87,11 @@ function saveTSV96(lines,name){
   for(const b of hits.children)b.setAttribute('aria-selected',String(b===hits.children[active]));
   search.setAttribute('aria-activedescendant',hits.children[active].id);hits.children[active].scrollIntoView({block:'nearest'})
  };
- function reset(){$('keyword74').value='';search.value='';exact=null;selected.fill(null);closeHits();pickLists();apply()}
+ function reset(){$('keyword74').value='';search.value='';exact=null;selected.fill(null);dateTouched=false;closeHits();pickLists();apply()}
  $('undo96').onclick=reset;$('reset').addEventListener('click',reset,true);
  cutoff92.addEventListener('change',pickLists);$('showNote').addEventListener('change',()=>{closeHits();apply()});
- function syncView(){area.hidden=['imaging','other'].includes(view);$('picks96').hidden=!['reports','charts','records','compare'].includes(view);search.parentElement.hidden=false;if(area.hidden)closeHits()}
- addEventListener('hashchange',()=>{syncView();apply()});syncView();
+ function syncView(){area.hidden=['imaging','other'].includes(view);const visible=['reports','charts','records','compare'].includes(view);$('picks96').hidden=!visible;adv70.hidden=!visible;if(!visible)adv70.open=false;search.parentElement.hidden=false;if(area.hidden)closeHits()}
+ addEventListener('hashchange',()=>{syncView();pickLists();apply()});syncView();
  $('picks96').prepend($('keyword74'));cmd70.after(keywordList);
  $('query74').hidden=true;
  $('keyword74').addEventListener('change',()=>{
@@ -266,18 +269,20 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
 (()=>{
  const bar=document.querySelector('.module-bar'),heading=document.querySelector('.module-heading');
  const dock=E('div');dock.id='dock101';heading.before(dock);
- dock.append(heading,bar,$('picks96'));
+ adv70.id='advanced152';
+ adv70.querySelector('summary').after($('picks96'));
+ dock.append(heading,bar,adv70);
  heading.querySelector('.app-tools56').before($('find96').parentElement);
  // Swap the complete controls, retaining their IDs, handlers and menu structure.
  const recordSlot=$('labPrint'),actionSlot=$('open96').closest('.menu96');
  const slot=E('span');recordSlot.replaceWith(slot);actionSlot.replaceWith(recordSlot);slot.replaceWith(actionSlot);
 
- const closeLists=except=>{for(const panel of dock.querySelectorAll('details[open]'))if(panel!==except)panel.open=false};
- for(const panel of dock.querySelectorAll('details')){
+ const closeLists=except=>{for(const panel of $('picks96').querySelectorAll('details[open]'))if(panel!==except)panel.open=false};
+ for(const panel of $('picks96').querySelectorAll('details')){
   panel.addEventListener('toggle',()=>{if(panel.open)closeLists(panel)});
  }
  document.addEventListener('click',e=>{if(!e.target.closest('#picks96 details'))closeLists()});
- dock.addEventListener('keydown',e=>{if(e.key==='Escape')closeLists()});
+ dock.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=$('picks96').querySelector('details[open]');if(opened){closeLists();opened.querySelector('summary').focus()}else if(adv70.open){adv70.open=false;adv70.querySelector('summary').focus()}}});
  const measure=()=>document.documentElement.style.setProperty('--report-bar',dock.offsetHeight+'px');
  if(window.ResizeObserver)new ResizeObserver(measure).observe(dock);measure();
  const src=$('transfusion'),record=E('div');record.id='bloodRecords101';src.before(record);src.hidden=true;

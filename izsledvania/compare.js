@@ -23,7 +23,7 @@
   }
   const names=[...groups.keys()].sort((a,b)=>alpha(markerLabel(a),markerLabel(b)));
   const origins=[...new Set(data.map(sourceOf))].sort((a,b)=>a&&b?alpha(a,b):a?-1:1);
-  const activeDates=()=>dates;
+  const activeDates=()=>window.compareDatesDefault96?.()===false?dates:dates.slice(-5);
   const filterBar=block('cmp-filter compare-tools');
   const common=E('input');common.type='checkbox';common.checked=state.common;
   const label=E('label','Само общите');label.prepend(common);label.title='Показатели с резултат на всяка избрана дата';
