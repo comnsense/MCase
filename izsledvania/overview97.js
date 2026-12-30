@@ -51,7 +51,7 @@
   for(const [name,n] of [['Резултати',rows.length],['Извън норма',out],['В норма',normal],['Без оценка',rows.length-out-normal]]){
    const item=E('div');item.append(E('strong',n),E('span',name));if(name==='Извън норма'&&n)item.className='out97';stats.append(item)
   }
-  digest.append(heading,stats);
+  digest.append(heading,stats);window.drawMedicalPresets?.(digest,matching);
   for(const group of docs.values()){
    const first=group[0],block=E('article'),table=E('table'),h=table.createTHead().insertRow(),body=table.createTBody();
    block.append(E('h3',[first.source||'Лабораторен лист',first.doc?'№ '+first.doc:'Без номер на документ'].join(' · ')));
