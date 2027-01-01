@@ -42,3 +42,11 @@
  #timeline-print-sheet a[href]:after{content:none!important}
  #timeline-print-sheet :is(footer,.mc-footer,.hospital-team-links,.docs74,button,select,input){display:none!important}
 }
+
+@media screen{
+ #tlbar .timeline-print-choice{margin-inline-start:auto;justify-content:flex-end}
+ html body.mc-menu-style #tlbar #timelinePrintMode{background-color:#f4faff!important;color:#163f61!important;border:1px solid #639ac3!important;box-shadow:0 0 6px #448dc738!important;transition:border-color .18s,box-shadow .18s}
+ html body.mc-menu-style #tlbar #timelinePrintMode:is(:hover,:focus-visible){border-color:#24699e!important;box-shadow:0 0 0 2px #438eca35,0 0 8px #438eca40!important}
+ html body.mc-menu-style #tlbar #timelinePrint{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px!important;width:44px!important;height:44px!important;padding:0!important}
+ #tlbar #timelinePrint svg{display:block!important;width:20px;height:20px}
+}

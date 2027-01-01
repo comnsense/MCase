@@ -149,8 +149,28 @@
   section('От отклонение към норма',back.sort((a,b)=>newestFirst(a.r,b.r)));
   if(!list.children.length)list.append(E('p','Няма съвпадения в избраните записи.'))
  }
+ const summaries=new Map();
  for(const [name,mode] of [['Връщане в референтни граници',false],['Липсващо или отдавна неизследвано изследване',true]]){
-  action(button(name,()=>{missing=mode;caption.textContent=name;draw();report.showModal();report.scrollTop=0}))
+  const item=button(name,()=>{missing=mode;caption.textContent=name;draw();report.showModal();report.scrollTop=0});
+  summaries.set(mode?'missing':'returned',item);
+  action(item)
+ }
+ const request=new URL(location.href);
+ const requested=summaries.get(request.searchParams.get('action'));
+ if(requested){
+  let pending=true;
+  const openRequested=()=>{
+   if(!pending||!allRows92.length)return;
+   pending=false;
+   request.searchParams.delete('action');
+   history.replaceState(history.state,'',request.pathname+request.search+location.hash);
+   requested.click()
+  };
+  if(allRows92.length)openRequested();
+  else{
+   const sync=window.synced96;
+   window.synced96=(...args)=>{sync(...args);openRequested()}
+  }
  }
  $('reportsBtn').textContent='Сравнение на периоди';
 })();
