@@ -258,3 +258,15 @@ html body.mc-menu-style main .points-mode148 button[aria-pressed=true]{backgroun
  html body.mc-menu-style main #dock101 #advanced152 #picks96 #keyword74{grid-column:1/-1}
  html body.mc-menu-style main #dock101 #advanced152 #picks96 .options101{right:0;width:100%}
 }
+
+/* Measurement modes stay beside New record; compare filters remain expanded. */
+@media screen{
+ html body.mc-menu-style main #labPrint #headerPoints158{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}
+ html body.mc-menu-style main #labPrint #headerPoints158[hidden]{display:none!important}
+ html body.mc-menu-style main #labPrint #headerPoints158 button{min-height:39px!important;padding:7px 10px!important;white-space:nowrap;font-size:13px!important;font-weight:650!important}
+ html body.mc-menu-style main #labPrint #headerPoints158 button[data-point-mode=extrema]{order:-1;background:#d6eaf7!important;border-color:#76aacd!important;color:#174e77!important}
+ html body.mc-menu-style main #labPrint #headerPoints158 button[aria-pressed=true]{background:#17639a!important;border-color:#17639a!important;color:white!important}
+ html body.mc-menu-style main #dock101 #advanced152.compare-fixed158>summary{cursor:default}
+ #advanced152.compare-fixed158>summary::after{content:none!important}
+}
+@media screen and (max-width:480px){html body.mc-menu-style main #labPrint #headerPoints158{flex:1 1 100%;}html body.mc-menu-style main #labPrint #headerPoints158 button{flex:1 1 auto;padding-inline:7px!important;white-space:normal}}

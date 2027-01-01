@@ -1,7 +1,7 @@
-if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#dynamics');
+if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#charts');
 const SHEETS={laboratory:1147732343,imaging:1488035205,other:427727208};
 
-const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['','#charts','#dynamics'].includes(location.hash)?'charts':'records';const contextFields={transfusion:'Кръвопреливане',period:'Период',hospital:'Хоспитализация'};const fields={...contextFields,'day': 'Дата', 'kind': 'Вид', 'mat': 'Материал', 'marker': 'Показател', 'unit': 'Единица', 'result': 'Резултат', 'grade': 'Оценка', 'min': 'MIN', 'max': 'MAX', 'doc': 'Документ', 'source': 'Източник', 'note': 'Бележка'};const filterKeys=[...Object.keys(contextFields),'day','marker','grade','doc','source','note'];const typedFilters=new Set(['note']);let mcSnapshot=null;
+const $=id=>document.getElementById(id), E=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??'';return e};let data=[],view=['','#charts','#dynamics','#records'].includes(location.hash)?'charts':'records';const contextFields={transfusion:'Кръвопреливане',period:'Период',hospital:'Хоспитализация'};const fields={...contextFields,'day': 'Дата', 'kind': 'Вид', 'mat': 'Материал', 'marker': 'Показател', 'unit': 'Единица', 'result': 'Резултат', 'grade': 'Оценка', 'min': 'MIN', 'max': 'MAX', 'doc': 'Документ', 'source': 'Източник', 'note': 'Бележка'};const filterKeys=[...Object.keys(contextFields),'day','marker','grade','doc','source','note'];const typedFilters=new Set(['note']);let mcSnapshot=null;
 // Resolve old rows with Date and Material reversed; preserve the raw Sheets row for editing.
 function mcDateText(value){
  const t=String(value??'').trim(), iso=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), bg=t.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
@@ -18,7 +18,7 @@ function inScope92(value){
  const month=text.match(/^(0?[1-9]|1[012])\.(\d{4})$/);
  const day=mcDateText(text);
  if(!day&&!month)return true;
- return dateKey(day||text)>=Date.UTC(2026,3,1);
+ return dateKey(day||text)>=Date.UTC(2026,9,1);
 }
 function applyCutoff92(){
  data=cutoff92.checked?allRows92.filter(r=>inScope92(r.day)):allRows92;
@@ -110,7 +110,7 @@ function filteredRows(){
   return r=>normDict(r[k]).includes(normDict(v));
  });
  const keyword=$('keyword74').value||keywordList.value;
- const rows=data.filter(r=>(!keyword||keywordIndex.get(r)?.has(keyword))&&(!selectedDays||selectedDays.has(r.day))&&tests.every(test=>test(r))&&matchesSearch(r,q));
+ const rows=data.filter(r=>(!window.match161||window.match161(r))&&(!keyword||keywordIndex.get(r)?.has(keyword))&&(!selectedDays||selectedDays.has(r.day))&&tests.every(test=>test(r))&&matchesSearch(r,q));
  if(gradeMode==='all')return rows;
  // Select whole series by the latest dated result within the current filters.
  const latest=new Map();
@@ -123,7 +123,7 @@ function filteredRows(){
  for(const [key,row] of latest)if(matchesGrade(row))allowed.add(key);
  return rows.filter(row=>allowed.has(pickKey(row)));
 }
-function render(keepList=false){window.syncBlood101?.();if(view==='overview'){window.draw97?.();return}if(view==='reports'){if(data.length)$('status').textContent=recordCount(data.length)+' в Google Sheets';reports74.init();if($('lex72').open)renderDictionary();return}let rs=filteredRows();if(keepList!==true)updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));const allSelectedRows=rs;if(['records','charts'].includes(view))rs=displayRows148(rs);if($('csv69')){csv69.disabled=!rs.length;chipsFor70(rs)}if(view==='imaging')return renderImaging();if(view==='other')return renderOther();if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа'+(mcSwapped?' · '+mcSwapped+' реда с разменени дата и материал (поправени при показване)':'');if(view==='charts')renderCharts(rs,allSelectedRows);if($('lex72').open)renderDictionary();if(view==='compare')window.renderCompare?.()}
+function render(keepList=false){window.syncBlood101?.();if(view==='overview'){window.draw97?.();return}if(view==='reports'){if(data.length)$('status').textContent=recordCount(data.length)+' в Google Sheets';reports74.init();if($('lex72').open)renderDictionary();return}let rs=filteredRows();if(keepList!==true)updatePicker(rs);rs=rs.filter(r=>picked===null||picked.has(pickKey(r)));const allSelectedRows=rs;if(view==='charts'&&layout71==='compact')rs=displayRows148(rs);if($('csv69')){csv69.disabled=!rs.length;chipsFor70(rs)}if(view==='imaging')return renderImaging();if(view==='other')return renderOther();if(view==='records')renderRecords(rs);if(data.length)$('status').textContent=rs.length+' / '+data.length+' записа'+(mcSwapped?' · '+mcSwapped+' реда с разменени дата и материал (поправени при показване)':'');if(view==='charts')renderCharts(rs,allSelectedRows);if($('lex72').open)renderDictionary();if(view==='compare')window.renderCompare?.()}
 for(const k of filterKeys)$(k)[typedFilters.has(k)?'oninput':'onchange']=render;$('day').onchange=()=>{clearPeriod();render()};$('q').oninput=render;$('reset').onclick=()=>{if(!cutoff92.checked){cutoff92.checked=true;applyCutoff92()}if(view==='reports')return reports74.reset();if(view==='compare')return window.resetComparison();if(view==='imaging'||view==='other'){extraChoices.delete(view);extraKeywords.delete(view);return view==='other'?renderOther():renderImaging()}if(view==='dictionary')return clear.click();clearKeyword();clearPeriod();refreshDays();gradeMode='all';syncGradePills();$('q').value='';$('dictSearch').value='';picked=null;for(const k of filterKeys)$(k).value='';render()};
 
 function dateKey(s){if(/^\d{1,2}\.\d{4}$/.test(s)){const [m,y]=s.split('.');return Date.UTC(+y,+m-1,1)}const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(s)||0}
@@ -256,11 +256,12 @@ function singleTable(groups){
    body.append(...ordered.map(item=>item.tr));
   };
  }
+ const counts161=new Map();for(const [r] of groups)counts161.set(pickKey(r),(counts161.get(pickKey(r))||0)+1);
  for(const [r] of groups){
   const row=body.insertRow();
   rowMap.set(row,r);
   row.onclick=e=>{if(!e.target.closest('button,a,input,select')&&!window.getSelection()?.toString())openRecord(r)};
-  const marker=row.insertCell();marker.append(E('strong',r.marker),E('small',[r.mat,r.kind].filter(Boolean).join(' · ')));
+  const marker=row.insertCell();const link=E('button',r.marker+' ('+counts161.get(pickKey(r))+')');link.className='marker161';link.onclick=()=>reports74.history([r]);marker.append(link,E('small',[r.mat,r.kind].filter(Boolean).join(' · ')));
   row.insertCell().textContent=r.day;
   printResult95(row.insertCell(),r).textContent=[r.result,r.unit].filter(Boolean).join(' ');
   row.insertCell().append(badge(r));
@@ -271,7 +272,6 @@ function singleTable(groups){
  wrap.append(table);block.append(E('h2','Единични записи · '+groups.length),wrap);return block;
 }
 let displayPoints148='extrema';
-try{const saved=localStorage.getItem('mcase.displayPoints151');if(['all','extrema','lastPrevious'].includes(saved))displayPoints148=saved}catch{}
 function pointSelection148(rows){
  const sorted=[...rows].sort(newestFirst);
  if(displayPoints148==='all')return sorted;
@@ -301,18 +301,18 @@ function pointModeControls148(){
  const box=E('div');box.className='points-mode148';box.setAttribute('role','group');box.setAttribute('aria-label','Избор на измервания');
  for(const [mode,label,help] of [['all','Всички','Всички налични измервания'],['extrema','Крайни точки','Минимална, максимална и последна измерена стойност'],['lastPrevious','Последна и предишна','Последна и предишна дата с измерване']]){
   const b=E('button',label);b.type='button';b.dataset.pointMode=mode;b.title=help;b.setAttribute('aria-pressed',String(displayPoints148===mode));
-  b.onclick=()=>{displayPoints148=mode;try{localStorage.setItem('mcase.displayPoints151',mode)}catch{};syncPointMode148();render(true);if(view==='overview')$('digest97').querySelector('[data-point-mode="'+mode+'"]')?.focus()};
+  b.onclick=()=>{displayPoints148=mode;syncPointMode148();render(true);if(view==='overview')$('digest97').querySelector('[data-point-mode="'+mode+'"]')?.focus()};
   box.append(b)
  }
  return box;
 }
 function syncPointMode148(){document.querySelectorAll('[data-point-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pointMode===displayPoints148)))}
-let layout71='compact';
-function tile71(rows){
+let layout71=location.hash==='#dynamics'?'compact':'table';
+function tile71(rows,count=rows.length){
  const card=E('article'),title=E('button'),r=rows[0];card.className='tile71';
- title.textContent=r.marker+(r.unit&&!(r.unit==='%'&&r.marker.endsWith('%'))?' · '+r.unit:'');
+ title.textContent=r.marker+' ('+count+')'+(r.unit&&!(r.unit==='%'&&r.marker.endsWith('%'))?' · '+r.unit:'');
  title.title='Увеличи графиката и виж резултатите';
- title.onclick=()=>reports74.history(rows,displayPoints148!=='all');
+ title.onclick=()=>reports74.history(rows);
  card.append(title);
  const last74=rows.at(-1),line74=E('div'),tools74=E('div'),history74=E('button','История'),bounds74=E('button','Граници'),limits74=E('div');
  line74.className='value74';tools74.className='tools74';limits74.className='limits74';
@@ -378,14 +378,13 @@ function renderCharts(rs,allSelectedRows=rs){
   const list=singleTable([...rs].sort(newestFirst).map(r=>[r]));list.querySelector('h2').textContent='Лабораторни резултати';area.append(list);return;
  }
 
- const ordered=chartGroups155(rs,allSelectedRows);
+ const ordered=chartGroups155(rs,allSelectedRows);const counts=new Map();for(const r of allSelectedRows)counts.set(pickKey(r),(counts.get(pickKey(r))||0)+1);
  const root=$('charts');
  if(layout71==='compact' && ordered.length){
   const section=E('section'),grid=E('div');
   section.className='period71';grid.className='tiles71';
   for(const g of ordered){
-   if(displayPoints148==='all'&&g.length===1&&selectedDays===null&&!groupAllowed(g))continue;
-   grid.append(tile71(g.sort((a,b)=>newestFirst(b,a))));
+   grid.append(tile71(g.sort((a,b)=>newestFirst(b,a)),counts.get(pickKey(g[0]))));
   }
   section.append(grid);
   if($('showTable').checked||!grid.children.length){
@@ -431,9 +430,8 @@ function parseOther(value){const entries=Object.entries(value.sheets||{}).filter
 let dictionaryGrid=null, dictionaryLoading=false;
 const normDict=v=>String(v??'').normalize('NFKC').toLocaleLowerCase('bg').trim().replace(/\s+/g,' ');
 function dictEntries(){return (dictionaryGrid||[]).slice(1).filter(r=>r[0]).sort((a,b)=>alpha(a[0],b[0]));}
-const dictCache=new Map();function dictMatch(r){const k=pickKey(r)+':'+r.kind;if(dictCache.has(k))return dictCache.get(k);const v=findDict(r);dictCache.set(k,v);return v;}function findDict(r){
- const matches=Entry91.find(dictionaryGrid?.slice(1)||[],r.marker);
- const compatible=matches.filter(d=>!r.mat||!d[3]||normDict(r.mat)===normDict(Entry91.material(d))||normDict(r.mat)===normDict(d[3]));
+const dictCache=new Map();function dictMatch(r){const k=pickKey(r)+':'+r.kind+(/^(ig[agm]|c3[cd])$/i.test(r.marker)?':'+r.result:'');if(dictCache.has(k))return dictCache.get(k);const v=findDict(r);dictCache.set(k,v);return v;}function findDict(r){
+ const compatible=Entry91.compatible(dictionaryGrid?.slice(1)||[],r);
  if(compatible.length===1)return compatible[0];
  const exact=compatible.filter(d=>r.unit&&normDict(Entry91.unit(d))===normDict(r.unit));
  return exact.length===1?exact[0]:null;
@@ -484,15 +482,15 @@ function renderDictionary(){document.querySelectorAll('.quick-filters [data-filt
 const actions=E('div');actions.className='dict-actions';const n=E('small',matches.length+' записа');actions.append(n);const ref=E('a','Референтни стойности');ref.className='dict-action-reference';ref.href='../rechnik/?q='+encodeURIComponent(d[0]);actions.append(ref);if(matches.length)for(const [label,hash] of [['Динамика','dynamics']]){const btn=E('button',label);btn.className='dict-action-'+hash;btn.onclick=()=>openDictRecords(d,hash);actions.append(btn)}card.append(actions);root.append(card);count++}$('dictStatus').textContent=count+' / '+dictEntries().length+' показателя · '+(data.length?'съпоставка със заредените записи':'лабораторните записи още не са заредени');if(!count)root.append(E('p','Няма съвпадения.'));}
 function setupDictFilters(){
  const labels=[...new Set(dictEntries().flatMap(d=>MCaseCategories.classify({marker:d[0],mat:d[3],kind:d[4]})))].sort(alpha);
- $('dictCat').replaceChildren(new Option('Категории · Всички',''),...labels.map(v=>new Option(v,v)));
+ $('dictCat').replaceChildren(new Option('Категории',''),...labels.map(v=>new Option(v,v)));
 }
-async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv?v=157','./rechnik.tsv?v=157']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();refreshKeywords();setupDictFilters();if($('recordDialog').open&&!mcEditing)initRecord91(false);if($('lex72').open)renderDictionary();if(['reports','records','charts','compare','other','imaging'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
+async function loadDictionary(){if(dictionaryGrid){renderDictionary();return}if(dictionaryLoading)return;dictionaryLoading=true;$('dictStatus').textContent='Зареждане…';try{let raw='';for(const url of ['../rechnik/rechnik.tsv?v=173','./rechnik.tsv?v=173']){try{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)continue;const candidate=await response.text();if(!/^\s*</.test(candidate)&&candidate.includes('\t')){raw=candidate;break}}catch{}}if(!raw)throw Error('Очаква се TSV');dictionaryGrid=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>line.split('\t'));if(dictionaryGrid[0][2]==='Материал')dictionaryGrid=dictionaryGrid.map(r=>[r[0],r[1],r[4],r[2],r[3],'']);dictCache.clear();refreshKeywords();setupDictFilters();if($('recordDialog').open&&!mcEditing&&!formField('marker').value&&!formField('result').value&&!$('entryKeyword').value)initRecord91(false);if($('lex72').open)renderDictionary();if(['reports','records','charts','compare','other','imaging'].includes(view))render()}catch(e){$('dictStatus').textContent='Речникът не е зареден. Проверете ../rechnik/rechnik.tsv. '+e.message}finally{dictionaryLoading=false}}
 const df=E('div');df.id='dictFilters';for(const id of ['dictCat','dictHas']){const sel=E('select');sel.id=id;sel.setAttribute('aria-label',({'dictMat':'Материал','dictKind':'Вид','dictCat':'Категории','dictHas':'Наличие на записи'})[id]);sel.onchange=renderDictionary;sel.hidden=id==='dictHas';df.append(sel)}$('dictSearch').after(df);$('dictHas').replaceChildren(new Option('Всички показатели',''),new Option('Липсващи','missing'),new Option('Показатели с няколко единици','multi'));$('dictSearch').oninput=renderDictionary;$('q').oninput=()=>{picked=null;render()};
 const quick=E('div');quick.className='quick-filters';for(const [label,val] of [['Липсващи','missing'],['Показатели с няколко единици','multi']]){const b=E('button',label);b.type='button';b.dataset.filter=val;b.onclick=()=>{$('dictHas').value=$('dictHas').value===val?'':val;renderDictionary()};quick.append(b)}df.after(quick);const clear=E('button','Изчисти');clear.className='clear-search';clear.onclick=()=>{$('dictSearch').value='';for(const id of ['dictCat','dictHas'])$(id).value='';renderDictionary()};
 const dictPanel=E('div');dictPanel.className='lexFilters72';
 dictPanel.append($('dictSearch'),df,quick);
 const initialLex72=location.hash==='#dictionary';
-if(initialLex72)history.replaceState(null,'','#dynamics');
+if(initialLex72)history.replaceState(null,'','#charts');
 function openLex72(){
  const dialog=$('lex72');
  if(!dialog.open)dialog.showModal();
@@ -537,7 +535,10 @@ const dates70=E('div');dates70.id='dates70';
 dates70.append(dayMenu,markerMenu);
 const links70=E('div');links70.className='foot70';
 links70.append(count70);
-labBox.append(adv70,cmd70,pointModeControls148(),chips70,$('mcGroupPanel'),$('mcViewPanel'),dates70,links70);
+const pointModes158=pointModeControls148();
+pointModes158.id='headerPoints158';
+$('newRecord').after(pointModes158);
+labBox.append(adv70,cmd70,chips70,$('mcGroupPanel'),$('mcViewPanel'),dates70,links70);
 $('mcDisclosureBar').hidden=true;
 function chipsFor70(rows){
  chips70.replaceChildren();
@@ -559,13 +560,14 @@ $('saveStatus').before(labBox);
 const csv69=E('button','Експорт на избраните записи (TSV)');
 csv69.type='button';csv69.id='csv69';csv69.disabled=!data.length;
 csv69.onclick=()=>{
- const rows=displayRows148(filteredRows().filter(r=>picked===null||picked.has(pickKey(r))));
+ const raw=filteredRows().filter(r=>picked===null||picked.has(pickKey(r)));const rows=layout71==='table'?raw:displayRows148(raw);
  if(!rows.length)return;
  saveTSV96(exportRecords96(rows,visible('note')),'MCase-'+rows.length);
 };
 csv69.textContent='Експорт TSV';links70.append(csv69);
 function syncDisclosure(){
  labBox.hidden=!['records','charts'].includes(view);
+ pointModes158.hidden=labBox.hidden;
  $('mcGroupPanel').hidden=view!=='records';
  $('mcFilterPanel').hidden=!['records','charts'].includes(view);
 }
@@ -581,7 +583,7 @@ function refreshKeywords(){
  // Always offer the review status; it can have zero entries.
  terms.set(normDict(MCaseCategories.review),MCaseCategories.review);
  const seen=new Set(terms.keys());
- keywordList.replaceChildren(new Option('Категории · Всички',''),...[...terms].sort((a,b)=>alpha(a[1],b[1])).map(([k,v])=>new Option(v,k)));
+ keywordList.replaceChildren(new Option('Категории',''),...[...terms].sort((a,b)=>alpha(a[1],b[1])).map(([k,v])=>new Option(v,k)));
  const extra=$('keyword74'),old=extra.value;
  extra.replaceChildren(...Array.from(keywordList.children,n=>n.cloneNode(true)));
  extra.value=seen.has(old)?old:'';
@@ -604,11 +606,12 @@ labSection.onchange=()=>$(labSection.value+'Btn').click();
 reports74.bind();
 function switchView(){
  if(location.hash==='#dictionary'){
-  history.replaceState(null,'','#'+(view==='charts'?'dynamics':view));
+  history.replaceState(null,'','#'+(view==='charts'&&layout71==='compact'?'dynamics':view));
   openLex72();return
  }
+ layout71=location.hash==='#dynamics'?'compact':'table';window.syncTabs161?.();
  if(location.hash==='#compare-graphs')history.replaceState(null,'','#compare');
- view=location.hash==='#overview'?'overview':location.hash==='#reports'?'reports':['#compare','#compare-graphs'].includes(location.hash)?'compare':location.hash==='#other'?'other':location.hash==='#imaging'?'imaging':['','#charts','#dynamics'].includes(location.hash)?'charts':'records';labSection.value=view;
+ view=location.hash==='#overview'?'overview':location.hash==='#reports'?'reports':['#compare','#compare-graphs'].includes(location.hash)?'compare':location.hash==='#other'?'other':location.hash==='#imaging'?'imaging':['','#charts','#dynamics','#records'].includes(location.hash)?'charts':'records';labSection.value=view;
  $('reset').hidden=view==='reports';
  if(labPhone.matches){$('mcViewPanel').hidden=true;settings70.setAttribute('aria-expanded','false')}
  document.body.classList.toggle('home97',view==='overview');for(const id of ['overview','reports','records','charts','imaging','other','compare'])$(id).hidden=view!==id;for(const [id,v] of [['overviewBtn','overview'],['reportsBtn','reports'],['chartsBtn','charts'],['imagingBtn','imaging'],['otherBtn','other'],['compareBtn','compare']])$(id).setAttribute('aria-pressed',String(view===v));$('status').hidden=!['reports','records','charts','compare'].includes(view);$('groupLabel').hidden=view!=='records';document.querySelector('.primary-record-filters').hidden=!['records','charts'].includes(view);document.querySelector('.display-controls').hidden=!['records','charts'].includes(view);document.querySelector('.filters').hidden=['overview','imaging','other','dictionary','compare'].includes(view);$('printScale').value=printSettings[view];document.documentElement.style.setProperty('--print-scale',Number(printSettings[view])/100);for(const id of ['showGraph','showTable','cols','groupMode'])$(id).closest('label').hidden=view!=='charts';if(view==='imaging')renderImaging();else if(view==='other')renderOther();else if(view==='dictionary')loadDictionary();else if(view==='compare')window.renderCompare?.();else render();syncDisclosure()}
@@ -731,7 +734,7 @@ function writeRecord(values,edit){
 function lazyRef(){
  if(window.MCaseReferenceIntegration&&window.MCaseReference?.exactCode)return Promise.resolve();
  if(!mcRefLoading){const script=src=>new Promise((resolve,reject)=>{const t=document.createElement('script');t.src=src;t.onload=resolve;t.onerror=()=>reject(Error('Речникът не е зареден.'));document.head.append(t)});
- mcRefLoading=script('../rechnik/data.js?v=157').then(()=>script('../rechnik/module.js?v=42')).then(()=>script('../rechnik/integration.js?v=42')).catch(e=>{mcRefLoading=null;throw e})}
+ mcRefLoading=script('../rechnik/data.js?v=173').then(()=>script('../rechnik/module.js?v=42')).then(()=>script('../rechnik/integration.js?v=42')).catch(e=>{mcRefLoading=null;throw e})}
  return mcRefLoading
 }
 $('recordRef').onclick=async()=>{const btn=$('recordRef');btn.disabled=true;try{await lazyRef();if($('recordDialog').open&&!mcEditing){window.MCaseReferenceIntegration.mount($('recordForm'),{editing:false});const panel=$('mc-reference-panel');if(panel)panel.open=true;btn.hidden=true}}catch(e){$('recordError').textContent=e.message}finally{btn.disabled=false}};

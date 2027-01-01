@@ -270,3 +270,17 @@ html body.mc-menu-style dialog#analysis108 .an-rule-period .an-match-count{backg
  #analysis108 #anScan .an-config{padding:10px}
 }
 @media(max-width:370px){#analysis108 #anScan .an-results-controls{grid-template-columns:1fr}#analysis108 #anScan .an-context-grid{grid-template-columns:1fr}}
+
+#analysis108 #anScan .an-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#analysis108 #anEventToggle{margin:8px 0;max-width:100%;white-space:normal}
+#analysis108 #anEventToggle[aria-expanded=true]{background:#143965;color:white;border-color:#143965}
+#analysis108 #anEventPanel[hidden]{display:none!important}
+html body.mc-menu-style dialog#analysis108 #anResults .an-positive{
+ border:1px solid #9dbed8!important;border-left:4px solid #245e91!important;
+ border-radius:8px;background:#edf5fc!important;color:#143965;
+}
+#analysis108 #anResults .an-positive :is(summary,h3,.an-positive-label){color:#143965}
+#analysis108 #anResults .an-positive .an-positive-fold{border-color:#bdd4e7}
+#analysis108 #anResults .an-positive table{background:white}
+#analysis108 #anResults .an-positive th{background:#dcebf7;color:#143965}
+@media(max-width:480px){html body.mc-menu-style dialog#analysis108 #anScan .an-controls{grid-template-columns:1fr}}

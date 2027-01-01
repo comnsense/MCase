@@ -142,3 +142,9 @@ body.mc-menu-style :is(#dock101,footer,.drawerHead161,.mc-entry-actions) button:
 @media (prefers-reduced-motion:reduce){
 body.mc-menu-style :is(#dock101,#drawer161,#charts,#compare,dialog,footer),body.mc-menu-style :is(#dock101,#drawer161,#charts,#compare,dialog,footer) *{animation:none!important;transition:none!important}
 }
+@media screen{
+ html body.mc-menu-style #top.labTop74 .labLinks #modulePrint{display:inline-flex!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;padding:0!important}
+ #top.labTop74 #modulePrint svg{display:block!important;width:20px;height:20px}
+ html body.mc-menu-style main #dock101 #quick161 #scope161{order:99;margin-inline-start:auto!important;border:1px solid #639ac3!important;border-radius:5px!important;background-color:#f4faff!important;color:#163f61!important;box-shadow:0 0 6px #448dc738!important;transition:border-color .18s,box-shadow .18s}
+ html body.mc-menu-style main #dock101 #quick161 #scope161:is(:hover,:focus-visible){border-color:#24699e!important;box-shadow:0 0 0 2px #438eca35,0 0 8px #438eca40!important}
+}

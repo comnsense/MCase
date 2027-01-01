@@ -59,7 +59,7 @@ const reports74=(()=>{
   ids.forEach((id,i)=>by(id).value=range[i]);by('preset74').value=mode;
  }
  function reset(){
-  for(const id of ['keyword74','source74','mat74','query74','mode74','sort74'])by(id).value='';
+  for(const id of ['symptom160','keyword74','source74','mat74','query74','mode74','sort74'])by(id).value='';
   by('period101').value=by('hospital101').value=by('blood101').dataset.value='';window.syncBlood101?.();preset('month');draw();
  }
  function options(id,values,title){
@@ -120,6 +120,9 @@ const reports74=(()=>{
   return b
  }
  function draw(){
+  const symptom=MCaseSymptoms.presets[by('symptom160').value];
+  const explain=rows=>MCaseSymptoms.describe(by('symInfo160'),symptom,rows);
+  explain();
   const table=by('series74'),msg=by('notice74'),range=ids.map(id=>by(id).value);
   by('out74').setAttribute('aria-pressed',String(by('mode74').value==='out'));
   const activeFilters=['source74','mat74','mode74'].filter(id=>by(id).value&&by(id).value!=='out').map(id=>by(id).selectedOptions[0]?.text);
@@ -133,10 +136,11 @@ const reports74=(()=>{
   const missing=contextRows().filter(r=>!iso(r)).length;
   msg.textContent=[range[0]<=range[3]&&range[2]>=range[1]?'Периодите се застъпват. Общите записи участват и в двата периода.':'',missing?recordCount(missing)+' без точна дата са извън справката.':''].filter(Boolean).join(' ');
   const mode=by('mode74').value,order=by('sort74').value;
-  shown=collect(contextRows().filter(r=>!by('keyword74').value||keywordIndex.get(r)?.has(by('keyword74').value)),range,by('source74').value,by('mat74').value,by('query74').value.trim()).filter(g=>mode==='out'?g.peak:mode==='paired'?g.left&&g.right:mode==='up'?g.delta>0:mode==='down'?g.delta<0:true);
+  shown=collect(contextRows().filter(r=>!symptom||symptom.groups.some(g=>MCaseSymptoms.matches(r,g))).filter(r=>!by('keyword74').value||keywordIndex.get(r)?.has(by('keyword74').value)),range,by('source74').value,by('mat74').value,by('query74').value.trim()).filter(g=>mode==='out'?g.peak:mode==='paired'?g.left&&g.right:mode==='up'?g.delta>0:mode==='down'?g.delta<0:true);
   const score=g=>order==='delta'?(g.delta===null?-1:Math.abs(g.delta)):order==='name'?0:g.rank;
   shown.sort((a,b)=>score(b)-score(a)||alpha(a.marker,b.marker));
   const entries=shown.flatMap(g=>g.rows);
+  explain(entries.map(x=>x.r));
   const summary=[[shown.length,'Показатели'],[entries.length,'Записи'],[shown.filter(g=>g.peak).length,'С отклонение'],[shown.filter(g=>g.left&&g.right).length,'В двата периода']];
   for(const [n,title] of summary){const cell=el('div');cell.append(el('strong',n),el('span',title));by('totals74').append(cell)}
   if(!shown.length){table.append(el('p','Няма резултати за този избор. Променете периода или филтрите.'));return}
@@ -159,6 +163,7 @@ const reports74=(()=>{
   draw()
  }
  function bind(){
+  MCaseSymptoms.presets.forEach((p,i)=>by('symptom160').append(new Option(p.name,String(i))));
   const bar=document.querySelector('.module-bar');
   const syncBar=()=>document.documentElement.style.setProperty('--report-bar',(by('dock101')||bar).offsetHeight+'px');
   syncBar();
@@ -166,7 +171,7 @@ const reports74=(()=>{
   else window.addEventListener('resize',syncBar);
   ids.forEach(id=>by(id).onchange=()=>{by('preset74').value='custom';draw()});
   by('preset74').onchange=e=>{if(e.target.value!=='custom')preset(e.target.value);draw()};
-  for(const id of ['keyword74','source74','mat74','mode74','sort74'])by(id).onchange=draw;
+  for(const id of ['symptom160','keyword74','source74','mat74','mode74','sort74'])by(id).onchange=draw;
   const contextChange=()=>{const mode=by('preset74').value;if(mode!=='custom')preset(mode);draw()};
   for(const id of ['period101','hospital101','blood101'])by(id).onchange=contextChange;
   by('query74').oninput=draw;

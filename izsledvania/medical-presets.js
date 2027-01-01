@@ -30,19 +30,28 @@ function ratioRows(rows){
 function matches(r,g){const n=normalize(r.marker);return g.some(x=>normalize(x)===n)&&!(normalize(r.mat).includes('урина')&&!g[0].includes('урината'))}
 root.MCaseMedicalPresets={presets,ratioRows,matches};
 if(typeof document==='undefined')return;
+const symptoms=root.MCaseSymptoms;
+const choices=[...presets,...symptoms.presets];
 let selected=0,limit='5',opened=false;
 root.drawMedicalPresets=function(host,rows){
  const details=E('details');details.className='medical-presets';details.open=opened;details.ontoggle=()=>opened=details.open;details.append(E('summary','Готови справки'));
  const bar=E('div'),select=E('select'),dateSelect=E('select'),results=E('div');bar.className='medical-presets-controls';
- presets.forEach((p,i)=>select.append(new Option(p.name,String(i))));select.value=String(selected);select.setAttribute('aria-label','Справка');
+ presets.forEach((p,i)=>select.append(new Option(p.name,String(i))));const group=E('optgroup');group.label='По симптом';
+ symptoms.presets.forEach((p,i)=>group.append(new Option(p.name,String(i+presets.length))));
+ select.append(group);select.value=String(selected);select.setAttribute('aria-label','Справка');
  for(const [name,v] of [['Последни 5 дати','5'],['Последна дата','1'],['Всички дати','all']])dateSelect.append(new Option(name,v));dateSelect.value=limit;dateSelect.setAttribute('aria-label','Период');
  function render(){
-  const p=presets[selected];results.replaceChildren();results.append(E('p',p.description));
+  const p=choices[selected];results.replaceChildren();if(p.description)results.append(E('p',p.description));
   const table=E('table'),head=table.createTHead().insertRow(),body=table.createTBody();
   for(const name of p.ratio?['Дата','Урея','Креатинин','Съотношение']:['Дата','Показател','Резултат','Оценка'])head.append(E('th',name));
-  const sorted=p.ratio?ratioRows(rows).sort((a,b)=>dateKey(b.day)-dateKey(a.day)):rows.filter(r=>p.groups.some(g=>matches(r,g))).sort(newestFirst);
+  const sorted=p.ratio?ratioRows(rows).sort((a,b)=>dateKey(b.day)-dateKey(a.day)):rows.filter(r=>p.groups.some(g=>p.factors?symptoms.matches(r,g):matches(r,g))).sort(newestFirst);
   const dates=[...new Set(sorted.map(r=>r.day))],allowed=new Set(limit==='all'?dates:dates.slice(0,Number(limit)));
-  for(const r of sorted.filter(r=>allowed.has(r.day))){
+  const visibleRows=sorted.filter(r=>allowed.has(r.day));
+  if(p.factors){
+   const info=E('div');info.className='sym-info160';
+   symptoms.describe(info,p,visibleRows);results.append(info)
+  }
+  for(const r of visibleRows){
    const tr=body.insertRow();const cells=p.ratio?[r.day,[r.urea.result,r.urea.unit].join(' '),[r.cr.result,r.cr.unit].join(' '),r.ratio.toLocaleString('bg-BG',{maximumFractionDigits:2})]:[r.day,r.marker,[r.result,r.unit].join(' '),r.grade||'—'];
    cells.forEach((s,i)=>{const td=tr.insertCell();td.textContent=s; if(!p.ratio&&i===1){const b=E('button',s);td.replaceChildren(b);b.onclick=()=>reports74.history([r]);}if(!p.ratio&&i===2)printResult95(td,r);});
   }
