@@ -71,7 +71,7 @@ q('anAddEvent').onclick=()=>{const day=q('anEventDate').value,type=q('anEventTyp
 const tabs={scan:q('anScan'),rules:q('anRules'),history:q('anHistory')};
 function tab(which){q('anRun').hidden=which!=='scan';for(const [k,v] of Object.entries(tabs))v.hidden=k!==which;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===which)));if(which==='history')renderHistory();if(which==='rules')renderRules()}
 dlg.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));q('anClose').onclick=()=>dlg.close();
-const opener=button('Автоматичен анализ',open,'go74 an-open');opener.id='anOpen';document.querySelector('.labLinks').prepend(opener);
+const opener=button('Автоматичен анализ',open,'go74 an-open');opener.id='anOpen';document.getElementById('links176').prepend(opener);
 let periodPreset='14';
 function applyPeriod(preset){
  periodPreset=preset;
