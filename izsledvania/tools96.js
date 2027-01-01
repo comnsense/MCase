@@ -18,11 +18,11 @@ function saveTSV96(lines,name){
  const scoped=()=>allRows92.filter(r=>inScope92(r.day));
  const labels={marker:'Показател',day:'Дата',keywords:'Категории',source:'Източник',doc:'Документ',note:'Бележка'};
  let exact=null,active=-1,dateTouched=false;
- window.compareDatesDefault96=()=>!dateTouched&&selected[0]===null;
+ window.compareDatesDefault96=()=>false;
  const terms=(r,k)=>k==='keywords'?MCaseCategories.classify(r):[r[k]];
  const columns=()=>Object.keys(labels).filter(k=>k!=='note'||visible(k));
  function pickLists(){
-  const rows=scoped();
+  const rows=scoped();const totals161=new Map();for(const r of rows)totals161.set(r.marker,(totals161.get(r.marker)||0)+1);
   picks.forEach((box,i)=>{
    const list=E('div'),tools=E('div'),filter=E('input'),summary=box.querySelector('summary');
    tools.className='row96';list.className='list96';filter.type='search';filter.placeholder=i?'Търси показател':'Търси дата';filter.setAttribute('aria-label',filter.placeholder);
@@ -30,17 +30,22 @@ function saveTSV96(lines,name){
    const defaultDates=()=>i===0&&view==='compare'&&window.compareDatesDefault96()?new Set(values.filter(mcDateText).slice(0,5)):null;
    const sync=()=>{
     const effective=selected[i]||defaultDates();
-    summary.textContent=(i?'Показатели':'Дати')+' · '+(effective===null?'Всички':values.filter(v=>effective.has(v)).length);
+    summary.textContent=(i?'Показатели':'Дати')+' · '+(effective===null?values.length:values.filter(v=>effective.has(v)).length)+' от '+values.length;
     for(const input of list.querySelectorAll('input'))input.checked=effective===null||effective.has(input.value)
    };
-   for(const name of ['Всички','Изчисти','Свий']){
-    const b=E('button',name);b.onclick=()=>{if(name==='Свий'){box.open=false;return}if(i===0)dateTouched=true;selected[i]=name==='Всички'?null:new Set();sync();apply()};tools.append(b)
+   for(const name of ['Всички','Изчисти']){
+    const b=E('button',name);b.onclick=()=>{if(i===0)dateTouched=true;selected[i]=name==='Всички'?null:new Set();sync();apply()};tools.append(b)
    }
    for(const v of values){
-    const l=E('label',v),c=E('input');c.type='checkbox';c.value=v;l.prepend(c);list.append(l);
+    const l=E('label',i?v+' ('+totals161.get(v)+')':v),c=E('input');c.type='checkbox';c.value=v;l.prepend(c);list.append(l);
+    if(i){
+     const link=E('button','Картон');link.type='button';link.className='profileLink161';
+     link.onclick=e=>{e.preventDefault();const hits=rows.filter(r=>r.marker===v).sort(newestFirst);if(hits.length)reports74.history(hits)};
+     l.append(link)
+    }
     c.onchange=()=>{selected[i]??=defaultDates()||new Set(values);if(i===0)dateTouched=true;if(c.checked)selected[i].add(v);else selected[i].delete(v);sync();apply()}
    }
-   filter.oninput=()=>{for(const l of list.children)l.hidden=!normDict(l.textContent).includes(normDict(filter.value))};
+   filter.oninput=()=>{for(const l of list.children)l.hidden=!normDict(l.querySelector('input').value).includes(normDict(filter.value))};
    const content=E('div');content.className='options101';content.append(tools,filter,list);box.replaceChildren(summary,content);sync()
   })
  }
@@ -53,6 +58,7 @@ function saveTSV96(lines,name){
   const words=normDict(search.value).split(/\s+/).filter(Boolean);
   if(!visible('note')&&exact?.[0]==='note'){search.value='';exact=null;words.length=0}
   $('undo96').hidden=!words.length&&selected.every(s=>s===null);
+  window.priorAllowed161=r=>(!selected[1]||selected[1].has(r.marker))&&(exact?terms(r,exact[0]).includes(exact[1]):words.every(w=>normDict(columns().flatMap(k=>terms(r,k)).join(' ')).includes(w)));
   if(!words.length&&$('undo96').hidden)return;
   data=data.filter(r=>{
    if(view!=='overview'&&!keys.every((k,i)=>!selected[i]||selected[i].has(r[k])))return false;
@@ -90,7 +96,9 @@ function saveTSV96(lines,name){
  function reset(){$('keyword74').value='';search.value='';exact=null;selected.fill(null);dateTouched=false;closeHits();pickLists();apply()}
  $('undo96').onclick=reset;$('reset').addEventListener('click',reset,true);
  cutoff92.addEventListener('change',pickLists);$('showNote').addEventListener('change',()=>{closeHits();apply()});
- function syncView(){area.hidden=['imaging','other'].includes(view);const visible=['reports','charts','records','compare'].includes(view);$('picks96').hidden=!visible;adv70.hidden=!visible;if(!visible)adv70.open=false;search.parentElement.hidden=false;if(area.hidden)closeHits()}
+ function syncView(){area.hidden=['imaging','other'].includes(view);const visible=['reports','charts','records','compare'].includes(view);$('picks96').hidden=!visible;adv70.hidden=!visible;adv70.classList.toggle('compare-fixed158',view==='compare');adv70.open=true;search.parentElement.hidden=false;if(area.hidden)closeHits()}
+ adv70.querySelector('summary').addEventListener('click',e=>{if(view==='compare')e.preventDefault()});
+ adv70.addEventListener('toggle',()=>{if(view==='compare'&&!adv70.open)adv70.open=true});
  addEventListener('hashchange',()=>{syncView();pickLists();apply()});syncView();
  $('picks96').prepend($('keyword74'));cmd70.after(keywordList);
  $('query74').hidden=true;
@@ -129,12 +137,12 @@ function saveTSV96(lines,name){
    const label=E('label',text),c=E('input');c.type='checkbox';c.checked=on;flags[key]=c;
    c.onchange=()=>{if(key==='early')lists();run()};label.prepend(c);host.append(label)
   }
-  const eligible=()=>rows.filter(r=>!flags.early.checked||!dateKey(r.day)||dateKey(r.day)>=Date.UTC(2026,3,1));
+  const eligible=()=>rows.filter(r=>!flags.early.checked||!dateKey(r.day)||dateKey(r.day)>=Date.UTC(2026,9,1));
   function run(){
    const subset=eligible().filter(r=>!excluded.day.has(r.day)&&!excluded.marker.has(r.marker));
    update(subset,flags.notes.checked,flags.extra?.checked,flags.graph.checked)
   }
-  toggleField('early','Скрий преди 01.04.2026',defaultEarly);
+  toggleField('early','Скрий преди 01.10.2026',defaultEarly);
   toggleField('notes','Бележки',false);
   toggleField('graph','Динамика',profile);
   if(profile)toggleField('extra','Допълнителна информация',false);
@@ -165,12 +173,12 @@ function saveTSV96(lines,name){
  const docKey=r=>JSON.stringify([r.day,r.doc,r.source]);
  function recent(){
   const newest=allRows92.filter(r=>mcDateText(r.day)).sort(newestFirst)[0];
-  const candidates=added.length?added:allRows92.filter(r=>r.day===newest?.day);
+  const candidates=allRows92.filter(r=>r.day===newest?.day);
   const documents=new Set(candidates.map(docKey));
   latestRows=allRows92.filter(r=>documents.has(docKey(r))).sort(newestFirst);
   lastBtn.hidden=!latestRows.length;
-  lastBtn.textContent=(added.length?'Нови и променени · '+added.length:'Последна дата · '+(newest?.day||'—'))+' · '+documents.size+' '+(documents.size===1?'лист':'листа')+' →';
-  lastBtn.onclick=()=>show(8);lastBtn.title='Виж всички резултати от тези документи';$('actions96').children[4].textContent=added.length?'Нови и променени записи ('+added.length+')':'Последни лабораторни листове'
+  lastBtn.textContent=('Последни лабораторни листове · '+(newest?.day||'—'))+' · '+documents.size+' '+(documents.size===1?'лист':'листа')+' →';
+  lastBtn.onclick=()=>{toggle(false);show(8)};lastBtn.title='Виж всички резултати от тези документи';$('action96-4').hidden=!added.length;$('action96-4').textContent=added.length?'Нови и променени записи ('+added.length+')':'Последни лабораторни листове'
  }
  const names=['Записи по номер на документ','Записи по дата','Всички записи','Само с отклонения','Нови записи','Експорт TSV','Печат / PDF','Настройки на колони'];
  const shownCols=new Set(MC13_FIELDS.filter(k=>!['mat','kind','keywords'].includes(k)));
@@ -187,7 +195,7 @@ function saveTSV96(lines,name){
   }
   const histories=new Map();
   if(graph)for(const r of allRows92){
-   if($('recordFilters96').querySelector('input').checked&&dateKey(r.day)<Date.UTC(2026,3,1))continue;
+   if($('recordFilters96').querySelector('input').checked&&dateKey(r.day)<Date.UTC(2026,9,1))continue;
    const key=pickKey(r);if(!histories.has(key))histories.set(key,[]);histories.get(key).push(r)
   }
   for(const [key,items] of sets){
@@ -215,7 +223,7 @@ function saveTSV96(lines,name){
  group.onchange=updateControls;
 $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
  function show(i){
-  mode=i;$('caption96').textContent=i===8?(added.length?'Листове с нови или променени записи':'Последни лабораторни листове'):names[i===7?2:i];
+  mode=i;$('caption96').textContent=i===8?'Последни лабораторни листове':names[i===7?2:i];
   base=[...(i===8?latestRows:i===2||i===7?allRows92:i===4?added:i===3?data.filter(r=>['low','high','out'].includes(gradeClass(r))):data)].sort(newestFirst);
   group.hidden=i>1;group.setAttribute('aria-label',names[i]);group.replaceChildren();
   if(i<2){const field=i?'day':'doc';base=base.filter(r=>r[field]);for(const v of new Set(base.map(r=>r[field])))group.add(new Option(v,v))}
@@ -226,9 +234,9 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
   });
   updateControls();if(!modal.open)modal.showModal()
  }
- const toggle=on=>{menu.hidden=!on;open.setAttribute('aria-expanded',String(on));if(on)menu.firstChild.focus()};
+ const toggle=on=>{menu.hidden=!on;open.setAttribute('aria-expanded',String(on));if(on)menu.querySelector('button:not([hidden])')?.focus()};
  names.forEach((name,i)=>{
-  const b=E('button',name);b.setAttribute('role','menuitem');b.tabIndex=-1;
+  const b=E('button',name);b.id='action96-'+i;b.setAttribute('role','menuitem');b.tabIndex=-1;
   b.onclick=()=>{toggle(false);open.focus();if(i===4&&!added.length)return show(8);if(i===6)return print();if(i===5){
    if(view==='reports')return $('export74').click();
    if(view==='compare')return saveTSV96(exportRecords96(window.compareRows96||[],visible('note')),'MCase-dates');
@@ -237,9 +245,9 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
  });
  open.onclick=()=>toggle(menu.hidden);open.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();toggle(true)}};
  menu.onkeydown=e=>{
-  const n=menu.children.length,i=[...menu.children].indexOf(document.activeElement);
+  const items=[...menu.children].filter(b=>!b.hidden),n=items.length,i=items.indexOf(document.activeElement);
   const target={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];
-  if(target!=null){e.preventDefault();menu.children[target].focus()}
+  if(target!=null){e.preventDefault();items[target].focus()}
   if(e.key==='Tab')toggle(false)
  };
  document.addEventListener('click',e=>{if(!e.target.closest('.menu96'))toggle(false);if(!e.target.closest('.lookup96'))closeHits()});
@@ -275,26 +283,25 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
  heading.querySelector('.app-tools56').before($('find96').parentElement);
  // Swap the complete controls, retaining their IDs, handlers and menu structure.
  const recordSlot=$('labPrint'),actionSlot=$('open96').closest('.menu96');
- const slot=E('span');recordSlot.replaceWith(slot);actionSlot.replaceWith(recordSlot);slot.replaceWith(actionSlot);
+ heading.querySelector('h1').replaceWith(actionSlot);heading.append(recordSlot);
 
- const closeLists=except=>{for(const panel of $('picks96').querySelectorAll('details[open]'))if(panel!==except)panel.open=false};
+ const closeLists=except=>{for(const panel of $('picks96').querySelectorAll('details[open]'))if(panel!==except&&panel.id!=='markers163')panel.open=false};
  for(const panel of $('picks96').querySelectorAll('details')){
-  panel.addEventListener('toggle',()=>{if(panel.open)closeLists(panel)});
+  panel.addEventListener('toggle',()=>{if(panel.open&&panel.id!=='markers163')closeLists(panel)});
  }
- document.addEventListener('click',e=>{if(!e.target.closest('#picks96 details'))closeLists()});
- dock.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=$('picks96').querySelector('details[open]');if(opened){closeLists();opened.querySelector('summary').focus()}else if(adv70.open){adv70.open=false;adv70.querySelector('summary').focus()}}});
+ document.addEventListener('click',e=>{if(!e.target.closest('#drawer161,#quick161,#rail161'))closeLists()});
+ dock.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=$('picks96').querySelector('details[open]');if(opened){closeLists();opened.querySelector('summary').focus()}else if(adv70.open&&view!=='compare'){adv70.open=false;adv70.querySelector('summary').focus()}}});
  const measure=()=>document.documentElement.style.setProperty('--report-bar',dock.offsetHeight+'px');
  if(window.ResizeObserver)new ResizeObserver(measure).observe(dock);measure();
- const src=$('transfusion'),record=E('div');record.id='bloodRecords101';src.before(record);src.hidden=true;
- const items=[record,$('blood101')];
+ const src=$('transfusion');src.hidden=true;
+ const items=[$('blood101')];
  for(const group of items){
   group.className='blood101';group.setAttribute('role','group');group.setAttribute('aria-label','Кръвопреливане');
   group.append(E('strong','Кръвопреливане'));
   for(const val of ['Да','Не','Без данни']){
    const b=E('button',val);b.type='button';b.dataset.choice=val;
    b.onclick=()=>{
-    if(group===record){src.value=src.value===val?'':val;src.dispatchEvent(new Event('change'))}
-    else{group.dataset.value=group.dataset.value===val?'':val;group.dispatchEvent(new Event('change'))}
+    group.dataset.value=group.dataset.value===val?'':val;group.dispatchEvent(new Event('change'))
     window.syncBlood101()
    };
    group.append(b)
@@ -302,7 +309,7 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
  }
  window.syncBlood101=()=>{
   for(const g of items){
-   const value=g===record?src.value:g.dataset.value;
+   const value=g.dataset.value;
    for(const b of g.querySelectorAll('button')){
     b.disabled=src.disabled||![...src.options].some(o=>o.value===b.dataset.choice);
     b.setAttribute('aria-pressed',String(value===b.dataset.choice));
@@ -315,4 +322,4 @@ $('download96').onclick=()=>saveTSV96(matrix(records()),'MCase-records');
 if(new URLSearchParams(location.search).get('actions')==='1'){const open=()=>{const b=document.getElementById('open96');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',open,{once:true});else open();}
 
 // Dossier shortcut: invoke the same existing action, only after the data is available.
-(()=>{const params=new URLSearchParams(location.search),value=params.get('action');if(value===null||!/^([0-7])$/.test(value))return;let done=false;const invoke=()=>{if(done||!allRows92.length)return;const item=document.getElementById('actions96')?.children[Number(value)];if(!item)return;done=true;params.delete('action');history.replaceState(null,'',location.pathname+(params.size?'?'+params.toString():'')+location.hash);item.click()};const sync=window.synced96;window.synced96=(...args)=>{sync?.(...args);invoke()};if(allRows92.length)invoke();else document.getElementById('open96')?.click()})();
+(()=>{const params=new URLSearchParams(location.search),value=params.get('action');if(value===null||!/^([0-7])$/.test(value))return;let done=false;const invoke=()=>{if(done||!allRows92.length)return;const item=document.getElementById(value==='4'?'latest96':'action96-'+value);if(!item)return;done=true;params.delete('action');history.replaceState(null,'',location.pathname+(params.size?'?'+params.toString():'')+location.hash);item.click()};const sync=window.synced96;window.synced96=(...args)=>{sync?.(...args);invoke()};if(allRows92.length)invoke();else document.getElementById('open96')?.click()})();
