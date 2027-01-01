@@ -31,11 +31,3 @@ html body.mc-menu-style main #compare .marker-list label.marker-line small{margi
 #cutoff92 label{display:inline-flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;font:550 16px/1.35 system-ui;color:#183d59}
 html body #cutoff92 input[type=checkbox]{appearance:auto!important;display:inline-block!important;position:static!important;opacity:1!important;accent-color:#17567d;width:20px!important;height:20px!important;margin:0!important;cursor:pointer}
 @media print{#cutoff92{display:none!important}}
-#recordForm #entryMore164{grid-column:1/-1;margin:4px 0}
-#recordForm #entryMore164>summary{cursor:pointer;font-weight:600;color:#164964;padding:8px 0}
-#recordForm #entryFields164{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:9px}
-#recordForm #entryFields164 :is(input,textarea){box-sizing:border-box;width:100%;min-width:0}
-#recordForm #entryFields164 .mc-entry-wide{grid-column:1/-1}
-#recordDialog #recordForm.quick164 #fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-#recordDialog #recordForm.quick164 #fields .mc-entry-wide{grid-column:1/-1!important}
-#recordDialog #recordForm.quick164 #fields :is(input,select){min-width:0;max-width:100%;box-sizing:border-box}

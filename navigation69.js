@@ -66,7 +66,7 @@
  nav.append(create72('a','Екип'));
  for(const [i,link] of [...nav.children].entries()){
   if(i===0){
-   link.classList.add('app70');link.href='../izsledvania/#charts';
+   link.classList.add('app70');link.href='../izsledvania/#dynamics';
    link.textContent='Изследвания';
    const phone=link.cloneNode(true);phone.className='phoneApp70';
    nav.parentElement.firstElementChild.after(phone);

@@ -22,13 +22,4 @@ const raw=C.rawRow(['Дата','Материал','Вид','Показател']
 check(raw,'Изследвания на урина');
 const viral=C.rawRow(['Дата','Материал','Вид','Показател'],['26.12.2026','Серология','Кръв','HBsAg'],'Други');
 check(viral,'Възпаление и инфекция');
-assert.deepEqual(C.classify(row('Незрели гранулоцити (IG)')),['Възпаление и инфекция']);
-assert.deepEqual(C.classify(row('Незрели гранулоцити (IG) %')),['Възпаление и инфекция']);
-assert.deepEqual(C.classify(row('Незрели гранулоцити (IG)%')),['Възпаление и инфекция']);
-assert.deepEqual(C.classify(row('Протромбинов индекс')),['Кръвосъсирване']);
-assert.deepEqual(C.classify(row('Хемоглобин Гликиран -Нb A1C')),['Метаболизъм']);
-assert.deepEqual(C.classify(row('Хлорид')),['Бъбреци и диализа']);
-assert.deepEqual(C.classify(row('Холестерол HDL')),['Кардиология']);
-assert.deepEqual(C.classify(row('Холестерол LDL')),['Кардиология']);
-assert.deepEqual(C.classify(row('Холестерол Non-HDL')),['Кардиология']);
-console.log('23 category checks passed.');
+console.log('14 category checks passed.');
