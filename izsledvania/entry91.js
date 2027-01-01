@@ -23,7 +23,16 @@ const Entry91=(()=>{
   if(!Number.isFinite(n)||min&&!Number.isFinite(lo)||max&&!Number.isFinite(hi)||lo>hi||(!min&&!max))return '';
   return n<lo||n===lo&&op==='>'?'понижен':n>hi||n===hi&&op==='<'?'завишен':'нормален';
  }
- return {find,unit,material,bounds,grade,norm};
+ function compatible(list,r){
+  const mat=norm(r.mat)==='кръв'&&/^(артериална|венозна) кръв$/.test(norm(r.kind))?r.kind:r.mat;
+  return find(list,r.marker).filter(d=>{
+   if(/^(ig[agm]|c3[cd])$/.test(norm(r.marker))&&d[4]==='Имунохематология'&&
+      (norm(r.kind)!=='имунохематология'||norm(r.unit)||/^[-+]?\d+([.,]\d+)?$/.test(norm(r.result))))return false;
+   return (!mat||!d[3]||[material(d),d[3]].some(m=>norm(m)===norm(mat)))&&
+     (!norm(r.unit)||!unit(d)||norm(unit(d))===norm(r.unit));
+  });
+ }
+ return {find,compatible,unit,material,bounds,grade,norm};
 })();
 function entryChoices164(rows,dictionary){
  const {norm,material,unit}=Entry91;
@@ -43,9 +52,7 @@ function entryChoices164(rows,dictionary){
   choices.push({r,d,last,terms,aliases})
  }
  for(const {r,terms} of latest.values()){
-  const matches=Entry91.find(dictionary,r.marker).filter(d=>
-   (!r.mat||!d[3]||[material(d),d[3]].some(m=>norm(m)===norm(r.mat)))&&
-   (!r.unit||!unit(d)||norm(unit(d))===norm(r.unit)));
+  const matches=Entry91.compatible(dictionary,r);
   const d=matches.length===1?matches[0]:null;
   if(d)claimed.add(d);
   option(r,d,terms,true)
@@ -88,7 +95,7 @@ function initRecord91(editing){
  const evaluate=()=>{
   if(!manual)put('grade',Entry91.grade(read('result'),read('min'),read('max'),op));
   const bounds=[read('min')||'…',read('max')||'…'].join(' – ');
-  if(selected)hint.textContent=[selected.last?'По запис от '+selected.r.day:'По речник',read('kind'),read('mat'),read('unit'),read('source'),read('min')||read('max')?'Граници '+bounds:'Без граници',read('grade')].filter(Boolean).join(' · ')
+  if(selected)hint.textContent=[selected.last?'По запис от '+selected.r.day:'По речник',read('kind'),read('mat'),read('unit'),read('source'),read('min')||read('max')?'Граници '+bounds:'Без граници',read('grade')].filter(Boolean).join(' · ')+(selected.d?.[1]?' — '+selected.d[1]:'')
  };
  function clear(){
   label('marker').hidden=false;selected=null;manual=false;op='';variant.value='';variant.required=false;hint.textContent='';
