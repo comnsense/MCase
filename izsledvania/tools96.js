@@ -18,7 +18,20 @@ function saveTSV96(lines,name){
  const scoped=()=>allRows92.filter(r=>inScope92(r.day));
  const labels={marker:'Показател',day:'Дата',keywords:'Категории',source:'Източник',doc:'Документ',note:'Бележка'};
  let exact=null,active=-1,dateTouched=false;
- window.compareDatesDefault96=()=>false;
+ let latestFive=null;
+ window.compareDatesDefault96=()=>!dateTouched&&selected[0]===null;
+ window.setCompareDates171=dates=>{
+  latestFive=new Set(dates);
+  if(view==='compare'&&window.compareDatesDefault96())picks[0].syncDates?.();
+ };
+ function resetDates171(){
+  dateTouched=false;selected[0]=null;latestFive=null;clearPeriod();$('day').value='';
+  const scope=$('scope161');if(scope?.value.startsWith('day:'))scope.value='';
+ }
+ $('compareBtn').addEventListener('click',()=>{
+  resetDates171();
+  if(view==='compare'){pickLists();apply()}
+ },true);
  const terms=(r,k)=>k==='keywords'?MCaseCategories.classify(r):[r[k]];
  const columns=()=>Object.keys(labels).filter(k=>k!=='note'||visible(k));
  function pickLists(){
@@ -27,7 +40,7 @@ function saveTSV96(lines,name){
    const list=E('div'),tools=E('div'),filter=E('input'),summary=box.querySelector('summary');
    tools.className='row96';list.className='list96';filter.type='search';filter.placeholder=i?'Търси показател':'Търси дата';filter.setAttribute('aria-label',filter.placeholder);
    const values=[...new Set(rows.map(r=>r[keys[i]]).filter(Boolean))].sort(i?alpha:(a,b)=>dateKey(b)-dateKey(a));
-   const defaultDates=()=>i===0&&view==='compare'&&window.compareDatesDefault96()?new Set(values.filter(mcDateText).slice(0,5)):null;
+   const defaultDates=()=>i===0&&view==='compare'&&window.compareDatesDefault96()?(latestFive||new Set(values.filter(mcDateText).slice(0,5))):null;
    const sync=()=>{
     const effective=selected[i]||defaultDates();
     summary.textContent=(i?'Показатели':'Дати')+' · '+(effective===null?values.length:values.filter(v=>effective.has(v)).length)+' от '+values.length;
@@ -46,7 +59,7 @@ function saveTSV96(lines,name){
     c.onchange=()=>{selected[i]??=defaultDates()||new Set(values);if(i===0)dateTouched=true;if(c.checked)selected[i].add(v);else selected[i].delete(v);sync();apply()}
    }
    filter.oninput=()=>{for(const l of list.children)l.hidden=!normDict(l.querySelector('input').value).includes(normDict(filter.value))};
-   const content=E('div');content.className='options101';content.append(tools,filter,list);box.replaceChildren(summary,content);sync()
+   const content=E('div');content.className='options101';content.append(tools,filter,list);box.replaceChildren(summary,content);if(!i)box.syncDates=sync;sync()
   })
  }
  window.excludeMarker107=name=>{
@@ -99,7 +112,7 @@ function saveTSV96(lines,name){
  function syncView(){area.hidden=['imaging','other'].includes(view);const visible=['reports','charts','records','compare'].includes(view);$('picks96').hidden=!visible;adv70.hidden=!visible;adv70.classList.toggle('compare-fixed158',view==='compare');adv70.open=true;search.parentElement.hidden=false;if(area.hidden)closeHits()}
  adv70.querySelector('summary').addEventListener('click',e=>{if(view==='compare')e.preventDefault()});
  adv70.addEventListener('toggle',()=>{if(view==='compare'&&!adv70.open)adv70.open=true});
- addEventListener('hashchange',()=>{syncView();pickLists();apply()});syncView();
+ addEventListener('hashchange',()=>{if(view==='compare')resetDates171();syncView();pickLists();apply()});syncView();
  $('picks96').prepend($('keyword74'));cmd70.after(keywordList);
  $('query74').hidden=true;
  $('keyword74').addEventListener('change',()=>{

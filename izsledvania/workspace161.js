@@ -5,7 +5,7 @@
  const action=(b)=>{b.setAttribute('role','menuitem');b.addEventListener('click',closeMenu);menu.append(b)};
  const old=[...menu.children];
  for(const i of [0,1,2,3,4,5,6])old[i].hidden=true;
- old[7].textContent='Колони';$('settings96').querySelector('summary').textContent='Колони';
+ old[7].textContent='Записи';$('settings96').querySelector('summary').textContent='Колони';
  foot.prepend($('imagingBtn'),$('otherBtn'));
  // Keep legacy action indices available for dossier shortcuts.
  const exportTSV=button('Експорт TSV',()=>old[5].click());foot.append(exportTSV);
