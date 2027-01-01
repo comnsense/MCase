@@ -5,6 +5,7 @@
  const action=(b)=>{b.setAttribute('role','menuitem');b.addEventListener('click',closeMenu);menu.append(b)};
  const old=[...menu.children];
  for(const i of [0,1,2,3,4,5,6])old[i].hidden=true;
+ $('download96').before(old[4]);old[4].removeAttribute('role');old[4].tabIndex=0;
  old[7].textContent='Записи';$('settings96').querySelector('summary').textContent='Колони';
  foot.prepend($('imagingBtn'),$('otherBtn'));
  // Keep legacy action indices available for dossier shortcuts.
@@ -108,7 +109,46 @@
  const criteria=E('label','Дни без измерване '),gap=E('input');
  gap.type='number';gap.min='1';gap.step='1';gap.value='30';gap.oninput=draw;criteria.append(gap);
  report.append(title,description,criteria,list);
- let missing=false;
+ function duplicateGroups(rows){
+  const groups=new Map();
+  const clean=v=>String(v??'').normalize('NFC').trim().replace(/\s+/g,' ');
+  function value(v){
+   const s=clean(v);
+   if(!/^[+-]?\d+(?:[.,]\d+)?$/.test(s))return s.toLowerCase();
+   const [whole,fraction='']=s.replace(/^[+-]/,'').split(/[.,]/);
+   const digits=whole.replace(/^0+(?=\d)/,'')+'.'+fraction.replace(/0+$/,'');
+   return (s.startsWith('-')&&digits!=='0.'?'-':'')+digits;
+  }
+  for(const r of rows){
+   if(!mcDateText(r.day)||!clean(r.marker)||!clean(r.result))continue;
+   const key=JSON.stringify([dateKey(r.day),clean(r.marker).toLowerCase(),clean(r.mat).toLowerCase(),clean(r.unit),value(r.result)]);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(r)
+  }
+  return [...groups.values()].filter(g=>g.length>1).sort((a,b)=>dateKey(b[0].day)-dateKey(a[0].day)||alpha(a[0].marker,b[0].marker))
+ }
+ function drawDuplicates(){
+  criteria.hidden=true;list.replaceChildren();
+  const groups=duplicateGroups(allRows92);
+  description.textContent='Всички заредени записи без филтри · '+allRows92.length+' записа · '+groups.length+' групи с еднакъв резултат. Повторните измервания може да са действителни. Проверете документите преди редакция.';
+  if(!groups.length)list.append(E('p',allRows92.length?'Няма съвпадения.':'Изчаква се зареждане на данните.'));
+  for(const group of groups){
+   const r=group[0],box=E('details');
+   box.className='dup178';
+   const header=E('summary');
+   header.append(E('strong',r.day+' · '+r.marker+' ('+group.length+')'),E('span',[r.result,r.unit].filter(Boolean).join(' ')+(r.mat?' · '+r.mat:'')));
+   box.append(header);
+   group.forEach((v,i)=>{
+    const line=E('div');
+    line.append(E('span',[String(i+1)+'. '+v.day,(v.doc?'№ '+v.doc:'Без № на документ'),v.source,v.kind,v.result,v.note].filter(Boolean).join(' · ')),editRecordButton(v));
+    box.append(line)
+   });
+   list.append(box)
+  }
+ }
+ let missing=false,scanning=false;
+ const refreshSummary=window.synced96;
+ window.synced96=(...args)=>{refreshSummary(...args);if(report.open&&scanning)drawDuplicates()};
  function draw(){
   list.replaceChildren();criteria.hidden=!missing;
   const anchor=data.filter(r=>mcDateText(r.day)&&(!scope.value||scope.value==='day:'+r.day||scope.value==='doc:'+r.doc)&&(!$('day').value||$('day').value===r.day)&&(!$('doc').value||$('doc').value===r.doc)).sort(newestFirst)[0];
@@ -119,12 +159,12 @@
    if(!mcDateText(r.day)||dateKey(r.day)>dateKey(anchor.day)||!inScope92(r.day)||!window.allowPast161(r,true))continue;
    const key=pickKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)
   }
-  const old=[],absent=[],back=[];
+  const old=[],back=[];
   for(const a of groups.values()){
    a.sort(newestFirst);
    const r=a[0],days=(dateKey(anchor.day)-dateKey(r.day))/86400000;
    if(missing){
-    if(days>0)(days>=limit?old:absent).push({r,days,text:r.day+' · '+r.result+' '+r.unit+' · '+days+(days===1?' ден':' дни')});
+    if(days>=limit)old.push({r,days,text:r.day+' · '+r.result+' '+r.unit+' · '+days+(days===1?' ден':' дни')});
     continue
    }
    const p=a.find(v=>dateKey(v.day)<dateKey(r.day));
@@ -145,16 +185,20 @@
   }
   const age=(a,b)=>b.days-a.days||alpha(a.r.marker,b.r.marker);
   section('Без измерване от поне '+limit+' дни',old.sort(age));
-  section('Липсват на '+anchor.day,absent.sort(age));
   section('От отклонение към норма',back.sort((a,b)=>newestFirst(a.r,b.r)));
   if(!list.children.length)list.append(E('p','Няма съвпадения в избраните записи.'))
  }
  const summaries=new Map();
  for(const [name,mode] of [['Връщане в референтни граници',false],['Липсващо или отдавна неизследвано изследване',true]]){
-  const item=button(name,()=>{missing=mode;caption.textContent=name;draw();report.showModal();report.scrollTop=0});
+  const item=button(name,()=>{scanning=false;missing=mode;caption.textContent=name;draw();report.showModal();report.scrollTop=0});
   summaries.set(mode?'missing':'returned',item);
   action(item)
  }
+ const scan=button('Сканирай за дублирани записи',()=>{
+  scanning=true;missing=false;caption.textContent='Възможни дублирани записи';
+  drawDuplicates();report.showModal();report.scrollTop=0
+ });
+ summaries.set('duplicates',scan);action(scan);
  const request=new URL(location.href);
  const requested=summaries.get(request.searchParams.get('action'));
  if(requested){

@@ -39,7 +39,14 @@
   carry.type='checkbox';carry.checked=state.carry;carryLabel.prepend(carry);
   carryLabel.title='Само за справка. Предишните резултати не се броят като нови измервания.';
   carry.onchange=()=>{state.carry=carry.checked;drawTable()};
-  filterBar.append(carryLabel);
+  const help=$('carryHelp180');
+  const more=button('?',()=>help.showModal());
+  more.id='carryInfo180';
+  more.setAttribute('aria-label','Как работи предишната стойност до 30 дни?');
+  more.setAttribute('aria-haspopup','dialog');
+  more.setAttribute('aria-controls',help.id);
+  more.title='Как работи тази опция?';
+  filterBar.append(carryLabel,more);
   root.append(filterBar,info,wrap);
   function drawTable(){
    wrap.replaceChildren();window.compareRows96=[];
