@@ -24,3 +24,17 @@ const all=[...sample('A','g/L',3),...sample('B','g/L',8),...sample('A','mmol/L',
 const displayed=all.filter(r=>r.day<=2);
 assert.deepEqual(Array.from(sandbox.chartGroups155(displayed,all),g=>g[0].marker+'|'+g[0].unit),['B|g/L','A|mmol/L','A|g/L','C|g/L']);
 console.log('Chart ranking by full filtered measurement count: PASS');
+
+// A reduced tile must still open every matching measurement, including older dates.
+const openSource=source.slice(source.indexOf('function fullChartRows('),source.indexOf('function makeCard('));
+const mch=rows.map(r=>({...r,marker:'MCH',mat:'Кръв',unit:'pg'}));
+const other=[{marker:'MCHC'},{mat:'Урина'},{unit:'g/L'}].map(v=>({...mch[0],...v}));
+let opened;
+Object.assign(sandbox,{allRows92:[...other,...mch],pickKey:r=>JSON.stringify([r.marker,r.unit,r.mat]),reports74:{history:(series,exact)=>{opened={series,exact}}}});
+vm.runInContext(openSource,sandbox);
+for(const mode of ['all','extrema','lastPrevious']){
+ sandbox.displayPoints148=mode;
+ sandbox.openChartHistory(sandbox.pointSelection148(mch.slice(2)));
+ assert.equal(opened.exact,true);
+ assert.deepEqual(opened.series.map(r=>r._pos),[6,5,4,3,2,1]);
+}

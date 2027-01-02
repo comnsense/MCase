@@ -26,7 +26,7 @@
  panel.addEventListener('cancel',e=>{e.preventDefault();closePanel169()});
  const row=E('div');row.className='drawerHead161';
  const done=button('Готово',()=>closePanel169());row.append(E('strong','Филтри'),$('reset'),done);
- bar.after($('headerPoints158'));
+ tabs.after($('headerPoints158'));
  panel.append(row,adv70,$('mcViewPanel'),$('showNote').parentElement);
  adv70.open=true;
  const [dates,markers]=$('picks96').querySelectorAll('details');

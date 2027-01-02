@@ -165,3 +165,20 @@ body.mc-menu-style :is(#dock101,#drawer161,#charts,#compare,dialog,footer),body.
  html body.mc-menu-style main #dock101 #quick161 #scope161{order:99;margin-inline-start:auto!important;border:1px solid #639ac3!important;border-radius:5px!important;background-color:#f4faff!important;color:#163f61!important;box-shadow:0 0 6px #448dc738!important;transition:border-color .18s,box-shadow .18s}
  html body.mc-menu-style main #dock101 #quick161 #scope161:is(:hover,:focus-visible){border-color:#24699e!important;box-shadow:0 0 0 2px #438eca35,0 0 8px #438eca40!important}
 }
+@media screen{
+ html body.mc-menu-style.graphs161 main #dock101 .module-bar{justify-content:flex-start!important;column-gap:12px!important}
+ html body.mc-menu-style.graphs161 main #dock101 .module-bar #headerPoints158:not([hidden]){margin:0!important;flex:0 0 auto!important}
+}
+@media screen and (min-width:900px){
+ html body.mc-menu-style.graphs161 main #dock101 .module-bar{
+  display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr)!important;
+  justify-content:start!important;align-items:center!important;column-gap:8px!important
+ }
+ html body.mc-menu-style.graphs161 main #dock101 .module-bar>.views{
+  grid-area:1/1!important;width:max-content!important;flex-wrap:nowrap!important;margin:0!important;padding:0!important
+ }
+ html body.mc-menu-style.graphs161 main #dock101 .module-bar>#headerPoints158:not([hidden]){
+  grid-area:1/2!important;justify-self:start;align-self:center;position:static!important;padding:3px!important
+ }
+ html body.mc-menu-style.graphs161 main #dock101 .module-bar>.module-actions{grid-area:1/3;min-width:0}
+}

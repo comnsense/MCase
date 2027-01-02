@@ -75,17 +75,17 @@
     rows.push({k,days});window.compareRows96.push(...[...days.values()].flat());
    }
    rows.sort((a,b)=>b.days.size-a.days.size);
-   info.textContent=rows.length?'Показатели: '+rows.length+' · Дати: '+selected.length+(selected.length===1?' · Изберете още една дата за сравнение.':''):'Няма резултати. Отворете „Показатели“, за да промените избора.';
+   info.textContent=rows.length?'Дати: '+selected.length+(selected.length===1?' · Изберете още една дата за сравнение.':''):'Няма резултати. Отворете „Показатели“, за да промените избора.';
    if(!rows.length)return;
    const table=block('compare-table','table');
    const head=table.createTHead().insertRow();
    for(const txt of ['Показател',...selected]){
-    const th=E('th',txt);if(txt!=='Показател')th.append(E('small',recordCount(rows.reduce((n,x)=>n+(x.days.get(txt)?.length||0),0))));th.scope='col';head.append(th);
+    const th=E('th',txt);th.scope='col';head.append(th);
    }
    const body=table.createTBody();
-   function rowFor(k,n){
+   function rowFor(k){
     const tr=body.insertRow(),[name,unit]=JSON.parse(k),th=E('th');th.scope='row';
-    const line=block('name90'),title=E('span',name+' ('+n+')');
+    const line=block('name90'),title=E('span',name);
     title.tabIndex=0;title.setAttribute('role','button');title.onclick=()=>reports74.history(groups.get(k)||[...history.get(k).values()][0]);title.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();title.click()}};if(unit)title.append(E('small',unit));
     const hide=button('Скрий',()=>{
      const index=tr.sectionRowIndex, left=wrap.scrollLeft, top=wrap.scrollTop;
@@ -100,7 +100,6 @@
    }
    function fill(cell,values=[]){
     if(!values.length){cell.textContent='—';return}
-    if(values.length>1)cell.append(E('small',recordCount(values.length)));
     for(const r of values){
      const result=E('span',r.result);result.className='cmp-value '+gradeClass(r);
      result.tabIndex=0;hint85(result,r);if(r.doc)result.setAttribute('aria-description',r.doc);
@@ -110,7 +109,7 @@
    }
    for(const {k,days} of rows){
 
-     const tr=rowFor(k,[...days.values()].reduce((n,v)=>n+v.length,0));for(const d of selected){
+     const tr=rowFor(k);for(const d of selected){
       const cell=tr.insertCell(),past=withPast&&!days.has(d)&&previous(k,d);
       if(!past){fill(cell,days.get(d));continue}
       const span=block('past161','span');span.textContent=past.list.map(r=>r.result).join(' / ');
