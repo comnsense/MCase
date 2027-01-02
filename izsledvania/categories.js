@@ -33,6 +33,10 @@ function classify(row){
   if(/бактери|уропатоген|нитрит|дрожди|микроорганизъм/.test(k))out.push('Възпаление и инфекция');
   return out;
  }
+ if(k==='билирубин'||k==='общ билирубин')return ['Чернодробна функция'];
+ if(['hdl-холестерол','ldl-холестерол','non-hdl холестерол'].includes(k))return ['Кардиология'];
+ if(k==='хлориди')return ['Бъбреци и диализа'];
+ if(/^хемотрансфузи[ия](?: |$)/.test(k))return ['Анемия и кръвопреливане'];
  if(exact.has(k))return [...exact.get(k)];
  if(alias.has(k)){
   const sets=alias.get(k);

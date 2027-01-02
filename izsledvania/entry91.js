@@ -2,9 +2,16 @@ const Entry91=(()=>{
  const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
  const unit=d=>/^(качествен тест|тест-лента)$/i.test(d[10])?'':d[10].split(' · ')[0];
  const material=d=>{const sample=d[10].split(' · ')[1];return sample?.endsWith('кръв')?sample[0].toUpperCase()+sample.slice(1):d[3]};
+ function countUnit(v){
+  const u=String(v??'').trim();
+  if(/^10\s*[*^]\s*9\s*\/\s*L$/i.test(u)||/^10⁹\/L$/i.test(u))return 'G/L';
+  if(/^10\s*[*^]\s*12\s*\/\s*L$/i.test(u)||/^10¹²\/L$/i.test(u))return 'T/L';
+  return u;
+ }
  function find(list,text){
   const n=norm(text);if(!n)return [];
   const exact=list.filter(d=>norm(d[0])===n);
+  if(n==='протромбинов индекс')return list.filter(d=>exact.includes(d)||d[0]==='Протромбин %');
   return exact.length?exact:list.filter(d=>d[2].split(';').some(a=>norm(a)===n));
  }
  function bounds(text){
@@ -28,17 +35,22 @@ const Entry91=(()=>{
   return find(list,r.marker).filter(d=>{
    if(/^(ig[agm]|c3[cd])$/.test(norm(r.marker))&&d[4]==='Имунохематология'&&
       (norm(r.kind)!=='имунохематология'||norm(r.unit)||/^[-+]?\d+([.,]\d+)?$/.test(norm(r.result))))return false;
-   return (!mat||!d[3]||[material(d),d[3]].some(m=>norm(m)===norm(mat)))&&
-     (!norm(r.unit)||!unit(d)||norm(unit(d))===norm(r.unit));
+   if(mat&&d[3]&&![material(d),d[3]].some(m=>norm(m)===norm(mat)))return false;
+   const source=countUnit(r.unit),expected=unit(d);
+   if(!source||!expected)return true;
+   // A protein measurement is not a cell count. Keep the written unit for review.
+   if(source==='G/L'&&d[0]==='Общ белтък')return r.unit==='G/L';
+   if(expected==='G/L'||source==='G/L')return expected===source;
+   return norm(expected)===norm(source);
   });
  }
- return {find,compatible,unit,material,bounds,grade,norm};
+ return {countUnit,find,compatible,unit,material,bounds,grade,norm};
 })();
 function entryChoices164(rows,dictionary){
  const {norm,material,unit}=Entry91;
  const split=v=>String(v||'').split(/[;|\n]/).map(s=>s.trim()).filter(Boolean);
  const latest=new Map(),claimed=new Set();
- const key=r=>JSON.stringify([norm(r.marker),norm(r.mat),norm(r.unit)]);
+ const key=r=>JSON.stringify([norm(r.marker),norm(r.mat),countUnit(r.unit)]);
  for(const r of rows){
   if(!r.marker||!dateKey(r.day))continue;
   const id=key(r);

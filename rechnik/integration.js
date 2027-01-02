@@ -49,8 +49,8 @@ function mount(form,opts={}){
    if(chosenCode!==code||api.exactCode(marker.value)!==code)return 'Избери съответстващия показател във формата.';
    if(!api.applyAllowed(r))return 'Този диапазон не може да бъде прехвърлен.';
    if(trim(min.value)||trim(max.value))return 'MIN или MAX вече са въведени. Запазени са без промяна.';
-   const u=trim(r['Единица източник']);
-   if(trim(unit.value)&&trim(unit.value)!==u)return 'Единицата във формата не съвпада дословно с източника. Няма автоматично преобразуване.';
+   const u=Entry91.countUnit(trim(r['Единица източник']));
+   if(trim(unit.value)&&Entry91.countUnit(trim(unit.value))!==u)return 'Единицата във формата не съвпада дословно с източника. Няма автоматично преобразуване.';
    const generated=new Map();
    if(!trim(unit.value)){unit.value=u;generated.set(unit,u)}
    min.value=r.MIN;max.value=r.MAX;generated.set(min,min.value);generated.set(max,max.value);

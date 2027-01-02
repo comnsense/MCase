@@ -25,7 +25,24 @@ body #drawer161 #picks96:not([hidden]),body #drawer161 #mcFilterPanel:not([hidde
 #drawer161 #picks96 summary{padding:9px;background:#e4f2f8;cursor:pointer;border-radius:6px}
 #drawer161 .list96 label,#drawer161 .display-controls label:not([hidden]){display:flex;gap:7px;align-items:center;padding:5px 0}
 #drawer161 .list96 label[hidden],#drawer161 [hidden]{display:none!important}
-#drawer161 #headerPoints158:not([hidden]){display:flex!important;flex-wrap:wrap;gap:4px;margin:6px 0}
+html body.mc-menu-style main #dock101 #headerPoints158:not([hidden]){
+ display:grid!important;grid-template-columns:auto auto auto;gap:4px;box-sizing:border-box;
+ width:fit-content;max-width:100%;margin:4px 0 6px;padding:4px;border:1px solid #78a8ca;
+ border-radius:8px;background:#f2f8fc;box-shadow:0 1px 5px #448dc723
+}
+html body.mc-menu-style main #dock101 #headerPoints158 button{
+ min-width:0!important;min-height:34px!important;margin:0!important;padding:5px 10px!important;
+ font-size:13px!important;line-height:1.2!important;white-space:normal!important;
+ border:1px solid #c5dbe8!important;border-radius:5px!important;background:#eaf1f8!important;color:#153e60!important
+}
+html body.mc-menu-style main #dock101 #headerPoints158 button:hover{border-color:#639ac3!important}
+html body.mc-menu-style main #dock101 #headerPoints158 button[aria-pressed=true]{
+ background:#163c65!important;color:white!important;border-color:#163c65!important
+}
+@media(max-width:480px){
+ html body.mc-menu-style main #dock101 #headerPoints158:not([hidden]){width:100%;grid-template-columns:0.8fr 1.15fr 1.65fr}
+ html body.mc-menu-style main #dock101 #headerPoints158 button{padding:4px 2px!important;font-size:12px!important;min-height:38px!important}
+}
 #drawer161 :is(input[type=search],select){width:100%!important;min-width:0!important;max-width:100%!important}
 #drawer161 #picks96 .row96{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
 body #rail161:not([hidden]){display:block;position:fixed;top:46%;left:0;width:13px;min-width:0;height:74px;padding:0;background:#175a69;color:white;z-index:80;border-radius:0 7px 7px 0;touch-action:none}

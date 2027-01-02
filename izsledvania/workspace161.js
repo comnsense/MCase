@@ -14,7 +14,7 @@
  refresh.replaceChildren(refresh.querySelector('svg'));$('labPrint').before(refresh);
  const records=$('chartsBtn'),dynamics=button('Динамики',()=>location.hash='dynamics');
  dynamics.id='dyn161';records.onclick=()=>location.hash='charts';records.after(dynamics);$('compareBtn').textContent='Сравни по дати';
- action($('latest96'));menu.prepend($('latest96'));$('overviewBtn').hidden=true;document.body.append($('overviewBtn'));action($('reportsBtn'));
+ action($('latest96'));menu.prepend($('latest96'));$('overviewBtn').hidden=true;document.body.append($('overviewBtn'));$('reportsBtn').hidden=true;document.body.append($('reportsBtn'));
  const panel=E('dialog');panel.id='drawer161';panel.setAttribute('aria-label','Филтри');document.body.append(panel);
  const reduced169=matchMedia('(prefers-reduced-motion: reduce)');
  function closePanel169(){
@@ -26,7 +26,8 @@
  panel.addEventListener('cancel',e=>{e.preventDefault();closePanel169()});
  const row=E('div');row.className='drawerHead161';
  const done=button('Готово',()=>closePanel169());row.append(E('strong','Филтри'),$('reset'),done);
- panel.append(row,adv70,$('headerPoints158'),$('mcViewPanel'),$('showNote').parentElement);
+ bar.after($('headerPoints158'));
+ panel.append(row,adv70,$('mcViewPanel'),$('showNote').parentElement);
  adv70.open=true;
  const [dates,markers]=$('picks96').querySelectorAll('details');
  markers.id='markers163';dates.before(markers);
@@ -216,5 +217,4 @@
    window.synced96=(...args)=>{sync(...args);openRequested()}
   }
  }
- $('reportsBtn').textContent='Сравнение на периоди';
 })();
